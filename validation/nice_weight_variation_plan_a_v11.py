@@ -197,7 +197,7 @@ class Yolo:
                     b=list(pool.map(self.prep,ids[offset:offset+32]));x=torch.from_numpy(np.stack([v[0] for v in b])).to(self.dev);meta=[v[1] for v in b]
                     if not full:new.append((x,meta))
                 pred=self.model(x.half()/255)
-                out=non_max_suppression(pred,conf_thres=0.001,iou_thres=0.7,max_det=300,nc=80,multi_label=True)
+                out=non_max_suppression(pred,conf_thres=0.001,iou_thres=0.7,max_det=300,nc=80,multi_label=True,max_time_img=10.0)
                 for detections,(i,h,w,r,(px,py)) in zip(out,meta):
                     if detections.numel()==0:continue
                     a=detections.detach().float().cpu().numpy()
@@ -221,7 +221,7 @@ def aggregate(name,rows,p0):
     atom(ART/(name+"_summary.json"),{"model":name,"baseline_subset":p0,"levels":results,"timestamp":time.time()})
 def run_model(name,dev):
     check();log("PREP",name);t=time.monotonic()
-    # Verify clean FP32 baseline and use FP32 copies of all perturbed parameters.
+    # Use FP32 pristine weight copies and the same FP16 numerical inference baseline for all trials.
     m=Yolo(dev) if name=="yolo" else Bert(dev) if name=="bert" else Vision(name,dev)
     p0full=m.eval(full=True);p0=m.eval()
     atom(ART/(name+"_baseline.json"),{"model":name,"checkpoint":PLAN[name][0],"dataset":PLAN[name][1],"metric":PLAN[name][2],"full":p0full,"subset":p0,"subset_size":MODELS[name],"manifest_sha256":m.manifest,"perturbed_parameters":m.pert.count,"precision":"FP16 inference; FP32 relative weight variation","parameters":[{"name":n,"shape":list(w.shape)} for n,p,w in m.pert.items],"setup_seconds":time.monotonic()-t})
@@ -240,6 +240,7 @@ def run_model(name,dev):
         rows.append(row);done.add((a,k));aggregate(name,rows,p0)
     pilot=[r for r in rows if r["trial"]==0]
     atom(ART/(name+"_pilot.json"),{"model":name,"trials":pilot,"estimated_gpu_hours":statistics.mean(r["seconds"] for r in pilot)*1000/3600,"timestamp":time.time()})
+    yield "pilot"
     for a in LEVELS:
         for k in range(100):
             if (a,k) in done:continue
@@ -250,14 +251,19 @@ def run_model(name,dev):
             rows.append(row);done.add((a,k))
             if k%5==0 or k==99:aggregate(name,rows,p0);log("PROGRESS",name,a,k+1,len(rows),score)
         aggregate(name,rows,p0)
+        yield str(a)
 def worker(gpu,names):
     dev=init_torch(gpu)
-    for name in names:
-        try:run_model(name,dev)
-        except Exception as e:
-            log("BLOCKED",name,repr(e));atom(ART/(name+"_error.json"),{"model":name,"error":repr(e),"traceback":traceback.format_exc(),"timestamp":time.time()})
-        finally:
-            import gc;gc.collect();torch.cuda.empty_cache()
+    import gc
+    pending={name:run_model(name,dev) for name in names}
+    while pending and time.time()<deadline():
+        for name,g in list(pending.items()):
+            try:next(g)
+            except StopIteration:
+                del pending[name];gc.collect();torch.cuda.empty_cache()
+            except Exception as e:
+                log("BLOCKED",name,repr(e));atom(ART/(name+"_error.json"),{"model":name,"error":repr(e),"traceback":traceback.format_exc(),"timestamp":time.time()})
+                del pending[name];gc.collect();torch.cuda.empty_cache()
 def main():
     if len(sys.argv)>1 and sys.argv[1]=="worker":
         worker(int(sys.argv[2]),sys.argv[3:]);return
@@ -265,7 +271,9 @@ def main():
     os.environ["HF_HOME"]=os.environ.get("HF_HOME",str(Path.home()/".cache/huggingface"))
     os.environ["TOKENIZERS_PARALLELISM"]="false"
     atom(ART/"plan.json",{"version":"1.1","models":PLAN,"subset_sizes":MODELS,"levels":LEVELS,"trials_per_level":100,"seed":20261201,"deadline_unix":deadline(),"commit":os.environ.get("COTS_GIT_COMMIT"),"variation":"independent static Gaussian on Conv/Linear/MHA projection weights only"})
-    py=setup()
+    try:py=setup()
+    except Exception as e:
+        atom(ART/"setup_error.json",{"error":repr(e),"traceback":traceback.format_exc(),"timestamp":time.time()});raise
     procs=[subprocess.Popen([str(py),"-u",__file__,"worker",str(gpu),*names]) for gpu,names in [(0,["yolo","mixer"]),(1,["bert","vit"])]]
     for p in procs:p.wait()
     complete={}
