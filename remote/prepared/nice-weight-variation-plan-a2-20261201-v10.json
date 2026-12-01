@@ -1,0 +1,74 @@
+{
+  "version": "A2.1.0",
+  "state": "prepared_not_queued",
+  "supersedes": "nice-weight-variation-plan-aplus-20261201-v10",
+  "preserve_completed": [
+    "resnet",
+    "efficientnet",
+    "mobilenet",
+    "convnext",
+    "swin",
+    "distilbert",
+    "dino",
+    "bert",
+    "vit",
+    "mixer"
+  ],
+  "carryover": [
+    "YOLO11n",
+    "YOLOv8s",
+    "YOLOv10s",
+    "CLIP ViT-B/32",
+    "Qwen2.5-0.5B"
+  ],
+  "new_models": [
+    "AlexNet",
+    "VGG16",
+    "GoogLeNet",
+    "DenseNet121",
+    "Xception",
+    "ShuffleNetV2 1.0x",
+    "NFNet-F0",
+    "DeiT-Small",
+    "ResMLP-S12",
+    "gMLP-S16",
+    "PoolFormer-S24",
+    "MaxViT-Tiny",
+    "VMamba-Tiny",
+    "RoBERTa-Base",
+    "ALBERT-Base-v2",
+    "ELECTRA-Small",
+    "DeBERTa-v3-Base",
+    "GPT-2 Small",
+    "DETR-R50",
+    "DeepLabV3-MobileNetV3"
+  ],
+  "levels": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+  ],
+  "trials_per_level": 100,
+  "subset_sizes": {
+    "imagenet": 5000,
+    "detection": 100,
+    "segmentation": 100
+  },
+  "imagenet_path": "/mnt/data/share/datasets/ILSVRC/Data/CLS/val/",
+  "protocol": [
+    "Use fixed deterministic annotation-stratified 100-image subsets, record image IDs and class coverage; recompute matching clean baseline; retain full baseline separately",
+    "Do not mix prior 1000-image scores with 100-image scores",
+    "Reuse exact prior weight perturbation implementation and seed policy; no retraining",
+    "Preflight local datasets and checkpoints, writable Triton cache, Qwen chunking, dependencies",
+    "Pilot per model; prioritize classification; independent GPU workers where supported; persist per-level artifacts; isolate failures",
+    "100-image detection/segmentation results are exploratory unless subset validity verified; report missing classes"
+  ],
+  "planned_trials": 25000
+}
