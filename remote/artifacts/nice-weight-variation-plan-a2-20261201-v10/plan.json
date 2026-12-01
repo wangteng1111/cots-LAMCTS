@@ -1,0 +1,175 @@
+{
+  "version": "A2.1.0",
+  "imagenet_search_root": "/mnt/data/share/datasets/ILSVRC/Data/CLS",
+  "models": {
+    "clip": [
+      "openai/clip-vit-base-patch32",
+      "ImageNet-1K val",
+      "zero-shot top1"
+    ],
+    "qwen": [
+      "Qwen/Qwen2.5-0.5B",
+      "WikiText-2 raw test",
+      "inverse perplexity"
+    ],
+    "yolov8": [
+      "yolov8s.pt",
+      "COCO val2017",
+      "mAP50-95"
+    ],
+    "yolov10": [
+      "yolov10s.pt",
+      "COCO val2017",
+      "mAP50-95"
+    ],
+    "alexnet": [
+      "alexnet",
+      "ImageNet-1K val",
+      "top1"
+    ],
+    "vgg": [
+      "vgg16",
+      "ImageNet-1K val",
+      "top1"
+    ],
+    "googlenet": [
+      "googlenet",
+      "ImageNet-1K val",
+      "top1"
+    ],
+    "dense": [
+      "densenet121",
+      "ImageNet-1K val",
+      "top1"
+    ],
+    "xception": [
+      "legacy_xception",
+      "ImageNet-1K val",
+      "top1"
+    ],
+    "shuffle": [
+      "shufflenet_v2_x1_0",
+      "ImageNet-1K val",
+      "top1"
+    ],
+    "nfnet": [
+      "dm_nfnet_f0",
+      "ImageNet-1K val",
+      "top1"
+    ],
+    "deit": [
+      "deit_small_patch16_224",
+      "ImageNet-1K val",
+      "top1"
+    ],
+    "resmlp": [
+      "resmlp_12_224",
+      "ImageNet-1K val",
+      "top1"
+    ],
+    "gmlp": [
+      "gmlp_s16_224",
+      "ImageNet-1K val",
+      "top1"
+    ],
+    "poolformer": [
+      "poolformer_s24",
+      "ImageNet-1K val",
+      "top1"
+    ],
+    "maxvit": [
+      "maxvit_tiny_tf_224",
+      "ImageNet-1K val",
+      "top1"
+    ],
+    "vmamba": [
+      "vmamba_tiny",
+      "ImageNet-1K val",
+      "top1"
+    ],
+    "roberta": [
+      "textattack/roberta-base-SST-2",
+      "GLUE SST-2 validation",
+      "accuracy"
+    ],
+    "albert": [
+      "textattack/albert-base-v2-SST-2",
+      "GLUE SST-2 validation",
+      "accuracy"
+    ],
+    "electra": [
+      "google/electra-small-discriminator",
+      "GLUE SST-2 validation",
+      "accuracy"
+    ],
+    "deberta": [
+      "cross-encoder/nli-deberta-v3-base",
+      "GLUE SST-2 validation",
+      "accuracy"
+    ],
+    "gpt2": [
+      "openai-community/gpt2",
+      "WikiText-2 raw test",
+      "inverse perplexity"
+    ],
+    "yolo11": [
+      "yolo11n.pt",
+      "COCO val2017",
+      "mAP50-95"
+    ],
+    "detr": [
+      "facebook/detr-resnet-50",
+      "COCO val2017",
+      "mAP50-95"
+    ],
+    "deeplab": [
+      "deeplabv3_mobilenet_v3_large",
+      "VOC2012 val",
+      "mIoU"
+    ]
+  },
+  "subset_sizes": {
+    "clip": 5000,
+    "qwen": 8192,
+    "yolov8": 100,
+    "yolov10": 100,
+    "alexnet": 5000,
+    "vgg": 5000,
+    "googlenet": 5000,
+    "dense": 5000,
+    "xception": 5000,
+    "shuffle": 5000,
+    "nfnet": 5000,
+    "deit": 5000,
+    "resmlp": 5000,
+    "gmlp": 5000,
+    "poolformer": 5000,
+    "maxvit": 5000,
+    "vmamba": 5000,
+    "roberta": 872,
+    "albert": 872,
+    "electra": 872,
+    "deberta": 872,
+    "gpt2": 8192,
+    "yolo11": 100,
+    "detr": 100,
+    "deeplab": 100
+  },
+  "levels": [
+    10,
+    50,
+    100,
+    20,
+    30,
+    70,
+    90,
+    40,
+    60,
+    80
+  ],
+  "trials_per_level": 100,
+  "seed": 20261201,
+  "deadline_unix": 1796192605.6770456,
+  "commit": "f03ea76976515049fbff7fea6095a504206983cb",
+  "variation": "independent static Gaussian on Conv/Linear/MHA projection weights only"
+}
