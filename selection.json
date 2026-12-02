@@ -1,0 +1,112 @@
+{
+  "snapshot": "f830e51df49f7a9b548b2033df1949abcb0315d0",
+  "repository": "wangteng1111/cots-LAMCTS",
+  "runs": [
+    {
+      "plan": "A",
+      "id": "nice-weight-variation-plan-a-20261201-v11",
+      "code": "c5fa0fe9349f8d03d0447722337bfe42900bd005",
+      "script": "validation/nice_weight_variation_plan_a_v12.py",
+      "models": [
+        "bert",
+        "vit",
+        "mixer"
+      ]
+    },
+    {
+      "plan": "A+",
+      "id": "nice-weight-variation-plan-aplus-20261201-v10",
+      "code": "29ff51e335efb274ad67f30d5770abd731ffde02",
+      "script": "validation/nice_weight_variation_plan_aplus_v10.py",
+      "models": [
+        "resnet",
+        "convnext",
+        "efficientnet",
+        "mobilenet",
+        "swin",
+        "distilbert",
+        "dino"
+      ]
+    },
+    {
+      "plan": "A2",
+      "id": "nice-weight-variation-plan-a2-20261201-v10",
+      "code": "f03ea76976515049fbff7fea6095a504206983cb",
+      "script": "validation/nice_weight_variation_plan_a2_v10.py",
+      "models": [
+        "alexnet",
+        "vgg",
+        "googlenet",
+        "dense",
+        "xception",
+        "deit",
+        "roberta",
+        "resmlp",
+        "gmlp",
+        "poolformer",
+        "qwen",
+        "nfnet",
+        "maxvit",
+        "yolov10",
+        "yolo11",
+        "yolov8",
+        "clip",
+        "detr"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "run_id": "nice-weight-variation-plan-aplus-20261201-v10",
+      "model": "yolov8",
+      "reason": "259 rows, 1000-image COCO subset; superseded by A2"
+    },
+    {
+      "run_id": "nice-weight-variation-plan-a2-20261201-v10",
+      "model": "gpt2",
+      "reason": "1000 rows; only lm_head.weight included, HF Conv1D excluded"
+    }
+  ],
+  "cohorts": {
+    "imagenet_supervised": [
+      "vit",
+      "mixer",
+      "resnet",
+      "convnext",
+      "efficientnet",
+      "mobilenet",
+      "swin",
+      "dino",
+      "alexnet",
+      "vgg",
+      "googlenet",
+      "dense",
+      "xception",
+      "deit",
+      "resmlp",
+      "gmlp",
+      "poolformer",
+      "nfnet",
+      "maxvit"
+    ],
+    "imagenet_zero_shot": [
+      "clip"
+    ],
+    "sst2": [
+      "bert",
+      "distilbert",
+      "roberta"
+    ],
+    "coco": [
+      "yolov8",
+      "yolov10",
+      "yolo11",
+      "detr"
+    ],
+    "wikitext": [
+      "qwen"
+    ]
+  },
+  "raw_records_expected": 29259,
+  "selected_records_expected": 28000
+}
