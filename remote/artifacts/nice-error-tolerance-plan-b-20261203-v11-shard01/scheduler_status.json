@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796295588.5045047,
+  "timestamp": 1796297419.0748034,
   "states": {
     "clip": {
       "state": "ready",
@@ -7,9 +7,11 @@
       "retry_at": 0
     },
     "qwen": {
-      "state": "ready",
+      "state": "running",
       "attempts": 1,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 1,
+      "sigma": 10
     },
     "yolov8": {
       "state": "ready",
@@ -134,12 +136,16 @@
     "resnet": {
       "state": "ready",
       "attempts": 1,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 1,
+      "sigma": 10
     },
     "convnext": {
       "state": "ready",
       "attempts": 1,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 1,
+      "sigma": 10
     },
     "efficientnet": {
       "state": "ready",
@@ -167,21 +173,25 @@
       "retry_at": 0
     },
     "vit": {
-      "state": "running",
+      "state": "ready",
       "attempts": 1,
       "retry_at": 0,
       "gpu": 1,
       "sigma": 10
     },
     "mixer": {
-      "state": "ready",
+      "state": "running",
       "attempts": 1,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 0,
+      "sigma": 10
     },
     "bert": {
       "state": "ready",
       "attempts": 1,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 1,
+      "sigma": 10
     },
     "qwen7b": {
       "state": "ready",
@@ -216,7 +226,7 @@
       "retry_at": 0
     },
     "vitlarge": {
-      "state": "running",
+      "state": "ready",
       "attempts": 1,
       "retry_at": 0,
       "gpu": 0,
@@ -395,15 +405,15 @@
       "returncode": 1
     },
     "gemma2_9b": {
-      "state": "retry_wait",
-      "attempts": 2,
-      "retry_at": 1796295668.4920094,
+      "state": "blocked_prepare",
+      "attempts": 3,
+      "retry_at": 1796297173.9600444,
       "returncode": 1
     },
     "gemma3_1b": {
-      "state": "retry_wait",
-      "attempts": 2,
-      "retry_at": 1796295678.4936385,
+      "state": "blocked_prepare",
+      "attempts": 3,
+      "retry_at": 1796297188.9766562,
       "returncode": 1
     },
     "gemma3_4b": {
@@ -432,15 +442,16 @@
       "retry_at": 0
     },
     "olmo3_7b": {
-      "state": "retry_wait",
-      "attempts": 2,
-      "retry_at": 1796295683.5024488,
+      "state": "blocked_prepare",
+      "attempts": 3,
+      "retry_at": 1796297193.9781685,
       "returncode": 1
     },
     "phi2": {
       "state": "preparing",
-      "attempts": 1,
-      "retry_at": 0
+      "attempts": 2,
+      "retry_at": 1796297068.9583144,
+      "returncode": 1
     },
     "phi4": {
       "state": "preparing",
@@ -630,7 +641,13 @@
   },
   "levels": {
     "clip": {},
-    "qwen": {},
+    "qwen": {
+      "10": {
+        "n": 800,
+        "complete": false,
+        "minimum_retention": 0.0555632689734169
+      }
+    },
     "yolov8": {},
     "yolov10": {},
     "alexnet": {},
@@ -654,8 +671,20 @@
     "yolo11": {},
     "detr": {},
     "deeplab": {},
-    "resnet": {},
-    "convnext": {},
+    "resnet": {
+      "10": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      }
+    },
+    "convnext": {
+      "10": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0031476997578692495
+      }
+    },
     "efficientnet": {},
     "mobilenet": {},
     "swin": {},
@@ -663,13 +692,25 @@
     "distilbert": {},
     "vit": {
       "10": {
-        "n": 850,
-        "complete": false,
+        "n": 1000,
+        "complete": true,
         "minimum_retention": 0.8595704507906538
       }
     },
-    "mixer": {},
-    "bert": {},
+    "mixer": {
+      "10": {
+        "n": 225,
+        "complete": false,
+        "minimum_retention": 0.9593961478396669
+      }
+    },
+    "bert": {
+      "10": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.9255583126550869
+      }
+    },
     "qwen7b": {},
     "qwen14b": {},
     "qwen3b": {},
@@ -684,8 +725,8 @@
     "olmo13b": {},
     "vitlarge": {
       "10": {
-        "n": 625,
-        "complete": false,
+        "n": 1000,
+        "complete": true,
         "minimum_retention": 0.9664274137531835
       }
     },
@@ -769,31 +810,31 @@
     "sdxl": {},
     "sd35": {}
   },
-  "formal_rows_published": 2475,
+  "formal_rows_published": 7025,
   "candidates": 121,
   "pending_adapter": 44,
   "gpu": {
-    "0": {
-      "model": "vitlarge",
-      "sigma": 10,
-      "rows": 636,
-      "started": 1796292862.6133432
-    },
     "1": {
-      "model": "vit",
+      "model": "qwen",
       "sigma": 10,
-      "rows": 850,
-      "started": 1796294343.1203375
+      "rows": 822,
+      "started": 1796296813.8865268
+    },
+    "0": {
+      "model": "mixer",
+      "sigma": 10,
+      "rows": 229,
+      "started": 1796297063.9700382
     }
   },
   "prep": {
-    "0": {
-      "model": "phi2",
-      "started": 1796295168.3723228
-    },
     "1": {
       "model": "phi4",
       "started": 1796295563.5024488
+    },
+    "0": {
+      "model": "phi2",
+      "started": 1796297073.9781685
     }
   },
   "deadline": 1796377431.4726455
