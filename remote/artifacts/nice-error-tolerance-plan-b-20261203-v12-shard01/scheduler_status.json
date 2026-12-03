@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796310989.3902996,
+  "timestamp": 1796311619.5866857,
   "states": {
     "clip": {
       "state": "ready",
@@ -131,9 +131,11 @@
       "returncode": 1
     },
     "resnet": {
-      "state": "ready",
+      "state": "running",
       "attempts": 1,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 1,
+      "sigma": 10
     },
     "convnext": {
       "state": "ready",
@@ -166,7 +168,7 @@
       "retry_at": 0
     },
     "vit": {
-      "state": "running",
+      "state": "ready",
       "attempts": 1,
       "retry_at": 0,
       "gpu": 1,
@@ -180,7 +182,9 @@
     "bert": {
       "state": "ready",
       "attempts": 1,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 1,
+      "sigma": 10
     },
     "qwen7b": {
       "state": "ready",
@@ -653,7 +657,13 @@
     "yolo11": {},
     "detr": {},
     "deeplab": {},
-    "resnet": {},
+    "resnet": {
+      "10": {
+        "n": 275,
+        "complete": false,
+        "minimum_retention": 0.0009803921568627453
+      }
+    },
     "convnext": {},
     "efficientnet": {},
     "mobilenet": {},
@@ -662,13 +672,19 @@
     "distilbert": {},
     "vit": {
       "10": {
-        "n": 875,
-        "complete": false,
+        "n": 1000,
+        "complete": true,
         "minimum_retention": 0.9400519235308
       }
     },
     "mixer": {},
-    "bert": {},
+    "bert": {
+      "10": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.9838709677419355
+      }
+    },
     "qwen7b": {},
     "qwen14b": {},
     "qwen3b": {},
@@ -683,7 +699,7 @@
     "olmo13b": {},
     "vitlarge": {
       "10": {
-        "n": 625,
+        "n": 800,
         "complete": false,
         "minimum_retention": 0.9863394304237092
       }
@@ -768,21 +784,21 @@
     "sdxl": {},
     "sd35": {}
   },
-  "formal_rows_published": 2500,
+  "formal_rows_published": 4075,
   "candidates": 121,
   "pending_adapter": 44,
   "gpu": {
     "0": {
       "model": "vitlarge",
       "sigma": 10,
-      "rows": 648,
+      "rows": 802,
       "started": 1796308173.4792888
     },
     "1": {
-      "model": "vit",
+      "model": "resnet",
       "sigma": 10,
-      "rows": 888,
-      "started": 1796309699.022636
+      "rows": 297,
+      "started": 1796311289.485877
     }
   },
   "prep": {},
