@@ -168,7 +168,15 @@ def smoke(dev):
     pt.apply(.3,999,888);pt.apply(.2,123,456)
     assert all(torch.equal(p,x) for (_,p,_,_,_),x in zip(pt.items,a))
     pt.restore();assert all(torch.equal(p,x) for (_,p,_,_,_),x in zip(pt.items,original))
-    emit("gpu"+str(dev.index),"smoke",{"passed":True,"tests":["zero_bias_floor","zero_weight_floor","independent_seed_replay","exact_restore","norm_beta"],"timestamp":time.time()})
+    # Empirical variance check on a larger synthetic parameter tensor, using the actual engine.
+    toy=nn.Linear(1024,512,bias=True).to(dev)
+    with torch.no_grad():toy.weight.fill_(1.0);toy.bias.zero_()
+    p2=Noise(toy);p2.apply(.2,111,222)
+    z=(toy.weight.detach().float()-1.0);s=float(z.std());mu=float(z.mean())
+    assert abs(s-math.sqrt(.2**2+.1**2))<.005 and abs(mu)<.005
+    u=toy.bias.detach().float();bs=float(u.std());bm=float(u.mean())
+    assert abs(bs-.1)<.02 and abs(bm)<.02
+    emit("gpu"+str(dev.index),"smoke",{"passed":True,"tests":["zero_bias_floor","zero_weight_floor","independent_seed_replay","exact_restore","norm_beta","combined_gaussian_variance"],"weight_error_mean":mu,"weight_error_std":s,"expected_weight_error_std":math.sqrt(.05),"zero_bias_error_mean":bm,"zero_bias_error_std":bs,"timestamp":time.time()})
 def setup_legacy(n,dev,probe=False):
     import torch,numpy as np
     old.torch=torch;old.np=np
@@ -246,7 +254,7 @@ class LLM:
         if info.get("missing_keys") or info.get("mismatched_keys"):raise RuntimeError("checkpoint has missing/mismatched weights: "+str(info))
         self.model.eval()
         self.full=tok(text,add_special_tokens=False,return_tensors="pt")["input_ids"][0]
-        self.sub=tok(common,add_special_tokens=False,return_tensors="pt")["input_ids"][0]
+        self.sub=self.full[:8192] if n in ("qwen","qwen1p5b","qwen3b","qwen7b","qwen14b") else tok(common,add_special_tokens=False,return_tensors="pt")["input_ids"][0]
         if n in ("qwen","qwen1p5b","qwen3b","qwen7b","qwen14b") and old.digest(self.sub.tolist())!=large.QWEN_HASH:raise RuntimeError("Qwen2.5 frozen token IDs differ")
         self.manifest=old.digest(self.sub.tolist());self.bytes=len(common.encode())
         emit(n,"manifest",{"token_ids":self.sub.tolist(),"sha256":self.manifest,"text_sha256":hashlib.sha256(common.encode()).hexdigest(),"full_tokens":self.full.numel(),"window":512,"revision":rev,"dataset_fingerprint":ref["dataset_fingerprint"]})
@@ -310,7 +318,7 @@ def all_rows(n,a):
 def summarize(n,a,b):
     rows=all_rows(n,a);v=[x["retention"] for x in rows]
     if not v:return
-    if len({x["trial_id"] for x in rows})!=len(v):raise RuntimeError("duplicate trial IDs")
+    if len({x["trial_id"] for x in rows})!=len(v) or len(v)>TRIALS:raise RuntimeError("duplicate or excess trial IDs")
     vv=sorted(v)
     def q(p):
         j=(len(vv)-1)*p;i=int(j);return vv[i]+(vv[min(i+1,len(vv)-1)]-vv[i])*(j-i)
@@ -341,6 +349,7 @@ def run(n,gpu,a):
     if previous and previous.get("manifest_sha256")==m.manifest and previous.get("subset",0)>0:
         if abs(b["score"]/previous["subset"]-1)>.005:raise RuntimeError("A baseline mismatch >0.5% relative; review model and metric")
     p=md(n);bf=p/"baseline.json"
+    if pt.count<=0:raise RuntimeError("empty perturbation coverage")
     meta={"model":n,"checkpoint":REG[n]["checkpoint"],"checkpoint_provenance":d,"model_state_sha256":pt.model_hash,"manifest_sha256":m.manifest,"mask_sha256":pt.mask_hash,"mask":pt.mask,"excluded":pt.excluded,"total_parameters":pt.total,"perturbed_weights":pt.wcount,"perturbed_biases":pt.bcount,"subset":b["score"],"subset_metrics":b,"precision":SPEC["precision"],"batch":getattr(m,"batch",None),"torch":torch.__version__,"cuda":torch.version.cuda,"gpu_model":torch.cuda.get_device_name(gpu),"spec_hash":digest(SPEC),"prior_run":source}
     if bf.exists():
         prev=read(bf)
@@ -366,7 +375,8 @@ def run(n,gpu,a):
         atom(p/"floor_only.json",controls);emit(n,"floor_only",controls)
         atom(bf,meta)
     emit(n,"baseline",meta)
-    expected={x["trial_id"]:x for x in all_rows(n,a)}
+    prior_rows=all_rows(n,a);expected={x["trial_id"]:x for x in prior_rows}
+    if len(expected)!=len(prior_rows):raise RuntimeError("duplicate prior trial IDs")
     for k,x in expected.items():
         if not 0<=k<TRIALS or x["seed_weight"]!=seed(n,a,k,"w") or x["seed_bias"]!=seed(n,a,k,"b") or x["mask_sha256"]!=pt.mask_hash or x["baseline_score"]!=b["score"]:raise RuntimeError("existing raw record provenance mismatch")
     log("B_BASELINE",n,a,b["score"],pt.wcount,pt.bcount,"resume",len(expected))
@@ -376,7 +386,7 @@ def run(n,gpu,a):
         pt.apply(a/100,sw,sb)
         try:v=evaluate(m);status="ok";reason=None
         except (NumericFailure,large.NumericalFailure) as e:v={"score":0.};status="numeric_failure";reason=str(e)
-        row={"experiment":"B1.1","model":n,"sigma_pct":a,"floor_pct":10,"trial_id":k,"seed_weight":sw,"seed_bias":sb,"score":v["score"],"retention":v["score"]/b["score"],"baseline_score":b["score"],"mask_sha256":pt.mask_hash,"manifest_sha256":m.manifest,"model_state_sha256":pt.model_hash,"status":status,"reason":reason,"seconds":time.monotonic()-tick,"gpu":gpu,"job_id":JOB.name,**v}
+        row={"experiment":"B1.1","model":n,"sigma_pct":a,"sigma_weight":a/100,"sigma_bias":a/100,"floor_pct":10,"checkpoint_revision":d.get("revision"),"trial_id":k,"seed_weight":sw,"seed_bias":sb,"score":v["score"],"retention":v["score"]/b["score"],"baseline_score":b["score"],"mask_sha256":pt.mask_hash,"manifest_sha256":m.manifest,"model_state_sha256":pt.model_hash,"status":status,"reason":reason,"seconds":time.monotonic()-tick,"gpu":gpu,"job_id":JOB.name,**v}
         f=p/("s%03d_b%02d.jsonl"%(a,k//BLOCK))
         with f.open("a") as h:h.write(json.dumps(row,allow_nan=False)+"\n");h.flush();os.fsync(h.fileno())
         if (k+1)%25==0 or k==0:
@@ -412,7 +422,7 @@ def main():
                     elif q.is_dir() and q.name.startswith("facebookresearch_dinov2") and not (dest/q.name).exists():shutil.copytree(q,dest/q.name)
     plan={"spec":SPEC,"registry":REG,"candidates":len(REG),"code":os.environ.get("COTS_GIT_COMMIT"),"first_shard_wall_hours":23.5,"store":str(STORE)}
     emit("plan","registry",plan)
-    p=STORE/"identity.json";identity={"spec_hash":digest(SPEC),"registry_hash":digest(REG),"engine_sha256":sha(__file__)}
+    p=STORE/"identity.json";identity={"spec_hash":digest(SPEC),"registry_hash":digest(REG),"engine_sha256":sha(__file__),"registry_source_sha256":sha(Path(__file__).with_name("nice_plan_b_v11_registry.py"))}
     if p.exists() and read(p)!=identity:raise RuntimeError("store identity mismatch; refuse mixed experiment versions")
     atom(p,identity)
     py=old.setup()
