@@ -1,0 +1,24 @@
+{
+  "args": [
+    "validation/nice_plan_b_v12.py"
+  ],
+  "bridge_version": "0.6.1",
+  "code_commit": "ffccd7a4157a2423cd12d0bdfac620b3a0fdeabf",
+  "entrypoint": "scripts/cuda_venv_exec.py",
+  "env": {
+    "MKL_NUM_THREADS": "4",
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "4"
+  },
+  "hostname": "aipss-Rack-Server",
+  "job_id": "nice-error-tolerance-plan-b-20261203-v12-shard01",
+  "log_tail": "ImageNet organized validation: /mnt/data/share/datasets/ILSVRC/Data/CLS/val\nB_PROGRESS qwen1p5b 10 75 0.792277 ok secs 1.44\nB_READY resmlp\nB_PREP_ASSIGN 1 gmlp\n/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.\n  warnings.warn(\nREADY_CACHE qwen14b\nB_READY qwen14b\nImageNet organized validation: /mnt/data/share/datasets/ILSVRC/Data/CLS/val\nB_PREP_ASSIGN 0 poolformer\nB_READY gmlp\n/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.\n  warnings.warn(\nB_PREP_ASSIGN 1 nfnet\nImageNet organized validation: /mnt/data/share/datasets/ILSVRC/Data/CLS/val\nB_READY poolformer\n/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.\n  warnings.warn(\nB_PREP_ASSIGN 0 maxvit\nImageNet organized validation: /mnt/data/share/datasets/ILSVRC/Data/CLS/val\nB_ERROR nfnet RuntimeError(\"unmapped compute parameter(s): ['stem.conv1.gain', 'stem.conv2.gain', 'stem.conv3.gain', 'stem.conv4.gain', 'stages.0.0.downsample.conv.gain', 'stages.0.0.conv1.gain', 'stages.0.0.conv2.gain', 'stages.0.0.conv2b.gain', 'stages.0.0.conv3.gain', 'stages.1.0.downsample.conv.gain', 'stages.1.0.conv1.gain', 'stages.1.0.conv2.gain', 'stages.1.0.conv2b.gain', 'stages.1.0.conv3.gain', 'stages.1.1.conv1.gain', 'stages.1.1.conv2.gain', 'stages.1.1.conv2b.gain', 'stages.1.1.conv3.gain', 'stages.2.0.downsample.conv.gain', 'stages.2.0.conv1.gain', 'stages.2.0.conv2.gain', 'stages.2.0.conv2b.gain', 'stages.2.0.conv3.gain', 'stages.2.1.conv1.gain', 'stages.2.1.conv2.gain', 'stages.2.1.conv2b.gain', 'stages.2.1.conv3.gain', 'stages.2.2.conv1.gain', 'stages.2.2.conv2.gain', 'stages.2.2.conv2b.gain']\")\nTraceback (most recent call last):\n  File \"/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261203-v12-shard01/src/validation/nice_plan_b_v12.py\", line 535, in <module>\n    elif sys.argv[1]==\"prep\":prep(sys.argv[2])\n                             ^^^^^^^^^^^^^^^^^\n  File \"/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261203-v12-shard01/src/validation/nice_plan_b_v12.py\", line 236, in prep\n    m=setup_legacy(n,torch.device(\"cpu\"),True)\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261203-v12-shard01/src/validation/nice_plan_b_v12.py\", line 218, in setup_legacy\n    return cls(n,dev)\n           ^^^^^^^^^^\n  File \"/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261203-v12-shard01/src/validation/nice_weight_variation_plan_a2_v10.py\", line 191, in __init__\n    self.pert=Perturb(self.model);self.model.half()\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261203-v12-shard01/src/validation/nice_plan_b_v12.py\", line 156, in __init__\n    if unknown:raise RuntimeError(\"unmapped compute parameter(s): \"+str(unknown[:30]))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: unmapped compute parameter(s): ['stem.conv1.gain', 'stem.conv2.gain', 'stem.conv3.gain', 'stem.conv4.gain', 'stages.0.0.downsample.conv.gain', 'stages.0.0.conv1.gain', 'stages.0.0.conv2.gain', 'stages.0.0.conv2b.gain', 'stages.0.0.conv3.gain', 'stages.1.0.downsample.conv.gain', 'stages.1.0.conv1.gain', 'stages.1.0.conv2.gain', 'stages.1.0.conv2b.gain', 'stages.1.0.conv3.gain', 'stages.1.1.conv1.gain', 'stages.1.1.conv2.gain', 'stages.1.1.conv2b.gain', 'stages.1.1.conv3.gain', 'stages.2.0.downsample.conv.gain', 'stages.2.0.conv1.gain', 'stages.2.0.conv2.gain', 'stages.2.0.conv2b.gain', 'stages.2.0.conv3.gain', 'stages.2.1.conv1.gain', 'stages.2.1.conv2.gain', 'stages.2.1.conv2b.gain', 'stages.2.1.conv3.gain', 'stages.2.2.conv1.gain', 'stages.2.2.conv2.gain', 'stages.2.2.conv2b.gain']\n/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.\n  warnings.warn(",
+  "memory_gb": 0,
+  "request_sha256": "9d2a6a56d5161e89c705656c2410b6ac59a8fee8d1b6d67b81ec3999042ad8ea",
+  "schema": 1,
+  "started_at": 1796308162.8231652,
+  "state": "running",
+  "supervisor_pid": 2596483,
+  "timeout_sec": 86400,
+  "updated_at": 1796308343.2867692
+}
