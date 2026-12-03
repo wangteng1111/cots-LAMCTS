@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796297419.0748034,
+  "timestamp": 1796298979.530931,
   "states": {
     "clip": {
       "state": "ready",
@@ -7,7 +7,7 @@
       "retry_at": 0
     },
     "qwen": {
-      "state": "running",
+      "state": "ready",
       "attempts": 1,
       "retry_at": 0,
       "gpu": 1,
@@ -180,7 +180,7 @@
       "sigma": 10
     },
     "mixer": {
-      "state": "running",
+      "state": "ready",
       "attempts": 1,
       "retry_at": 0,
       "gpu": 0,
@@ -233,9 +233,11 @@
       "sigma": 10
     },
     "vithuge": {
-      "state": "ready",
+      "state": "running",
       "attempts": 1,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 1,
+      "sigma": 10
     },
     "convnextxxl": {
       "state": "ready",
@@ -283,9 +285,11 @@
       "retry_at": 0
     },
     "convnextxl": {
-      "state": "ready",
+      "state": "running",
       "attempts": 1,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 0,
+      "sigma": 10
     },
     "swinlarge": {
       "state": "ready",
@@ -448,7 +452,7 @@
       "returncode": 1
     },
     "phi2": {
-      "state": "preparing",
+      "state": "ready",
       "attempts": 2,
       "retry_at": 1796297068.9583144,
       "returncode": 1
@@ -643,8 +647,8 @@
     "clip": {},
     "qwen": {
       "10": {
-        "n": 800,
-        "complete": false,
+        "n": 1000,
+        "complete": true,
         "minimum_retention": 0.0555632689734169
       }
     },
@@ -699,9 +703,9 @@
     },
     "mixer": {
       "10": {
-        "n": 225,
-        "complete": false,
-        "minimum_retention": 0.9593961478396669
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.9549713690786049
       }
     },
     "bert": {
@@ -730,7 +734,13 @@
         "minimum_retention": 0.9664274137531835
       }
     },
-    "vithuge": {},
+    "vithuge": {
+      "10": {
+        "n": 100,
+        "complete": false,
+        "minimum_retention": 0.9449085572363964
+      }
+    },
     "convnextxxl": {},
     "evagiant": {},
     "mistral7b": {},
@@ -740,7 +750,13 @@
     "qwen3_8b": {},
     "qwen3_14b": {},
     "convnextl": {},
-    "convnextxl": {},
+    "convnextxl": {
+      "10": {
+        "n": 75,
+        "complete": false,
+        "minimum_retention": 0.36693914623069934
+      }
+    },
     "swinlarge": {},
     "eva02large": {},
     "vitlargeclip": {},
@@ -810,31 +826,27 @@
     "sdxl": {},
     "sd35": {}
   },
-  "formal_rows_published": 7025,
+  "formal_rows_published": 8175,
   "candidates": 121,
   "pending_adapter": 44,
   "gpu": {
     "1": {
-      "model": "qwen",
+      "model": "vithuge",
       "sigma": 10,
-      "rows": 822,
-      "started": 1796296813.8865268
+      "rows": 104,
+      "started": 1796297549.1202366
     },
     "0": {
-      "model": "mixer",
+      "model": "convnextxl",
       "sigma": 10,
-      "rows": 229,
-      "started": 1796297063.9700382
+      "rows": 90,
+      "started": 1796298419.3747442
     }
   },
   "prep": {
     "1": {
       "model": "phi4",
       "started": 1796295563.5024488
-    },
-    "0": {
-      "model": "phi2",
-      "started": 1796297073.9781685
     }
   },
   "deadline": 1796377431.4726455
