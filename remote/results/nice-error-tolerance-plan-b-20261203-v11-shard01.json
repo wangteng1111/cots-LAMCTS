@@ -1,0 +1,24 @@
+{
+  "args": [
+    "validation/nice_plan_b_v11.py"
+  ],
+  "bridge_version": "0.6.1",
+  "code_commit": "3c12f0c5456bea0b0917965e73aa83a9cb4a6b31",
+  "entrypoint": "scripts/cuda_venv_exec.py",
+  "env": {
+    "MKL_NUM_THREADS": "4",
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "4"
+  },
+  "hostname": "aipss-Rack-Server",
+  "job_id": "nice-error-tolerance-plan-b-20261203-v11-shard01",
+  "log_tail": "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/hub.py\", line 894, in load_state_dict_from_url\n    download_url_to_file(url, cached_file, hash_prefix, progress=progress)\n  File \"/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/hub.py\", line 749, in download_url_to_file\n    with urlopen(req) as u:\n         ^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 215, in urlopen\n    return opener.open(url, data, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 515, in open\n    response = self._open(req, data)\n               ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 532, in _open\n    result = self._call_chain(self.handle_open, protocol, protocol +\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 492, in _call_chain\n    result = func(*args)\n             ^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 1392, in https_open\n    return self.do_open(http.client.HTTPSConnection, req,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/urllib/request.py\", line 1347, in do_open\n    raise URLError(err)\nurllib.error.URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1001)>\nB_PREP_ASSIGN 0 gmlp\n/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.\n  warnings.warn(\nImageNet organized validation: /mnt/data/share/datasets/ILSVRC/Data/CLS/val\nB_READY gmlp\nB_PREP_ASSIGN 0 poolformer\n/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.\n  warnings.warn(\nImageNet organized validation: /mnt/data/share/datasets/ILSVRC/Data/CLS/val\nB_READY resmlp\nB_PREP_ASSIGN 1 maxvit\n/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.\n  warnings.warn(\nB_PROGRESS qwen1p5b 10 325 0.579056 ok secs 1.451\nImageNet organized validation: /mnt/data/share/datasets/ILSVRC/Data/CLS/val\nB_READY maxvit",
+  "memory_gb": 0,
+  "request_sha256": "14e017098bd335943b1d9f82b18c4809de7f7a9f5cb390d80e0269f55efbde19",
+  "schema": 1,
+  "started_at": 1796292831.2457879,
+  "state": "running",
+  "supervisor_pid": 2541161,
+  "timeout_sec": 86400,
+  "updated_at": 1796293372.571883
+}
