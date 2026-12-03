@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796309368.9256608,
+  "timestamp": 1796310089.1332524,
   "states": {
     "clip": {
       "state": "ready",
@@ -166,9 +166,11 @@
       "retry_at": 0
     },
     "vit": {
-      "state": "ready",
+      "state": "running",
       "attempts": 1,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 1,
+      "sigma": 10
     },
     "mixer": {
       "state": "ready",
@@ -196,7 +198,7 @@
       "retry_at": 0
     },
     "qwen1p5b": {
-      "state": "running",
+      "state": "ready",
       "attempts": 1,
       "retry_at": 0,
       "gpu": 1,
@@ -658,7 +660,13 @@
     "swin": {},
     "dino": {},
     "distilbert": {},
-    "vit": {},
+    "vit": {
+      "10": {
+        "n": 225,
+        "complete": false,
+        "minimum_retention": 0.9509086617890016
+      }
+    },
     "mixer": {},
     "bert": {},
     "qwen7b": {},
@@ -666,18 +674,18 @@
     "qwen3b": {},
     "qwen1p5b": {
       "10": {
-        "n": 775,
-        "complete": false,
-        "minimum_retention": 0.7149954653609111
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.6939338913398538
       }
     },
     "mistral12b": {},
     "olmo13b": {},
     "vitlarge": {
       "10": {
-        "n": 250,
+        "n": 425,
         "complete": false,
-        "minimum_retention": 0.9870340356564019
+        "minimum_retention": 0.9863394304237092
       }
     },
     "vithuge": {},
@@ -760,21 +768,21 @@
     "sdxl": {},
     "sd35": {}
   },
-  "formal_rows_published": 1025,
+  "formal_rows_published": 1650,
   "candidates": 121,
   "pending_adapter": 44,
   "gpu": {
     "0": {
       "model": "vitlarge",
       "sigma": 10,
-      "rows": 253,
+      "rows": 427,
       "started": 1796308173.4792888
     },
     "1": {
-      "model": "qwen1p5b",
+      "model": "vit",
       "sigma": 10,
-      "rows": 791,
-      "started": 1796308183.482718
+      "rows": 240,
+      "started": 1796309699.022636
     }
   },
   "prep": {},
