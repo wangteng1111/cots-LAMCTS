@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796358554.1105258,
+  "timestamp": 1796359094.2961328,
   "states": {
     "clip": {
       "state": "ready",
@@ -65,7 +65,7 @@
       "sigma": 10
     },
     "shuffle": {
-      "state": "running",
+      "state": "ready",
       "attempts": 1,
       "retry_at": 0,
       "gpu": 0,
@@ -78,9 +78,11 @@
       "returncode": 1
     },
     "deit": {
-      "state": "ready",
+      "state": "running",
       "attempts": 1,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 0,
+      "sigma": 10
     },
     "resmlp": {
       "state": "ready",
@@ -731,9 +733,21 @@
         "minimum_retention": 0.4763809047738065
       }
     },
-    "shuffle": {},
+    "shuffle": {
+      "10": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.006822057987492893
+      }
+    },
     "nfnet": {},
-    "deit": {},
+    "deit": {
+      "10": {
+        "n": 700,
+        "complete": false,
+        "minimum_retention": 0.9480487198608004
+      }
+    },
     "resmlp": {},
     "gmlp": {},
     "poolformer": {},
@@ -834,7 +848,7 @@
     "convnextxxl": {},
     "evagiant": {
       "10": {
-        "n": 800,
+        "n": 825,
         "complete": false,
         "minimum_retention": 0.992903082723442
       }
@@ -922,21 +936,21 @@
     "sdxl": {},
     "sd35": {}
   },
-  "formal_rows_published": 21800,
+  "formal_rows_published": 23525,
   "candidates": 121,
   "pending_adapter": 44,
   "gpu": {
     "1": {
       "model": "evagiant",
       "sigma": 10,
-      "rows": 817,
+      "rows": 829,
       "started": 1796322772.9951258
     },
     "0": {
-      "model": "shuffle",
+      "model": "deit",
       "sigma": 10,
-      "rows": 0,
-      "started": 1796358529.102774
+      "rows": 704,
+      "started": 1796358759.1801782
     }
   },
   "prep": {},
