@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796389733.8983028,
+  "timestamp": 1796389824.078029,
   "schedule": "B1.2-adaptive",
   "states": {
     "clip": {
@@ -132,16 +132,19 @@
       "returncode": 1
     },
     "resnet": {
+      "state": "completed_base",
+      "attempts": 0,
+      "retry_at": 0,
+      "gpu": 1,
+      "sigma": 50,
+      "extension_eligible": false
+    },
+    "convnext": {
       "state": "running",
       "attempts": 0,
       "retry_at": 0,
       "gpu": 1,
-      "sigma": 50
-    },
-    "convnext": {
-      "state": "ready",
-      "attempts": 0,
-      "retry_at": 0
+      "sigma": 20
     },
     "efficientnet": {
       "state": "ready",
@@ -791,8 +794,8 @@
         "minimum_retention": 0.0
       },
       "50": {
-        "n": 900,
-        "complete": false,
+        "n": 1000,
+        "complete": true,
         "minimum_retention": 0.0
       }
     },
@@ -801,6 +804,11 @@
         "n": 1000,
         "complete": true,
         "minimum_retention": 0.9414043583535109
+      },
+      "20": {
+        "n": 1,
+        "complete": false,
+        "minimum_retention": 0.7188861985472156
       }
     },
     "efficientnet": {
@@ -1080,21 +1088,21 @@
     "sdxl": {},
     "sd35": {}
   },
-  "formal_rows_published": 56055,
+  "formal_rows_published": 56156,
   "candidates": 121,
   "pending_adapter": 44,
   "gpu": {
     "0": {
       "model": "vitlarge",
       "sigma": 50,
-      "rows": 902,
+      "rows": 924,
       "started": 1796386081.9415739
     },
     "1": {
-      "model": "resnet",
-      "sigma": 50,
-      "rows": 923,
-      "started": 1796388952.4002397
+      "model": "convnext",
+      "sigma": 20,
+      "rows": 18,
+      "started": 1796389799.0693471
     }
   },
   "prep": {},
