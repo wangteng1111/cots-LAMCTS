@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796368457.4320312,
+  "timestamp": 1796369297.7096908,
   "states": {
     "clip": {
       "state": "ready",
@@ -202,7 +202,7 @@
       "sigma": 10
     },
     "dino": {
-      "state": "running",
+      "state": "ready",
       "attempts": 1,
       "retry_at": 0,
       "gpu": 1,
@@ -211,7 +211,9 @@
     "distilbert": {
       "state": "ready",
       "attempts": 1,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 1,
+      "sigma": 10
     },
     "vit": {
       "state": "ready",
@@ -263,9 +265,11 @@
       "sigma": 10
     },
     "mistral12b": {
-      "state": "ready",
+      "state": "running",
       "attempts": 1,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 1,
+      "sigma": 10
     },
     "olmo13b": {
       "state": "ready",
@@ -818,7 +822,7 @@
     },
     "yolo11": {
       "10": {
-        "n": 300,
+        "n": 350,
         "complete": false,
         "minimum_retention": 0.011462711297469744
       }
@@ -862,12 +866,18 @@
     },
     "dino": {
       "10": {
-        "n": 100,
-        "complete": false,
-        "minimum_retention": 0.09071117561683599
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.01983551040154814
       }
     },
-    "distilbert": {},
+    "distilbert": {
+      "10": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.9811083123425692
+      }
+    },
     "vit": {
       "10": {
         "n": 1000,
@@ -1024,21 +1034,21 @@
     "sdxl": {},
     "sd35": {}
   },
-  "formal_rows_published": 33400,
+  "formal_rows_published": 35350,
   "candidates": 121,
   "pending_adapter": 44,
   "gpu": {
     "0": {
       "model": "yolo11",
       "sigma": 10,
-      "rows": 305,
+      "rows": 372,
       "started": 1796364836.2487707
     },
     "1": {
-      "model": "dino",
+      "model": "mistral12b",
       "sigma": 10,
-      "rows": 122,
-      "started": 1796368322.3863864
+      "rows": 0,
+      "started": 1796369122.6553662
     }
   },
   "prep": {},
