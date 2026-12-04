@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796392679.6026776,
+  "timestamp": 1796392769.7861643,
   "schedule": "B1.2-adaptive",
   "states": {
     "clip": {
@@ -142,11 +142,12 @@
       "extension_eligible": false
     },
     "convnext": {
-      "state": "running",
+      "state": "completed_base",
       "attempts": 0,
       "retry_at": 0,
       "gpu": 1,
-      "sigma": 50
+      "sigma": 50,
+      "extension_eligible": false
     },
     "efficientnet": {
       "state": "ready",
@@ -182,9 +183,11 @@
       "extension_eligible": false
     },
     "mixer": {
-      "state": "ready",
+      "state": "running",
       "attempts": 0,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 1,
+      "sigma": 20
     },
     "bert": {
       "state": "completed_base",
@@ -671,7 +674,7 @@
         "minimum_retention": 1.890436067624431e-06
       },
       "50": {
-        "n": 450,
+        "n": 575,
         "complete": false,
         "minimum_retention": 3.578572410680836e-07
       }
@@ -844,8 +847,8 @@
         "minimum_retention": 0.0002421307506053269
       },
       "50": {
-        "n": 900,
-        "complete": false,
+        "n": 1000,
+        "complete": true,
         "minimum_retention": 0.0
       }
     },
@@ -916,6 +919,11 @@
         "n": 1000,
         "complete": true,
         "minimum_retention": 0.9823008849557523
+      },
+      "20": {
+        "n": 1,
+        "complete": false,
+        "minimum_retention": 0.9606975533576262
       }
     },
     "bert": {
@@ -1126,21 +1134,21 @@
     "sdxl": {},
     "sd35": {}
   },
-  "formal_rows_published": 63605,
+  "formal_rows_published": 63831,
   "candidates": 121,
   "pending_adapter": 44,
   "gpu": {
-    "1": {
-      "model": "convnext",
-      "sigma": 50,
-      "rows": 907,
-      "started": 1796392013.324484
-    },
     "0": {
       "model": "qwen",
       "sigma": 50,
-      "rows": 453,
+      "rows": 577,
       "started": 1796392343.9500651
+    },
+    "1": {
+      "model": "mixer",
+      "sigma": 20,
+      "rows": 6,
+      "started": 1796392749.777308
     }
   },
   "prep": {},
