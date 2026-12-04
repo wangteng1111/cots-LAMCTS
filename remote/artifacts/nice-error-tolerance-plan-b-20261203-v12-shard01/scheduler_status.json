@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796359094.2961328,
+  "timestamp": 1796359814.544488,
   "states": {
     "clip": {
       "state": "ready",
@@ -78,7 +78,7 @@
       "returncode": 1
     },
     "deit": {
-      "state": "running",
+      "state": "ready",
       "attempts": 1,
       "retry_at": 0,
       "gpu": 0,
@@ -87,12 +87,16 @@
     "resmlp": {
       "state": "ready",
       "attempts": 1,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 0,
+      "sigma": 10
     },
     "gmlp": {
-      "state": "ready",
+      "state": "running",
       "attempts": 1,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 0,
+      "sigma": 10
     },
     "poolformer": {
       "state": "ready",
@@ -743,13 +747,25 @@
     "nfnet": {},
     "deit": {
       "10": {
-        "n": 700,
-        "complete": false,
+        "n": 1000,
+        "complete": true,
         "minimum_retention": 0.9480487198608004
       }
     },
-    "resmlp": {},
-    "gmlp": {},
+    "resmlp": {
+      "10": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.9322781525687597
+      }
+    },
+    "gmlp": {
+      "10": {
+        "n": 75,
+        "complete": false,
+        "minimum_retention": 0.9755736491487786
+      }
+    },
     "poolformer": {},
     "maxvit": {},
     "vmamba": {},
@@ -936,21 +952,21 @@
     "sdxl": {},
     "sd35": {}
   },
-  "formal_rows_published": 23525,
+  "formal_rows_published": 24900,
   "candidates": 121,
   "pending_adapter": 44,
   "gpu": {
     "1": {
       "model": "evagiant",
       "sigma": 10,
-      "rows": 829,
+      "rows": 846,
       "started": 1796322772.9951258
     },
     "0": {
-      "model": "deit",
+      "model": "gmlp",
       "sigma": 10,
-      "rows": 704,
-      "started": 1796358759.1801782
+      "rows": 77,
+      "started": 1796359669.4982958
     }
   },
   "prep": {},
