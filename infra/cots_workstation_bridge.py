@@ -350,19 +350,41 @@ def stop_requested(job_id: str) -> bool:
 
 
 def gpu_info() -> list[dict[str, Any]]:
-    if not shutil.which("nvidia-smi"):
-        return []
-    out = run([
-        "nvidia-smi", "--query-gpu=name,memory.total,memory.free,utilization.gpu,temperature.gpu",
-        "--format=csv,noheader,nounits"
-    ], timeout=20, check=False)
-    rows = []
-    for line in out.splitlines():
-        p = [x.strip() for x in line.split(",")]
-        if len(p) == 5:
-            rows.append({"name": p[0], "memory_total_mb": p[1], "memory_free_mb": p[2],
-                         "utilization_pct": p[3], "temperature_c": p[4]})
-    return rows
+    # Query only: no driver changes. Fall back when the standard CLI fails,
+    # times out, or produces no valid CSV GPU records.
+    for executable in ("nvidia-smi", "nvidia-smi-legacy"):
+        binary = shutil.which(executable)
+        if not binary:
+            continue
+        try:
+            proc = subprocess.run([
+                binary, "--query-gpu=name,memory.total,memory.free,utilization.gpu,temperature.gpu",
+                "--format=csv,noheader,nounits",
+            ], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE, text=True, timeout=20, check=False)
+        except (OSError, subprocess.TimeoutExpired):
+            continue
+        if proc.returncode != 0:
+            continue
+        rows = []
+        for line in proc.stdout.splitlines():
+            fields = [x.strip() for x in line.split(",")]
+            if len(fields) != 5 or not fields[0]:
+                continue
+            # Some sensors may return N/A; retain a GPU row if its memory
+            # fields are numeric, rather than interpreting diagnostics as CSV.
+            try:
+                total, free = float(fields[1]), float(fields[2])
+                if not (0 <= free <= total and total > 0):
+                    continue
+            except ValueError:
+                continue
+            rows.append({"name": fields[0], "memory_total_mb": fields[1],
+                         "memory_free_mb": fields[2], "utilization_pct": fields[3],
+                         "temperature_c": fields[4], "source": executable})
+        if rows:
+            return rows
+    return []
 
 
 def agent_status(running: str | None = None) -> dict[str, Any]:
