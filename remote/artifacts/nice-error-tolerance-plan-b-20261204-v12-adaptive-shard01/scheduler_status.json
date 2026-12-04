@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796390034.47326,
+  "timestamp": 1796390154.7039475,
   "schedule": "B1.2-adaptive",
   "states": {
     "clip": {
@@ -8,9 +8,11 @@
       "retry_at": 0
     },
     "qwen": {
-      "state": "ready",
+      "state": "running",
       "attempts": 0,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 0,
+      "sigma": 20
     },
     "yolov8": {
       "state": "ready",
@@ -226,11 +228,12 @@
       "retry_at": 0
     },
     "vitlarge": {
-      "state": "running",
+      "state": "completed_base",
       "attempts": 0,
       "retry_at": 0,
       "gpu": 0,
-      "sigma": 50
+      "sigma": 50,
+      "extension_eligible": false
     },
     "vithuge": {
       "state": "ready",
@@ -651,6 +654,11 @@
         "n": 1000,
         "complete": true,
         "minimum_retention": 0.09942077084660854
+      },
+      "20": {
+        "n": 1,
+        "complete": false,
+        "minimum_retention": 0.08672442661116596
       }
     },
     "yolov8": {
@@ -806,9 +814,9 @@
         "minimum_retention": 0.9414043583535109
       },
       "20": {
-        "n": 300,
+        "n": 475,
         "complete": false,
-        "minimum_retention": 0.5341404358353511
+        "minimum_retention": 0.4963680387409201
       }
     },
     "efficientnet": {
@@ -985,8 +993,8 @@
         "minimum_retention": 0.000231535077564251
       },
       "50": {
-        "n": 975,
-        "complete": false,
+        "n": 1000,
+        "complete": true,
         "minimum_retention": 0.0
       }
     },
@@ -1088,21 +1096,21 @@
     "sdxl": {},
     "sd35": {}
   },
-  "formal_rows_published": 56530,
+  "formal_rows_published": 56731,
   "candidates": 121,
   "pending_adapter": 44,
   "gpu": {
-    "0": {
-      "model": "vitlarge",
-      "sigma": 50,
-      "rows": 976,
-      "started": 1796386081.9415739
-    },
     "1": {
       "model": "convnext",
       "sigma": 20,
-      "rows": 309,
+      "rows": 475,
       "started": 1796389799.0693471
+    },
+    "0": {
+      "model": "qwen",
+      "sigma": 20,
+      "rows": 20,
+      "started": 1796390129.6949642
     }
   },
   "prep": {},
