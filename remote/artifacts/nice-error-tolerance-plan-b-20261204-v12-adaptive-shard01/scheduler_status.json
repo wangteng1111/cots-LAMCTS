@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796419849.3182945,
+  "timestamp": 1796419909.4327674,
   "schedule": "B1.2-adaptive",
   "states": {
     "clip": {
@@ -210,9 +210,11 @@
       "retry_at": 0
     },
     "qwen3b": {
-      "state": "ready",
+      "state": "running",
       "attempts": 0,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 1,
+      "sigma": 20
     },
     "qwen1p5b": {
       "state": "completed_base",
@@ -293,11 +295,12 @@
       "retry_at": 0
     },
     "convnextxl": {
-      "state": "running",
+      "state": "completed_base",
       "attempts": 0,
       "retry_at": 0,
       "gpu": 1,
-      "sigma": 50
+      "sigma": 50,
+      "extension_eligible": false
     },
     "swinlarge": {
       "state": "ready",
@@ -993,6 +996,11 @@
         "n": 1000,
         "complete": true,
         "minimum_retention": 0.5058241974688921
+      },
+      "20": {
+        "n": 1,
+        "complete": false,
+        "minimum_retention": 0.4097064887469829
       }
     },
     "qwen1p5b": {
@@ -1116,8 +1124,8 @@
         "minimum_retention": 0.0
       },
       "50": {
-        "n": 975,
-        "complete": false,
+        "n": 1000,
+        "complete": true,
         "minimum_retention": 0.00045413260672116256
       }
     },
@@ -1190,21 +1198,21 @@
     "sdxl": {},
     "sd35": {}
   },
-  "formal_rows_published": 74805,
+  "formal_rows_published": 74831,
   "candidates": 121,
   "pending_adapter": 44,
   "gpu": {
     "0": {
       "model": "vithuge",
       "sigma": 40,
-      "rows": 584,
+      "rows": 590,
       "started": 1796413753.3887312
     },
     "1": {
-      "model": "convnextxl",
-      "sigma": 50,
-      "rows": 996,
-      "started": 1796414564.882545
+      "model": "qwen3b",
+      "sigma": 20,
+      "rows": 5,
+      "started": 1796419869.3724587
     }
   },
   "prep": {},
