@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796588517.8970346,
+  "timestamp": 1796588608.056302,
   "schedule": "B1.2-adaptive",
   "states": {
     "clip": {
@@ -22,16 +22,19 @@
       "sigma": 30
     },
     "yolov10": {
+      "state": "completed_base",
+      "attempts": 0,
+      "retry_at": 0,
+      "gpu": 0,
+      "sigma": 50,
+      "extension_eligible": false
+    },
+    "alexnet": {
       "state": "running",
       "attempts": 0,
       "retry_at": 0,
       "gpu": 0,
-      "sigma": 50
-    },
-    "alexnet": {
-      "state": "ready",
-      "attempts": 0,
-      "retry_at": 0
+      "sigma": 20
     },
     "vgg": {
       "state": "ready",
@@ -737,8 +740,8 @@
         "minimum_retention": 0.0
       },
       "50": {
-        "n": 975,
-        "complete": false,
+        "n": 1000,
+        "complete": true,
         "minimum_retention": 0.0
       }
     },
@@ -747,6 +750,11 @@
         "n": 1000,
         "complete": true,
         "minimum_retention": 0.907446068197634
+      },
+      "20": {
+        "n": 525,
+        "complete": false,
+        "minimum_retention": 0.6711899791231732
       }
     },
     "vgg": {
@@ -1318,21 +1326,21 @@
     "sdxl": {},
     "sd35": {}
   },
-  "formal_rows_published": 101355,
+  "formal_rows_published": 101905,
   "candidates": 121,
   "pending_adapter": 44,
   "gpu": {
     "1": {
       "model": "yolov8",
       "sigma": 30,
-      "rows": 140,
+      "rows": 141,
       "started": 1796554169.0324
     },
     "0": {
-      "model": "yolov10",
-      "sigma": 50,
-      "rows": 978,
-      "started": 1796587846.7360103
+      "model": "alexnet",
+      "sigma": 20,
+      "rows": 528,
+      "started": 1796588537.9469142
     }
   },
   "prep": {},
