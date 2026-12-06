@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796585332.4537692,
+  "timestamp": 1796585422.6137636,
   "schedule": "B1.2-adaptive",
   "states": {
     "clip": {
@@ -22,9 +22,11 @@
       "sigma": 30
     },
     "yolov10": {
-      "state": "ready",
+      "state": "running",
       "attempts": 0,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 0,
+      "sigma": 20
     },
     "alexnet": {
       "state": "ready",
@@ -242,11 +244,12 @@
       "retry_at": 0
     },
     "evagiant": {
-      "state": "running",
+      "state": "completed_base",
       "attempts": 0,
       "retry_at": 0,
       "gpu": 0,
-      "sigma": 50
+      "sigma": 50,
+      "extension_eligible": false
     },
     "mistral7b": {
       "state": "ready",
@@ -717,6 +720,11 @@
         "n": 1000,
         "complete": true,
         "minimum_retention": 0.2671089438191024
+      },
+      "20": {
+        "n": 50,
+        "complete": false,
+        "minimum_retention": 0.009602892467566942
       }
     },
     "alexnet": {
@@ -1187,8 +1195,8 @@
         "minimum_retention": 0.06564648480816146
       },
       "50": {
-        "n": 975,
-        "complete": false,
+        "n": 1000,
+        "complete": true,
         "minimum_retention": 0.00022177866489243733
       }
     },
@@ -1295,21 +1303,21 @@
     "sdxl": {},
     "sd35": {}
   },
-  "formal_rows_published": 97355,
+  "formal_rows_published": 97430,
   "candidates": 121,
   "pending_adapter": 44,
   "gpu": {
-    "0": {
-      "model": "evagiant",
-      "sigma": 50,
-      "rows": 999,
-      "started": 1796547662.6753402
-    },
     "1": {
       "model": "yolov8",
       "sigma": 30,
-      "rows": 127,
+      "rows": 128,
       "started": 1796554169.0324
+    },
+    "0": {
+      "model": "yolov10",
+      "sigma": 20,
+      "rows": 68,
+      "started": 1796585347.5039973
     }
   },
   "prep": {},
