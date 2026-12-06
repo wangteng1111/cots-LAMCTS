@@ -9,11 +9,26 @@ BASE=(10,20,30,40,50)
 EXT=(60,70,80,90,100)
 PREVIOUS_SHARD="nice-error-tolerance-plan-b-20261206-v12-adaptive-shard03"
 PRIORITY_MODELS=("distilbert","roberta","gmlp")
-PRIORITY_POLICY="resume-active-then-encoder-gmlp"
-def priority_group(n,carryover,progress):
-    if n in carryover:return 0
+PRIORITY_POLICY="high-et-first-defer-detection-v2"
+# Conservative scheduling-only definition: detection families are deferred, never removed.
+DEFERRED_MODELS=frozenset(("yolov5s","yolov7","yolov8","yolov9c","yolov10","yolo11","yolo11x","yolo26s","detr","rtdetr","rtdetrv2","dfine"))
+def is_deferred(n):
+    return n in DEFERRED_MODELS or REG.get(n,{}).get("adapter") in ("legacy_yolo","legacy_detr")
+def priority_group(n,high_et_carryover,progress):
+    if is_deferred(n):return 5
+    if n in high_et_carryover:return 0
     if n in PRIORITY_MODELS:return 1+PRIORITY_MODELS.index(n)
-    return 4 if progress else 5
+    return 4
+def high_et_resume(done):
+    completed=[done.get(str(a),{}) for a in BASE if done.get(str(a),{}).get("n")==TRIALS and done.get(str(a),{}).get("complete") is True]
+    return bool(completed) and done.get("10",{}).get("normalized_minimum",0)>=.90 and completed[-1].get("normalized_minimum",0)>=.80
+def dispatch_key(n,high_et_carryover,progress,affinity_match,order_index,level):
+    return (0,priority_group(n,high_et_carryover,progress),0 if affinity_match else 1,0 if progress else 1,order_index,level,n)
+def select_choices(choices,pending_base,pending_nondeferred_base):
+    # Do not let a very long detection level monopolize a free GPU while ordinary base work remains.
+    if pending_base:choices=[x for x in choices if x[0]==0]
+    if pending_nondeferred_base:choices=[x for x in choices if not (x[0]==0 and x[1]==5)]
+    return choices
 def eligible(x):
     return x.get("n")==TRIALS and x.get("complete") is True and (x["normalized_minimum"]>=.8 or x["p01"]>=.9)
 def gpu_telemetry():
@@ -76,7 +91,7 @@ def main():
                         for f in q.iterdir():
                             if f.is_file() and not (dr/f.name).exists():shutil.copyfile(f,dr/f.name)
                     elif q.is_dir() and q.name.startswith("facebookresearch_dinov2") and not (dest/q.name).exists():shutil.copytree(q,dest/q.name)
-    plan={"spec":SPEC,"registry":REG,"candidates":len(REG),"code":os.environ.get("COTS_GIT_COMMIT"),"schedule":"B1.2-adaptive","base_levels":BASE,"extension_levels":EXT,"extension_rule":"R_min(50%) >= 0.80 or p01(50%) >= 0.90","first_shard_wall_hours":23.5,"priority_policy":PRIORITY_POLICY,"priority_models":list(PRIORITY_MODELS),"previous_shard":PREVIOUS_SHARD,"store":str(STORE)}
+    plan={"spec":SPEC,"registry":REG,"candidates":len(REG),"code":os.environ.get("COTS_GIT_COMMIT"),"schedule":"B1.2-adaptive","base_levels":BASE,"extension_levels":EXT,"extension_rule":"R_min(50%) >= 0.80 or p01(50%) >= 0.90","first_shard_wall_hours":23.5,"priority_policy":PRIORITY_POLICY,"priority_models":list(PRIORITY_MODELS),"deferred_models":sorted(n for n in REG if is_deferred(n)),"high_et_resume_rule":"complete 10% minimum >= .90 and highest completed base minimum >= .80","previous_shard":PREVIOUS_SHARD,"store":str(STORE)}
     emit("plan","registry",plan)
     p=STORE/"identity.json";identity={"spec_hash":digest(SPEC),"registry_hash":digest(REG),"engine_sha256":sha(ENGINE),"registry_source_sha256":sha(Path(ENGINE).with_name("nice_plan_b_v11_registry.py"))}
     if not p.exists() or read(p)!=identity:raise RuntimeError("original B1.2 identity mismatch; refuse continuation")
@@ -108,10 +123,17 @@ def main():
     if previous_status.exists():
         prior=read(previous_status)
         carryover={x["model"] for x in prior.get("gpu",{}).values() if x.get("model") in REG}
-    # Completed models are skipped by the unchanged dispatch checks below.
-    order.sort(key=lambda n: (priority_group(n,carryover,count(n,10)),count(n,10)!=TRIALS,REG[n]["origin"]=="new"))
-    log("B12_PRIORITY_POLICY",PRIORITY_POLICY,"carryover",sorted(carryover),"priority",list(PRIORITY_MODELS))
-    atom(ART/"priority_policy.json",{"timestamp":time.time(),"policy":PRIORITY_POLICY,"previous_shard":PREVIOUS_SHARD,"previous_status_found":previous_status.exists(),"carryover_models":sorted(carryover),"priority_models":list(PRIORITY_MODELS),"order":order})
+    # Use freshly audited summaries, not stale remote status, for high-ET carryover classification.
+    high_et_carryover=set()
+    for n in carryover:
+        f=md(n)/"summary.json"
+        if not is_deferred(n) and f.exists():
+            done=read(f)["levels"]
+            if any(done.get(str(a),{}).get("n",0)<TRIALS for a in BASE) and high_et_resume(done):high_et_carryover.add(n)
+    deferred_models=sorted(n for n in REG if is_deferred(n))
+    order.sort(key=lambda n: (priority_group(n,high_et_carryover,count(n,10)),count(n,10)!=TRIALS,REG[n]["origin"]=="new"))
+    log("B12_PRIORITY_POLICY",PRIORITY_POLICY,"carryover",sorted(carryover),"high_et_carryover",sorted(high_et_carryover),"priority",list(PRIORITY_MODELS),"deferred",deferred_models)
+    atom(ART/"priority_policy.json",{"timestamp":time.time(),"policy":PRIORITY_POLICY,"previous_shard":PREVIOUS_SHARD,"previous_status_found":previous_status.exists(),"carryover_models":sorted(carryover),"high_et_carryover_models":sorted(high_et_carryover),"priority_models":list(PRIORITY_MODELS),"deferred_models":deferred_models,"order":order,"defer_until_nondeferred_base_complete":True})
     downloads={};gpus={};failed=set();last=0;affinity={}
     audit_count=sum(count(n,a) for n in REG for a in LEVELS)
     log("B12_ADAPTIVE_RESUME",audit_count)
@@ -150,7 +172,9 @@ def main():
                 choices=[n for n in order if states[n]["state"] in ("pending","retry_wait") and states[n]["retry_at"]<=now]
                 if not choices:continue
                 if i==1:
-                    legacy=[n for n in choices if REG[n]["adapter"].startswith("legacy")]
+                    # Preserve priority tier when applying legacy preparation preference.
+                    best=priority_group(choices[0],high_et_carryover,count(choices[0],10))
+                    legacy=[n for n in choices if priority_group(n,high_et_carryover,count(n,10))==best and REG[n]["adapter"].startswith("legacy")]
                     if legacy:choices=legacy
                 n=choices[0];states[n].update(state="preparing",attempts=states[n]["attempts"]+1)
                 downloads[i]={"model":n,"proc":launch("prep",n),"started":now};log("B_PREP_ASSIGN",i,n)
@@ -158,6 +182,7 @@ def main():
                 if i in gpus:continue
                 choices=[]
                 pending_base=False
+                pending_nondeferred_base=False
                 for n in order:
                     st=states[n]["state"]
                     if st in ("pending_adapter","blocked_prepare","blocked_compute") or n in failed:continue
@@ -165,9 +190,10 @@ def main():
                     base_next=next((a for a in BASE if done.get(str(a),{}).get("n",0)<TRIALS),None)
                     if base_next is not None:
                         pending_base=True
+                        if not is_deferred(n):pending_nondeferred_base=True
                         if st=="ready":
                             progress=sum(done.get(str(a),{}).get("n",0) for a in BASE)
-                            choices.append((0,0 if affinity.get(i)==n else 1,priority_group(n,carryover,progress),order.index(n),base_next,n))
+                            choices.append(dispatch_key(n,high_et_carryover,progress,affinity.get(i)==n,order.index(n),base_next))
                         continue
                     x=done["50"];qualifies=eligible(x)
                     states[n]["extension_eligible"]=qualifies
@@ -178,19 +204,19 @@ def main():
                     if a is None:
                         if st=="ready":states[n]["state"]="completed"
                     elif st=="ready":
-                        choices.append((1,0 if affinity.get(i)==n else 1,0,order.index(n),a,n))
-                if pending_base:choices=[x for x in choices if x[0]==0]
+                        choices.append((1,priority_group(n,high_et_carryover,1),0 if affinity.get(i)==n else 1,0,order.index(n),a,n))
+                choices=select_choices(choices,pending_base,pending_nondeferred_base)
                 if choices:
-                    _,_,_,_,a,n=min(choices);states[n].update(state="running",gpu=i,sigma=a)
+                    _,tier,_,_,_,a,n=min(choices);states[n].update(state="running",gpu=i,sigma=a,priority_tier=tier)
                     affinity[i]=n
-                    gpus[i]={"model":n,"sigma":a,"proc":launch("compute",n,i,a),"started":now};log("B_GPU_ASSIGN",i,n,a)
+                    gpus[i]={"model":n,"sigma":a,"proc":launch("compute",n,i,a),"started":now};log("B_GPU_ASSIGN",i,n,a,"priority",tier)
             if now-last>=30:
                 sums={}
                 for n in REG:
                     f=md(n)/"summary.json";v=read(f)["levels"] if f.exists() else {}
                     sums[n]={a:{"n":x["n"],"complete":x["complete"],"minimum_retention":x["normalized_minimum"]} for a,x in v.items()}
                 total=sum(x["n"] for s in sums.values() for x in s.values())
-                atom(ART/"scheduler_status.json",{"timestamp":now,"schedule":"B1.2-adaptive","priority_policy":PRIORITY_POLICY,"priority_models":list(PRIORITY_MODELS),"carryover_models":sorted(carryover),"states":states,"levels":sums,"formal_rows_published":total,"candidates":len(REG),"pending_adapter":sum(x["state"]=="pending_adapter" for x in states.values()),"gpu":{str(i):{"model":x["model"],"sigma":x["sigma"],"rows":count(x["model"],x["sigma"]),"started":x["started"]} for i,x in gpus.items()},"prep":{str(i):{"model":x["model"],"started":x["started"]} for i,x in downloads.items()},"deadline":old.deadline()})
+                atom(ART/"scheduler_status.json",{"timestamp":now,"schedule":"B1.2-adaptive","priority_policy":PRIORITY_POLICY,"priority_models":list(PRIORITY_MODELS),"carryover_models":sorted(carryover),"high_et_carryover_models":sorted(high_et_carryover),"deferred_models":deferred_models,"defer_until_nondeferred_base_complete":True,"states":states,"levels":sums,"formal_rows_published":total,"candidates":len(REG),"pending_adapter":sum(x["state"]=="pending_adapter" for x in states.values()),"gpu":{str(i):{"model":x["model"],"sigma":x["sigma"],"rows":count(x["model"],x["sigma"]),"started":x["started"]} for i,x in gpus.items()},"prep":{str(i):{"model":x["model"],"started":x["started"]} for i,x in downloads.items()},"deadline":old.deadline()})
                 atom(ART/"gpu_status.json",gpu_telemetry())
                 last=now
             if not downloads and not gpus and not any(x["state"] in ("pending","retry_wait","ready","preparing","running") for x in states.values()):break
@@ -212,8 +238,17 @@ if __name__=="__main__":
     with (STORE/"adaptive_scheduler.lock").open("w") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         assert_old_stopped()
-        assert priority_group("distilbert",set(),1000)<priority_group("roberta",set(),1000)<priority_group("gmlp",set(),1000)<priority_group("vit",set(),1000)<priority_group("vit",set(),0)
-        assert priority_group("yolov8",{"yolov8"},1000)<priority_group("distilbert",set(),1000)
+        assert priority_group("distilbert",set(),1000)<priority_group("roberta",set(),1000)<priority_group("gmlp",set(),1000)<priority_group("vit",set(),1000)<priority_group("yolov8",{"yolov8"},1000)
+        assert priority_group("evagiant",{"evagiant"},1000)==0
+        for n in ("yolov8","yolov10","yolo11","detr","yolo11x"):
+            assert priority_group(n,{n},1000)==5
+            assert dispatch_key("distilbert",set(),1000,False,1,20)<dispatch_key(n,{n},2000,True,0,30)
+        det=dispatch_key("yolov8",{"yolov8"},2000,True,0,30)
+        assert select_choices([det],True,True)==[]
+        assert select_choices([det],True,False)==[det]
+        assert select_choices([(1,1,0,0,0,60,"bert")],True,False)==[]
+        assert high_et_resume({"10":{"n":TRIALS,"complete":True,"normalized_minimum":.98}})
+        assert not high_et_resume({"10":{"n":TRIALS,"complete":True,"normalized_minimum":.99},"40":{"n":TRIALS,"complete":True,"normalized_minimum":.06}})
         try:main()
         except Exception as e:
             emit("setup","error",{"error":repr(e),"traceback":traceback.format_exc(),"timestamp":time.time()})
