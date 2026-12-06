@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+"""Adaptive scheduler only; immutable V1.2 perturbation engine and store identity."""
+from nice_plan_b_v12 import *
+import nice_plan_b_v12 as original
+import fcntl
+ENGINE=str(Path(original.__file__).resolve())
+OLD_JOB="nice-error-tolerance-plan-b-20261203-v12-shard01"
+BASE=(10,20,30,40,50)
+EXT=(60,70,80,90,100)
+PREVIOUS_SHARD="nice-error-tolerance-plan-b-20261206-v12-adaptive-shard03"
+PRIORITY_MODELS=("distilbert","roberta","gmlp")
+PRIORITY_POLICY="resume-active-then-encoder-gmlp"
+def priority_group(n,carryover,progress):
+    if n in carryover:return 0
+    if n in PRIORITY_MODELS:return 1+PRIORITY_MODELS.index(n)
+    return 4 if progress else 5
+def eligible(x):
+    return x.get("n")==TRIALS and x.get("complete") is True and (x["normalized_minimum"]>=.8 or x["p01"]>=.9)
+def gpu_telemetry():
+    out={"timestamp":time.time(),"gpu":[],"source":None,"errors":[]}
+    for name in ("nvidia-smi-legacy","nvidia-smi"):
+        binary=shutil.which(name)
+        if not binary:
+            out["errors"].append(name+": not found in PATH");continue
+        try:
+            r=subprocess.run([binary,"--query-gpu=name,memory.total,memory.free,utilization.gpu,temperature.gpu","--format=csv,noheader,nounits"],capture_output=True,text=True,timeout=5)
+            if r.returncode:
+                out["errors"].append(name+": "+r.stderr[-500:]);continue
+            rows=[]
+            for line in r.stdout.splitlines():
+                p=[v.strip() for v in line.split(",")]
+                if len(p)!=5:continue
+                try:
+                    total,free=float(p[1]),float(p[2])
+                    if not 0<=free<=total or total<=0:continue
+                except ValueError:continue
+                rows.append(dict(index=len(rows),name=p[0],memory_total_mb=p[1],memory_free_mb=p[2],utilization_pct=p[3],temperature_c=p[4],source=name))
+            if rows:
+                out.update(gpu=rows,source=name);break
+        except (OSError,subprocess.TimeoutExpired) as e:out["errors"].append(repr(e))
+    return out
+def assert_old_stopped():
+    prefix=str(JOB.parent/OLD_JOB/"src")+"/"
+    for p in Path("/proc").iterdir():
+        if not p.name.isdigit():continue
+        try:args=(p/"cmdline").read_bytes().split(b"\0")
+        except OSError:continue
+        if any(a.decode(errors="replace").startswith(prefix) and a.decode(errors="replace").endswith(".py") for a in args):
+            raise RuntimeError("original shard still has live Python worker: "+p.name)
+def audit_existing():
+    for n in REG:
+        p=md(n);bf=p/"baseline.json"
+        for a in LEVELS:
+            rows=all_rows(n,a)
+            if not rows:continue
+            if not bf.exists():raise RuntimeError("raw rows without baseline "+n)
+            b=read(bf);ids=set()
+            for x in rows:
+                k=x["trial_id"]
+                if k in ids or not 0<=k<TRIALS or x["experiment"]!="B1.2" or x["model"]!=n or x["sigma_pct"]!=a or x["seed_weight"]!=seed(n,a,k,"w") or x["seed_bias"]!=seed(n,a,k,"b") or x["mask_sha256"]!=b["mask_sha256"] or x["manifest_sha256"]!=b["manifest_sha256"] or x["model_state_sha256"]!=b["model_state_sha256"] or x["baseline_score"]!=b["subset"]:
+                    raise RuntimeError("prior row provenance mismatch "+n+" "+str(a)+" "+str(k))
+                ids.add(k)
+            summarize(n,a,b["subset"])
+    atom(ART/"gpu_status.json",gpu_telemetry())
+def main():
+    os.environ["NICE_DEADLINE"]=str(time.time()+23.5*3600)
+    os.environ.update({"HF_HOME":str(HF_OLD),"HF_DATASETS_CACHE":str(HF_OLD/"datasets"),"TORCH_HOME":str(TH),"YOLO_CONFIG_DIR":str(STORE/"ultralytics"),"TOKENIZERS_PARALLELISM":"false","HF_HUB_ETAG_TIMEOUT":"60","HF_HUB_DOWNLOAD_TIMEOUT":"120","TRITON_CACHE_DIR":str(STORE/"triton"),"TORCHINDUCTOR_CACHE_DIR":str(STORE/"inductor")})
+    # Reuse prior torch cache files without modifying original data or model files.
+    for j in [PREV,*JOB.parent.glob("nice-weight-variation-plan-a*")]:
+        for src in (j/"torch/hub",j/"benchmark-cache/torch/hub",j/"benchmark-cache/xdg/torch/hub"):
+            if src.is_dir():
+                dest=TH/"hub";dest.mkdir(exist_ok=True)
+                for q in src.iterdir():
+                    if q.name=="checkpoints" and q.is_dir():
+                        dr=dest/q.name;dr.mkdir(exist_ok=True)
+                        for f in q.iterdir():
+                            if f.is_file() and not (dr/f.name).exists():shutil.copyfile(f,dr/f.name)
+                    elif q.is_dir() and q.name.startswith("facebookresearch_dinov2") and not (dest/q.name).exists():shutil.copytree(q,dest/q.name)
+    plan={"spec":SPEC,"registry":REG,"candidates":len(REG),"code":os.environ.get("COTS_GIT_COMMIT"),"schedule":"B1.2-adaptive","base_levels":BASE,"extension_levels":EXT,"extension_rule":"R_min(50%) >= 0.80 or p01(50%) >= 0.90","first_shard_wall_hours":23.5,"priority_policy":PRIORITY_POLICY,"priority_models":list(PRIORITY_MODELS),"previous_shard":PREVIOUS_SHARD,"store":str(STORE)}
+    emit("plan","registry",plan)
+    p=STORE/"identity.json";identity={"spec_hash":digest(SPEC),"registry_hash":digest(REG),"engine_sha256":sha(ENGINE),"registry_source_sha256":sha(Path(ENGINE).with_name("nice_plan_b_v11_registry.py"))}
+    if not p.exists() or read(p)!=identity:raise RuntimeError("original B1.2 identity mismatch; refuse continuation")
+    audit_existing()
+    py=old.setup()
+    subprocess.run([str(py),"-m","py_compile",ENGINE,str(Path(ENGINE).with_name("nice_plan_b_v11_registry.py")),__file__],check=True)
+    # Do not change prior shared venv; optional deps installed into B-specific target.
+    deps=STORE/"python-deps";deps.mkdir(exist_ok=True)
+    if (PREV/"python-deps").is_dir():shutil.copytree(PREV/"python-deps",deps,dirs_exist_ok=True)
+    env=os.environ.copy();env["PYTHONPATH"]=str(deps)+os.pathsep+env.get("PYTHONPATH","")
+    os.environ["PYTHONPATH"]=env["PYTHONPATH"]
+    try:subprocess.run([str(py),"-c","import google.protobuf"],env=env,check=True)
+    except subprocess.CalledProcessError:
+        try:subprocess.run([str(py),"-m","pip","install","--target",str(deps),"protobuf>=4.25,<7"],env=env,check=True,timeout=600)
+        except Exception as e:emit("setup","optional_dependency_error",{"protobuf":repr(e)})
+    # Prioritize cached historical vision/LLM, then all remaining historic, then new.
+    preferred=["vitlarge","qwen1p5b","vit","bert","resnet","convnext","qwen","mixer","vithuge","convnextxl","qwen3b","evagiant","qwen7b","qwen14b"]
+    order=list(dict.fromkeys(preferred+[n for n,r in REG.items() if r["origin"]!="new"]+list(REG)))
+    states={n:{"state":"pending_adapter" if r["adapter"]=="pending" else "ready" if (md(n)/"ready.json").exists() else "pending","attempts":0,"retry_at":0} for n,r in REG.items()}
+    # Retain known preparation failures; avoid retrying identical checkpoints.
+    old_status=JOB.parent/OLD_JOB/"artifacts"/"scheduler_status.json"
+    if old_status.exists():
+        for n,x in read(old_status).get("states",{}).items():
+            if n in states and states[n]["state"]=="pending" and x.get("state")=="blocked_prepare":
+                states[n]=dict(x)
+    # Re-read the preceding shard locally at runtime, not its deployment-time snapshot.
+    previous_status=JOB.parent/PREVIOUS_SHARD/"artifacts"/"scheduler_status.json"
+    carryover=set()
+    if previous_status.exists():
+        prior=read(previous_status)
+        carryover={x["model"] for x in prior.get("gpu",{}).values() if x.get("model") in REG}
+    # Completed models are skipped by the unchanged dispatch checks below.
+    order.sort(key=lambda n: (priority_group(n,carryover,count(n,10)),count(n,10)!=TRIALS,REG[n]["origin"]=="new"))
+    log("B12_PRIORITY_POLICY",PRIORITY_POLICY,"carryover",sorted(carryover),"priority",list(PRIORITY_MODELS))
+    atom(ART/"priority_policy.json",{"timestamp":time.time(),"policy":PRIORITY_POLICY,"previous_shard":PREVIOUS_SHARD,"previous_status_found":previous_status.exists(),"carryover_models":sorted(carryover),"priority_models":list(PRIORITY_MODELS),"order":order})
+    downloads={};gpus={};failed=set();last=0;affinity={}
+    audit_count=sum(count(n,a) for n in REG for a in LEVELS)
+    log("B12_ADAPTIVE_RESUME",audit_count)
+    atom(ART/"resume_audit.json",{"timestamp":time.time(),"existing_rows":audit_count,"identity":identity,"schedule":"B1.2-adaptive","source_job":OLD_JOB,"previous_shard":PREVIOUS_SHARD,"priority_policy":PRIORITY_POLICY})
+    def launch(mode,n,gpu=None,a=None):
+        en=os.environ.copy();r=REG[n]
+        en["HF_HOME"]=str(HF_BIG if r["adapter"] in ("vision","llm") else HF_OLD)
+        if mode=="prep":en["CUDA_VISIBLE_DEVICES"]=""
+        else:en.update({"HF_HUB_OFFLINE":"1","TRANSFORMERS_OFFLINE":"1","HF_DATASETS_OFFLINE":"1"})
+        args=[str(py),"-u",ENGINE,mode,n]+([] if gpu is None else [str(gpu),str(a)])
+        return subprocess.Popen(args,env=en,start_new_session=True)
+    def onstop(sig,frame):raise KeyboardInterrupt
+    signal.signal(signal.SIGTERM,onstop);signal.signal(signal.SIGINT,onstop)
+    try:
+        while time.time()<old.deadline():
+            now=time.time()
+            for i,x in list(downloads.items()):
+                n,p=x["model"],x["proc"]
+                # Bound each prep slot to 90 min; allow slow but advancing cached downloads.
+                if p.poll() is None and now-x["started"]>5400:stop(p)
+                if p.poll() is not None:
+                    if p.returncode==0 and (md(n)/"ready.json").exists():states[n]["state"]="ready"
+                    else:
+                        k=states[n]["attempts"];states[n].update(state="retry_wait" if k<3 else "blocked_prepare",retry_at=now+(30 if k==1 else 120),returncode=p.returncode)
+                    del downloads[i]
+            for i,x in list(gpus.items()):
+                n,p,a=x["model"],x["proc"],x["sigma"]
+                if p.poll() is not None:
+                    if p.returncode!=0 or count(n,a)!=TRIALS:
+                        failed.add(n);states[n].update(state="blocked_compute",returncode=p.returncode,sigma=a)
+                    else:states[n]["state"]="ready"
+                    del gpus[i]
+            # Separate CPU/download and GPU queues. A model may run on only one GPU.
+            for i in (0,1):
+                if i in downloads:continue
+                choices=[n for n in order if states[n]["state"] in ("pending","retry_wait") and states[n]["retry_at"]<=now]
+                if not choices:continue
+                if i==1:
+                    legacy=[n for n in choices if REG[n]["adapter"].startswith("legacy")]
+                    if legacy:choices=legacy
+                n=choices[0];states[n].update(state="preparing",attempts=states[n]["attempts"]+1)
+                downloads[i]={"model":n,"proc":launch("prep",n),"started":now};log("B_PREP_ASSIGN",i,n)
+            for i in (0,1):
+                if i in gpus:continue
+                choices=[]
+                pending_base=False
+                for n in order:
+                    st=states[n]["state"]
+                    if st in ("pending_adapter","blocked_prepare","blocked_compute") or n in failed:continue
+                    f=md(n)/"summary.json";done=read(f)["levels"] if f.exists() else {}
+                    base_next=next((a for a in BASE if done.get(str(a),{}).get("n",0)<TRIALS),None)
+                    if base_next is not None:
+                        pending_base=True
+                        if st=="ready":
+                            progress=sum(done.get(str(a),{}).get("n",0) for a in BASE)
+                            choices.append((0,0 if affinity.get(i)==n else 1,priority_group(n,carryover,progress),order.index(n),base_next,n))
+                        continue
+                    x=done["50"];qualifies=eligible(x)
+                    states[n]["extension_eligible"]=qualifies
+                    if not qualifies:
+                        if st=="ready":states[n]["state"]="completed_base"
+                        continue
+                    a=next((a for a in EXT if done.get(str(a),{}).get("n",0)<TRIALS),None)
+                    if a is None:
+                        if st=="ready":states[n]["state"]="completed"
+                    elif st=="ready":
+                        choices.append((1,0 if affinity.get(i)==n else 1,0,order.index(n),a,n))
+                if pending_base:choices=[x for x in choices if x[0]==0]
+                if choices:
+                    _,_,_,_,a,n=min(choices);states[n].update(state="running",gpu=i,sigma=a)
+                    affinity[i]=n
+                    gpus[i]={"model":n,"sigma":a,"proc":launch("compute",n,i,a),"started":now};log("B_GPU_ASSIGN",i,n,a)
+            if now-last>=30:
+                sums={}
+                for n in REG:
+                    f=md(n)/"summary.json";v=read(f)["levels"] if f.exists() else {}
+                    sums[n]={a:{"n":x["n"],"complete":x["complete"],"minimum_retention":x["normalized_minimum"]} for a,x in v.items()}
+                total=sum(x["n"] for s in sums.values() for x in s.values())
+                atom(ART/"scheduler_status.json",{"timestamp":now,"schedule":"B1.2-adaptive","priority_policy":PRIORITY_POLICY,"priority_models":list(PRIORITY_MODELS),"carryover_models":sorted(carryover),"states":states,"levels":sums,"formal_rows_published":total,"candidates":len(REG),"pending_adapter":sum(x["state"]=="pending_adapter" for x in states.values()),"gpu":{str(i):{"model":x["model"],"sigma":x["sigma"],"rows":count(x["model"],x["sigma"]),"started":x["started"]} for i,x in gpus.items()},"prep":{str(i):{"model":x["model"],"started":x["started"]} for i,x in downloads.items()},"deadline":old.deadline()})
+                atom(ART/"gpu_status.json",gpu_telemetry())
+                last=now
+            if not downloads and not gpus and not any(x["state"] in ("pending","retry_wait","ready","preparing","running") for x in states.values()):break
+            time.sleep(5)
+    finally:
+        for x in list(downloads.values())+list(gpus.values()):stop(x["proc"])
+        totals={}
+        for n in REG:
+            p=md(n);bf=p/"baseline.json"
+            if bf.exists():
+                b=read(bf)["subset"]
+                for a in LEVELS:
+                    for f in p.glob("s%03d_b*.jsonl"%a):syncfile(f,ART/(n+"_"+f.name))
+                    if count(n,a):summarize(n,a,b)
+            totals[n]={str(a):count(n,a) for a in LEVELS}
+        atom(ART/"shard_completion.json",{"timestamp":time.time(),"states":states,"rows":totals,"formal_rows":sum(sum(x.values()) for x in totals.values()),"complete_models":sum(all(v==TRIALS for v in x.values()) for x in totals.values()),"complete_base_models":sum(all(x[str(a)]==TRIALS for a in BASE) for x in totals.values()),"schedule":"B1.2-adaptive","continuation_store":str(STORE),"note":"B is multi-shard; this is not full experiment completion"})
+        log("B_SHARD_END")
+if __name__=="__main__":
+    with (STORE/"adaptive_scheduler.lock").open("w") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        assert_old_stopped()
+        assert priority_group("distilbert",set(),1000)<priority_group("roberta",set(),1000)<priority_group("gmlp",set(),1000)<priority_group("vit",set(),1000)<priority_group("vit",set(),0)
+        assert priority_group("yolov8",{"yolov8"},1000)<priority_group("distilbert",set(),1000)
+        try:main()
+        except Exception as e:
+            emit("setup","error",{"error":repr(e),"traceback":traceback.format_exc(),"timestamp":time.time()})
+            raise
