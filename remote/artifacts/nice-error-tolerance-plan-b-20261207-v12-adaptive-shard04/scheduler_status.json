@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796629882.5474737,
+  "timestamp": 1796630153.0991383,
   "schedule": "B1.2-adaptive",
   "priority_policy": "high-et-first-defer-detection-v2",
   "priority_models": [
@@ -194,17 +194,21 @@
       "extension_eligible": false
     },
     "efficientnet": {
+      "state": "completed_base",
+      "attempts": 0,
+      "retry_at": 0,
+      "gpu": 1,
+      "sigma": 50,
+      "priority_tier": 4,
+      "extension_eligible": false
+    },
+    "mobilenet": {
       "state": "running",
       "attempts": 0,
       "retry_at": 0,
       "gpu": 1,
-      "sigma": 30,
+      "sigma": 20,
       "priority_tier": 4
-    },
-    "mobilenet": {
-      "state": "ready",
-      "attempts": 0,
-      "retry_at": 0
     },
     "swin": {
       "state": "ready",
@@ -1084,7 +1088,7 @@
         "minimum_retention": 0.00023635074450484522
       },
       "50": {
-        "n": 650,
+        "n": 775,
         "complete": false,
         "minimum_retention": 0.0
       }
@@ -1222,8 +1226,18 @@
         "minimum_retention": 0.0
       },
       "30": {
-        "n": 575,
-        "complete": false,
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      },
+      "40": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      },
+      "50": {
+        "n": 1000,
+        "complete": true,
         "minimum_retention": 0.0
       }
     },
@@ -1232,6 +1246,11 @@
         "n": 1000,
         "complete": true,
         "minimum_retention": 0.0013054830287206266
+      },
+      "20": {
+        "n": 1,
+        "complete": false,
+        "minimum_retention": 0.0007832898172323759
       }
     },
     "swin": {
@@ -1657,21 +1676,21 @@
     "sdxl": {},
     "sd35": {}
   },
-  "formal_rows_published": 158775,
+  "formal_rows_published": 161326,
   "candidates": 121,
   "pending_adapter": 44,
   "gpu": {
     "0": {
       "model": "maxvit",
       "sigma": 50,
-      "rows": 668,
+      "rows": 777,
       "started": 1796628204.3407404
     },
     "1": {
-      "model": "efficientnet",
-      "sigma": 30,
-      "rows": 588,
-      "started": 1796629677.182135
+      "model": "mobilenet",
+      "sigma": 20,
+      "rows": 12,
+      "started": 1796630138.090484
     }
   },
   "prep": {},
