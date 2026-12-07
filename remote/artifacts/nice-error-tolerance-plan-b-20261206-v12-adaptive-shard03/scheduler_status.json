@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796620466.1497986,
+  "timestamp": 1796620586.3758402,
   "schedule": "B1.2-adaptive",
   "states": {
     "clip": {
@@ -108,16 +108,19 @@
       "extension_eligible": false
     },
     "poolformer": {
+      "state": "completed_base",
+      "attempts": 0,
+      "retry_at": 0,
+      "gpu": 0,
+      "sigma": 50,
+      "extension_eligible": false
+    },
+    "maxvit": {
       "state": "running",
       "attempts": 0,
       "retry_at": 0,
       "gpu": 0,
-      "sigma": 50
-    },
-    "maxvit": {
-      "state": "ready",
-      "attempts": 0,
-      "retry_at": 0
+      "sigma": 20
     },
     "vmamba": {
       "state": "pending_adapter",
@@ -1038,8 +1041,8 @@
         "minimum_retention": 0.0007400098667982239
       },
       "50": {
-        "n": 975,
-        "complete": false,
+        "n": 1000,
+        "complete": true,
         "minimum_retention": 0.0
       }
     },
@@ -1048,6 +1051,11 @@
         "n": 1000,
         "complete": true,
         "minimum_retention": 0.9151500827227605
+      },
+      "20": {
+        "n": 25,
+        "complete": false,
+        "minimum_retention": 0.4027416686362562
       }
     },
     "vmamba": {},
@@ -1548,21 +1556,21 @@
     "sdxl": {},
     "sd35": {}
   },
-  "formal_rows_published": 141480,
+  "formal_rows_published": 141530,
   "candidates": 121,
   "pending_adapter": 44,
   "gpu": {
     "1": {
       "model": "yolov8",
       "sigma": 30,
-      "rows": 267,
+      "rows": 268,
       "started": 1796554169.0324
     },
     "0": {
-      "model": "poolformer",
-      "sigma": 50,
-      "rows": 999,
-      "started": 1796619464.299586
+      "model": "maxvit",
+      "sigma": 20,
+      "rows": 41,
+      "started": 1796620471.2032971
     }
   },
   "prep": {},
