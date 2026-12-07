@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796634271.1935294,
+  "timestamp": 1796634391.4478002,
   "schedule": "B1.2-adaptive",
   "priority_policy": "high-et-first-defer-detection-v2",
   "priority_models": [
@@ -213,12 +213,13 @@
       "extension_eligible": false
     },
     "swin": {
-      "state": "running",
+      "state": "completed_base",
       "attempts": 0,
       "retry_at": 0,
       "gpu": 0,
       "sigma": 50,
-      "priority_tier": 4
+      "priority_tier": 4,
+      "extension_eligible": false
     },
     "dino": {
       "state": "completed_base",
@@ -289,9 +290,12 @@
       "priority_tier": 4
     },
     "olmo13b": {
-      "state": "ready",
+      "state": "running",
       "attempts": 0,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 0,
+      "sigma": 10,
+      "priority_tier": 4
     },
     "vitlarge": {
       "state": "completed_base",
@@ -1302,8 +1306,8 @@
         "minimum_retention": 0.0012103606874848704
       },
       "50": {
-        "n": 925,
-        "complete": false,
+        "n": 1000,
+        "complete": true,
         "minimum_retention": 0.0
       }
     },
@@ -1552,7 +1556,7 @@
     },
     "mistral12b": {
       "10": {
-        "n": 450,
+        "n": 475,
         "complete": false,
         "minimum_retention": 0.8630869939250841
       }
@@ -1743,21 +1747,21 @@
     "sdxl": {},
     "sd35": {}
   },
-  "formal_rows_published": 173492,
+  "formal_rows_published": 173592,
   "candidates": 121,
   "pending_adapter": 44,
   "gpu": {
-    "0": {
-      "model": "swin",
-      "sigma": 50,
-      "rows": 934,
-      "started": 1796633424.5052102
-    },
     "1": {
       "model": "mistral12b",
       "sigma": 10,
-      "rows": 470,
+      "rows": 481,
       "started": 1796633795.2661152
+    },
+    "0": {
+      "model": "olmo13b",
+      "sigma": 10,
+      "rows": 0,
+      "started": 1796634331.320362
     }
   },
   "prep": {},
