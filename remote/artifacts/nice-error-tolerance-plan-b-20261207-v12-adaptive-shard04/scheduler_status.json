@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796628950.7357564,
+  "timestamp": 1796629311.4316063,
   "schedule": "B1.2-adaptive",
   "priority_policy": "high-et-first-defer-detection-v2",
   "priority_models": [
@@ -156,12 +156,13 @@
       "retry_at": 0
     },
     "gpt2": {
-      "state": "running",
+      "state": "completed_base",
       "attempts": 0,
       "retry_at": 0,
       "gpu": 1,
-      "sigma": 40,
-      "priority_tier": 4
+      "sigma": 50,
+      "priority_tier": 4,
+      "extension_eligible": false
     },
     "yolo11": {
       "state": "ready",
@@ -193,9 +194,12 @@
       "extension_eligible": false
     },
     "efficientnet": {
-      "state": "ready",
+      "state": "running",
       "attempts": 0,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 1,
+      "sigma": 20,
+      "priority_tier": 4
     },
     "mobilenet": {
       "state": "ready",
@@ -1080,7 +1084,7 @@
         "minimum_retention": 0.00023635074450484522
       },
       "50": {
-        "n": 275,
+        "n": 425,
         "complete": false,
         "minimum_retention": 0.0
       }
@@ -1133,9 +1137,14 @@
         "minimum_retention": 6.071068499764776e-36
       },
       "40": {
-        "n": 925,
-        "complete": false,
+        "n": 1000,
+        "complete": true,
         "minimum_retention": 1.0611386755886156e-48
+      },
+      "50": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 1.1211336788793993e-61
       }
     },
     "yolo11": {
@@ -1206,6 +1215,11 @@
         "n": 1000,
         "complete": true,
         "minimum_retention": 0.0040609137055837565
+      },
+      "20": {
+        "n": 175,
+        "complete": false,
+        "minimum_retention": 0.0
       }
     },
     "mobilenet": {
@@ -1638,21 +1652,21 @@
     "sdxl": {},
     "sd35": {}
   },
-  "formal_rows_published": 155750,
+  "formal_rows_published": 157150,
   "candidates": 121,
   "pending_adapter": 44,
   "gpu": {
     "0": {
       "model": "maxvit",
       "sigma": 50,
-      "rows": 293,
+      "rows": 437,
       "started": 1796628204.3407404
     },
     "1": {
-      "model": "gpt2",
-      "sigma": 40,
-      "rows": 926,
-      "started": 1796628720.3303373
+      "model": "efficientnet",
+      "sigma": 20,
+      "rows": 178,
+      "started": 1796629221.2478285
     }
   },
   "prep": {},
