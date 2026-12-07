@@ -1,0 +1,917 @@
+{
+  "spec": {
+    "version": "B1.2",
+    "relative": "sigma*abs(theta)*N(0,1)",
+    "floor": "independent U(-0.1*LSB,+0.1*LSB)",
+    "reference_bits": 10,
+    "reference_levels": 1024,
+    "lsb": "2*max_abs_reference/(2**BITS-1); no actual quantization",
+    "weight_scale": "tensor max abs",
+    "bias_scale": "associated weight max abs; norm beta uses paired gamma max abs; MHA uses in_proj_weight or max across QKV",
+    "norm_scale_excluded": true,
+    "static": true,
+    "trials": 1000,
+    "levels": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100
+    ],
+    "block": 100,
+    "precision": "FP16 inference; FP32 noise arithmetic; native pristine CPU",
+    "seed_version": "B-v1.2-20261203",
+    "score": "higher is better; inverse PPL for LLM"
+  },
+  "registry": {
+    "clip": {
+      "adapter": "legacy_clip",
+      "checkpoint": "openai/clip-vit-base-patch32",
+      "cohort": "ImageNet-1K val",
+      "origin": "A2",
+      "metric": "zero-shot top1"
+    },
+    "qwen": {
+      "adapter": "llm",
+      "checkpoint": "Qwen/Qwen2.5-0.5B",
+      "cohort": "wikitext",
+      "origin": "A2",
+      "metric": "inverse perplexity"
+    },
+    "yolov8": {
+      "adapter": "legacy_yolo",
+      "checkpoint": "yolov8s.pt",
+      "cohort": "COCO val2017",
+      "origin": "A2",
+      "metric": "mAP50-95"
+    },
+    "yolov10": {
+      "adapter": "legacy_yolo",
+      "checkpoint": "yolov10s.pt",
+      "cohort": "COCO val2017",
+      "origin": "A2",
+      "metric": "mAP50-95"
+    },
+    "alexnet": {
+      "adapter": "legacy_vision",
+      "checkpoint": "alexnet",
+      "cohort": "ImageNet-1K val",
+      "origin": "A2",
+      "metric": "top1"
+    },
+    "vgg": {
+      "adapter": "legacy_vision",
+      "checkpoint": "vgg16",
+      "cohort": "ImageNet-1K val",
+      "origin": "A2",
+      "metric": "top1"
+    },
+    "googlenet": {
+      "adapter": "legacy_vision",
+      "checkpoint": "googlenet",
+      "cohort": "ImageNet-1K val",
+      "origin": "A2",
+      "metric": "top1"
+    },
+    "dense": {
+      "adapter": "legacy_vision",
+      "checkpoint": "densenet121",
+      "cohort": "ImageNet-1K val",
+      "origin": "A2",
+      "metric": "top1"
+    },
+    "xception": {
+      "adapter": "legacy_vision",
+      "checkpoint": "legacy_xception",
+      "cohort": "ImageNet-1K val",
+      "origin": "A2",
+      "metric": "top1"
+    },
+    "shuffle": {
+      "adapter": "legacy_vision",
+      "checkpoint": "shufflenet_v2_x1_0",
+      "cohort": "ImageNet-1K val",
+      "origin": "A2",
+      "metric": "top1"
+    },
+    "nfnet": {
+      "adapter": "legacy_vision",
+      "checkpoint": "dm_nfnet_f0",
+      "cohort": "ImageNet-1K val",
+      "origin": "A2",
+      "metric": "top1"
+    },
+    "deit": {
+      "adapter": "legacy_vision",
+      "checkpoint": "deit_small_patch16_224",
+      "cohort": "ImageNet-1K val",
+      "origin": "A2",
+      "metric": "top1"
+    },
+    "resmlp": {
+      "adapter": "legacy_vision",
+      "checkpoint": "resmlp_12_224",
+      "cohort": "ImageNet-1K val",
+      "origin": "A2",
+      "metric": "top1"
+    },
+    "gmlp": {
+      "adapter": "legacy_vision",
+      "checkpoint": "gmlp_s16_224",
+      "cohort": "ImageNet-1K val",
+      "origin": "A2",
+      "metric": "top1"
+    },
+    "poolformer": {
+      "adapter": "legacy_vision",
+      "checkpoint": "poolformer_s24",
+      "cohort": "ImageNet-1K val",
+      "origin": "A2",
+      "metric": "top1"
+    },
+    "maxvit": {
+      "adapter": "legacy_vision",
+      "checkpoint": "maxvit_tiny_tf_224",
+      "cohort": "ImageNet-1K val",
+      "origin": "A2",
+      "metric": "top1"
+    },
+    "vmamba": {
+      "adapter": "pending",
+      "checkpoint": "vmamba_tiny",
+      "cohort": "ImageNet-1K val",
+      "origin": "A2",
+      "metric": "top1",
+      "needs": "historical failure: architecture or verified SST-2 head required"
+    },
+    "roberta": {
+      "adapter": "legacy_bert",
+      "checkpoint": "textattack/roberta-base-SST-2",
+      "cohort": "GLUE SST-2 validation",
+      "origin": "A2",
+      "metric": "accuracy"
+    },
+    "albert": {
+      "adapter": "legacy_bert",
+      "checkpoint": "textattack/albert-base-v2-SST-2",
+      "cohort": "GLUE SST-2 validation",
+      "origin": "A2",
+      "metric": "accuracy"
+    },
+    "electra": {
+      "adapter": "pending",
+      "checkpoint": "google/electra-small-discriminator",
+      "cohort": "GLUE SST-2 validation",
+      "origin": "A2",
+      "metric": "accuracy",
+      "needs": "historical failure: architecture or verified SST-2 head required"
+    },
+    "deberta": {
+      "adapter": "pending",
+      "checkpoint": "cross-encoder/nli-deberta-v3-base",
+      "cohort": "GLUE SST-2 validation",
+      "origin": "A2",
+      "metric": "accuracy",
+      "needs": "historical failure: architecture or verified SST-2 head required"
+    },
+    "gpt2": {
+      "adapter": "llm",
+      "checkpoint": "openai-community/gpt2",
+      "cohort": "wikitext",
+      "origin": "A2",
+      "metric": "inverse perplexity"
+    },
+    "yolo11": {
+      "adapter": "legacy_yolo",
+      "checkpoint": "yolo11n.pt",
+      "cohort": "COCO val2017",
+      "origin": "A2",
+      "metric": "mAP50-95"
+    },
+    "detr": {
+      "adapter": "legacy_detr",
+      "checkpoint": "facebook/detr-resnet-50",
+      "cohort": "COCO val2017",
+      "origin": "A2",
+      "metric": "mAP50-95"
+    },
+    "deeplab": {
+      "adapter": "legacy_seg",
+      "checkpoint": "deeplabv3_mobilenet_v3_large",
+      "cohort": "VOC2012 val",
+      "origin": "A2",
+      "metric": "mIoU"
+    },
+    "resnet": {
+      "adapter": "legacy_vision",
+      "checkpoint": "resnet50.a1_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "A/A+"
+    },
+    "convnext": {
+      "adapter": "legacy_vision",
+      "checkpoint": "convnext_tiny.fb_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "A/A+"
+    },
+    "efficientnet": {
+      "adapter": "legacy_vision",
+      "checkpoint": "efficientnet_b0.ra_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "A/A+"
+    },
+    "mobilenet": {
+      "adapter": "legacy_vision",
+      "checkpoint": "mobilenetv3_large_100.ra_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "A/A+"
+    },
+    "swin": {
+      "adapter": "legacy_vision",
+      "checkpoint": "swin_tiny_patch4_window7_224.ms_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "A/A+"
+    },
+    "dino": {
+      "adapter": "legacy_vision",
+      "checkpoint": "facebookresearch/dinov2:main/dinov2_vits14_lc",
+      "cohort": "ImageNet-1K val",
+      "origin": "A/A+"
+    },
+    "distilbert": {
+      "adapter": "legacy_bert",
+      "checkpoint": "distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+      "cohort": "GLUE SST-2 validation",
+      "origin": "A/A+"
+    },
+    "vit": {
+      "adapter": "legacy_vision",
+      "checkpoint": "vit_base_patch16_224.augreg_in21k_ft_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "A/A+"
+    },
+    "mixer": {
+      "adapter": "legacy_vision",
+      "checkpoint": "mixer_b16_224.goog_in21k_ft_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "A/A+"
+    },
+    "bert": {
+      "adapter": "legacy_bert",
+      "checkpoint": "textattack/bert-base-uncased-SST-2",
+      "cohort": "GLUE SST-2 validation",
+      "origin": "A/A+"
+    },
+    "qwen7b": {
+      "adapter": "llm",
+      "checkpoint": "Qwen/Qwen2.5-7B",
+      "cohort": "wikitext",
+      "origin": "A3",
+      "nominal_billion": 7.61
+    },
+    "qwen14b": {
+      "adapter": "llm",
+      "checkpoint": "Qwen/Qwen2.5-14B",
+      "cohort": "wikitext",
+      "origin": "A3",
+      "nominal_billion": 14.7
+    },
+    "qwen3b": {
+      "adapter": "llm",
+      "checkpoint": "Qwen/Qwen2.5-3B",
+      "cohort": "wikitext",
+      "origin": "A3",
+      "nominal_billion": 3.09
+    },
+    "qwen1p5b": {
+      "adapter": "llm",
+      "checkpoint": "Qwen/Qwen2.5-1.5B",
+      "cohort": "wikitext",
+      "origin": "A3",
+      "nominal_billion": 1.54
+    },
+    "mistral12b": {
+      "adapter": "llm",
+      "checkpoint": "mistralai/Mistral-Nemo-Base-2407",
+      "cohort": "wikitext",
+      "origin": "A3",
+      "nominal_billion": 12
+    },
+    "olmo13b": {
+      "adapter": "llm",
+      "checkpoint": "allenai/OLMo-2-1124-13B",
+      "cohort": "wikitext",
+      "origin": "A3",
+      "nominal_billion": 13
+    },
+    "vitlarge": {
+      "adapter": "vision",
+      "checkpoint": "vit_large_patch16_224.augreg_in21k_ft_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "A3",
+      "nominal_billion": 0.304
+    },
+    "vithuge": {
+      "adapter": "vision",
+      "checkpoint": "vit_huge_patch14_clip_224.laion2b_ft_in12k_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "A3",
+      "nominal_billion": 0.632
+    },
+    "convnextxxl": {
+      "adapter": "vision",
+      "checkpoint": "convnext_xxlarge.clip_laion2b_soup_ft_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "A3",
+      "nominal_billion": 0.846
+    },
+    "evagiant": {
+      "adapter": "vision",
+      "checkpoint": "eva_giant_patch14_336.clip_ft_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "A3",
+      "nominal_billion": 1.013
+    },
+    "mistral7b": {
+      "adapter": "llm",
+      "checkpoint": "mistralai/Mistral-7B-v0.3",
+      "cohort": "wikitext",
+      "origin": "A3",
+      "nominal_billion": 7,
+      "needs": "protobuf/tokenizer dependencies; preflight required"
+    },
+    "olmo7b": {
+      "adapter": "llm",
+      "checkpoint": "allenai/OLMo-2-1124-7B",
+      "cohort": "wikitext",
+      "origin": "A3",
+      "nominal_billion": 7
+    },
+    "pythia69b": {
+      "adapter": "llm",
+      "checkpoint": "EleutherAI/pythia-6.9b",
+      "cohort": "wikitext",
+      "origin": "A3",
+      "nominal_billion": 6.9
+    },
+    "pythia12b": {
+      "adapter": "llm",
+      "checkpoint": "EleutherAI/pythia-12b",
+      "cohort": "wikitext",
+      "origin": "A3",
+      "nominal_billion": 12
+    },
+    "qwen3_8b": {
+      "adapter": "llm",
+      "checkpoint": "Qwen/Qwen3-8B-Base",
+      "cohort": "wikitext",
+      "origin": "A3",
+      "nominal_billion": 8
+    },
+    "qwen3_14b": {
+      "adapter": "llm",
+      "checkpoint": "Qwen/Qwen3-14B-Base",
+      "cohort": "wikitext",
+      "origin": "A3",
+      "nominal_billion": 14.8
+    },
+    "convnextl": {
+      "adapter": "vision",
+      "checkpoint": "convnext_large.fb_in22k_ft_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "A3",
+      "nominal_billion": 0.198
+    },
+    "convnextxl": {
+      "adapter": "vision",
+      "checkpoint": "convnext_xlarge.fb_in22k_ft_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "A3",
+      "nominal_billion": 0.35
+    },
+    "swinlarge": {
+      "adapter": "vision",
+      "checkpoint": "swin_large_patch4_window7_224.ms_in22k_ft_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "A3",
+      "nominal_billion": 0.197,
+      "needs": "strict checkpoint compatibility; derived attention buffers only may be dropped"
+    },
+    "eva02large": {
+      "adapter": "vision",
+      "checkpoint": "eva02_large_patch14_448.mim_m38m_ft_in22k_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "A3",
+      "nominal_billion": 0.305
+    },
+    "vitlargeclip": {
+      "adapter": "vision",
+      "checkpoint": "vit_large_patch14_clip_224.laion2b_ft_in12k_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "A3",
+      "nominal_billion": 0.304
+    },
+    "evagiant224": {
+      "adapter": "vision",
+      "checkpoint": "eva_giant_patch14_224.clip_ft_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "A3",
+      "nominal_billion": 1.013
+    },
+    "convnextv2tiny": {
+      "adapter": "legacy_vision",
+      "checkpoint": "convnextv2_tiny.fcmae_ft_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "new",
+      "needs": "verify exact supervised checkpoint and class ordering"
+    },
+    "convnextv2base": {
+      "adapter": "legacy_vision",
+      "checkpoint": "convnextv2_base.fcmae_ft_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "new",
+      "needs": "verify exact supervised checkpoint and class ordering"
+    },
+    "convnextv2huge": {
+      "adapter": "legacy_vision",
+      "checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "new",
+      "needs": "verify exact supervised checkpoint and class ordering"
+    },
+    "deit3small": {
+      "adapter": "legacy_vision",
+      "checkpoint": "deit3_small_patch16_224.fb_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "new",
+      "needs": "verify exact supervised checkpoint and class ordering"
+    },
+    "deit3base": {
+      "adapter": "legacy_vision",
+      "checkpoint": "deit3_base_patch16_224.fb_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "new",
+      "needs": "verify exact supervised checkpoint and class ordering"
+    },
+    "swinv2base": {
+      "adapter": "legacy_vision",
+      "checkpoint": "swinv2_base_window12_192.ms_in22k",
+      "cohort": "ImageNet-1K val",
+      "origin": "new",
+      "needs": "verify exact supervised checkpoint and class ordering"
+    },
+    "beitv2base": {
+      "adapter": "legacy_vision",
+      "checkpoint": "beitv2_base_patch16_224.in1k_ft_in22k_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "new",
+      "needs": "verify exact supervised checkpoint and class ordering"
+    },
+    "efficientnetv2s": {
+      "adapter": "legacy_vision",
+      "checkpoint": "tf_efficientnetv2_s.in21k_ft_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "new",
+      "needs": "verify exact supervised checkpoint and class ordering"
+    },
+    "fastvit": {
+      "adapter": "legacy_vision",
+      "checkpoint": "fastvit_sa24.apple_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "new",
+      "needs": "verify exact supervised checkpoint and class ordering"
+    },
+    "mobilevitv2": {
+      "adapter": "legacy_vision",
+      "checkpoint": "mobilevitv2_100.cvnets_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "new",
+      "needs": "verify exact supervised checkpoint and class ordering"
+    },
+    "efficientformerv2": {
+      "adapter": "legacy_vision",
+      "checkpoint": "efficientformerv2_s2.snap_dist_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "new",
+      "needs": "verify exact supervised checkpoint and class ordering"
+    },
+    "repvit": {
+      "adapter": "legacy_vision",
+      "checkpoint": "repvit_m1_5.dist_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "new",
+      "needs": "verify exact supervised checkpoint and class ordering"
+    },
+    "hiera": {
+      "adapter": "legacy_vision",
+      "checkpoint": "hiera_base_224.mae_in1k_ft_in1k",
+      "cohort": "ImageNet-1K val",
+      "origin": "new",
+      "needs": "verify exact supervised checkpoint and class ordering"
+    },
+    "dinov3": {
+      "adapter": "pending",
+      "checkpoint": "DINOv3 ViT-B/16 (classification head TBD)",
+      "cohort": "ImageNet-1K val",
+      "origin": "new",
+      "needs": "verify exact supervised checkpoint and class ordering"
+    },
+    "llama32_1b": {
+      "adapter": "llm",
+      "checkpoint": "meta-llama/Llama-3.2-1B",
+      "cohort": "wikitext",
+      "origin": "new",
+      "needs": "verify access, architecture, task semantics and complete parameter coverage"
+    },
+    "llama32_3b": {
+      "adapter": "llm",
+      "checkpoint": "meta-llama/Llama-3.2-3B",
+      "cohort": "wikitext",
+      "origin": "new",
+      "needs": "verify access, architecture, task semantics and complete parameter coverage"
+    },
+    "llama31_8b": {
+      "adapter": "llm",
+      "checkpoint": "meta-llama/Llama-3.1-8B",
+      "cohort": "wikitext",
+      "origin": "new",
+      "needs": "verify access, architecture, task semantics and complete parameter coverage"
+    },
+    "gemma2_2b": {
+      "adapter": "llm",
+      "checkpoint": "google/gemma-2-2b",
+      "cohort": "wikitext",
+      "origin": "new",
+      "needs": "verify access, architecture, task semantics and complete parameter coverage"
+    },
+    "gemma2_9b": {
+      "adapter": "llm",
+      "checkpoint": "google/gemma-2-9b",
+      "cohort": "wikitext",
+      "origin": "new",
+      "needs": "verify access, architecture, task semantics and complete parameter coverage"
+    },
+    "gemma3_1b": {
+      "adapter": "llm",
+      "checkpoint": "google/gemma-3-1b-pt",
+      "cohort": "wikitext",
+      "origin": "new",
+      "needs": "verify access, architecture, task semantics and complete parameter coverage"
+    },
+    "gemma3_4b": {
+      "adapter": "pending",
+      "checkpoint": "google/gemma-3-4b-pt",
+      "cohort": "wikitext",
+      "origin": "new",
+      "needs": "verify access, architecture, task semantics and complete parameter coverage"
+    },
+    "gemma3_12b": {
+      "adapter": "pending",
+      "checkpoint": "google/gemma-3-12b-pt",
+      "cohort": "wikitext",
+      "origin": "new",
+      "needs": "verify access, architecture, task semantics and complete parameter coverage"
+    },
+    "gemma4_12b": {
+      "adapter": "pending",
+      "checkpoint": "Gemma 4 12B (exact base checkpoint TBD)",
+      "cohort": "wikitext",
+      "origin": "new",
+      "needs": "verify access, architecture, task semantics and complete parameter coverage"
+    },
+    "qwen35_4b": {
+      "adapter": "pending",
+      "checkpoint": "Qwen3.5-4B-Base (exact checkpoint TBD)",
+      "cohort": "wikitext",
+      "origin": "new",
+      "needs": "verify access, architecture, task semantics and complete parameter coverage"
+    },
+    "qwen35_9b": {
+      "adapter": "pending",
+      "checkpoint": "Qwen3.5-9B-Base (exact checkpoint TBD)",
+      "cohort": "wikitext",
+      "origin": "new",
+      "needs": "verify access, architecture, task semantics and complete parameter coverage"
+    },
+    "olmo3_7b": {
+      "adapter": "llm",
+      "checkpoint": "allenai/Olmo-3-7B-Base",
+      "cohort": "wikitext",
+      "origin": "new",
+      "needs": "verify access, architecture, task semantics and complete parameter coverage"
+    },
+    "phi2": {
+      "adapter": "llm",
+      "checkpoint": "microsoft/phi-2",
+      "cohort": "wikitext",
+      "origin": "new",
+      "needs": "verify access, architecture, task semantics and complete parameter coverage"
+    },
+    "phi4": {
+      "adapter": "llm",
+      "checkpoint": "microsoft/phi-4",
+      "cohort": "wikitext",
+      "origin": "new",
+      "needs": "verify access, architecture, task semantics and complete parameter coverage"
+    },
+    "mamba2": {
+      "adapter": "pending",
+      "checkpoint": "state-spaces/mamba2-2.7b",
+      "cohort": "wikitext",
+      "origin": "new",
+      "needs": "verify access, architecture, task semantics and complete parameter coverage"
+    },
+    "deepseekmoe": {
+      "adapter": "pending",
+      "checkpoint": "deepseek-ai/deepseek-moe-16b-base",
+      "cohort": "wikitext",
+      "origin": "new",
+      "needs": "verify access, architecture, task semantics and complete parameter coverage"
+    },
+    "yolov5s": {
+      "adapter": "pending",
+      "checkpoint": "YOLOv5s",
+      "cohort": "COCO val2017",
+      "origin": "new",
+      "needs": "verify output decoding and class mapping"
+    },
+    "yolov7": {
+      "adapter": "pending",
+      "checkpoint": "YOLOv7",
+      "cohort": "COCO val2017",
+      "origin": "new",
+      "needs": "verify output decoding and class mapping"
+    },
+    "yolov9c": {
+      "adapter": "pending",
+      "checkpoint": "YOLOv9c",
+      "cohort": "COCO val2017",
+      "origin": "new",
+      "needs": "verify output decoding and class mapping"
+    },
+    "yolo11x": {
+      "adapter": "legacy_yolo",
+      "checkpoint": "yolo11x.pt",
+      "cohort": "COCO val2017",
+      "origin": "new",
+      "needs": "verify output decoding and class mapping"
+    },
+    "yolo26s": {
+      "adapter": "pending",
+      "checkpoint": "YOLO26s",
+      "cohort": "COCO val2017",
+      "origin": "new",
+      "needs": "verify output decoding and class mapping"
+    },
+    "rtdetr": {
+      "adapter": "pending",
+      "checkpoint": "RT-DETR R50",
+      "cohort": "COCO val2017",
+      "origin": "new",
+      "needs": "verify output decoding and class mapping"
+    },
+    "rtdetrv2": {
+      "adapter": "pending",
+      "checkpoint": "RT-DETRv2-S",
+      "cohort": "COCO val2017",
+      "origin": "new",
+      "needs": "verify output decoding and class mapping"
+    },
+    "dfine": {
+      "adapter": "pending",
+      "checkpoint": "D-FINE-L",
+      "cohort": "COCO val2017",
+      "origin": "new",
+      "needs": "verify output decoding and class mapping"
+    },
+    "segformerb0": {
+      "adapter": "pending",
+      "checkpoint": "SegFormer-B0",
+      "cohort": "segmentation_depth",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    },
+    "segformerb5": {
+      "adapter": "pending",
+      "checkpoint": "SegFormer-B5",
+      "cohort": "segmentation_depth",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    },
+    "mask2former": {
+      "adapter": "pending",
+      "checkpoint": "Mask2Former Swin-B",
+      "cohort": "segmentation_depth",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    },
+    "upernet": {
+      "adapter": "pending",
+      "checkpoint": "UPerNet Swin-B",
+      "cohort": "segmentation_depth",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    },
+    "sam": {
+      "adapter": "pending",
+      "checkpoint": "SAM ViT-B",
+      "cohort": "segmentation_depth",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    },
+    "sam2": {
+      "adapter": "pending",
+      "checkpoint": "SAM 2.1 Hiera-Small",
+      "cohort": "segmentation_depth",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    },
+    "yolo11seg": {
+      "adapter": "pending",
+      "checkpoint": "YOLO11s-seg",
+      "cohort": "segmentation_depth",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    },
+    "depthanything": {
+      "adapter": "pending",
+      "checkpoint": "Depth Anything V2-S",
+      "cohort": "segmentation_depth",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    },
+    "whispertiny": {
+      "adapter": "pending",
+      "checkpoint": "Whisper-Tiny",
+      "cohort": "audio",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    },
+    "whispermedium": {
+      "adapter": "pending",
+      "checkpoint": "Whisper-Medium",
+      "cohort": "audio",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    },
+    "whisperlarge": {
+      "adapter": "pending",
+      "checkpoint": "Whisper-Large-v3-Turbo",
+      "cohort": "audio",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    },
+    "wav2vec2": {
+      "adapter": "pending",
+      "checkpoint": "wav2vec2 Base",
+      "cohort": "audio",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    },
+    "wavlm": {
+      "adapter": "pending",
+      "checkpoint": "WavLM Base+",
+      "cohort": "audio",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    },
+    "ast": {
+      "adapter": "pending",
+      "checkpoint": "AST",
+      "cohort": "audio",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    },
+    "clipl": {
+      "adapter": "pending",
+      "checkpoint": "CLIP ViT-L/14",
+      "cohort": "multimodal",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    },
+    "siglip2": {
+      "adapter": "pending",
+      "checkpoint": "SigLIP 2 Base",
+      "cohort": "multimodal",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    },
+    "blip2": {
+      "adapter": "pending",
+      "checkpoint": "BLIP-2 OPT-2.7B",
+      "cohort": "multimodal",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    },
+    "qwen25vl": {
+      "adapter": "pending",
+      "checkpoint": "Qwen2.5-VL-3B",
+      "cohort": "multimodal",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    },
+    "llava": {
+      "adapter": "pending",
+      "checkpoint": "LLaVA-1.5-7B",
+      "cohort": "multimodal",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    },
+    "paligemma2": {
+      "adapter": "pending",
+      "checkpoint": "PaliGemma 2-3B",
+      "cohort": "multimodal",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    },
+    "modernbert": {
+      "adapter": "pending",
+      "checkpoint": "ModernBERT-Base",
+      "cohort": "nlp",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    },
+    "debertal": {
+      "adapter": "pending",
+      "checkpoint": "DeBERTa-v3-Large",
+      "cohort": "nlp",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    },
+    "t5": {
+      "adapter": "pending",
+      "checkpoint": "T5-Base",
+      "cohort": "nlp",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    },
+    "bart": {
+      "adapter": "pending",
+      "checkpoint": "BART-Large-MNLI",
+      "cohort": "nlp",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    },
+    "sdxl": {
+      "adapter": "pending",
+      "checkpoint": "Stable Diffusion XL",
+      "cohort": "diffusion",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    },
+    "sd35": {
+      "adapter": "pending",
+      "checkpoint": "Stable Diffusion 3.5 Medium",
+      "cohort": "diffusion",
+      "origin": "new",
+      "needs": "task-specific frozen data, checkpoint and metric adapter not yet validated"
+    }
+  },
+  "candidates": 121,
+  "code": "b43eec393db05427ce823e6f52c4cf12a2350c46",
+  "schedule": "B1.2-adaptive",
+  "base_levels": [
+    10,
+    20,
+    30,
+    40,
+    50
+  ],
+  "extension_levels": [
+    60,
+    70,
+    80,
+    90,
+    100
+  ],
+  "extension_rule": "R_min(50%) >= 0.80 or p01(50%) >= 0.90",
+  "first_shard_wall_hours": 23.5,
+  "priority_policy": "high-et-first-defer-detection-v2",
+  "priority_models": [
+    "distilbert",
+    "roberta",
+    "gmlp"
+  ],
+  "deferred_models": [
+    "detr",
+    "dfine",
+    "rtdetr",
+    "rtdetrv2",
+    "yolo11",
+    "yolo11x",
+    "yolo26s",
+    "yolov10",
+    "yolov5s",
+    "yolov7",
+    "yolov8",
+    "yolov9c"
+  ],
+  "high_et_resume_rule": "complete 10% minimum >= .90 and highest completed base minimum >= .80",
+  "previous_shard": "nice-error-tolerance-plan-b-20261206-v12-adaptive-shard03",
+  "store": "/var/lib/cots-lamcts/jobs/nice-et-b-v12-store"
+}
