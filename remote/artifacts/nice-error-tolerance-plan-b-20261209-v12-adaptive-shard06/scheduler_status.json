@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796839775.5051234,
+  "timestamp": 1796839835.631483,
   "schedule": "B1.2-adaptive",
   "priority_policy": "high-et-first-defer-detection-v2",
   "priority_models": [
@@ -353,17 +353,21 @@
       "extension_eligible": false
     },
     "swinlarge": {
-      "state": "running",
+      "state": "completed_base",
       "attempts": 0,
       "retry_at": 0,
       "gpu": 0,
       "sigma": 50,
-      "priority_tier": 4
+      "priority_tier": 4,
+      "extension_eligible": false
     },
     "eva02large": {
-      "state": "ready",
+      "state": "running",
       "attempts": 0,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 0,
+      "sigma": 10,
+      "priority_tier": 4
     },
     "vitlargeclip": {
       "state": "ready",
@@ -1917,8 +1921,8 @@
         "minimum_retention": 0.0011441647597254005
       },
       "50": {
-        "n": 975,
-        "complete": false,
+        "n": 1000,
+        "complete": true,
         "minimum_retention": 0.0002288329519450801
       }
     },
@@ -1990,21 +1994,21 @@
     "sdxl": {},
     "sd35": {}
   },
-  "formal_rows_published": 221742,
+  "formal_rows_published": 221767,
   "candidates": 121,
   "pending_adapter": 44,
   "gpu": {
     "1": {
       "model": "qwen3_14b",
       "sigma": 40,
-      "rows": 650,
+      "rows": 655,
       "started": 1796831523.5521405
     },
     "0": {
-      "model": "swinlarge",
-      "sigma": 50,
-      "rows": 984,
-      "started": 1796836148.063786
+      "model": "eva02large",
+      "sigma": 10,
+      "rows": 0,
+      "started": 1796839835.631483
     }
   },
   "prep": {},
