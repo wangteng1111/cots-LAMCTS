@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796806106.3748374,
+  "timestamp": 1796806376.9586651,
   "schedule": "B1.2-adaptive",
   "priority_policy": "high-et-first-defer-detection-v2",
   "priority_models": [
@@ -294,9 +294,13 @@
       "extension_eligible": false
     },
     "mistral7b": {
-      "state": "ready",
+      "state": "blocked_compute",
       "attempts": 0,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 0,
+      "sigma": 10,
+      "priority_tier": 4,
+      "returncode": 1
     },
     "olmo7b": {
       "state": "completed_base",
@@ -311,12 +315,13 @@
       "extension_eligible": false
     },
     "pythia12b": {
-      "state": "running",
+      "state": "completed_base",
       "attempts": 0,
       "retry_at": 0,
       "gpu": 0,
       "sigma": 50,
-      "priority_tier": 4
+      "priority_tier": 4,
+      "extension_eligible": false
     },
     "qwen3_8b": {
       "state": "completed_base",
@@ -329,13 +334,16 @@
       "attempts": 0,
       "retry_at": 0,
       "gpu": 1,
-      "sigma": 10,
+      "sigma": 20,
       "priority_tier": 4
     },
     "convnextl": {
-      "state": "ready",
+      "state": "running",
       "attempts": 0,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 0,
+      "sigma": 10,
+      "priority_tier": 4
     },
     "convnextxl": {
       "state": "completed_base",
@@ -1775,8 +1783,8 @@
         "minimum_retention": 0.05915881186203537
       },
       "50": {
-        "n": 975,
-        "complete": false,
+        "n": 1000,
+        "complete": true,
         "minimum_retention": 0.0012906227391389952
       }
     },
@@ -1809,12 +1817,18 @@
     },
     "qwen3_14b": {
       "10": {
-        "n": 975,
-        "complete": false,
+        "n": 1000,
+        "complete": true,
         "minimum_retention": 0.7094961792233347
       }
     },
-    "convnextl": {},
+    "convnextl": {
+      "10": {
+        "n": 25,
+        "complete": false,
+        "minimum_retention": 0.9498060689025781
+      }
+    },
     "convnextxl": {
       "10": {
         "n": 1000,
@@ -1911,21 +1925,21 @@
     "sdxl": {},
     "sd35": {}
   },
-  "formal_rows_published": 209067,
+  "formal_rows_published": 209142,
   "candidates": 121,
   "pending_adapter": 44,
   "gpu": {
     "0": {
-      "model": "pythia12b",
-      "sigma": 50,
-      "rows": 999,
-      "started": 1796796877.824264
+      "model": "convnextl",
+      "sigma": 10,
+      "rows": 29,
+      "started": 1796806151.5045
     },
     "1": {
       "model": "qwen3_14b",
-      "sigma": 10,
-      "rows": 983,
-      "started": 1796796877.824264
+      "sigma": 20,
+      "rows": 0,
+      "started": 1796806321.8751235
     }
   },
   "prep": {},
