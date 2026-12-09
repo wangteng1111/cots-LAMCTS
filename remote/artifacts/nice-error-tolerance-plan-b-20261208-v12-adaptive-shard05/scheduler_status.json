@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796793460.333,
+  "timestamp": 1796793550.5367286,
   "schedule": "B1.2-adaptive",
   "priority_policy": "high-et-first-defer-detection-v2",
   "priority_models": [
@@ -332,17 +332,21 @@
       "priority_tier": 4
     },
     "qwen3_8b": {
-      "state": "running",
+      "state": "completed_base",
       "attempts": 0,
       "retry_at": 0,
       "gpu": 0,
       "sigma": 50,
-      "priority_tier": 4
+      "priority_tier": 4,
+      "extension_eligible": false
     },
     "qwen3_14b": {
-      "state": "ready",
+      "state": "running",
       "attempts": 0,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 0,
+      "sigma": 10,
+      "priority_tier": 4
     },
     "convnextl": {
       "state": "ready",
@@ -1809,8 +1813,8 @@
         "minimum_retention": 0.0
       },
       "50": {
-        "n": 975,
-        "complete": false,
+        "n": 1000,
+        "complete": true,
         "minimum_retention": 0.0
       }
     },
@@ -1912,21 +1916,21 @@
     "sdxl": {},
     "sd35": {}
   },
-  "formal_rows_published": 206892,
+  "formal_rows_published": 206917,
   "candidates": 121,
   "pending_adapter": 44,
   "gpu": {
     "1": {
       "model": "pythia12b",
       "sigma": 40,
-      "rows": 806,
+      "rows": 814,
       "started": 1796785274.0067918
     },
     "0": {
-      "model": "qwen3_8b",
-      "sigma": 50,
-      "rows": 999,
-      "started": 1796787312.8813827
+      "model": "qwen3_14b",
+      "sigma": 10,
+      "rows": 0,
+      "started": 1796793465.3929565
     }
   },
   "prep": {},
