@@ -1,0 +1,4725 @@
+{
+  "model": "vitlargeclip",
+  "checkpoint": "vit_large_patch14_clip_224.laion2b_ft_in12k_in1k",
+  "checkpoint_provenance": {
+    "path": "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a3-20261202-v10/benchmark-cache/huggingface/hub/models--timm--vit_large_patch14_clip_224.laion2b_ft_in12k_in1k/snapshots/4ffd1a84300d8280aa0ae5e7fc66b4900100e51f",
+    "revision": "4ffd1a84300d8280aa0ae5e7fc66b4900100e51f",
+    "weight_bytes": 1216847338,
+    "repo": "timm/vit_large_patch14_clip_224.laion2b_ft_in12k_in1k",
+    "checkpoint_hash": "e50ae21673d852300e07cbe8823445be2385faefe390cb76238e94bc56d6c528"
+  },
+  "model_state_sha256": "3f208b6de3448a5f28b37836cb408893c5de42ee2daeec2a8c9fd6d6ba0f9db8",
+  "manifest_sha256": "5e19981caaf488ecf608da068116b60ca1b8deeef10ea68606b4ac539c0c1898",
+  "mask_sha256": "55c4725c6d1ee5aa2479718fa7401f9c4a92d6011bd786637657f1cc9c321e22",
+  "mask": [
+    {
+      "name": "patch_embed.proj.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        3,
+        14,
+        14
+      ],
+      "numel": 602112,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.14231985807418823,
+      "reference_bits": 10,
+      "reference_lsb": 0.0002782401917383934,
+      "uniform_half_width": 2.7824019173839342e-05,
+      "reference": "patch_embed.proj.weight",
+      "aliases": [
+        "patch_embed.proj.weight"
+      ]
+    },
+    {
+      "name": "norm_pre.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 4.418045997619629,
+      "reference_bits": 10,
+      "reference_lsb": 0.00863743108039028,
+      "uniform_half_width": 0.0008637431080390282,
+      "reference": "norm_pre.weight (norm gamma)",
+      "aliases": [
+        "norm_pre.bias"
+      ]
+    },
+    {
+      "name": "blocks.0.norm1.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.018999695777893,
+      "reference_bits": 10,
+      "reference_lsb": 0.0019921792683829775,
+      "uniform_half_width": 0.00019921792683829777,
+      "reference": "blocks.0.norm1.weight (norm gamma)",
+      "aliases": [
+        "blocks.0.norm1.bias"
+      ]
+    },
+    {
+      "name": "blocks.0.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "numel": 3145728,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.19041824340820312,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003722741806611987,
+      "uniform_half_width": 3.722741806611987e-05,
+      "reference": "blocks.0.attn.qkv.weight",
+      "aliases": [
+        "blocks.0.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "blocks.0.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.19041824340820312,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003722741806611987,
+      "uniform_half_width": 3.722741806611987e-05,
+      "reference": "blocks.0.attn.qkv.weight",
+      "aliases": [
+        "blocks.0.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "blocks.0.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "numel": 1048576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3121895492076874,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006103412496728981,
+      "uniform_half_width": 6.103412496728981e-05,
+      "reference": "blocks.0.attn.proj.weight",
+      "aliases": [
+        "blocks.0.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "blocks.0.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3121895492076874,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006103412496728981,
+      "uniform_half_width": 6.103412496728981e-05,
+      "reference": "blocks.0.attn.proj.weight",
+      "aliases": [
+        "blocks.0.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "blocks.0.norm2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 4.165653705596924,
+      "reference_bits": 10,
+      "reference_lsb": 0.008143995514363487,
+      "uniform_half_width": 0.0008143995514363488,
+      "reference": "blocks.0.norm2.weight (norm gamma)",
+      "aliases": [
+        "blocks.0.norm2.bias"
+      ]
+    },
+    {
+      "name": "blocks.0.mlp.fc1.weight",
+      "kind": "weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3416293263435364,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006678970211994846,
+      "uniform_half_width": 6.678970211994846e-05,
+      "reference": "blocks.0.mlp.fc1.weight",
+      "aliases": [
+        "blocks.0.mlp.fc1.weight"
+      ]
+    },
+    {
+      "name": "blocks.0.mlp.fc1.bias",
+      "kind": "bias",
+      "shape": [
+        4096
+      ],
+      "numel": 4096,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3416293263435364,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006678970211994846,
+      "uniform_half_width": 6.678970211994846e-05,
+      "reference": "blocks.0.mlp.fc1.weight",
+      "aliases": [
+        "blocks.0.mlp.fc1.bias"
+      ]
+    },
+    {
+      "name": "blocks.0.mlp.fc2.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3555036783218384,
+      "reference_bits": 10,
+      "reference_lsb": 0.000695021854001639,
+      "uniform_half_width": 6.95021854001639e-05,
+      "reference": "blocks.0.mlp.fc2.weight",
+      "aliases": [
+        "blocks.0.mlp.fc2.weight"
+      ]
+    },
+    {
+      "name": "blocks.0.mlp.fc2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3555036783218384,
+      "reference_bits": 10,
+      "reference_lsb": 0.000695021854001639,
+      "uniform_half_width": 6.95021854001639e-05,
+      "reference": "blocks.0.mlp.fc2.weight",
+      "aliases": [
+        "blocks.0.mlp.fc2.bias"
+      ]
+    },
+    {
+      "name": "blocks.1.norm1.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.5405244827270508,
+      "reference_bits": 10,
+      "reference_lsb": 0.0030117780698476065,
+      "uniform_half_width": 0.00030117780698476067,
+      "reference": "blocks.1.norm1.weight (norm gamma)",
+      "aliases": [
+        "blocks.1.norm1.bias"
+      ]
+    },
+    {
+      "name": "blocks.1.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "numel": 3145728,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.16354186832904816,
+      "reference_bits": 10,
+      "reference_lsb": 0.00031972994785737667,
+      "uniform_half_width": 3.197299478573766e-05,
+      "reference": "blocks.1.attn.qkv.weight",
+      "aliases": [
+        "blocks.1.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "blocks.1.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.16354186832904816,
+      "reference_bits": 10,
+      "reference_lsb": 0.00031972994785737667,
+      "uniform_half_width": 3.197299478573766e-05,
+      "reference": "blocks.1.attn.qkv.weight",
+      "aliases": [
+        "blocks.1.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "blocks.1.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "numel": 1048576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2623187005519867,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005128420343147345,
+      "uniform_half_width": 5.128420343147345e-05,
+      "reference": "blocks.1.attn.proj.weight",
+      "aliases": [
+        "blocks.1.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "blocks.1.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2623187005519867,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005128420343147345,
+      "uniform_half_width": 5.128420343147345e-05,
+      "reference": "blocks.1.attn.proj.weight",
+      "aliases": [
+        "blocks.1.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "blocks.1.norm2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.7475531101226807,
+      "reference_bits": 10,
+      "reference_lsb": 0.005371560332595661,
+      "uniform_half_width": 0.0005371560332595661,
+      "reference": "blocks.1.norm2.weight (norm gamma)",
+      "aliases": [
+        "blocks.1.norm2.bias"
+      ]
+    },
+    {
+      "name": "blocks.1.mlp.fc1.weight",
+      "kind": "weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.1824706792831421,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003567364208859083,
+      "uniform_half_width": 3.567364208859083e-05,
+      "reference": "blocks.1.mlp.fc1.weight",
+      "aliases": [
+        "blocks.1.mlp.fc1.weight"
+      ]
+    },
+    {
+      "name": "blocks.1.mlp.fc1.bias",
+      "kind": "bias",
+      "shape": [
+        4096
+      ],
+      "numel": 4096,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.1824706792831421,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003567364208859083,
+      "uniform_half_width": 3.567364208859083e-05,
+      "reference": "blocks.1.mlp.fc1.weight",
+      "aliases": [
+        "blocks.1.mlp.fc1.bias"
+      ]
+    },
+    {
+      "name": "blocks.1.mlp.fc2.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.21229690313339233,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004150477089606888,
+      "uniform_half_width": 4.1504770896068885e-05,
+      "reference": "blocks.1.mlp.fc2.weight",
+      "aliases": [
+        "blocks.1.mlp.fc2.weight"
+      ]
+    },
+    {
+      "name": "blocks.1.mlp.fc2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.21229690313339233,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004150477089606888,
+      "uniform_half_width": 4.1504770896068885e-05,
+      "reference": "blocks.1.mlp.fc2.weight",
+      "aliases": [
+        "blocks.1.mlp.fc2.bias"
+      ]
+    },
+    {
+      "name": "blocks.2.norm1.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.697903037071228,
+      "reference_bits": 10,
+      "reference_lsb": 0.003319458527998491,
+      "uniform_half_width": 0.00033194585279984907,
+      "reference": "blocks.2.norm1.weight (norm gamma)",
+      "aliases": [
+        "blocks.2.norm1.bias"
+      ]
+    },
+    {
+      "name": "blocks.2.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "numel": 3145728,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.25019869208335876,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004891470030955206,
+      "uniform_half_width": 4.8914700309552054e-05,
+      "reference": "blocks.2.attn.qkv.weight",
+      "aliases": [
+        "blocks.2.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "blocks.2.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.25019869208335876,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004891470030955206,
+      "uniform_half_width": 4.8914700309552054e-05,
+      "reference": "blocks.2.attn.qkv.weight",
+      "aliases": [
+        "blocks.2.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "blocks.2.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "numel": 1048576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3025531768798828,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005915018120818823,
+      "uniform_half_width": 5.915018120818823e-05,
+      "reference": "blocks.2.attn.proj.weight",
+      "aliases": [
+        "blocks.2.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "blocks.2.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3025531768798828,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005915018120818823,
+      "uniform_half_width": 5.915018120818823e-05,
+      "reference": "blocks.2.attn.proj.weight",
+      "aliases": [
+        "blocks.2.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "blocks.2.norm2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.9856972694396973,
+      "reference_bits": 10,
+      "reference_lsb": 0.005837140311710063,
+      "uniform_half_width": 0.0005837140311710064,
+      "reference": "blocks.2.norm2.weight (norm gamma)",
+      "aliases": [
+        "blocks.2.norm2.bias"
+      ]
+    },
+    {
+      "name": "blocks.2.mlp.fc1.weight",
+      "kind": "weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.23427876830101013,
+      "reference_bits": 10,
+      "reference_lsb": 0.00045802300743110483,
+      "uniform_half_width": 4.580230074311048e-05,
+      "reference": "blocks.2.mlp.fc1.weight",
+      "aliases": [
+        "blocks.2.mlp.fc1.weight"
+      ]
+    },
+    {
+      "name": "blocks.2.mlp.fc1.bias",
+      "kind": "bias",
+      "shape": [
+        4096
+      ],
+      "numel": 4096,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.23427876830101013,
+      "reference_bits": 10,
+      "reference_lsb": 0.00045802300743110483,
+      "uniform_half_width": 4.580230074311048e-05,
+      "reference": "blocks.2.mlp.fc1.weight",
+      "aliases": [
+        "blocks.2.mlp.fc1.bias"
+      ]
+    },
+    {
+      "name": "blocks.2.mlp.fc2.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.32699185609817505,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006392802660765886,
+      "uniform_half_width": 6.392802660765885e-05,
+      "reference": "blocks.2.mlp.fc2.weight",
+      "aliases": [
+        "blocks.2.mlp.fc2.weight"
+      ]
+    },
+    {
+      "name": "blocks.2.mlp.fc2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.32699185609817505,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006392802660765886,
+      "uniform_half_width": 6.392802660765885e-05,
+      "reference": "blocks.2.mlp.fc2.weight",
+      "aliases": [
+        "blocks.2.mlp.fc2.bias"
+      ]
+    },
+    {
+      "name": "blocks.3.norm1.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.3639976978302,
+      "reference_bits": 10,
+      "reference_lsb": 0.004621696378944673,
+      "uniform_half_width": 0.0004621696378944673,
+      "reference": "blocks.3.norm1.weight (norm gamma)",
+      "aliases": [
+        "blocks.3.norm1.bias"
+      ]
+    },
+    {
+      "name": "blocks.3.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "numel": 3145728,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.23165765404701233,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004528986393880984,
+      "uniform_half_width": 4.528986393880984e-05,
+      "reference": "blocks.3.attn.qkv.weight",
+      "aliases": [
+        "blocks.3.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "blocks.3.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.23165765404701233,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004528986393880984,
+      "uniform_half_width": 4.528986393880984e-05,
+      "reference": "blocks.3.attn.qkv.weight",
+      "aliases": [
+        "blocks.3.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "blocks.3.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "numel": 1048576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2472008764743805,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004832861710154066,
+      "uniform_half_width": 4.8328617101540666e-05,
+      "reference": "blocks.3.attn.proj.weight",
+      "aliases": [
+        "blocks.3.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "blocks.3.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2472008764743805,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004832861710154066,
+      "uniform_half_width": 4.8328617101540666e-05,
+      "reference": "blocks.3.attn.proj.weight",
+      "aliases": [
+        "blocks.3.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "blocks.3.norm2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 3.0715136528015137,
+      "reference_bits": 10,
+      "reference_lsb": 0.006004914277226811,
+      "uniform_half_width": 0.000600491427722681,
+      "reference": "blocks.3.norm2.weight (norm gamma)",
+      "aliases": [
+        "blocks.3.norm2.bias"
+      ]
+    },
+    {
+      "name": "blocks.3.mlp.fc1.weight",
+      "kind": "weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.21038644015789032,
+      "reference_bits": 10,
+      "reference_lsb": 0.000411312688480724,
+      "uniform_half_width": 4.11312688480724e-05,
+      "reference": "blocks.3.mlp.fc1.weight",
+      "aliases": [
+        "blocks.3.mlp.fc1.weight"
+      ]
+    },
+    {
+      "name": "blocks.3.mlp.fc1.bias",
+      "kind": "bias",
+      "shape": [
+        4096
+      ],
+      "numel": 4096,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.21038644015789032,
+      "reference_bits": 10,
+      "reference_lsb": 0.000411312688480724,
+      "uniform_half_width": 4.11312688480724e-05,
+      "reference": "blocks.3.mlp.fc1.weight",
+      "aliases": [
+        "blocks.3.mlp.fc1.bias"
+      ]
+    },
+    {
+      "name": "blocks.3.mlp.fc2.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3607689440250397,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007053156285924529,
+      "uniform_half_width": 7.053156285924529e-05,
+      "reference": "blocks.3.mlp.fc2.weight",
+      "aliases": [
+        "blocks.3.mlp.fc2.weight"
+      ]
+    },
+    {
+      "name": "blocks.3.mlp.fc2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3607689440250397,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007053156285924529,
+      "uniform_half_width": 7.053156285924529e-05,
+      "reference": "blocks.3.mlp.fc2.weight",
+      "aliases": [
+        "blocks.3.mlp.fc2.bias"
+      ]
+    },
+    {
+      "name": "blocks.4.norm1.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.2485456466674805,
+      "reference_bits": 10,
+      "reference_lsb": 0.004395983668949131,
+      "uniform_half_width": 0.0004395983668949131,
+      "reference": "blocks.4.norm1.weight (norm gamma)",
+      "aliases": [
+        "blocks.4.norm1.bias"
+      ]
+    },
+    {
+      "name": "blocks.4.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "numel": 3145728,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.249726802110672,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004882244420540997,
+      "uniform_half_width": 4.882244420540997e-05,
+      "reference": "blocks.4.attn.qkv.weight",
+      "aliases": [
+        "blocks.4.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "blocks.4.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.249726802110672,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004882244420540997,
+      "uniform_half_width": 4.882244420540997e-05,
+      "reference": "blocks.4.attn.qkv.weight",
+      "aliases": [
+        "blocks.4.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "blocks.4.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "numel": 1048576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.1818595826625824,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003555417060852051,
+      "uniform_half_width": 3.555417060852051e-05,
+      "reference": "blocks.4.attn.proj.weight",
+      "aliases": [
+        "blocks.4.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "blocks.4.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.1818595826625824,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003555417060852051,
+      "uniform_half_width": 3.555417060852051e-05,
+      "reference": "blocks.4.attn.proj.weight",
+      "aliases": [
+        "blocks.4.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "blocks.4.norm2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.134653329849243,
+      "reference_bits": 10,
+      "reference_lsb": 0.004173320292960398,
+      "uniform_half_width": 0.00041733202929603974,
+      "reference": "blocks.4.norm2.weight (norm gamma)",
+      "aliases": [
+        "blocks.4.norm2.bias"
+      ]
+    },
+    {
+      "name": "blocks.4.mlp.fc1.weight",
+      "kind": "weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.20253825187683105,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003959692118804126,
+      "uniform_half_width": 3.9596921188041265e-05,
+      "reference": "blocks.4.mlp.fc1.weight",
+      "aliases": [
+        "blocks.4.mlp.fc1.weight"
+      ]
+    },
+    {
+      "name": "blocks.4.mlp.fc1.bias",
+      "kind": "bias",
+      "shape": [
+        4096
+      ],
+      "numel": 4096,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.20253825187683105,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003959692118804126,
+      "uniform_half_width": 3.9596921188041265e-05,
+      "reference": "blocks.4.mlp.fc1.weight",
+      "aliases": [
+        "blocks.4.mlp.fc1.bias"
+      ]
+    },
+    {
+      "name": "blocks.4.mlp.fc2.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3750009536743164,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007331396943779402,
+      "uniform_half_width": 7.331396943779402e-05,
+      "reference": "blocks.4.mlp.fc2.weight",
+      "aliases": [
+        "blocks.4.mlp.fc2.weight"
+      ]
+    },
+    {
+      "name": "blocks.4.mlp.fc2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3750009536743164,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007331396943779402,
+      "uniform_half_width": 7.331396943779402e-05,
+      "reference": "blocks.4.mlp.fc2.weight",
+      "aliases": [
+        "blocks.4.mlp.fc2.bias"
+      ]
+    },
+    {
+      "name": "blocks.5.norm1.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.6257448196411133,
+      "reference_bits": 10,
+      "reference_lsb": 0.005133420957265129,
+      "uniform_half_width": 0.0005133420957265128,
+      "reference": "blocks.5.norm1.weight (norm gamma)",
+      "aliases": [
+        "blocks.5.norm1.bias"
+      ]
+    },
+    {
+      "name": "blocks.5.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "numel": 3145728,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.19969119131565094,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003904031110765414,
+      "uniform_half_width": 3.904031110765414e-05,
+      "reference": "blocks.5.attn.qkv.weight",
+      "aliases": [
+        "blocks.5.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "blocks.5.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.19969119131565094,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003904031110765414,
+      "uniform_half_width": 3.904031110765414e-05,
+      "reference": "blocks.5.attn.qkv.weight",
+      "aliases": [
+        "blocks.5.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "blocks.5.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "numel": 1048576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.13761673867702484,
+      "reference_bits": 10,
+      "reference_lsb": 0.0002690454324086507,
+      "uniform_half_width": 2.690454324086507e-05,
+      "reference": "blocks.5.attn.proj.weight",
+      "aliases": [
+        "blocks.5.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "blocks.5.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.13761673867702484,
+      "reference_bits": 10,
+      "reference_lsb": 0.0002690454324086507,
+      "uniform_half_width": 2.690454324086507e-05,
+      "reference": "blocks.5.attn.proj.weight",
+      "aliases": [
+        "blocks.5.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "blocks.5.norm2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.00834321975708,
+      "reference_bits": 10,
+      "reference_lsb": 0.003926379706269951,
+      "uniform_half_width": 0.0003926379706269951,
+      "reference": "blocks.5.norm2.weight (norm gamma)",
+      "aliases": [
+        "blocks.5.norm2.bias"
+      ]
+    },
+    {
+      "name": "blocks.5.mlp.fc1.weight",
+      "kind": "weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.20712873339653015,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004049437603060218,
+      "uniform_half_width": 4.049437603060218e-05,
+      "reference": "blocks.5.mlp.fc1.weight",
+      "aliases": [
+        "blocks.5.mlp.fc1.weight"
+      ]
+    },
+    {
+      "name": "blocks.5.mlp.fc1.bias",
+      "kind": "bias",
+      "shape": [
+        4096
+      ],
+      "numel": 4096,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.20712873339653015,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004049437603060218,
+      "uniform_half_width": 4.049437603060218e-05,
+      "reference": "blocks.5.mlp.fc1.weight",
+      "aliases": [
+        "blocks.5.mlp.fc1.bias"
+      ]
+    },
+    {
+      "name": "blocks.5.mlp.fc2.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2128537893295288,
+      "reference_bits": 10,
+      "reference_lsb": 0.00041613644052693806,
+      "uniform_half_width": 4.16136440526938e-05,
+      "reference": "blocks.5.mlp.fc2.weight",
+      "aliases": [
+        "blocks.5.mlp.fc2.weight"
+      ]
+    },
+    {
+      "name": "blocks.5.mlp.fc2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2128537893295288,
+      "reference_bits": 10,
+      "reference_lsb": 0.00041613644052693806,
+      "uniform_half_width": 4.16136440526938e-05,
+      "reference": "blocks.5.mlp.fc2.weight",
+      "aliases": [
+        "blocks.5.mlp.fc2.bias"
+      ]
+    },
+    {
+      "name": "blocks.6.norm1.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.02478289604187,
+      "reference_bits": 10,
+      "reference_lsb": 0.003958519835858983,
+      "uniform_half_width": 0.00039585198358589835,
+      "reference": "blocks.6.norm1.weight (norm gamma)",
+      "aliases": [
+        "blocks.6.norm1.bias"
+      ]
+    },
+    {
+      "name": "blocks.6.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "numel": 3145728,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2549135088920593,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004983646312650232,
+      "uniform_half_width": 4.983646312650231e-05,
+      "reference": "blocks.6.attn.qkv.weight",
+      "aliases": [
+        "blocks.6.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "blocks.6.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2549135088920593,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004983646312650232,
+      "uniform_half_width": 4.983646312650231e-05,
+      "reference": "blocks.6.attn.qkv.weight",
+      "aliases": [
+        "blocks.6.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "blocks.6.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "numel": 1048576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.1350424438714981,
+      "reference_bits": 10,
+      "reference_lsb": 0.0002640125979892436,
+      "uniform_half_width": 2.640125979892436e-05,
+      "reference": "blocks.6.attn.proj.weight",
+      "aliases": [
+        "blocks.6.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "blocks.6.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.1350424438714981,
+      "reference_bits": 10,
+      "reference_lsb": 0.0002640125979892436,
+      "uniform_half_width": 2.640125979892436e-05,
+      "reference": "blocks.6.attn.proj.weight",
+      "aliases": [
+        "blocks.6.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "blocks.6.norm2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.6203539371490479,
+      "reference_bits": 10,
+      "reference_lsb": 0.0031678473844556163,
+      "uniform_half_width": 0.00031678473844556166,
+      "reference": "blocks.6.norm2.weight (norm gamma)",
+      "aliases": [
+        "blocks.6.norm2.bias"
+      ]
+    },
+    {
+      "name": "blocks.6.mlp.fc1.weight",
+      "kind": "weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.29877805709838867,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005841213237505155,
+      "uniform_half_width": 5.841213237505155e-05,
+      "reference": "blocks.6.mlp.fc1.weight",
+      "aliases": [
+        "blocks.6.mlp.fc1.weight"
+      ]
+    },
+    {
+      "name": "blocks.6.mlp.fc1.bias",
+      "kind": "bias",
+      "shape": [
+        4096
+      ],
+      "numel": 4096,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.29877805709838867,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005841213237505155,
+      "uniform_half_width": 5.841213237505155e-05,
+      "reference": "blocks.6.mlp.fc1.weight",
+      "aliases": [
+        "blocks.6.mlp.fc1.bias"
+      ]
+    },
+    {
+      "name": "blocks.6.mlp.fc2.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2214367389678955,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004329164007192483,
+      "uniform_half_width": 4.3291640071924834e-05,
+      "reference": "blocks.6.mlp.fc2.weight",
+      "aliases": [
+        "blocks.6.mlp.fc2.weight"
+      ]
+    },
+    {
+      "name": "blocks.6.mlp.fc2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2214367389678955,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004329164007192483,
+      "uniform_half_width": 4.3291640071924834e-05,
+      "reference": "blocks.6.mlp.fc2.weight",
+      "aliases": [
+        "blocks.6.mlp.fc2.bias"
+      ]
+    },
+    {
+      "name": "blocks.7.norm1.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.9727797508239746,
+      "reference_bits": 10,
+      "reference_lsb": 0.003856851907769256,
+      "uniform_half_width": 0.00038568519077692565,
+      "reference": "blocks.7.norm1.weight (norm gamma)",
+      "aliases": [
+        "blocks.7.norm1.bias"
+      ]
+    },
+    {
+      "name": "blocks.7.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "numel": 3145728,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.19089438021183014,
+      "reference_bits": 10,
+      "reference_lsb": 0.00037320504440240497,
+      "uniform_half_width": 3.7320504440240496e-05,
+      "reference": "blocks.7.attn.qkv.weight",
+      "aliases": [
+        "blocks.7.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "blocks.7.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.19089438021183014,
+      "reference_bits": 10,
+      "reference_lsb": 0.00037320504440240497,
+      "uniform_half_width": 3.7320504440240496e-05,
+      "reference": "blocks.7.attn.qkv.weight",
+      "aliases": [
+        "blocks.7.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "blocks.7.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "numel": 1048576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.12703655660152435,
+      "reference_bits": 10,
+      "reference_lsb": 0.0002483608144702333,
+      "uniform_half_width": 2.4836081447023334e-05,
+      "reference": "blocks.7.attn.proj.weight",
+      "aliases": [
+        "blocks.7.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "blocks.7.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.12703655660152435,
+      "reference_bits": 10,
+      "reference_lsb": 0.0002483608144702333,
+      "uniform_half_width": 2.4836081447023334e-05,
+      "reference": "blocks.7.attn.proj.weight",
+      "aliases": [
+        "blocks.7.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "blocks.7.norm2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.6322271823883057,
+      "reference_bits": 10,
+      "reference_lsb": 0.003191059985118877,
+      "uniform_half_width": 0.00031910599851188773,
+      "reference": "blocks.7.norm2.weight (norm gamma)",
+      "aliases": [
+        "blocks.7.norm2.bias"
+      ]
+    },
+    {
+      "name": "blocks.7.mlp.fc1.weight",
+      "kind": "weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.24056512117385864,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004703130423731352,
+      "uniform_half_width": 4.7031304237313515e-05,
+      "reference": "blocks.7.mlp.fc1.weight",
+      "aliases": [
+        "blocks.7.mlp.fc1.weight"
+      ]
+    },
+    {
+      "name": "blocks.7.mlp.fc1.bias",
+      "kind": "bias",
+      "shape": [
+        4096
+      ],
+      "numel": 4096,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.24056512117385864,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004703130423731352,
+      "uniform_half_width": 4.7031304237313515e-05,
+      "reference": "blocks.7.mlp.fc1.weight",
+      "aliases": [
+        "blocks.7.mlp.fc1.bias"
+      ]
+    },
+    {
+      "name": "blocks.7.mlp.fc2.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3376217186450958,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006600620110363554,
+      "uniform_half_width": 6.600620110363555e-05,
+      "reference": "blocks.7.mlp.fc2.weight",
+      "aliases": [
+        "blocks.7.mlp.fc2.weight"
+      ]
+    },
+    {
+      "name": "blocks.7.mlp.fc2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3376217186450958,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006600620110363554,
+      "uniform_half_width": 6.600620110363555e-05,
+      "reference": "blocks.7.mlp.fc2.weight",
+      "aliases": [
+        "blocks.7.mlp.fc2.bias"
+      ]
+    },
+    {
+      "name": "blocks.8.norm1.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.9430261850357056,
+      "reference_bits": 10,
+      "reference_lsb": 0.0037986826686915065,
+      "uniform_half_width": 0.00037986826686915064,
+      "reference": "blocks.8.norm1.weight (norm gamma)",
+      "aliases": [
+        "blocks.8.norm1.bias"
+      ]
+    },
+    {
+      "name": "blocks.8.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "numel": 3145728,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.26788195967674255,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005237183962399659,
+      "uniform_half_width": 5.237183962399659e-05,
+      "reference": "blocks.8.attn.qkv.weight",
+      "aliases": [
+        "blocks.8.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "blocks.8.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.26788195967674255,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005237183962399659,
+      "uniform_half_width": 5.237183962399659e-05,
+      "reference": "blocks.8.attn.qkv.weight",
+      "aliases": [
+        "blocks.8.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "blocks.8.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "numel": 1048576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.27149447798728943,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005307809931325307,
+      "uniform_half_width": 5.3078099313253065e-05,
+      "reference": "blocks.8.attn.proj.weight",
+      "aliases": [
+        "blocks.8.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "blocks.8.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.27149447798728943,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005307809931325307,
+      "uniform_half_width": 5.3078099313253065e-05,
+      "reference": "blocks.8.attn.proj.weight",
+      "aliases": [
+        "blocks.8.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "blocks.8.norm2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.5339893102645874,
+      "reference_bits": 10,
+      "reference_lsb": 0.00299900158409499,
+      "uniform_half_width": 0.000299900158409499,
+      "reference": "blocks.8.norm2.weight (norm gamma)",
+      "aliases": [
+        "blocks.8.norm2.bias"
+      ]
+    },
+    {
+      "name": "blocks.8.mlp.fc1.weight",
+      "kind": "weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3548828065395355,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006938080284252894,
+      "uniform_half_width": 6.938080284252894e-05,
+      "reference": "blocks.8.mlp.fc1.weight",
+      "aliases": [
+        "blocks.8.mlp.fc1.weight"
+      ]
+    },
+    {
+      "name": "blocks.8.mlp.fc1.bias",
+      "kind": "bias",
+      "shape": [
+        4096
+      ],
+      "numel": 4096,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3548828065395355,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006938080284252894,
+      "uniform_half_width": 6.938080284252894e-05,
+      "reference": "blocks.8.mlp.fc1.weight",
+      "aliases": [
+        "blocks.8.mlp.fc1.bias"
+      ]
+    },
+    {
+      "name": "blocks.8.mlp.fc2.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4365122318267822,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008533963476574433,
+      "uniform_half_width": 8.533963476574433e-05,
+      "reference": "blocks.8.mlp.fc2.weight",
+      "aliases": [
+        "blocks.8.mlp.fc2.weight"
+      ]
+    },
+    {
+      "name": "blocks.8.mlp.fc2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4365122318267822,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008533963476574433,
+      "uniform_half_width": 8.533963476574433e-05,
+      "reference": "blocks.8.mlp.fc2.weight",
+      "aliases": [
+        "blocks.8.mlp.fc2.bias"
+      ]
+    },
+    {
+      "name": "blocks.9.norm1.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.745479941368103,
+      "reference_bits": 10,
+      "reference_lsb": 0.0034124730036522053,
+      "uniform_half_width": 0.0003412473003652205,
+      "reference": "blocks.9.norm1.weight (norm gamma)",
+      "aliases": [
+        "blocks.9.norm1.bias"
+      ]
+    },
+    {
+      "name": "blocks.9.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "numel": 3145728,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.19657711684703827,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003843149889482664,
+      "uniform_half_width": 3.843149889482664e-05,
+      "reference": "blocks.9.attn.qkv.weight",
+      "aliases": [
+        "blocks.9.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "blocks.9.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.19657711684703827,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003843149889482664,
+      "uniform_half_width": 3.843149889482664e-05,
+      "reference": "blocks.9.attn.qkv.weight",
+      "aliases": [
+        "blocks.9.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "blocks.9.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "numel": 1048576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.13263864815235138,
+      "reference_bits": 10,
+      "reference_lsb": 0.0002593130951170115,
+      "uniform_half_width": 2.593130951170115e-05,
+      "reference": "blocks.9.attn.proj.weight",
+      "aliases": [
+        "blocks.9.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "blocks.9.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.13263864815235138,
+      "reference_bits": 10,
+      "reference_lsb": 0.0002593130951170115,
+      "uniform_half_width": 2.593130951170115e-05,
+      "reference": "blocks.9.attn.proj.weight",
+      "aliases": [
+        "blocks.9.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "blocks.9.norm2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.6707727909088135,
+      "reference_bits": 10,
+      "reference_lsb": 0.0032664179685411797,
+      "uniform_half_width": 0.000326641796854118,
+      "reference": "blocks.9.norm2.weight (norm gamma)",
+      "aliases": [
+        "blocks.9.norm2.bias"
+      ]
+    },
+    {
+      "name": "blocks.9.mlp.fc1.weight",
+      "kind": "weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3056328296661377,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005975226386434754,
+      "uniform_half_width": 5.975226386434755e-05,
+      "reference": "blocks.9.mlp.fc1.weight",
+      "aliases": [
+        "blocks.9.mlp.fc1.weight"
+      ]
+    },
+    {
+      "name": "blocks.9.mlp.fc1.bias",
+      "kind": "bias",
+      "shape": [
+        4096
+      ],
+      "numel": 4096,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3056328296661377,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005975226386434754,
+      "uniform_half_width": 5.975226386434755e-05,
+      "reference": "blocks.9.mlp.fc1.weight",
+      "aliases": [
+        "blocks.9.mlp.fc1.bias"
+      ]
+    },
+    {
+      "name": "blocks.9.mlp.fc2.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3642459511756897,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007121132965311627,
+      "uniform_half_width": 7.121132965311627e-05,
+      "reference": "blocks.9.mlp.fc2.weight",
+      "aliases": [
+        "blocks.9.mlp.fc2.weight"
+      ]
+    },
+    {
+      "name": "blocks.9.mlp.fc2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3642459511756897,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007121132965311627,
+      "uniform_half_width": 7.121132965311627e-05,
+      "reference": "blocks.9.mlp.fc2.weight",
+      "aliases": [
+        "blocks.9.mlp.fc2.bias"
+      ]
+    },
+    {
+      "name": "blocks.10.norm1.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.9164867401123047,
+      "reference_bits": 10,
+      "reference_lsb": 0.0037467971458696086,
+      "uniform_half_width": 0.00037467971458696083,
+      "reference": "blocks.10.norm1.weight (norm gamma)",
+      "aliases": [
+        "blocks.10.norm1.bias"
+      ]
+    },
+    {
+      "name": "blocks.10.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "numel": 3145728,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.21799832582473755,
+      "reference_bits": 10,
+      "reference_lsb": 0.00042619418538560614,
+      "uniform_half_width": 4.2619418538560614e-05,
+      "reference": "blocks.10.attn.qkv.weight",
+      "aliases": [
+        "blocks.10.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "blocks.10.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.21799832582473755,
+      "reference_bits": 10,
+      "reference_lsb": 0.00042619418538560614,
+      "uniform_half_width": 4.2619418538560614e-05,
+      "reference": "blocks.10.attn.qkv.weight",
+      "aliases": [
+        "blocks.10.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "blocks.10.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "numel": 1048576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.10556043684482574,
+      "reference_bits": 10,
+      "reference_lsb": 0.000206374265581282,
+      "uniform_half_width": 2.06374265581282e-05,
+      "reference": "blocks.10.attn.proj.weight",
+      "aliases": [
+        "blocks.10.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "blocks.10.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.10556043684482574,
+      "reference_bits": 10,
+      "reference_lsb": 0.000206374265581282,
+      "uniform_half_width": 2.06374265581282e-05,
+      "reference": "blocks.10.attn.proj.weight",
+      "aliases": [
+        "blocks.10.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "blocks.10.norm2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.940989375114441,
+      "reference_bits": 10,
+      "reference_lsb": 0.0037947006356098554,
+      "uniform_half_width": 0.0003794700635609855,
+      "reference": "blocks.10.norm2.weight (norm gamma)",
+      "aliases": [
+        "blocks.10.norm2.bias"
+      ]
+    },
+    {
+      "name": "blocks.10.mlp.fc1.weight",
+      "kind": "weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2639082074165344,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005159495746168806,
+      "uniform_half_width": 5.159495746168806e-05,
+      "reference": "blocks.10.mlp.fc1.weight",
+      "aliases": [
+        "blocks.10.mlp.fc1.weight"
+      ]
+    },
+    {
+      "name": "blocks.10.mlp.fc1.bias",
+      "kind": "bias",
+      "shape": [
+        4096
+      ],
+      "numel": 4096,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2639082074165344,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005159495746168806,
+      "uniform_half_width": 5.159495746168806e-05,
+      "reference": "blocks.10.mlp.fc1.weight",
+      "aliases": [
+        "blocks.10.mlp.fc1.bias"
+      ]
+    },
+    {
+      "name": "blocks.10.mlp.fc2.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6711167693138123,
+      "reference_bits": 10,
+      "reference_lsb": 0.0013120562449927904,
+      "uniform_half_width": 0.00013120562449927905,
+      "reference": "blocks.10.mlp.fc2.weight",
+      "aliases": [
+        "blocks.10.mlp.fc2.weight"
+      ]
+    },
+    {
+      "name": "blocks.10.mlp.fc2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6711167693138123,
+      "reference_bits": 10,
+      "reference_lsb": 0.0013120562449927904,
+      "uniform_half_width": 0.00013120562449927905,
+      "reference": "blocks.10.mlp.fc2.weight",
+      "aliases": [
+        "blocks.10.mlp.fc2.bias"
+      ]
+    },
+    {
+      "name": "blocks.11.norm1.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.0206634998321533,
+      "reference_bits": 10,
+      "reference_lsb": 0.003950466275331678,
+      "uniform_half_width": 0.0003950466275331678,
+      "reference": "blocks.11.norm1.weight (norm gamma)",
+      "aliases": [
+        "blocks.11.norm1.bias"
+      ]
+    },
+    {
+      "name": "blocks.11.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "numel": 3145728,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.27679985761642456,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005411531918209669,
+      "uniform_half_width": 5.411531918209669e-05,
+      "reference": "blocks.11.attn.qkv.weight",
+      "aliases": [
+        "blocks.11.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "blocks.11.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.27679985761642456,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005411531918209669,
+      "uniform_half_width": 5.411531918209669e-05,
+      "reference": "blocks.11.attn.qkv.weight",
+      "aliases": [
+        "blocks.11.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "blocks.11.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "numel": 1048576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2145588994026184,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004194699890569275,
+      "uniform_half_width": 4.194699890569275e-05,
+      "reference": "blocks.11.attn.proj.weight",
+      "aliases": [
+        "blocks.11.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "blocks.11.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2145588994026184,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004194699890569275,
+      "uniform_half_width": 4.194699890569275e-05,
+      "reference": "blocks.11.attn.proj.weight",
+      "aliases": [
+        "blocks.11.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "blocks.11.norm2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.9509239196777344,
+      "reference_bits": 10,
+      "reference_lsb": 0.003814123010122648,
+      "uniform_half_width": 0.0003814123010122648,
+      "reference": "blocks.11.norm2.weight (norm gamma)",
+      "aliases": [
+        "blocks.11.norm2.bias"
+      ]
+    },
+    {
+      "name": "blocks.11.mlp.fc1.weight",
+      "kind": "weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2892296314239502,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005654538248757579,
+      "uniform_half_width": 5.654538248757579e-05,
+      "reference": "blocks.11.mlp.fc1.weight",
+      "aliases": [
+        "blocks.11.mlp.fc1.weight"
+      ]
+    },
+    {
+      "name": "blocks.11.mlp.fc1.bias",
+      "kind": "bias",
+      "shape": [
+        4096
+      ],
+      "numel": 4096,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2892296314239502,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005654538248757579,
+      "uniform_half_width": 5.654538248757579e-05,
+      "reference": "blocks.11.mlp.fc1.weight",
+      "aliases": [
+        "blocks.11.mlp.fc1.bias"
+      ]
+    },
+    {
+      "name": "blocks.11.mlp.fc2.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.43109387159347534,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008428032680224347,
+      "uniform_half_width": 8.428032680224347e-05,
+      "reference": "blocks.11.mlp.fc2.weight",
+      "aliases": [
+        "blocks.11.mlp.fc2.weight"
+      ]
+    },
+    {
+      "name": "blocks.11.mlp.fc2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.43109387159347534,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008428032680224347,
+      "uniform_half_width": 8.428032680224347e-05,
+      "reference": "blocks.11.mlp.fc2.weight",
+      "aliases": [
+        "blocks.11.mlp.fc2.bias"
+      ]
+    },
+    {
+      "name": "blocks.12.norm1.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.0254321098327637,
+      "reference_bits": 10,
+      "reference_lsb": 0.003959789071031796,
+      "uniform_half_width": 0.0003959789071031796,
+      "reference": "blocks.12.norm1.weight (norm gamma)",
+      "aliases": [
+        "blocks.12.norm1.bias"
+      ]
+    },
+    {
+      "name": "blocks.12.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "numel": 3145728,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.19843783974647522,
+      "reference_bits": 10,
+      "reference_lsb": 0.00038795276587776193,
+      "uniform_half_width": 3.879527658777619e-05,
+      "reference": "blocks.12.attn.qkv.weight",
+      "aliases": [
+        "blocks.12.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "blocks.12.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.19843783974647522,
+      "reference_bits": 10,
+      "reference_lsb": 0.00038795276587776193,
+      "uniform_half_width": 3.879527658777619e-05,
+      "reference": "blocks.12.attn.qkv.weight",
+      "aliases": [
+        "blocks.12.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "blocks.12.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "numel": 1048576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.16165515780448914,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003160413642316503,
+      "uniform_half_width": 3.160413642316503e-05,
+      "reference": "blocks.12.attn.proj.weight",
+      "aliases": [
+        "blocks.12.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "blocks.12.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.16165515780448914,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003160413642316503,
+      "uniform_half_width": 3.160413642316503e-05,
+      "reference": "blocks.12.attn.proj.weight",
+      "aliases": [
+        "blocks.12.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "blocks.12.norm2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.9976249933242798,
+      "reference_bits": 10,
+      "reference_lsb": 0.0039054252068900877,
+      "uniform_half_width": 0.00039054252068900874,
+      "reference": "blocks.12.norm2.weight (norm gamma)",
+      "aliases": [
+        "blocks.12.norm2.bias"
+      ]
+    },
+    {
+      "name": "blocks.12.mlp.fc1.weight",
+      "kind": "weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2501986622810364,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004891469448309606,
+      "uniform_half_width": 4.8914694483096064e-05,
+      "reference": "blocks.12.mlp.fc1.weight",
+      "aliases": [
+        "blocks.12.mlp.fc1.weight"
+      ]
+    },
+    {
+      "name": "blocks.12.mlp.fc1.bias",
+      "kind": "bias",
+      "shape": [
+        4096
+      ],
+      "numel": 4096,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2501986622810364,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004891469448309606,
+      "uniform_half_width": 4.8914694483096064e-05,
+      "reference": "blocks.12.mlp.fc1.weight",
+      "aliases": [
+        "blocks.12.mlp.fc1.bias"
+      ]
+    },
+    {
+      "name": "blocks.12.mlp.fc2.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4764595329761505,
+      "reference_bits": 10,
+      "reference_lsb": 0.0009314946881254164,
+      "uniform_half_width": 9.314946881254164e-05,
+      "reference": "blocks.12.mlp.fc2.weight",
+      "aliases": [
+        "blocks.12.mlp.fc2.weight"
+      ]
+    },
+    {
+      "name": "blocks.12.mlp.fc2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4764595329761505,
+      "reference_bits": 10,
+      "reference_lsb": 0.0009314946881254164,
+      "uniform_half_width": 9.314946881254164e-05,
+      "reference": "blocks.12.mlp.fc2.weight",
+      "aliases": [
+        "blocks.12.mlp.fc2.bias"
+      ]
+    },
+    {
+      "name": "blocks.13.norm1.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.298827648162842,
+      "reference_bits": 10,
+      "reference_lsb": 0.004494286702175644,
+      "uniform_half_width": 0.00044942867021756437,
+      "reference": "blocks.13.norm1.weight (norm gamma)",
+      "aliases": [
+        "blocks.13.norm1.bias"
+      ]
+    },
+    {
+      "name": "blocks.13.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "numel": 3145728,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.20164361596107483,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003942201680568423,
+      "uniform_half_width": 3.942201680568423e-05,
+      "reference": "blocks.13.attn.qkv.weight",
+      "aliases": [
+        "blocks.13.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "blocks.13.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.20164361596107483,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003942201680568423,
+      "uniform_half_width": 3.942201680568423e-05,
+      "reference": "blocks.13.attn.qkv.weight",
+      "aliases": [
+        "blocks.13.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "blocks.13.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "numel": 1048576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.12866836786270142,
+      "reference_bits": 10,
+      "reference_lsb": 0.00025155106131515427,
+      "uniform_half_width": 2.515510613151543e-05,
+      "reference": "blocks.13.attn.proj.weight",
+      "aliases": [
+        "blocks.13.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "blocks.13.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.12866836786270142,
+      "reference_bits": 10,
+      "reference_lsb": 0.00025155106131515427,
+      "uniform_half_width": 2.515510613151543e-05,
+      "reference": "blocks.13.attn.proj.weight",
+      "aliases": [
+        "blocks.13.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "blocks.13.norm2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.178571939468384,
+      "reference_bits": 10,
+      "reference_lsb": 0.004259182677357544,
+      "uniform_half_width": 0.0004259182677357544,
+      "reference": "blocks.13.norm2.weight (norm gamma)",
+      "aliases": [
+        "blocks.13.norm2.bias"
+      ]
+    },
+    {
+      "name": "blocks.13.mlp.fc1.weight",
+      "kind": "weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.19225601851940155,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003758670938795729,
+      "uniform_half_width": 3.7586709387957294e-05,
+      "reference": "blocks.13.mlp.fc1.weight",
+      "aliases": [
+        "blocks.13.mlp.fc1.weight"
+      ]
+    },
+    {
+      "name": "blocks.13.mlp.fc1.bias",
+      "kind": "bias",
+      "shape": [
+        4096
+      ],
+      "numel": 4096,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.19225601851940155,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003758670938795729,
+      "uniform_half_width": 3.7586709387957294e-05,
+      "reference": "blocks.13.mlp.fc1.weight",
+      "aliases": [
+        "blocks.13.mlp.fc1.bias"
+      ]
+    },
+    {
+      "name": "blocks.13.mlp.fc2.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4596608281135559,
+      "reference_bits": 10,
+      "reference_lsb": 0.000898652645383296,
+      "uniform_half_width": 8.98652645383296e-05,
+      "reference": "blocks.13.mlp.fc2.weight",
+      "aliases": [
+        "blocks.13.mlp.fc2.weight"
+      ]
+    },
+    {
+      "name": "blocks.13.mlp.fc2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4596608281135559,
+      "reference_bits": 10,
+      "reference_lsb": 0.000898652645383296,
+      "uniform_half_width": 8.98652645383296e-05,
+      "reference": "blocks.13.mlp.fc2.weight",
+      "aliases": [
+        "blocks.13.mlp.fc2.bias"
+      ]
+    },
+    {
+      "name": "blocks.14.norm1.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.0023844242095947,
+      "reference_bits": 10,
+      "reference_lsb": 0.003914730057105757,
+      "uniform_half_width": 0.0003914730057105757,
+      "reference": "blocks.14.norm1.weight (norm gamma)",
+      "aliases": [
+        "blocks.14.norm1.bias"
+      ]
+    },
+    {
+      "name": "blocks.14.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "numel": 3145728,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.19556428492069244,
+      "reference_bits": 10,
+      "reference_lsb": 0.00038233486788014163,
+      "uniform_half_width": 3.8233486788014166e-05,
+      "reference": "blocks.14.attn.qkv.weight",
+      "aliases": [
+        "blocks.14.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "blocks.14.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.19556428492069244,
+      "reference_bits": 10,
+      "reference_lsb": 0.00038233486788014163,
+      "uniform_half_width": 3.8233486788014166e-05,
+      "reference": "blocks.14.attn.qkv.weight",
+      "aliases": [
+        "blocks.14.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "blocks.14.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "numel": 1048576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.14957262575626373,
+      "reference_bits": 10,
+      "reference_lsb": 0.00029241960069650776,
+      "uniform_half_width": 2.924196006965078e-05,
+      "reference": "blocks.14.attn.proj.weight",
+      "aliases": [
+        "blocks.14.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "blocks.14.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.14957262575626373,
+      "reference_bits": 10,
+      "reference_lsb": 0.00029241960069650776,
+      "uniform_half_width": 2.924196006965078e-05,
+      "reference": "blocks.14.attn.proj.weight",
+      "aliases": [
+        "blocks.14.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "blocks.14.norm2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 3.4170472621917725,
+      "reference_bits": 10,
+      "reference_lsb": 0.006680444305360259,
+      "uniform_half_width": 0.0006680444305360259,
+      "reference": "blocks.14.norm2.weight (norm gamma)",
+      "aliases": [
+        "blocks.14.norm2.bias"
+      ]
+    },
+    {
+      "name": "blocks.14.mlp.fc1.weight",
+      "kind": "weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.15138956904411316,
+      "reference_bits": 10,
+      "reference_lsb": 0.00029597178698751353,
+      "uniform_half_width": 2.959717869875135e-05,
+      "reference": "blocks.14.mlp.fc1.weight",
+      "aliases": [
+        "blocks.14.mlp.fc1.weight"
+      ]
+    },
+    {
+      "name": "blocks.14.mlp.fc1.bias",
+      "kind": "bias",
+      "shape": [
+        4096
+      ],
+      "numel": 4096,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.15138956904411316,
+      "reference_bits": 10,
+      "reference_lsb": 0.00029597178698751353,
+      "uniform_half_width": 2.959717869875135e-05,
+      "reference": "blocks.14.mlp.fc1.weight",
+      "aliases": [
+        "blocks.14.mlp.fc1.bias"
+      ]
+    },
+    {
+      "name": "blocks.14.mlp.fc2.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4531199634075165,
+      "reference_bits": 10,
+      "reference_lsb": 0.000885865031099739,
+      "uniform_half_width": 8.85865031099739e-05,
+      "reference": "blocks.14.mlp.fc2.weight",
+      "aliases": [
+        "blocks.14.mlp.fc2.weight"
+      ]
+    },
+    {
+      "name": "blocks.14.mlp.fc2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4531199634075165,
+      "reference_bits": 10,
+      "reference_lsb": 0.000885865031099739,
+      "uniform_half_width": 8.85865031099739e-05,
+      "reference": "blocks.14.mlp.fc2.weight",
+      "aliases": [
+        "blocks.14.mlp.fc2.bias"
+      ]
+    },
+    {
+      "name": "blocks.15.norm1.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.7641539573669434,
+      "reference_bits": 10,
+      "reference_lsb": 0.003448981343825891,
+      "uniform_half_width": 0.0003448981343825891,
+      "reference": "blocks.15.norm1.weight (norm gamma)",
+      "aliases": [
+        "blocks.15.norm1.bias"
+      ]
+    },
+    {
+      "name": "blocks.15.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "numel": 3145728,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.18935765326023102,
+      "reference_bits": 10,
+      "reference_lsb": 0.00037020069063583774,
+      "uniform_half_width": 3.702006906358378e-05,
+      "reference": "blocks.15.attn.qkv.weight",
+      "aliases": [
+        "blocks.15.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "blocks.15.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.18935765326023102,
+      "reference_bits": 10,
+      "reference_lsb": 0.00037020069063583774,
+      "uniform_half_width": 3.702006906358378e-05,
+      "reference": "blocks.15.attn.qkv.weight",
+      "aliases": [
+        "blocks.15.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "blocks.15.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "numel": 1048576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.24460376799106598,
+      "reference_bits": 10,
+      "reference_lsb": 0.00047820873507539783,
+      "uniform_half_width": 4.782087350753978e-05,
+      "reference": "blocks.15.attn.proj.weight",
+      "aliases": [
+        "blocks.15.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "blocks.15.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.24460376799106598,
+      "reference_bits": 10,
+      "reference_lsb": 0.00047820873507539783,
+      "uniform_half_width": 4.782087350753978e-05,
+      "reference": "blocks.15.attn.proj.weight",
+      "aliases": [
+        "blocks.15.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "blocks.15.norm2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 7.3093581199646,
+      "reference_bits": 10,
+      "reference_lsb": 0.014290045200321799,
+      "uniform_half_width": 0.0014290045200321799,
+      "reference": "blocks.15.norm2.weight (norm gamma)",
+      "aliases": [
+        "blocks.15.norm2.bias"
+      ]
+    },
+    {
+      "name": "blocks.15.mlp.fc1.weight",
+      "kind": "weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.14608149230480194,
+      "reference_bits": 10,
+      "reference_lsb": 0.00028559431535640653,
+      "uniform_half_width": 2.8559431535640652e-05,
+      "reference": "blocks.15.mlp.fc1.weight",
+      "aliases": [
+        "blocks.15.mlp.fc1.weight"
+      ]
+    },
+    {
+      "name": "blocks.15.mlp.fc1.bias",
+      "kind": "bias",
+      "shape": [
+        4096
+      ],
+      "numel": 4096,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.14608149230480194,
+      "reference_bits": 10,
+      "reference_lsb": 0.00028559431535640653,
+      "uniform_half_width": 2.8559431535640652e-05,
+      "reference": "blocks.15.mlp.fc1.weight",
+      "aliases": [
+        "blocks.15.mlp.fc1.bias"
+      ]
+    },
+    {
+      "name": "blocks.15.mlp.fc2.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.38094985485076904,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007447699997082484,
+      "uniform_half_width": 7.447699997082484e-05,
+      "reference": "blocks.15.mlp.fc2.weight",
+      "aliases": [
+        "blocks.15.mlp.fc2.weight"
+      ]
+    },
+    {
+      "name": "blocks.15.mlp.fc2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.38094985485076904,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007447699997082484,
+      "uniform_half_width": 7.447699997082484e-05,
+      "reference": "blocks.15.mlp.fc2.weight",
+      "aliases": [
+        "blocks.15.mlp.fc2.bias"
+      ]
+    },
+    {
+      "name": "blocks.16.norm1.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.7683508396148682,
+      "reference_bits": 10,
+      "reference_lsb": 0.003457186392208931,
+      "uniform_half_width": 0.0003457186392208931,
+      "reference": "blocks.16.norm1.weight (norm gamma)",
+      "aliases": [
+        "blocks.16.norm1.bias"
+      ]
+    },
+    {
+      "name": "blocks.16.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "numel": 3145728,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.1870458871126175,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003656811087245699,
+      "uniform_half_width": 3.656811087245699e-05,
+      "reference": "blocks.16.attn.qkv.weight",
+      "aliases": [
+        "blocks.16.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "blocks.16.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.1870458871126175,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003656811087245699,
+      "uniform_half_width": 3.656811087245699e-05,
+      "reference": "blocks.16.attn.qkv.weight",
+      "aliases": [
+        "blocks.16.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "blocks.16.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "numel": 1048576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.34336596727371216,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006712922136338458,
+      "uniform_half_width": 6.712922136338459e-05,
+      "reference": "blocks.16.attn.proj.weight",
+      "aliases": [
+        "blocks.16.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "blocks.16.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.34336596727371216,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006712922136338458,
+      "uniform_half_width": 6.712922136338459e-05,
+      "reference": "blocks.16.attn.proj.weight",
+      "aliases": [
+        "blocks.16.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "blocks.16.norm2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 6.746437072753906,
+      "reference_bits": 10,
+      "reference_lsb": 0.013189515293751527,
+      "uniform_half_width": 0.0013189515293751527,
+      "reference": "blocks.16.norm2.weight (norm gamma)",
+      "aliases": [
+        "blocks.16.norm2.bias"
+      ]
+    },
+    {
+      "name": "blocks.16.mlp.fc1.weight",
+      "kind": "weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.17187395691871643,
+      "reference_bits": 10,
+      "reference_lsb": 0.00033601946611674764,
+      "uniform_half_width": 3.360194661167477e-05,
+      "reference": "blocks.16.mlp.fc1.weight",
+      "aliases": [
+        "blocks.16.mlp.fc1.weight"
+      ]
+    },
+    {
+      "name": "blocks.16.mlp.fc1.bias",
+      "kind": "bias",
+      "shape": [
+        4096
+      ],
+      "numel": 4096,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.17187395691871643,
+      "reference_bits": 10,
+      "reference_lsb": 0.00033601946611674764,
+      "uniform_half_width": 3.360194661167477e-05,
+      "reference": "blocks.16.mlp.fc1.weight",
+      "aliases": [
+        "blocks.16.mlp.fc1.bias"
+      ]
+    },
+    {
+      "name": "blocks.16.mlp.fc2.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3156692087650299,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006171441031574387,
+      "uniform_half_width": 6.171441031574388e-05,
+      "reference": "blocks.16.mlp.fc2.weight",
+      "aliases": [
+        "blocks.16.mlp.fc2.weight"
+      ]
+    },
+    {
+      "name": "blocks.16.mlp.fc2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3156692087650299,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006171441031574387,
+      "uniform_half_width": 6.171441031574388e-05,
+      "reference": "blocks.16.mlp.fc2.weight",
+      "aliases": [
+        "blocks.16.mlp.fc2.bias"
+      ]
+    },
+    {
+      "name": "blocks.17.norm1.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.7752625942230225,
+      "reference_bits": 10,
+      "reference_lsb": 0.0034706991089404155,
+      "uniform_half_width": 0.00034706991089404154,
+      "reference": "blocks.17.norm1.weight (norm gamma)",
+      "aliases": [
+        "blocks.17.norm1.bias"
+      ]
+    },
+    {
+      "name": "blocks.17.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "numel": 3145728,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2024606317281723,
+      "reference_bits": 10,
+      "reference_lsb": 0.00039581746183415894,
+      "uniform_half_width": 3.95817461834159e-05,
+      "reference": "blocks.17.attn.qkv.weight",
+      "aliases": [
+        "blocks.17.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "blocks.17.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2024606317281723,
+      "reference_bits": 10,
+      "reference_lsb": 0.00039581746183415894,
+      "uniform_half_width": 3.95817461834159e-05,
+      "reference": "blocks.17.attn.qkv.weight",
+      "aliases": [
+        "blocks.17.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "blocks.17.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "numel": 1048576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4269375503063202,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008346775177054158,
+      "uniform_half_width": 8.346775177054158e-05,
+      "reference": "blocks.17.attn.proj.weight",
+      "aliases": [
+        "blocks.17.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "blocks.17.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4269375503063202,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008346775177054158,
+      "uniform_half_width": 8.346775177054158e-05,
+      "reference": "blocks.17.attn.proj.weight",
+      "aliases": [
+        "blocks.17.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "blocks.17.norm2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 5.821578025817871,
+      "reference_bits": 10,
+      "reference_lsb": 0.011381384214697695,
+      "uniform_half_width": 0.0011381384214697696,
+      "reference": "blocks.17.norm2.weight (norm gamma)",
+      "aliases": [
+        "blocks.17.norm2.bias"
+      ]
+    },
+    {
+      "name": "blocks.17.mlp.fc1.weight",
+      "kind": "weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2125757485628128,
+      "reference_bits": 10,
+      "reference_lsb": 0.00041559286131537205,
+      "uniform_half_width": 4.1559286131537205e-05,
+      "reference": "blocks.17.mlp.fc1.weight",
+      "aliases": [
+        "blocks.17.mlp.fc1.weight"
+      ]
+    },
+    {
+      "name": "blocks.17.mlp.fc1.bias",
+      "kind": "bias",
+      "shape": [
+        4096
+      ],
+      "numel": 4096,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2125757485628128,
+      "reference_bits": 10,
+      "reference_lsb": 0.00041559286131537205,
+      "uniform_half_width": 4.1559286131537205e-05,
+      "reference": "blocks.17.mlp.fc1.weight",
+      "aliases": [
+        "blocks.17.mlp.fc1.bias"
+      ]
+    },
+    {
+      "name": "blocks.17.mlp.fc2.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6313533782958984,
+      "reference_bits": 10,
+      "reference_lsb": 0.001234317455123946,
+      "uniform_half_width": 0.00012343174551239462,
+      "reference": "blocks.17.mlp.fc2.weight",
+      "aliases": [
+        "blocks.17.mlp.fc2.weight"
+      ]
+    },
+    {
+      "name": "blocks.17.mlp.fc2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6313533782958984,
+      "reference_bits": 10,
+      "reference_lsb": 0.001234317455123946,
+      "uniform_half_width": 0.00012343174551239462,
+      "reference": "blocks.17.mlp.fc2.weight",
+      "aliases": [
+        "blocks.17.mlp.fc2.bias"
+      ]
+    },
+    {
+      "name": "blocks.18.norm1.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.8597757816314697,
+      "reference_bits": 10,
+      "reference_lsb": 0.0036359252817819545,
+      "uniform_half_width": 0.00036359252817819545,
+      "reference": "blocks.18.norm1.weight (norm gamma)",
+      "aliases": [
+        "blocks.18.norm1.bias"
+      ]
+    },
+    {
+      "name": "blocks.18.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "numel": 3145728,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4055429697036743,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007928503806523447,
+      "uniform_half_width": 7.928503806523447e-05,
+      "reference": "blocks.18.attn.qkv.weight",
+      "aliases": [
+        "blocks.18.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "blocks.18.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4055429697036743,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007928503806523447,
+      "uniform_half_width": 7.928503806523447e-05,
+      "reference": "blocks.18.attn.qkv.weight",
+      "aliases": [
+        "blocks.18.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "blocks.18.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "numel": 1048576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6638333201408386,
+      "reference_bits": 10,
+      "reference_lsb": 0.0012978168526702613,
+      "uniform_half_width": 0.00012978168526702613,
+      "reference": "blocks.18.attn.proj.weight",
+      "aliases": [
+        "blocks.18.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "blocks.18.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6638333201408386,
+      "reference_bits": 10,
+      "reference_lsb": 0.0012978168526702613,
+      "uniform_half_width": 0.00012978168526702613,
+      "reference": "blocks.18.attn.proj.weight",
+      "aliases": [
+        "blocks.18.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "blocks.18.norm2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 4.3242597579956055,
+      "reference_bits": 10,
+      "reference_lsb": 0.00845407577320744,
+      "uniform_half_width": 0.000845407577320744,
+      "reference": "blocks.18.norm2.weight (norm gamma)",
+      "aliases": [
+        "blocks.18.norm2.bias"
+      ]
+    },
+    {
+      "name": "blocks.18.mlp.fc1.weight",
+      "kind": "weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.331394761800766,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006478880973622013,
+      "uniform_half_width": 6.478880973622014e-05,
+      "reference": "blocks.18.mlp.fc1.weight",
+      "aliases": [
+        "blocks.18.mlp.fc1.weight"
+      ]
+    },
+    {
+      "name": "blocks.18.mlp.fc1.bias",
+      "kind": "bias",
+      "shape": [
+        4096
+      ],
+      "numel": 4096,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.331394761800766,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006478880973622013,
+      "uniform_half_width": 6.478880973622014e-05,
+      "reference": "blocks.18.mlp.fc1.weight",
+      "aliases": [
+        "blocks.18.mlp.fc1.bias"
+      ]
+    },
+    {
+      "name": "blocks.18.mlp.fc2.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.7540193200111389,
+      "reference_bits": 10,
+      "reference_lsb": 0.0014741335679592158,
+      "uniform_half_width": 0.00014741335679592158,
+      "reference": "blocks.18.mlp.fc2.weight",
+      "aliases": [
+        "blocks.18.mlp.fc2.weight"
+      ]
+    },
+    {
+      "name": "blocks.18.mlp.fc2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.7540193200111389,
+      "reference_bits": 10,
+      "reference_lsb": 0.0014741335679592158,
+      "uniform_half_width": 0.00014741335679592158,
+      "reference": "blocks.18.mlp.fc2.weight",
+      "aliases": [
+        "blocks.18.mlp.fc2.bias"
+      ]
+    },
+    {
+      "name": "blocks.19.norm1.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.976876139640808,
+      "reference_bits": 10,
+      "reference_lsb": 0.003864860488056321,
+      "uniform_half_width": 0.0003864860488056321,
+      "reference": "blocks.19.norm1.weight (norm gamma)",
+      "aliases": [
+        "blocks.19.norm1.bias"
+      ]
+    },
+    {
+      "name": "blocks.19.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "numel": 3145728,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4115205407142639,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008045367364892745,
+      "uniform_half_width": 8.045367364892745e-05,
+      "reference": "blocks.19.attn.qkv.weight",
+      "aliases": [
+        "blocks.19.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "blocks.19.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4115205407142639,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008045367364892745,
+      "uniform_half_width": 8.045367364892745e-05,
+      "reference": "blocks.19.attn.qkv.weight",
+      "aliases": [
+        "blocks.19.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "blocks.19.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "numel": 1048576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6298814415931702,
+      "reference_bits": 10,
+      "reference_lsb": 0.0012314397685105967,
+      "uniform_half_width": 0.00012314397685105966,
+      "reference": "blocks.19.attn.proj.weight",
+      "aliases": [
+        "blocks.19.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "blocks.19.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6298814415931702,
+      "reference_bits": 10,
+      "reference_lsb": 0.0012314397685105967,
+      "uniform_half_width": 0.00012314397685105966,
+      "reference": "blocks.19.attn.proj.weight",
+      "aliases": [
+        "blocks.19.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "blocks.19.norm2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 8.178024291992188,
+      "reference_bits": 10,
+      "reference_lsb": 0.015988317286397238,
+      "uniform_half_width": 0.0015988317286397239,
+      "reference": "blocks.19.norm2.weight (norm gamma)",
+      "aliases": [
+        "blocks.19.norm2.bias"
+      ]
+    },
+    {
+      "name": "blocks.19.mlp.fc1.weight",
+      "kind": "weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.33840495347976685,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006615932619350281,
+      "uniform_half_width": 6.61593261935028e-05,
+      "reference": "blocks.19.mlp.fc1.weight",
+      "aliases": [
+        "blocks.19.mlp.fc1.weight"
+      ]
+    },
+    {
+      "name": "blocks.19.mlp.fc1.bias",
+      "kind": "bias",
+      "shape": [
+        4096
+      ],
+      "numel": 4096,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.33840495347976685,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006615932619350281,
+      "uniform_half_width": 6.61593261935028e-05,
+      "reference": "blocks.19.mlp.fc1.weight",
+      "aliases": [
+        "blocks.19.mlp.fc1.bias"
+      ]
+    },
+    {
+      "name": "blocks.19.mlp.fc2.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.8683105111122131,
+      "reference_bits": 10,
+      "reference_lsb": 0.001697576756817621,
+      "uniform_half_width": 0.0001697576756817621,
+      "reference": "blocks.19.mlp.fc2.weight",
+      "aliases": [
+        "blocks.19.mlp.fc2.weight"
+      ]
+    },
+    {
+      "name": "blocks.19.mlp.fc2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.8683105111122131,
+      "reference_bits": 10,
+      "reference_lsb": 0.001697576756817621,
+      "uniform_half_width": 0.0001697576756817621,
+      "reference": "blocks.19.mlp.fc2.weight",
+      "aliases": [
+        "blocks.19.mlp.fc2.bias"
+      ]
+    },
+    {
+      "name": "blocks.20.norm1.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.0170743465423584,
+      "reference_bits": 10,
+      "reference_lsb": 0.0039434493578540735,
+      "uniform_half_width": 0.0003943449357854073,
+      "reference": "blocks.20.norm1.weight (norm gamma)",
+      "aliases": [
+        "blocks.20.norm1.bias"
+      ]
+    },
+    {
+      "name": "blocks.20.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "numel": 3145728,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.47341325879096985,
+      "reference_bits": 10,
+      "reference_lsb": 0.0009255391178709087,
+      "uniform_half_width": 9.255391178709088e-05,
+      "reference": "blocks.20.attn.qkv.weight",
+      "aliases": [
+        "blocks.20.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "blocks.20.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.47341325879096985,
+      "reference_bits": 10,
+      "reference_lsb": 0.0009255391178709087,
+      "uniform_half_width": 9.255391178709088e-05,
+      "reference": "blocks.20.attn.qkv.weight",
+      "aliases": [
+        "blocks.20.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "blocks.20.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "numel": 1048576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.8039138913154602,
+      "reference_bits": 10,
+      "reference_lsb": 0.0015716791619070582,
+      "uniform_half_width": 0.00015716791619070582,
+      "reference": "blocks.20.attn.proj.weight",
+      "aliases": [
+        "blocks.20.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "blocks.20.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.8039138913154602,
+      "reference_bits": 10,
+      "reference_lsb": 0.0015716791619070582,
+      "uniform_half_width": 0.00015716791619070582,
+      "reference": "blocks.20.attn.proj.weight",
+      "aliases": [
+        "blocks.20.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "blocks.20.norm2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 10.638586044311523,
+      "reference_bits": 10,
+      "reference_lsb": 0.0207987996956237,
+      "uniform_half_width": 0.0020798799695623702,
+      "reference": "blocks.20.norm2.weight (norm gamma)",
+      "aliases": [
+        "blocks.20.norm2.bias"
+      ]
+    },
+    {
+      "name": "blocks.20.mlp.fc1.weight",
+      "kind": "weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.38786712288856506,
+      "reference_bits": 10,
+      "reference_lsb": 0.000758293495383314,
+      "uniform_half_width": 7.582934953833139e-05,
+      "reference": "blocks.20.mlp.fc1.weight",
+      "aliases": [
+        "blocks.20.mlp.fc1.weight"
+      ]
+    },
+    {
+      "name": "blocks.20.mlp.fc1.bias",
+      "kind": "bias",
+      "shape": [
+        4096
+      ],
+      "numel": 4096,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.38786712288856506,
+      "reference_bits": 10,
+      "reference_lsb": 0.000758293495383314,
+      "uniform_half_width": 7.582934953833139e-05,
+      "reference": "blocks.20.mlp.fc1.weight",
+      "aliases": [
+        "blocks.20.mlp.fc1.bias"
+      ]
+    },
+    {
+      "name": "blocks.20.mlp.fc2.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.0590547323226929,
+      "reference_bits": 10,
+      "reference_lsb": 0.0020704882352349813,
+      "uniform_half_width": 0.0002070488235234981,
+      "reference": "blocks.20.mlp.fc2.weight",
+      "aliases": [
+        "blocks.20.mlp.fc2.weight"
+      ]
+    },
+    {
+      "name": "blocks.20.mlp.fc2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.0590547323226929,
+      "reference_bits": 10,
+      "reference_lsb": 0.0020704882352349813,
+      "uniform_half_width": 0.0002070488235234981,
+      "reference": "blocks.20.mlp.fc2.weight",
+      "aliases": [
+        "blocks.20.mlp.fc2.bias"
+      ]
+    },
+    {
+      "name": "blocks.21.norm1.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.3378913402557373,
+      "reference_bits": 10,
+      "reference_lsb": 0.004570657556707209,
+      "uniform_half_width": 0.00045706575567072086,
+      "reference": "blocks.21.norm1.weight (norm gamma)",
+      "aliases": [
+        "blocks.21.norm1.bias"
+      ]
+    },
+    {
+      "name": "blocks.21.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "numel": 3145728,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6376351714134216,
+      "reference_bits": 10,
+      "reference_lsb": 0.001246598575588312,
+      "uniform_half_width": 0.0001246598575588312,
+      "reference": "blocks.21.attn.qkv.weight",
+      "aliases": [
+        "blocks.21.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "blocks.21.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6376351714134216,
+      "reference_bits": 10,
+      "reference_lsb": 0.001246598575588312,
+      "uniform_half_width": 0.0001246598575588312,
+      "reference": "blocks.21.attn.qkv.weight",
+      "aliases": [
+        "blocks.21.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "blocks.21.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "numel": 1048576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.9607588052749634,
+      "reference_bits": 10,
+      "reference_lsb": 0.0018783163348484132,
+      "uniform_half_width": 0.00018783163348484134,
+      "reference": "blocks.21.attn.proj.weight",
+      "aliases": [
+        "blocks.21.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "blocks.21.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.9607588052749634,
+      "reference_bits": 10,
+      "reference_lsb": 0.0018783163348484132,
+      "uniform_half_width": 0.00018783163348484134,
+      "reference": "blocks.21.attn.proj.weight",
+      "aliases": [
+        "blocks.21.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "blocks.21.norm2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 9.345711708068848,
+      "reference_bits": 10,
+      "reference_lsb": 0.01827118613503196,
+      "uniform_half_width": 0.001827118613503196,
+      "reference": "blocks.21.norm2.weight (norm gamma)",
+      "aliases": [
+        "blocks.21.norm2.bias"
+      ]
+    },
+    {
+      "name": "blocks.21.mlp.fc1.weight",
+      "kind": "weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2669961154460907,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005219865404615654,
+      "uniform_half_width": 5.219865404615654e-05,
+      "reference": "blocks.21.mlp.fc1.weight",
+      "aliases": [
+        "blocks.21.mlp.fc1.weight"
+      ]
+    },
+    {
+      "name": "blocks.21.mlp.fc1.bias",
+      "kind": "bias",
+      "shape": [
+        4096
+      ],
+      "numel": 4096,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2669961154460907,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005219865404615654,
+      "uniform_half_width": 5.219865404615654e-05,
+      "reference": "blocks.21.mlp.fc1.weight",
+      "aliases": [
+        "blocks.21.mlp.fc1.bias"
+      ]
+    },
+    {
+      "name": "blocks.21.mlp.fc2.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.4483704566955566,
+      "reference_bits": 10,
+      "reference_lsb": 0.0028316137960812445,
+      "uniform_half_width": 0.0002831613796081245,
+      "reference": "blocks.21.mlp.fc2.weight",
+      "aliases": [
+        "blocks.21.mlp.fc2.weight"
+      ]
+    },
+    {
+      "name": "blocks.21.mlp.fc2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.4483704566955566,
+      "reference_bits": 10,
+      "reference_lsb": 0.0028316137960812445,
+      "uniform_half_width": 0.0002831613796081245,
+      "reference": "blocks.21.mlp.fc2.weight",
+      "aliases": [
+        "blocks.21.mlp.fc2.bias"
+      ]
+    },
+    {
+      "name": "blocks.22.norm1.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.8803820610046387,
+      "reference_bits": 10,
+      "reference_lsb": 0.0056312454760599,
+      "uniform_half_width": 0.00056312454760599,
+      "reference": "blocks.22.norm1.weight (norm gamma)",
+      "aliases": [
+        "blocks.22.norm1.bias"
+      ]
+    },
+    {
+      "name": "blocks.22.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "numel": 3145728,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.2131588459014893,
+      "reference_bits": 10,
+      "reference_lsb": 0.0023717670496607806,
+      "uniform_half_width": 0.00023717670496607805,
+      "reference": "blocks.22.attn.qkv.weight",
+      "aliases": [
+        "blocks.22.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "blocks.22.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.2131588459014893,
+      "reference_bits": 10,
+      "reference_lsb": 0.0023717670496607806,
+      "uniform_half_width": 0.00023717670496607805,
+      "reference": "blocks.22.attn.qkv.weight",
+      "aliases": [
+        "blocks.22.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "blocks.22.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "numel": 1048576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.568358302116394,
+      "reference_bits": 10,
+      "reference_lsb": 0.0030661941390349836,
+      "uniform_half_width": 0.00030661941390349833,
+      "reference": "blocks.22.attn.proj.weight",
+      "aliases": [
+        "blocks.22.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "blocks.22.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.568358302116394,
+      "reference_bits": 10,
+      "reference_lsb": 0.0030661941390349836,
+      "uniform_half_width": 0.00030661941390349833,
+      "reference": "blocks.22.attn.proj.weight",
+      "aliases": [
+        "blocks.22.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "blocks.22.norm2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 5.04395055770874,
+      "reference_bits": 10,
+      "reference_lsb": 0.009861095909499004,
+      "uniform_half_width": 0.0009861095909499003,
+      "reference": "blocks.22.norm2.weight (norm gamma)",
+      "aliases": [
+        "blocks.22.norm2.bias"
+      ]
+    },
+    {
+      "name": "blocks.22.mlp.fc1.weight",
+      "kind": "weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5132415890693665,
+      "reference_bits": 10,
+      "reference_lsb": 0.0010034048662157702,
+      "uniform_half_width": 0.00010034048662157702,
+      "reference": "blocks.22.mlp.fc1.weight",
+      "aliases": [
+        "blocks.22.mlp.fc1.weight"
+      ]
+    },
+    {
+      "name": "blocks.22.mlp.fc1.bias",
+      "kind": "bias",
+      "shape": [
+        4096
+      ],
+      "numel": 4096,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5132415890693665,
+      "reference_bits": 10,
+      "reference_lsb": 0.0010034048662157702,
+      "uniform_half_width": 0.00010034048662157702,
+      "reference": "blocks.22.mlp.fc1.weight",
+      "aliases": [
+        "blocks.22.mlp.fc1.bias"
+      ]
+    },
+    {
+      "name": "blocks.22.mlp.fc2.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.9616529941558838,
+      "reference_bits": 10,
+      "reference_lsb": 0.0038350987178023144,
+      "uniform_half_width": 0.0003835098717802314,
+      "reference": "blocks.22.mlp.fc2.weight",
+      "aliases": [
+        "blocks.22.mlp.fc2.weight"
+      ]
+    },
+    {
+      "name": "blocks.22.mlp.fc2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.9616529941558838,
+      "reference_bits": 10,
+      "reference_lsb": 0.0038350987178023144,
+      "uniform_half_width": 0.0003835098717802314,
+      "reference": "blocks.22.mlp.fc2.weight",
+      "aliases": [
+        "blocks.22.mlp.fc2.bias"
+      ]
+    },
+    {
+      "name": "blocks.23.norm1.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.6195621490478516,
+      "reference_bits": 10,
+      "reference_lsb": 0.005121333624726982,
+      "uniform_half_width": 0.0005121333624726982,
+      "reference": "blocks.23.norm1.weight (norm gamma)",
+      "aliases": [
+        "blocks.23.norm1.bias"
+      ]
+    },
+    {
+      "name": "blocks.23.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        1024
+      ],
+      "numel": 3145728,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.8622865676879883,
+      "reference_bits": 10,
+      "reference_lsb": 0.0036408339544242193,
+      "uniform_half_width": 0.00036408339544242193,
+      "reference": "blocks.23.attn.qkv.weight",
+      "aliases": [
+        "blocks.23.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "blocks.23.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.8622865676879883,
+      "reference_bits": 10,
+      "reference_lsb": 0.0036408339544242193,
+      "uniform_half_width": 0.00036408339544242193,
+      "reference": "blocks.23.attn.qkv.weight",
+      "aliases": [
+        "blocks.23.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "blocks.23.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        1024
+      ],
+      "numel": 1048576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.7944809198379517,
+      "reference_bits": 10,
+      "reference_lsb": 0.0035082715930360737,
+      "uniform_half_width": 0.00035082715930360737,
+      "reference": "blocks.23.attn.proj.weight",
+      "aliases": [
+        "blocks.23.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "blocks.23.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.7944809198379517,
+      "reference_bits": 10,
+      "reference_lsb": 0.0035082715930360737,
+      "uniform_half_width": 0.00035082715930360737,
+      "reference": "blocks.23.attn.proj.weight",
+      "aliases": [
+        "blocks.23.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "blocks.23.norm2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.6566476821899414,
+      "reference_bits": 10,
+      "reference_lsb": 0.005193837110830775,
+      "uniform_half_width": 0.0005193837110830775,
+      "reference": "blocks.23.norm2.weight (norm gamma)",
+      "aliases": [
+        "blocks.23.norm2.bias"
+      ]
+    },
+    {
+      "name": "blocks.23.mlp.fc1.weight",
+      "kind": "weight",
+      "shape": [
+        4096,
+        1024
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.3240416049957275,
+      "reference_bits": 10,
+      "reference_lsb": 0.00454358085043153,
+      "uniform_half_width": 0.000454358085043153,
+      "reference": "blocks.23.mlp.fc1.weight",
+      "aliases": [
+        "blocks.23.mlp.fc1.weight"
+      ]
+    },
+    {
+      "name": "blocks.23.mlp.fc1.bias",
+      "kind": "bias",
+      "shape": [
+        4096
+      ],
+      "numel": 4096,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.3240416049957275,
+      "reference_bits": 10,
+      "reference_lsb": 0.00454358085043153,
+      "uniform_half_width": 0.000454358085043153,
+      "reference": "blocks.23.mlp.fc1.weight",
+      "aliases": [
+        "blocks.23.mlp.fc1.bias"
+      ]
+    },
+    {
+      "name": "blocks.23.mlp.fc2.weight",
+      "kind": "weight",
+      "shape": [
+        1024,
+        4096
+      ],
+      "numel": 4194304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.8076236248016357,
+      "reference_bits": 10,
+      "reference_lsb": 0.005489000243991468,
+      "uniform_half_width": 0.0005489000243991468,
+      "reference": "blocks.23.mlp.fc2.weight",
+      "aliases": [
+        "blocks.23.mlp.fc2.weight"
+      ]
+    },
+    {
+      "name": "blocks.23.mlp.fc2.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.8076236248016357,
+      "reference_bits": 10,
+      "reference_lsb": 0.005489000243991468,
+      "uniform_half_width": 0.0005489000243991468,
+      "reference": "blocks.23.mlp.fc2.weight",
+      "aliases": [
+        "blocks.23.mlp.fc2.bias"
+      ]
+    },
+    {
+      "name": "norm.bias",
+      "kind": "bias",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.036900281906128,
+      "reference_bits": 10,
+      "reference_lsb": 0.003982209739796926,
+      "uniform_half_width": 0.00039822097397969265,
+      "reference": "norm.weight (norm gamma)",
+      "aliases": [
+        "norm.bias"
+      ]
+    },
+    {
+      "name": "head.weight",
+      "kind": "weight",
+      "shape": [
+        1000,
+        1024
+      ],
+      "numel": 1024000,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.047390811145305634,
+      "reference_bits": 10,
+      "reference_lsb": 9.265065717557309e-05,
+      "uniform_half_width": 9.265065717557308e-06,
+      "reference": "head.weight",
+      "aliases": [
+        "head.weight"
+      ]
+    },
+    {
+      "name": "head.bias",
+      "kind": "bias",
+      "shape": [
+        1000
+      ],
+      "numel": 1000,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.047390811145305634,
+      "reference_bits": 10,
+      "reference_lsb": 9.265065717557309e-05,
+      "uniform_half_width": 9.265065717557308e-06,
+      "reference": "head.weight",
+      "aliases": [
+        "head.bias"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "name": "cls_token",
+      "shape": [
+        1,
+        1,
+        1024
+      ],
+      "numel": 1024,
+      "reason": "excluded_positional_or_auxiliary"
+    },
+    {
+      "name": "pos_embed",
+      "shape": [
+        1,
+        257,
+        1024
+      ],
+      "numel": 263168,
+      "reason": "excluded_positional_or_auxiliary"
+    },
+    {
+      "name": "norm_pre.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.0.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.0.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.1.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.1.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.2.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.2.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.3.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.3.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.4.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.4.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.5.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.5.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.6.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.6.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.7.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.7.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.8.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.8.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.9.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.9.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.10.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.10.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.11.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.11.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.12.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.12.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.13.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.13.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.14.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.14.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.15.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.15.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.16.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.16.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.17.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.17.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.18.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.18.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.19.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.19.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.20.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.20.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.21.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.21.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.22.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.22.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.23.norm1.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "blocks.23.norm2.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "norm.weight",
+      "shape": [
+        1024
+      ],
+      "numel": 1024,
+      "reason": "normalization_scale_or_auxiliary"
+    }
+  ],
+  "total_parameters": 304204776,
+  "perturbed_weights": 303616000,
+  "perturbed_biases": 273384,
+  "subset": 0.8858,
+  "subset_metrics": {
+    "score": 0.8858,
+    "correct": 4429,
+    "total": 5000
+  },
+  "precision": "FP16 inference; FP32 noise arithmetic; native pristine CPU",
+  "batch": 32,
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "gpu_model": "NVIDIA GeForce RTX 5090",
+  "spec_hash": "4b29d2da109a009533a7d338f801c411ce9face0df02d5e5e2d71bbc0a17edbf",
+  "prior_run": "nice-weight-variation-plan-a31-20261202-v10",
+  "full": 0.87896,
+  "full_metrics": {
+    "score": 0.87896,
+    "correct": 43948,
+    "total": 50000
+  }
+}
