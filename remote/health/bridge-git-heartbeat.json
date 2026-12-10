@@ -12,36 +12,36 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "75",
+      "temperature_c": "76",
       "utilization_pct": "100"
     },
     {
       "index": 1,
-      "memory_free_mb": 31470,
+      "memory_free_mb": 28954,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "59",
-      "utilization_pct": "0"
+      "temperature_c": "81",
+      "utilization_pct": "95"
     }
   ],
   "gpu_error": null,
   "hostname": "aipss-Rack-Server",
   "job_id": "nice-error-tolerance-plan-b-20261210-v12-adaptive-shard07",
   "loadavg": [
-    2.07421875,
-    2.04931640625,
-    2.06640625
+    4.01220703125,
+    2.796875,
+    2.3408203125
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1796902239.997449,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1796909067.3617718,
+  "local_supervisor_updated_at": 1796909187.7031565,
   "note": "Independent health snapshot; not an acknowledgement of REST outbox delivery.",
-  "outbox_count": 70,
+  "outbox_count": 72,
   "rest_publisher_health": {
     "error_type": "URLError",
-    "observed_at": 1796909066.8556197
+    "observed_at": 1796909179.0307817
   },
   "resume_audit": {
     "existing_rows": 228259,
@@ -80,19 +80,19 @@
       "yolov8",
       "yolov9c"
     ],
-    "formal_rows_published": 229517,
+    "formal_rows_published": 229542,
     "gpu": {
       "0": {
         "model": "eva02large",
-        "rows": 423,
+        "rows": 427,
         "sigma": 20,
         "started": 1796902255.7736843
       },
       "1": {
-        "model": "mistral7b",
+        "model": "evagiant224",
         "rows": 0,
         "sigma": 10,
-        "started": 1796909028.549744
+        "started": 1796909053.6205828
       }
     },
     "high_et_carryover_models": [
@@ -454,7 +454,7 @@
         "20": {
           "complete": false,
           "minimum_retention": 0.026135105204872645,
-          "n": 400
+          "n": 425
         }
       },
       "evagiant": {
@@ -1637,8 +1637,11 @@
       },
       "evagiant224": {
         "attempts": 0,
+        "gpu": 1,
+        "priority_tier": 4,
         "retry_at": 0,
-        "state": "ready"
+        "sigma": 10,
+        "state": "running"
       },
       "fastvit": {
         "attempts": 0,
@@ -1751,8 +1754,9 @@
         "gpu": 1,
         "priority_tier": 4,
         "retry_at": 0,
+        "returncode": 1,
         "sigma": 10,
-        "state": "running"
+        "state": "blocked_compute"
       },
       "mixer": {
         "attempts": 0,
@@ -2108,10 +2112,10 @@
         "state": "pending_adapter"
       }
     },
-    "timestamp": 1796909048.5600026
+    "timestamp": 1796909168.8015845
   },
   "schema": 1,
-  "timestamp": 1796909068.349196,
+  "timestamp": 1796909190.8439744,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
