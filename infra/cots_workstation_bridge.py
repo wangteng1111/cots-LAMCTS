@@ -350,9 +350,9 @@ def stop_requested(job_id: str) -> bool:
 
 
 def gpu_info() -> list[dict[str, Any]]:
-    # Query only: no driver changes. Fall back when the standard CLI fails,
-    # times out, or produces no valid CSV GPU records.
-    for executable in ("nvidia-smi", "nvidia-smi-legacy"):
+    # Query only: the workstation now exposes the standard NVIDIA CLI.
+    # No legacy executable is required.
+    for executable in ("nvidia-smi",):
         binary = shutil.which(executable)
         if not binary:
             continue
