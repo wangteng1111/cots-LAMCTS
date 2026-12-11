@@ -21,50 +21,50 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "83",
+      "temperature_c": "82",
       "utilization_pct": "100"
     }
   ],
   "gpu_error": null,
   "hostname": "aipss-Rack-Server",
-  "job_id": "nice-error-tolerance-plan-b-20261210-v12-adaptive-shard07",
+  "job_id": "nice-error-tolerance-plan-b-20261211-v12-adaptive-shard08",
   "loadavg": [
-    2.48779296875,
-    2.3720703125,
-    2.361328125
+    2.3369140625,
+    2.35107421875,
+    2.3583984375
   ],
   "local_receipt_present": true,
-  "local_supervisor_started_at": 1796902239.997449,
-  "local_supervisor_state": "finished",
-  "local_supervisor_updated_at": 1796986841.4404845,
+  "local_supervisor_started_at": 1796986847.783411,
+  "local_supervisor_state": "running",
+  "local_supervisor_updated_at": 1796995600.1614335,
   "note": "Independent health snapshot; not an acknowledgement of REST outbox delivery.",
   "outbox_count": 87,
   "rest_publisher_health": {
     "error_type": "URLError",
-    "observed_at": 1796995496.934828
+    "observed_at": 1796995619.801044
   },
   "resume_audit": {
-    "existing_rows": 228259,
+    "existing_rows": 235802,
     "identity": {
       "engine_sha256": "1fc8e5ccdceeb936fe69e7588ccafa8da753abffad9a94d3579554fecb18346f",
       "registry_hash": "1e6f8fb105a798738a8c96c445992bf8be32c6bab4108b93a09df031183722d0",
       "registry_source_sha256": "744830ac7686eeab44c7ba7e2c91c2a0c06004bac0b4d8714c698895629ace9c",
       "spec_hash": "4b29d2da109a009533a7d338f801c411ce9face0df02d5e5e2d71bbc0a17edbf"
     },
-    "previous_shard": "nice-error-tolerance-plan-b-20261209-v12-adaptive-shard06",
+    "previous_shard": "nice-error-tolerance-plan-b-20261210-v12-adaptive-shard07",
     "priority_policy": "high-et-first-defer-detection-v2",
     "schedule": "B1.2-adaptive",
     "source_job": "nice-error-tolerance-plan-b-20261203-v12-shard01",
-    "timestamp": 1796902255.7735107
+    "timestamp": 1796986859.8662517
   },
-  "running_job": null,
+  "running_job": "nice-error-tolerance-plan-b-20261211-v12-adaptive-shard08",
   "scheduler": {
     "candidates": 121,
     "carryover_models": [
       "eva02large",
-      "vitlargeclip"
+      "evagiant224"
     ],
-    "deadline": 1796986840.2245705,
+    "deadline": 1797071448.0109694,
     "defer_until_nondeferred_base_complete": true,
     "deferred_models": [
       "detr",
@@ -80,23 +80,23 @@
       "yolov8",
       "yolov9c"
     ],
-    "formal_rows_published": 235792,
+    "formal_rows_published": 236517,
     "gpu": {
       "0": {
-        "model": "eva02large",
-        "rows": 751,
-        "sigma": 40,
-        "started": 1796961710.9432964
+        "model": "evagiant224",
+        "rows": 434,
+        "sigma": 50,
+        "started": 1796988027.145391
       },
       "1": {
-        "model": "evagiant224",
-        "rows": 933,
+        "model": "eva02large",
+        "rows": 978,
         "sigma": 40,
-        "started": 1796968403.2157025
+        "started": 1796986859.8664231
       }
     },
     "high_et_carryover_models": [
-      "eva02large"
+      "evagiant224"
     ],
     "levels": {
       "albert": {},
@@ -464,7 +464,7 @@
         "40": {
           "complete": false,
           "minimum_retention": 0.00022148394241417498,
-          "n": 750
+          "n": 975
         }
       },
       "evagiant": {
@@ -511,9 +511,14 @@
           "n": 1000
         },
         "40": {
-          "complete": false,
+          "complete": true,
           "minimum_retention": 0.057627875809693994,
-          "n": 925
+          "n": 1000
+        },
+        "50": {
+          "complete": false,
+          "minimum_retention": 0.0002233638597274961,
+          "n": 425
         }
       },
       "fastvit": {},
@@ -1654,8 +1659,8 @@
       },
       "eva02large": {
         "attempts": 0,
-        "gpu": 0,
-        "priority_tier": 0,
+        "gpu": 1,
+        "priority_tier": 4,
         "retry_at": 0,
         "sigma": 40,
         "state": "running"
@@ -1668,10 +1673,10 @@
       },
       "evagiant224": {
         "attempts": 0,
-        "gpu": 1,
-        "priority_tier": 4,
+        "gpu": 0,
+        "priority_tier": 0,
         "retry_at": 0,
-        "sigma": 40,
+        "sigma": 50,
         "state": "running"
       },
       "fastvit": {
@@ -1783,7 +1788,8 @@
       "mistral7b": {
         "attempts": 0,
         "gpu": 1,
-        "priority_tier": 4,
+        "repair_deferred": true,
+        "repair_reason": "known tokenizer initialization failure; repair after shard08",
         "retry_at": 0,
         "returncode": 1,
         "sigma": 10,
@@ -2054,10 +2060,7 @@
       "vitlargeclip": {
         "attempts": 0,
         "extension_eligible": false,
-        "gpu": 1,
-        "priority_tier": 4,
         "retry_at": 0,
-        "sigma": 50,
         "state": "completed_base"
       },
       "vmamba": {
@@ -2143,16 +2146,11 @@
         "state": "pending_adapter"
       }
     },
-    "timestamp": 1796986832.5978496
+    "timestamp": 1796995606.2523177
   },
   "schema": 1,
-  "timestamp": 1796995500.8893397,
+  "timestamp": 1796995623.3749213,
   "transport": "git",
-  "worker_exit": {
-    "finished_at": 1796986846.2098367,
-    "returncode": 0,
-    "stopped": false,
-    "timed_out": false
-  },
-  "wrapper_identity_verified": false
+  "worker_exit": null,
+  "wrapper_identity_verified": true
 }
