@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797007689.6285832,
+  "timestamp": 1797025184.162664,
   "schedule": "B1.2-adaptive",
   "priority_policy": "high-et-first-defer-detection-v2",
   "priority_models": [
@@ -377,17 +377,22 @@
       "extension_eligible": false
     },
     "convnextv2tiny": {
-      "state": "running",
+      "state": "completed_base",
       "attempts": 0,
       "retry_at": 0,
       "gpu": 0,
-      "sigma": 30,
-      "priority_tier": 4
+      "sigma": 50,
+      "priority_tier": 4,
+      "extension_eligible": false
     },
     "convnextv2base": {
-      "state": "ready",
+      "state": "completed_base",
       "attempts": 0,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 0,
+      "sigma": 50,
+      "priority_tier": 4,
+      "extension_eligible": false
     },
     "convnextv2huge": {
       "state": "blocked_prepare",
@@ -396,14 +401,21 @@
       "returncode": 1
     },
     "deit3small": {
-      "state": "ready",
+      "state": "completed_base",
       "attempts": 0,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 0,
+      "sigma": 50,
+      "priority_tier": 4,
+      "extension_eligible": false
     },
     "deit3base": {
-      "state": "ready",
+      "state": "running",
       "attempts": 0,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 0,
+      "sigma": 10,
+      "priority_tier": 4
     },
     "swinv2base": {
       "state": "ready",
@@ -1953,9 +1965,9 @@
         "minimum_retention": 0.0
       },
       "50": {
-        "n": 275,
+        "n": 750,
         "complete": false,
-        "minimum_retention": 0.00022148394241417498
+        "minimum_retention": 0.0
       }
     },
     "vitlargeclip": {
@@ -2024,14 +2036,76 @@
         "minimum_retention": 0.0
       },
       "30": {
-        "n": 125,
-        "complete": false,
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      },
+      "40": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      },
+      "50": {
+        "n": 1000,
+        "complete": true,
         "minimum_retention": 0.0
       }
     },
-    "convnextv2base": {},
+    "convnextv2base": {
+      "10": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0006965405154399813
+      },
+      "20": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      },
+      "30": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      },
+      "40": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      },
+      "50": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      }
+    },
     "convnextv2huge": {},
-    "deit3small": {},
+    "deit3small": {
+      "10": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.8321238509917754
+      },
+      "20": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.00725689404934688
+      },
+      "30": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.000725689404934688
+      },
+      "40": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      },
+      "50": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      }
+    },
     "deit3base": {},
     "swinv2base": {},
     "beitv2base": {},
@@ -2093,21 +2167,21 @@
     "sdxl": {},
     "sd35": {}
   },
-  "formal_rows_published": 239517,
+  "formal_rows_published": 252867,
   "candidates": 121,
   "pending_adapter": 44,
   "gpu": {
     "1": {
       "model": "eva02large",
       "sigma": 50,
-      "rows": 293,
+      "rows": 751,
       "started": 1796996427.834973
     },
     "0": {
-      "model": "convnextv2tiny",
-      "sigma": 30,
-      "rows": 125,
-      "started": 1797007549.3769338
+      "model": "deit3base",
+      "sigma": 10,
+      "rows": 0,
+      "started": 1797025139.0947683
     }
   },
   "prep": {},
