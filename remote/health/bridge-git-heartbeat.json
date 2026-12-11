@@ -1,8 +1,8 @@
 {
   "bridge_heartbeat_version": "0.6.2-git-heartbeat",
   "control_sync": {
-    "error_type": "TimeoutExpired",
-    "last_success_unix": 1797008325.4107957
+    "error_type": null,
+    "last_success_unix": 1797008607.9096792
   },
   "cpu_count": 128,
   "gpu": [
@@ -12,8 +12,8 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "76",
-      "utilization_pct": "100"
+      "temperature_c": "73",
+      "utilization_pct": "99"
     },
     {
       "index": 1,
@@ -29,19 +29,19 @@
   "hostname": "aipss-Rack-Server",
   "job_id": "nice-error-tolerance-plan-b-20261211-v12-adaptive-shard08",
   "loadavg": [
-    2.0,
-    2.0185546875,
-    2.0595703125
+    2.033203125,
+    2.0234375,
+    2.05322265625
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1796986847.783411,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797008474.2979095,
+  "local_supervisor_updated_at": 1797008594.6519816,
   "note": "Independent health snapshot; not an acknowledgement of REST outbox delivery.",
-  "outbox_count": 58,
+  "outbox_count": 59,
   "rest_publisher_health": {
-    "error_type": "URLError",
-    "observed_at": 1797008480.912297
+    "error_type": "RemoteDisconnected",
+    "observed_at": 1797008567.2195368
   },
   "resume_audit": {
     "existing_rows": 235802,
@@ -80,17 +80,17 @@
       "yolov8",
       "yolov9c"
     ],
-    "formal_rows_published": 240292,
+    "formal_rows_published": 240418,
     "gpu": {
       "0": {
         "model": "convnextv2tiny",
-        "rows": 886,
-        "sigma": 30,
-        "started": 1797007549.3769338
+        "rows": 17,
+        "sigma": 40,
+        "started": 1797008591.4456105
       },
       "1": {
         "model": "eva02large",
-        "rows": 314,
+        "rows": 318,
         "sigma": 50,
         "started": 1796996427.834973
       }
@@ -254,9 +254,14 @@
           "n": 1000
         },
         "30": {
-          "complete": false,
+          "complete": true,
           "minimum_retention": 0.0,
-          "n": 875
+          "n": 1000
+        },
+        "40": {
+          "complete": false,
+          "minimum_retention": 0.0014292520247737015,
+          "n": 1
         }
       },
       "convnextxl": {
@@ -1568,7 +1573,7 @@
         "gpu": 0,
         "priority_tier": 4,
         "retry_at": 0,
-        "sigma": 30,
+        "sigma": 40,
         "state": "running"
       },
       "convnextxl": {
@@ -2171,10 +2176,10 @@
         "state": "pending_adapter"
       }
     },
-    "timestamp": 1797008471.2000358
+    "timestamp": 1797008621.51042
   },
   "schema": 1,
-  "timestamp": 1797008497.6970408,
+  "timestamp": 1797008624.2248492,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
