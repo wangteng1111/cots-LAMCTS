@@ -1,19 +1,19 @@
 {
   "bridge_heartbeat_version": "0.6.2-git-heartbeat",
   "control_sync": {
-    "error_type": "TimeoutExpired",
-    "last_success_unix": 1797005186.653269
+    "error_type": null,
+    "last_success_unix": 1797005449.0900073
   },
   "cpu_count": 128,
   "gpu": [
     {
       "index": 0,
-      "memory_free_mb": 28215,
+      "memory_free_mb": 27659,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "76",
-      "utilization_pct": "99"
+      "temperature_c": "62",
+      "utilization_pct": "0"
     },
     {
       "index": 1,
@@ -21,7 +21,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "82",
+      "temperature_c": "81",
       "utilization_pct": "100"
     }
   ],
@@ -29,19 +29,19 @@
   "hostname": "aipss-Rack-Server",
   "job_id": "nice-error-tolerance-plan-b-20261211-v12-adaptive-shard08",
   "loadavg": [
-    2.2744140625,
-    2.15087890625,
-    2.27978515625
+    4.9365234375,
+    2.79931640625,
+    2.47705078125
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1796986847.783411,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797005314.9113905,
+  "local_supervisor_updated_at": 1797005435.2170665,
   "note": "Independent health snapshot; not an acknowledgement of REST outbox delivery.",
-  "outbox_count": 51,
+  "outbox_count": 53,
   "rest_publisher_health": {
-    "error_type": "URLError",
-    "observed_at": 1797005300.6082978
+    "error_type": "RuntimeError",
+    "observed_at": 1797005404.9057584
   },
   "resume_audit": {
     "existing_rows": 235802,
@@ -80,17 +80,17 @@
       "yolov8",
       "yolov9c"
     ],
-    "formal_rows_published": 237317,
+    "formal_rows_published": 237342,
     "gpu": {
       "0": {
-        "model": "evagiant224",
-        "rows": 994,
-        "sigma": 50,
-        "started": 1796988027.145391
+        "model": "convnextv2tiny",
+        "rows": 0,
+        "sigma": 10,
+        "started": 1797005415.1466055
       },
       "1": {
         "model": "eva02large",
-        "rows": 231,
+        "rows": 234,
         "sigma": 50,
         "started": 1796996427.834973
       }
@@ -521,9 +521,9 @@
           "n": 1000
         },
         "50": {
-          "complete": false,
+          "complete": true,
           "minimum_retention": 0.0002233638597274961,
-          "n": 975
+          "n": 1000
         }
       },
       "fastvit": {},
@@ -1549,8 +1549,11 @@
       },
       "convnextv2tiny": {
         "attempts": 0,
+        "gpu": 0,
+        "priority_tier": 4,
         "retry_at": 0,
-        "state": "ready"
+        "sigma": 10,
+        "state": "running"
       },
       "convnextxl": {
         "attempts": 0,
@@ -1678,11 +1681,12 @@
       },
       "evagiant224": {
         "attempts": 0,
+        "extension_eligible": false,
         "gpu": 0,
         "priority_tier": 0,
         "retry_at": 0,
         "sigma": 50,
-        "state": "running"
+        "state": "completed_base"
       },
       "fastvit": {
         "attempts": 0,
@@ -2151,10 +2155,10 @@
         "state": "pending_adapter"
       }
     },
-    "timestamp": 1797005314.9106464
+    "timestamp": 1797005435.156944
   },
   "schema": 1,
-  "timestamp": 1797005328.7653916,
+  "timestamp": 1797005455.8934512,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
