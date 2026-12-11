@@ -8,12 +8,12 @@
   "gpu": [
     {
       "index": 0,
-      "memory_free_mb": 28379,
+      "memory_free_mb": 28377,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "76",
-      "utilization_pct": "100"
+      "temperature_c": "74",
+      "utilization_pct": "99"
     },
     {
       "index": 1,
@@ -29,19 +29,19 @@
   "hostname": "aipss-Rack-Server",
   "job_id": "nice-error-tolerance-plan-b-20261211-v12-adaptive-shard08",
   "loadavg": [
-    2.11865234375,
-    2.11279296875,
-    2.171875
+    2.53515625,
+    2.2333984375,
+    2.20703125
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1796986847.783411,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797032754.780303,
+  "local_supervisor_updated_at": 1797032875.1521127,
   "note": "Independent health snapshot; not an acknowledgement of REST outbox delivery.",
-  "outbox_count": 164,
+  "outbox_count": 165,
   "rest_publisher_health": {
     "error_type": "URLError",
-    "observed_at": 1797032768.6576867
+    "observed_at": 1797032881.0543692
   },
   "resume_audit": {
     "existing_rows": 235802,
@@ -80,17 +80,17 @@
       "yolov8",
       "yolov9c"
     ],
-    "formal_rows_published": 258967,
+    "formal_rows_published": 259068,
     "gpu": {
       "0": {
         "model": "beitv2base",
-        "rows": 922,
-        "sigma": 10,
-        "started": 1797031496.3311079
+        "rows": 2,
+        "sigma": 20,
+        "started": 1797032864.05024
       },
       "1": {
         "model": "eva02large",
-        "rows": 950,
+        "rows": 953,
         "sigma": 50,
         "started": 1796996427.834973
       }
@@ -131,9 +131,14 @@
       "bart": {},
       "beitv2base": {
         "10": {
-          "complete": false,
+          "complete": true,
           "minimum_retention": 0.001611047180667434,
-          "n": 900
+          "n": 1000
+        },
+        "20": {
+          "complete": false,
+          "minimum_retention": 0.0998849252013809,
+          "n": 1
         }
       },
       "bert": {
@@ -1612,7 +1617,7 @@
         "gpu": 0,
         "priority_tier": 4,
         "retry_at": 0,
-        "sigma": 10,
+        "sigma": 20,
         "state": "running"
       },
       "bert": {
@@ -2285,10 +2290,10 @@
         "state": "pending_adapter"
       }
     },
-    "timestamp": 1797032758.8120892
+    "timestamp": 1797032879.060406
   },
   "schema": 1,
-  "timestamp": 1797032770.0384238,
+  "timestamp": 1797032892.728758,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
