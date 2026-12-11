@@ -12,8 +12,8 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "72",
-      "utilization_pct": "79"
+      "temperature_c": "76",
+      "utilization_pct": "92"
     },
     {
       "index": 1,
@@ -21,7 +21,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "82",
+      "temperature_c": "81",
       "utilization_pct": "100"
     }
   ],
@@ -29,19 +29,19 @@
   "hostname": "aipss-Rack-Server",
   "job_id": "nice-error-tolerance-plan-b-20261211-v12-adaptive-shard08",
   "loadavg": [
-    2.11279296875,
-    2.1416015625,
-    2.18701171875
+    2.2744140625,
+    2.21923828125,
+    2.20703125
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1796986847.783411,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797023818.4593818,
+  "local_supervisor_updated_at": 1797023938.8347218,
   "note": "Independent health snapshot; not an acknowledgement of REST outbox delivery.",
-  "outbox_count": 122,
+  "outbox_count": 124,
   "rest_publisher_health": {
     "error_type": "URLError",
-    "observed_at": 1797023812.4722872
+    "observed_at": 1797023942.749913
   },
   "resume_audit": {
     "existing_rows": 235802,
@@ -80,17 +80,17 @@
       "yolov8",
       "yolov9c"
     ],
-    "formal_rows_published": 249717,
+    "formal_rows_published": 249967,
     "gpu": {
       "0": {
         "model": "deit3small",
-        "rows": 900,
-        "sigma": 20,
-        "started": 1797023415.788273
+        "rows": 158,
+        "sigma": 30,
+        "started": 1797023846.598258
       },
       "1": {
         "model": "eva02large",
-        "rows": 715,
+        "rows": 718,
         "sigma": 50,
         "started": 1796996427.834973
       }
@@ -388,9 +388,14 @@
           "n": 1000
         },
         "20": {
-          "complete": false,
+          "complete": true,
           "minimum_retention": 0.00725689404934688,
-          "n": 900
+          "n": 1000
+        },
+        "30": {
+          "complete": false,
+          "minimum_retention": 0.0012094823415578133,
+          "n": 150
         }
       },
       "dense": {
@@ -1672,7 +1677,7 @@
         "gpu": 0,
         "priority_tier": 4,
         "retry_at": 0,
-        "sigma": 20,
+        "sigma": 30,
         "state": "running"
       },
       "dense": {
@@ -2226,10 +2231,10 @@
         "state": "pending_adapter"
       }
     },
-    "timestamp": 1797023801.4839966
+    "timestamp": 1797023921.7176638
   },
   "schema": 1,
-  "timestamp": 1797023821.811692,
+  "timestamp": 1797023944.3330772,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
