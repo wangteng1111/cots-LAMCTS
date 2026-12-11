@@ -1,19 +1,19 @@
 {
   "bridge_heartbeat_version": "0.6.2-git-heartbeat",
   "control_sync": {
-    "error_type": null,
+    "error_type": "TimeoutExpired",
     "last_success_unix": 1797005449.0900073
   },
   "cpu_count": 128,
   "gpu": [
     {
       "index": 0,
-      "memory_free_mb": 27659,
+      "memory_free_mb": 27657,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "62",
-      "utilization_pct": "0"
+      "temperature_c": "74",
+      "utilization_pct": "100"
     },
     {
       "index": 1,
@@ -22,26 +22,26 @@
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
       "temperature_c": "81",
-      "utilization_pct": "100"
+      "utilization_pct": "98"
     }
   ],
   "gpu_error": null,
   "hostname": "aipss-Rack-Server",
   "job_id": "nice-error-tolerance-plan-b-20261211-v12-adaptive-shard08",
   "loadavg": [
-    4.9365234375,
-    2.79931640625,
-    2.47705078125
+    2.6455078125,
+    2.7939453125,
+    2.52587890625
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1796986847.783411,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797005435.2170665,
+  "local_supervisor_updated_at": 1797005555.586588,
   "note": "Independent health snapshot; not an acknowledgement of REST outbox delivery.",
-  "outbox_count": 53,
+  "outbox_count": 57,
   "rest_publisher_health": {
-    "error_type": "RuntimeError",
-    "observed_at": 1797005404.9057584
+    "error_type": "URLError",
+    "observed_at": 1797005545.9679863
   },
   "resume_audit": {
     "existing_rows": 235802,
@@ -80,17 +80,17 @@
       "yolov8",
       "yolov9c"
     ],
-    "formal_rows_published": 237342,
+    "formal_rows_published": 237417,
     "gpu": {
       "0": {
         "model": "convnextv2tiny",
-        "rows": 0,
+        "rows": 77,
         "sigma": 10,
         "started": 1797005415.1466055
       },
       "1": {
         "model": "eva02large",
-        "rows": 234,
+        "rows": 238,
         "sigma": 50,
         "started": 1796996427.834973
       }
@@ -242,7 +242,13 @@
       },
       "convnextv2base": {},
       "convnextv2huge": {},
-      "convnextv2tiny": {},
+      "convnextv2tiny": {
+        "10": {
+          "complete": false,
+          "minimum_retention": 0.6584087660790853,
+          "n": 75
+        }
+      },
       "convnextxl": {
         "10": {
           "complete": true,
@@ -2155,10 +2161,10 @@
         "state": "pending_adapter"
       }
     },
-    "timestamp": 1797005435.156944
+    "timestamp": 1797005555.3845575
   },
   "schema": 1,
-  "timestamp": 1797005455.8934512,
+  "timestamp": 1797005582.4192202,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
