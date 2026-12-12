@@ -12,8 +12,8 @@ PRIORITY_MODELS=("distilbert","roberta","gmlp")
 PRIORITY_POLICY="coverage-high-et-work-conserving-v3"
 REPAIR_JOB="nice-error-tolerance-plan-b-20261212-repair-shard01"
 # Explicitly held until paired pilot review; never auto-promote changed NMS semantics.
-DETECTION_APPROVED_MODELS=frozenset()
-REPAIR_PROMOTED_MODELS=frozenset()
+from nice_detection_nms_guard_v01 import verify_approval
+NMS_GUARD=str(Path(__file__).with_name("nice_detection_nms_guard_v01.py"))
 KNOWN_COMPUTE_FAILURES=frozenset(("mistral7b","swinv2base"))
 # Conservative scheduling-only definition: detection families are deferred, never removed.
 DEFERRED_MODELS=frozenset(("yolov5s","yolov7","yolov8","yolov9c","yolov10","yolo11","yolo11x","yolo26s","detr","rtdetr","rtdetrv2","dfine"))
@@ -88,9 +88,12 @@ def main():
     report=read(repair/"artifacts"/"repair_manifest.json")
     if report.get("phase")!="finished" or read(repair/"worker-exit.json").get("returncode")!=0:
         raise RuntimeError("repair staging must finish before continuation")
-    # This scheduler does not integrate new checkpoint/mask variants; promotion needs a separate provenance gate.
-    if REPAIR_PROMOTED_MODELS:raise RuntimeError("repair promotion implementation not yet approved")
-    if DETECTION_APPROVED_MODELS:raise RuntimeError("detection approval must be implemented against reviewed pilot results")
+    # Repaired checkpoint/mask variants remain staged until a separate provenance gate.
+    approvals=read(Path(__file__).with_name("nice_detection_approval_v01.json")).get("models",{})
+    approved_modes={}
+    for n,v in approvals.items():
+        if n not in ("yolov8","yolo11","yolo11x"):raise RuntimeError("unapproved detection adapter: "+n)
+        verify_approval(n,v["mode"]);approved_modes[n]=v["mode"]
     os.environ["NICE_DEADLINE"]=str(time.time()+23.5*3600)
     os.environ.update({"HF_HOME":str(HF_OLD),"HF_DATASETS_CACHE":str(HF_OLD/"datasets"),"TORCH_HOME":str(TH),"YOLO_CONFIG_DIR":str(STORE/"ultralytics"),"TOKENIZERS_PARALLELISM":"false","HF_HUB_ETAG_TIMEOUT":"60","HF_HUB_DOWNLOAD_TIMEOUT":"120","TRITON_CACHE_DIR":str(STORE/"triton"),"TORCHINDUCTOR_CACHE_DIR":str(STORE/"inductor")})
     # Reuse prior torch cache files without modifying original data or model files.
@@ -145,7 +148,7 @@ def main():
                 states[n].update({k:prev[k] for k in ("returncode","sigma","gpu") if k in prev})
     # Keep unreviewed detection models out of formal execution, but preserve all prior rows.
     for n in REG:
-        if is_deferred(n) and states[n]["state"]=="ready" and any(count(n,a)<TRIALS for a in BASE) and n not in DETECTION_APPROVED_MODELS:
+        if is_deferred(n) and n!="yolov10" and states[n]["state"]=="ready" and n not in approved_modes:
             states[n].update(state="held_detection",reason="NMS pilot review required")
     # Use freshly audited summaries, not stale remote status, for high-ET carryover classification.
     high_et_carryover=set()
@@ -157,7 +160,7 @@ def main():
     deferred_models=sorted(n for n in REG if is_deferred(n))
     order.sort(key=lambda n: (priority_group(n,high_et_carryover,count(n,10)),count(n,10)!=TRIALS,REG[n]["origin"]=="new"))
     log("B12_PRIORITY_POLICY",PRIORITY_POLICY,"carryover",sorted(carryover),"high_et_carryover",sorted(high_et_carryover),"priority",list(PRIORITY_MODELS),"deferred",deferred_models)
-    atom(ART/"priority_policy.json",{"timestamp":time.time(),"policy":PRIORITY_POLICY,"previous_shard":PREVIOUS_SHARD,"previous_status_found":previous_status.exists(),"carryover_models":sorted(carryover),"high_et_carryover_models":sorted(high_et_carryover),"priority_models":list(PRIORITY_MODELS),"deferred_models":deferred_models,"order":order,"defer_until_nondeferred_base_complete":False,"detection_gate":"manual_review_required","repair_stage_only":True})
+    atom(ART/"priority_policy.json",{"timestamp":time.time(),"policy":PRIORITY_POLICY,"previous_shard":PREVIOUS_SHARD,"previous_status_found":previous_status.exists(),"carryover_models":sorted(carryover),"high_et_carryover_models":sorted(high_et_carryover),"priority_models":list(PRIORITY_MODELS),"deferred_models":deferred_models,"order":order,"defer_until_nondeferred_base_complete":False,"detection_gate":"manual_review_required","approved_detection_modes":approved_modes,"repair_stage_only":True})
     downloads={};gpus={};failed=set();last=0;affinity={}
     audit_count=sum(count(n,a) for n in REG for a in LEVELS)
     log("B12_ADAPTIVE_RESUME",audit_count)
@@ -168,6 +171,9 @@ def main():
         if mode=="prep":en["CUDA_VISIBLE_DEVICES"]=""
         else:en.update({"HF_HUB_OFFLINE":"1","TRANSFORMERS_OFFLINE":"1","HF_DATASETS_OFFLINE":"1"})
         args=[str(py),"-u",ENGINE,mode,n]+([] if gpu is None else [str(gpu),str(a)])
+        if mode=="compute" and is_deferred(n) and n!="yolov10":
+            if n not in approved_modes:raise RuntimeError("detection pilot approval missing: "+n)
+            args=[str(py),"-u",NMS_GUARD,n,str(gpu),str(a),approved_modes[n]]
         return subprocess.Popen(args,env=en,start_new_session=True)
     def onstop(sig,frame):raise KeyboardInterrupt
     signal.signal(signal.SIGTERM,onstop);signal.signal(signal.SIGINT,onstop)
@@ -179,7 +185,8 @@ def main():
                 # Bound each prep slot to 90 min; allow slow but advancing cached downloads.
                 if p.poll() is None and now-x["started"]>5400:stop(p)
                 if p.poll() is not None:
-                    if p.returncode==0 and (md(n)/"ready.json").exists():states[n]["state"]="ready"
+                    if p.returncode==0 and (md(n)/"ready.json").exists():
+                        states[n]["state"]="held_detection" if is_deferred(n) and n!="yolov10" and n not in approved_modes else "ready"
                     else:
                         k=states[n]["attempts"];states[n].update(state="retry_wait" if k<3 else "blocked_prepare",retry_at=now+(30 if k==1 else 120),returncode=p.returncode)
                     del downloads[i]
@@ -242,7 +249,7 @@ def main():
                     f=md(n)/"summary.json";v=read(f)["levels"] if f.exists() else {}
                     sums[n]={a:{"n":x["n"],"complete":x["complete"],"minimum_retention":x["normalized_minimum"]} for a,x in v.items()}
                 total=sum(x["n"] for s in sums.values() for x in s.values())
-                atom(ART/"scheduler_status.json",{"timestamp":now,"schedule":"B1.2-adaptive","priority_policy":PRIORITY_POLICY,"priority_models":list(PRIORITY_MODELS),"carryover_models":sorted(carryover),"high_et_carryover_models":sorted(high_et_carryover),"deferred_models":deferred_models,"defer_until_nondeferred_base_complete":False,"detection_gate":"manual_review_required","repair_stage_only":True,"states":states,"levels":sums,"formal_rows_published":total,"candidates":len(REG),"pending_adapter":sum(x["state"]=="pending_adapter" for x in states.values()),"gpu":{str(i):{"model":x["model"],"sigma":x["sigma"],"rows":count(x["model"],x["sigma"]),"started":x["started"]} for i,x in gpus.items()},"prep":{str(i):{"model":x["model"],"started":x["started"]} for i,x in downloads.items()},"deadline":old.deadline()})
+                atom(ART/"scheduler_status.json",{"timestamp":now,"schedule":"B1.2-adaptive","priority_policy":PRIORITY_POLICY,"priority_models":list(PRIORITY_MODELS),"carryover_models":sorted(carryover),"high_et_carryover_models":sorted(high_et_carryover),"deferred_models":deferred_models,"defer_until_nondeferred_base_complete":False,"detection_gate":"manual_review_required","approved_detection_modes":approved_modes,"repair_stage_only":True,"states":states,"levels":sums,"formal_rows_published":total,"candidates":len(REG),"pending_adapter":sum(x["state"]=="pending_adapter" for x in states.values()),"gpu":{str(i):{"model":x["model"],"sigma":x["sigma"],"rows":count(x["model"],x["sigma"]),"started":x["started"]} for i,x in gpus.items()},"prep":{str(i):{"model":x["model"],"started":x["started"]} for i,x in downloads.items()},"deadline":old.deadline()})
                 atom(ART/"gpu_status.json",gpu_telemetry())
                 last=now
             if not downloads and not gpus and not any(x["state"] in ("pending","retry_wait","ready","preparing","running") for x in states.values()):break
