@@ -79,6 +79,7 @@ def child(n,gpu):
         raise RuntimeError("B1.2 identity mismatch")
     dev=b.old.init_torch(gpu);b.offline()
     m,_=b.build(n,dev);pt=m.pert;pt.restore()
+    finite=m.model.register_forward_hook(b.finite_hook)
     if (STORE/"models"/n/"baseline.json").is_file():
         baseline=read(STORE/"models"/n/"baseline.json")
         for k,v in {"model_state_sha256":pt.model_hash,"manifest_sha256":m.manifest,"mask_sha256":pt.mask_hash}.items():
@@ -127,11 +128,16 @@ def child(n,gpu):
         with torch.inference_mode():
             for x,meta in batches:
                 b.old.check()
-                raw,t=timed(lambda:m.model(x.half()/255))
+                try:raw,t=timed(lambda:m.model(x.half()/255))
+                except b.NumericFailure:
+                    return {"sigma":a,"trial":k,"status":"nonfinite_prediction","forward_sec":forward}
                 forward+=t
                 p=raw[0] if isinstance(raw,(tuple,list)) else raw
                 if not bool(torch.isfinite(p).all()):return {"sigma":a,"trial":k,"status":"nonfinite_prediction","forward_sec":forward}
-                for key,cfg in configs.items():
+                keys=list(configs)
+                shift=(k+a//10+len(meta))%len(keys)
+                for key in keys[shift:]+keys[:shift]:
+                    cfg=configs[key]
                     b.old.check()
                     st=stats[key];conf=cfg["conf"];cap=cfg["cap"] or default_cap
                     if n=="yolov10":
@@ -182,6 +188,7 @@ def child(n,gpu):
             "formal_rows_added":0})
     finally:
         LOGGER.removeHandler(handler)
+        finite.remove()
         try:pt.restore()
         except TimeoutError:pass
 if __name__=="__main__":
