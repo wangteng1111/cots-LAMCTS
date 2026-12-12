@@ -21,7 +21,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "72",
+      "temperature_c": "79",
       "utilization_pct": "100"
     }
   ],
@@ -29,19 +29,19 @@
   "hostname": "aipss-Rack-Server",
   "job_id": "nice-error-tolerance-plan-b-20261211-v12-adaptive-shard08",
   "loadavg": [
-    4.4560546875,
-    3.31640625,
-    2.73974609375
+    3.00439453125,
+    3.41943359375,
+    2.86865234375
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1796986847.783411,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797041573.6750965,
+  "local_supervisor_updated_at": 1797041694.1049876,
   "note": "Independent health snapshot; not an acknowledgement of REST outbox delivery.",
-  "outbox_count": 311,
+  "outbox_count": 317,
   "rest_publisher_health": {
-    "error_type": "URLError",
-    "observed_at": 1797041555.7632132
+    "error_type": "RemoteDisconnected",
+    "observed_at": 1797041712.5525565
   },
   "resume_audit": {
     "existing_rows": 235802,
@@ -80,19 +80,19 @@
       "yolov8",
       "yolov9c"
     ],
-    "formal_rows_published": 273342,
+    "formal_rows_published": 273542,
     "gpu": {
       "0": {
         "model": "mobilevitv2",
-        "rows": 244,
+        "rows": 411,
         "sigma": 10,
         "started": 1797041280.7662344
       },
       "1": {
-        "model": "efficientnetv2s",
-        "rows": 1000,
-        "sigma": 50,
-        "started": 1797041461.14207
+        "model": "hiera",
+        "rows": 34,
+        "sigma": 10,
+        "started": 1797041571.3909097
       }
     },
     "high_et_carryover_models": [
@@ -796,7 +796,13 @@
           "n": 1000
         }
       },
-      "hiera": {},
+      "hiera": {
+        "10": {
+          "complete": false,
+          "minimum_retention": 0.37819460726846427,
+          "n": 25
+        }
+      },
       "llama31_8b": {},
       "llama32_1b": {},
       "llama32_3b": {},
@@ -916,7 +922,7 @@
         "10": {
           "complete": false,
           "minimum_retention": 0.0025361399949277203,
-          "n": 225
+          "n": 400
         }
       },
       "modernbert": {},
@@ -1862,11 +1868,12 @@
       },
       "efficientnetv2s": {
         "attempts": 0,
+        "extension_eligible": false,
         "gpu": 1,
         "priority_tier": 4,
         "retry_at": 0,
         "sigma": 50,
-        "state": "running"
+        "state": "completed_base"
       },
       "electra": {
         "attempts": 0,
@@ -1959,8 +1966,11 @@
       },
       "hiera": {
         "attempts": 0,
+        "gpu": 1,
+        "priority_tier": 4,
         "retry_at": 0,
-        "state": "ready"
+        "sigma": 10,
+        "state": "running"
       },
       "llama31_8b": {
         "attempts": 3,
@@ -2375,10 +2385,10 @@
         "state": "pending_adapter"
       }
     },
-    "timestamp": 1797041566.3353777
+    "timestamp": 1797041716.647049
   },
   "schema": 1,
-  "timestamp": 1797041596.2391632,
+  "timestamp": 1797041718.8469214,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
