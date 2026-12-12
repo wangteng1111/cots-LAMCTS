@@ -1,0 +1,28 @@
+{
+  "args": [
+    "validation/nice_plan_b_repair_v02.py"
+  ],
+  "bridge_version": "0.6.1",
+  "code_commit": "3d7d4e6e33045c04f59a432906b2962c67aea16a",
+  "entrypoint": "scripts/cuda_venv_exec.py",
+  "env": {
+    "MKL_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "finished_at": 1797075599.927559,
+  "hostname": "aipss-Rack-Server",
+  "job_id": "nice-error-tolerance-plan-b-20261212-repair-shard01",
+  "log_tail": "    raise reraise(type(error), error, _stacktrace)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3/dist-packages/urllib3/util/util.py\", line 39, in reraise\n    raise value\n  File \"/usr/lib/python3/dist-packages/urllib3/connectionpool.py\", line 779, in urlopen\n    self._raise_timeout(\n  File \"/usr/lib/python3/dist-packages/urllib3/connectionpool.py\", line 371, in _raise_timeout\n    raise ReadTimeoutError(\nurllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=60)\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/src/validation/nice_plan_b_repair_v02.py\", line 187, in <module>\n    try:child(n)\n        ^^^^^^^^\n  File \"/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/src/validation/nice_plan_b_repair_v02.py\", line 101, in child\n    info=HfApi().model_info(chosen,timeout=60)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py\", line 114, in _inner_fn\n    return fn(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py\", line 2660, in model_info\n    r = get_session().get(path, headers=headers, timeout=timeout, params=params)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/requests/sessions.py\", line 671, in get\n    return self.request(\"GET\", url, params=params, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/requests/sessions.py\", line 651, in request\n    resp = self.send(prep, **send_kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/requests/sessions.py\", line 784, in send\n    r = adapter.send(request, **kwargs)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py\", line 96, in send\n    return super().send(request, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/requests/adapters.py\", line 742, in send\n    raise ReadTimeout(e, request=request)\nrequests.exceptions.ReadTimeout: (ReadTimeoutError(\"HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=60)\"), '(Request ID: b87043c9-2772-43c5-88cc-6c7ea5c62ff3)')",
+  "memory_gb": 0,
+  "request_sha256": "48657aed944404a5bfb77d57cb6bebf74a3a40e42ded1df63faad00c2659f82e",
+  "returncode": 0,
+  "schema": 1,
+  "started_at": 1797071455.998245,
+  "state": "finished",
+  "stopped": false,
+  "supervisor_pid": 4149575,
+  "timed_out": false,
+  "timeout_sec": 86400,
+  "updated_at": 1797075579.8351912
+}
