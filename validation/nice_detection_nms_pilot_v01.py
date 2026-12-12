@@ -36,20 +36,28 @@ def main():
                    HF_DATASETS_OFFLINE="1",TOKENIZERS_PARALLELISM="false",
                    PYTHONPATH=str(STORE/"python-deps")+os.pathsep+env.get("PYTHONPATH",""),
                    NICE_DEADLINE=str(time.time()+23*3600))
-        statuses={}
-        # One model at a time, one GPU, no contention with formal scheduler.
-        # Separate processes release models and GPU memory between experiments.
-        for n in MODELS:
-            left=float(env["NICE_DEADLINE"])-time.time()
-            if left<120:statuses[n]="not_run_budget";continue
-            try:
-                p=subprocess.run([str(PY),"-u",__file__,"child",n],env=env,timeout=min(6*3600,left-60))
-                statuses[n]="finished" if p.returncode==0 else "failed"
-            except subprocess.TimeoutExpired:statuses[n]="timeout"
-            atom(ART/"detection_pilot_status.json",{"timestamp":time.time(),"states":statuses,"formal_rows_added":0})
+        from concurrent.futures import ThreadPoolExecutor,as_completed
+        import threading
+        statuses={n:"queued" for n in MODELS}; mu=threading.Lock()
+        def set_status(n,state):
+            with mu:
+                statuses[n]=state
+                atom(ART/"detection_pilot_status.json",{"timestamp":time.time(),"states":dict(statuses),"formal_rows_added":0})
+        def lane(gpu,names):
+            for n in names:
+                left=float(env["NICE_DEADLINE"])-time.time()
+                if left<120:set_status(n,"not_run_budget");continue
+                set_status(n,"running_gpu_"+str(gpu))
+                try:
+                    p=subprocess.run([str(PY),"-u",__file__,"child",n,str(gpu)],env=env,timeout=min(6*3600,left-60))
+                    set_status(n,"finished" if p.returncode==0 else "failed")
+                except subprocess.TimeoutExpired:set_status(n,"timeout")
+        with ThreadPoolExecutor(2) as pool:
+            futures=[pool.submit(lane,0,("yolov8","yolo11x")),pool.submit(lane,1,("yolo11","yolov10"))]
+            for f in as_completed(futures):f.result()
         atom(ART/"detection_pilot_status.json",{"timestamp":time.time(),"states":statuses,
             "phase":"finished","formal_rows_added":0,"promotion":"manual review only"})
-def child(n):
+def child(n,gpu):
     import torch,numpy as np
     import nice_plan_b_v12 as b
     from pycocotools.cocoeval import COCOeval
@@ -69,7 +77,7 @@ def child(n):
     identity=read(STORE/"identity.json")
     if b.sha(Path(b.__file__))!=identity["engine_sha256"] or b.digest(b.SPEC)!=identity["spec_hash"]:
         raise RuntimeError("B1.2 identity mismatch")
-    dev=b.old.init_torch(0);b.offline()
+    dev=b.old.init_torch(gpu);b.offline()
     m,_=b.build(n,dev);pt=m.pert;pt.restore()
     if (STORE/"models"/n/"baseline.json").is_file():
         baseline=read(STORE/"models"/n/"baseline.json")
@@ -103,11 +111,12 @@ def child(n):
         with contextlib.redirect_stdout(io.StringIO()):
             dt=m.coco.loadRes(rows);e=COCOeval(m.coco,dt,"bbox");e.params.imgIds=m.idx;e.evaluate();e.accumulate();e.summarize()
         return max(0.,float(e.stats[0]))
-    batches=[]
+    batches=[]; preprocessing_started=time.perf_counter()
     with ThreadPoolExecutor(8) as pool:
         for i in range(0,len(m.idx),32):
             x=list(pool.map(m.prep,m.idx[i:i+32]))
             batches.append((torch.from_numpy(np.stack([v[0] for v in x])).to(dev),[v[1] for v in x]))
+    sync(); preprocessing_seconds=time.perf_counter()-preprocessing_started
     def evaluate_trial(a,k):
         b.old.check()
         if a:pt.apply(a/100,b.seed(n,a,k,"w"),b.seed(n,a,k,"b"))
@@ -169,12 +178,12 @@ def child(n):
                 "all_images_returned":all(v["images_returned"]==100 for _,v in pairs),
                 "changed_semantics":key.startswith(("topk_","conf_"))}
         atom(ART/(n+"_pilot_summary.json"),{"model":n,"results":summary,"nonfinite_trials":len(records)-len(ok),
-            "expected_trials":26,"promotion":"none; finite paired screen is not proof of equivalence",
+            "expected_trials":26,"preprocessing_seconds":preprocessing_seconds,"gpu":gpu,"promotion":"none; finite paired screen is not proof of equivalence",
             "formal_rows_added":0})
     finally:
         LOGGER.removeHandler(handler)
         try:pt.restore()
         except TimeoutError:pass
 if __name__=="__main__":
-    if len(sys.argv)>2 and sys.argv[1]=="child":child(sys.argv[2])
+    if len(sys.argv)>3 and sys.argv[1]=="child":child(sys.argv[2],int(sys.argv[3]))
     else:main()
