@@ -49,6 +49,8 @@ def stage_sources():
     assert s.count(old)==1;s=s.replace(old,new)
     compile(s,str(p),"exec");p.write_text(s)
 def child(n):
+    # Entry script resides in the original worktree; force the isolated copy first.
+    sys.path.insert(0,str(SRC))
     import torch
     import nice_plan_b_v12 as b
     from transformers import AutoTokenizer
@@ -56,6 +58,7 @@ def child(n):
     torch.set_num_threads(2)
     assert not torch.cuda.is_available(), "repair must not see a CUDA device"
     assert b.STORE.resolve()==STORE.resolve()
+    assert Path(b.__file__).resolve().parent==SRC.resolve()
     r=b.REG[n]; original=r["checkpoint"]
     if n in OVERRIDES:r["checkpoint"]=OVERRIDES[n]
     chosen=r["checkpoint"]
