@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797025184.162664,
+  "timestamp": 1797071404.9063435,
   "schedule": "B1.2-adaptive",
   "priority_policy": "high-et-first-defer-detection-v2",
   "priority_models": [
@@ -354,12 +354,13 @@
       "extension_eligible": false
     },
     "eva02large": {
-      "state": "running",
+      "state": "completed_base",
       "attempts": 0,
       "retry_at": 0,
       "gpu": 1,
       "sigma": 50,
-      "priority_tier": 4
+      "priority_tier": 4,
+      "extension_eligible": false
     },
     "vitlargeclip": {
       "state": "completed_base",
@@ -410,37 +411,58 @@
       "extension_eligible": false
     },
     "deit3base": {
-      "state": "running",
+      "state": "completed_base",
+      "attempts": 0,
+      "retry_at": 0,
+      "gpu": 0,
+      "sigma": 50,
+      "priority_tier": 4,
+      "extension_eligible": false
+    },
+    "swinv2base": {
+      "state": "blocked_compute",
       "attempts": 0,
       "retry_at": 0,
       "gpu": 0,
       "sigma": 10,
-      "priority_tier": 4
-    },
-    "swinv2base": {
-      "state": "ready",
-      "attempts": 0,
-      "retry_at": 0
+      "priority_tier": 4,
+      "returncode": 1
     },
     "beitv2base": {
-      "state": "ready",
+      "state": "completed_base",
       "attempts": 0,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 0,
+      "sigma": 50,
+      "priority_tier": 4,
+      "extension_eligible": false
     },
     "efficientnetv2s": {
-      "state": "ready",
+      "state": "completed_base",
       "attempts": 0,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 1,
+      "sigma": 50,
+      "priority_tier": 4,
+      "extension_eligible": false
     },
     "fastvit": {
-      "state": "ready",
+      "state": "completed_base",
       "attempts": 0,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 0,
+      "sigma": 50,
+      "priority_tier": 4,
+      "extension_eligible": false
     },
     "mobilevitv2": {
-      "state": "ready",
+      "state": "completed_base",
       "attempts": 0,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 0,
+      "sigma": 50,
+      "priority_tier": 4,
+      "extension_eligible": false
     },
     "efficientformerv2": {
       "state": "blocked_prepare",
@@ -455,9 +477,13 @@
       "returncode": 1
     },
     "hiera": {
-      "state": "ready",
+      "state": "completed_base",
       "attempts": 0,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 1,
+      "sigma": 50,
+      "priority_tier": 4,
+      "extension_eligible": false
     },
     "dinov3": {
       "state": "pending_adapter",
@@ -532,14 +558,21 @@
       "returncode": 1
     },
     "phi2": {
-      "state": "ready",
+      "state": "completed_base",
       "attempts": 0,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 0,
+      "sigma": 50,
+      "priority_tier": 4,
+      "extension_eligible": false
     },
     "phi4": {
-      "state": "ready",
+      "state": "running",
       "attempts": 0,
-      "retry_at": 0
+      "retry_at": 0,
+      "gpu": 0,
+      "sigma": 20,
+      "priority_tier": 4
     },
     "mamba2": {
       "state": "pending_adapter",
@@ -1965,8 +1998,8 @@
         "minimum_retention": 0.0
       },
       "50": {
-        "n": 750,
-        "complete": false,
+        "n": 1000,
+        "complete": true,
         "minimum_retention": 0.0
       }
     },
@@ -2106,15 +2139,171 @@
         "minimum_retention": 0.0
       }
     },
-    "deit3base": {},
+    "deit3base": {
+      "10": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.9599528857479387
+      },
+      "20": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.5554770318021202
+      },
+      "30": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.005182567726737339
+      },
+      "40": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.00023557126030624266
+      },
+      "50": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      }
+    },
     "swinv2base": {},
-    "beitv2base": {},
-    "efficientnetv2s": {},
-    "fastvit": {},
-    "mobilevitv2": {},
+    "beitv2base": {
+      "10": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.001611047180667434
+      },
+      "20": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0004602991944764097
+      },
+      "30": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.00023014959723820485
+      },
+      "40": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      },
+      "50": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      }
+    },
+    "efficientnetv2s": {
+      "10": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.7652916073968705
+      },
+      "20": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.008771929824561403
+      },
+      "30": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      },
+      "40": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      },
+      "50": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      }
+    },
+    "fastvit": {
+      "10": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      },
+      "20": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      },
+      "30": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      },
+      "40": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      },
+      "50": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      }
+    },
+    "mobilevitv2": {
+      "10": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0012680699974638601
+      },
+      "20": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      },
+      "30": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      },
+      "40": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      },
+      "50": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.00025361399949277205
+      }
+    },
     "efficientformerv2": {},
     "repvit": {},
-    "hiera": {},
+    "hiera": {
+      "10": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.09026963657678781
+      },
+      "20": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0016412661195779601
+      },
+      "30": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      },
+      "40": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      },
+      "50": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.0
+      }
+    },
     "dinov3": {},
     "llama32_1b": {},
     "llama32_3b": {},
@@ -2128,8 +2317,45 @@
     "qwen35_4b": {},
     "qwen35_9b": {},
     "olmo3_7b": {},
-    "phi2": {},
-    "phi4": {},
+    "phi2": {
+      "10": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.9207373812605874
+      },
+      "20": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.7446412497255304
+      },
+      "30": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.475003728673785
+      },
+      "40": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.1627454073695871
+      },
+      "50": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.013131849758336839
+      }
+    },
+    "phi4": {
+      "10": {
+        "n": 1000,
+        "complete": true,
+        "minimum_retention": 0.9423935006424378
+      },
+      "20": {
+        "n": 475,
+        "complete": false,
+        "minimum_retention": 0.8085655303802461
+      }
+    },
     "mamba2": {},
     "deepseekmoe": {},
     "yolov5s": {},
@@ -2167,21 +2393,15 @@
     "sdxl": {},
     "sd35": {}
   },
-  "formal_rows_published": 252867,
+  "formal_rows_published": 289592,
   "candidates": 121,
   "pending_adapter": 44,
   "gpu": {
-    "1": {
-      "model": "eva02large",
-      "sigma": 50,
-      "rows": 751,
-      "started": 1796996427.834973
-    },
     "0": {
-      "model": "deit3base",
-      "sigma": 10,
-      "rows": 0,
-      "started": 1797025139.0947683
+      "model": "phi4",
+      "sigma": 20,
+      "rows": 494,
+      "started": 1797065394.2447357
     }
   },
   "prep": {},
