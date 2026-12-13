@@ -1,0 +1,287 @@
+{
+  "timestamp": 1797169875.2589846,
+  "phase": "validation",
+  "priority_policy": "shard10-nms-heldout-repair-admission-v1",
+  "tasks": {
+    "yolov8": {
+      "kind": "nms",
+      "state": "finished",
+      "budget_sec": 18000,
+      "paired_trials": 20,
+      "expected_trials": 20,
+      "progress": {
+        "model": "yolov8",
+        "completed_trials": 20,
+        "expected_trials": 20,
+        "latest_sigma": 50,
+        "latest_trial_id": 104,
+        "status": "running",
+        "timestamp": 1797157320.947275
+      },
+      "summary": {
+        "model": "yolov8",
+        "results": {
+          "reference": {
+            "paired_trials": 20,
+            "identical_detections_all": true,
+            "max_abs_map_delta": 0.0,
+            "reference_timeout_trials": 0,
+            "variant_timeout_trials": 0,
+            "median_reference_nms_sec": 273.48220745194703,
+            "median_variant_nms_sec": 273.48220745194703,
+            "all_images_returned": true,
+            "changed_semantics": false
+          },
+          "topk_3000": {
+            "paired_trials": 20,
+            "identical_detections_all": true,
+            "max_abs_map_delta": 0.0,
+            "reference_timeout_trials": 0,
+            "variant_timeout_trials": 0,
+            "median_reference_nms_sec": 273.48220745194703,
+            "median_variant_nms_sec": 42.27058304660022,
+            "all_images_returned": true,
+            "changed_semantics": true
+          }
+        },
+        "nonfinite_trials": 0,
+        "expected_trials": 20,
+        "trial_ids": {
+          "0": [
+            0
+          ],
+          "10": [
+            100,
+            101
+          ],
+          "20": [
+            100,
+            101
+          ],
+          "30": [
+            100,
+            101,
+            102,
+            103,
+            104
+          ],
+          "40": [
+            100,
+            101,
+            102,
+            103,
+            104
+          ],
+          "50": [
+            100,
+            101,
+            102,
+            103,
+            104
+          ]
+        },
+        "preprocessing_seconds": 0.12679109163582325,
+        "gpu": 0,
+        "promotion": "none; separate protocol required for cap change; finite paired validation is not proof",
+        "formal_rows_added": 0
+      },
+      "gpu": 0,
+      "started": 1797150339.4819596,
+      "returncode": 0,
+      "finished": 1797157322.2552319
+    },
+    "repvit": {
+      "kind": "candidate",
+      "state": "finished",
+      "budget_sec": 14400,
+      "candidate_rows": 1000,
+      "admission": {
+        "stage": "gpu_identity_and_restore_pass",
+        "model": "repvit",
+        "checkpoint": "repvit_m1_5.dist_450e_in1k",
+        "timestamp": 1797150344.3798926,
+        "mask_sha256": "204a26f2e688159dbd08bba097e5519e3decfbe50462518cce0fa79f68e6cf94",
+        "model_hash": "40529c52f976a91f09a63391a83a64f6e07df3aab981a8aaec61be72d184cd57",
+        "manifest_sha256": "5e19981caaf488ecf608da068116b60ca1b8deeef10ea68606b4ac539c0c1898",
+        "eligible_weights": 14523040,
+        "eligible_biases": 69200,
+        "clean_fp16_sha256": "d7412841c07981277f21cecb61597f1d540b950ee0db1a594c360cf1cc4bd27c",
+        "restored_fp16_sha256": "d7412841c07981277f21cecb61597f1d540b950ee0db1a594c360cf1cc4bd27c",
+        "seed_replay_verified": true,
+        "formal_rows_added": 0,
+        "note": "full and subset clean baseline still required"
+      },
+      "baseline_verified": true,
+      "final": {
+        "stage": "candidate_10pct_complete",
+        "model": "repvit",
+        "checkpoint": "repvit_m1_5.dist_450e_in1k",
+        "timestamp": 1797150761.306825,
+        "baseline": 0.8376,
+        "full_baseline": 0.82532,
+        "candidate_rows": 1000,
+        "minimum_retention": 0.0,
+        "formal_rows_added": 0,
+        "promotion": "manual review required"
+      },
+      "gpu": 1,
+      "started": 1797150339.4831817,
+      "returncode": 0,
+      "finished": 1797150762.5826344
+    },
+    "convnextv2huge": {
+      "kind": "candidate",
+      "state": "running",
+      "budget_sec": 21600,
+      "candidate_rows": 483,
+      "admission": {
+        "stage": "gpu_identity_and_restore_pass",
+        "model": "convnextv2huge",
+        "checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
+        "timestamp": 1797150789.1636367,
+        "mask_sha256": "8dd9aa02a9922aa07e10b8c7925ad492f93bb7fe5762bb5d31e10ce280feceb7",
+        "model_hash": "c7fbfed30c8fade58bdedfcc295db72bbcdce5c29e037570c6dbd6fec7aeaa74",
+        "manifest_sha256": "5e19981caaf488ecf608da068116b60ca1b8deeef10ea68606b4ac539c0c1898",
+        "eligible_weights": 659477984,
+        "eligible_biases": 557864,
+        "clean_fp16_sha256": "26d92a24e316f3c5b8bcb3873faa211d7034a599b6e02fc9a001e8f1c9bf87b6",
+        "restored_fp16_sha256": "26d92a24e316f3c5b8bcb3873faa211d7034a599b6e02fc9a001e8f1c9bf87b6",
+        "seed_replay_verified": true,
+        "formal_rows_added": 0,
+        "note": "full and subset clean baseline still required"
+      },
+      "baseline_verified": true,
+      "final": null,
+      "gpu": 1,
+      "started": 1797150762.5870452
+    },
+    "yolo11": {
+      "kind": "nms",
+      "state": "finished",
+      "budget_sec": 18000,
+      "paired_trials": 20,
+      "expected_trials": 20,
+      "progress": {
+        "model": "yolo11",
+        "completed_trials": 20,
+        "expected_trials": 20,
+        "latest_sigma": 50,
+        "latest_trial_id": 104,
+        "status": "running",
+        "timestamp": 1797163738.7343144
+      },
+      "summary": {
+        "model": "yolo11",
+        "results": {
+          "reference": {
+            "paired_trials": 20,
+            "identical_detections_all": true,
+            "max_abs_map_delta": 0.0,
+            "reference_timeout_trials": 0,
+            "variant_timeout_trials": 0,
+            "median_reference_nms_sec": 278.11497843731195,
+            "median_variant_nms_sec": 278.11497843731195,
+            "all_images_returned": true,
+            "changed_semantics": false
+          },
+          "topk_3000": {
+            "paired_trials": 20,
+            "identical_detections_all": true,
+            "max_abs_map_delta": 0.0,
+            "reference_timeout_trials": 0,
+            "variant_timeout_trials": 0,
+            "median_reference_nms_sec": 278.11497843731195,
+            "median_variant_nms_sec": 53.994870566762984,
+            "all_images_returned": true,
+            "changed_semantics": true
+          }
+        },
+        "nonfinite_trials": 0,
+        "expected_trials": 20,
+        "trial_ids": {
+          "0": [
+            0
+          ],
+          "10": [
+            100,
+            101
+          ],
+          "20": [
+            100,
+            101
+          ],
+          "30": [
+            100,
+            101,
+            102,
+            103,
+            104
+          ],
+          "40": [
+            100,
+            101,
+            102,
+            103,
+            104
+          ],
+          "50": [
+            100,
+            101,
+            102,
+            103,
+            104
+          ]
+        },
+        "preprocessing_seconds": 0.12767591141164303,
+        "gpu": 0,
+        "promotion": "none; separate protocol required for cap change; finite paired validation is not proof",
+        "formal_rows_added": 0
+      },
+      "gpu": 0,
+      "started": 1797157322.256444,
+      "returncode": 0,
+      "finished": 1797163741.1730518
+    },
+    "yolo11x": {
+      "kind": "nms",
+      "state": "running",
+      "budget_sec": 21600,
+      "paired_trials": 19,
+      "expected_trials": 20,
+      "progress": {
+        "model": "yolo11x",
+        "completed_trials": 19,
+        "expected_trials": 20,
+        "latest_sigma": 50,
+        "latest_trial_id": 103,
+        "status": "running",
+        "timestamp": 1797169676.0345664
+      },
+      "summary": null,
+      "gpu": 0,
+      "started": 1797163741.1742775
+    }
+  },
+  "gpu": {
+    "1": {
+      "model": "convnextv2huge",
+      "task_kind": "candidate",
+      "sigma": 10,
+      "rows": 483,
+      "started": 1797150762.5870426
+    },
+    "0": {
+      "model": "yolo11x",
+      "task_kind": "nms",
+      "sigma": 50,
+      "rows": 19,
+      "started": 1797163741.1742709
+    }
+  },
+  "candidate_rows": 1483,
+  "nms_paired_trials": 59,
+  "formal_rows_added": 0,
+  "formal_rows_preserved": 293117,
+  "extension_candidates": [],
+  "note": "Candidate and NMS validation rows are separate from original B1.2; no automatic promotion."
+}
