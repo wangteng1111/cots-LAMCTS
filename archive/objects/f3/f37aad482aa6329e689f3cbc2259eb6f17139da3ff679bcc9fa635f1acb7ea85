@@ -1,0 +1,3986 @@
+{
+  "timestamp": 1797150339.4691772,
+  "models": {
+    "swinv2base": {
+      "stage": "checkpoint_review_required",
+      "original_checkpoint": "swinv2_base_window12_192.ms_in22k",
+      "audit": null,
+      "available_tags": {
+        "original": "swinv2_base_window12_192.ms_in22k",
+        "proposed": "swinv2_base_window12_192.ms_in22k",
+        "available": [
+          "swinv2_base_window12_192.ms_in22k"
+        ]
+      },
+      "promoted": false,
+      "proposed_policy": "choose exact installed 1000-class ImageNet fine-tuned checkpoint; record resolution and class mapping before CPU/GPU preflight"
+    },
+    "detr": {
+      "stage": "parameter_policy_review",
+      "original_checkpoint": "facebook/detr-resnet-50",
+      "audit": {
+        "eligible": 41491232,
+        "unknown": [],
+        "special_parameters": [],
+        "excluded": [
+          {
+            "name": "model.query_position_embeddings.weight",
+            "shape": [
+              100,
+              256
+            ],
+            "numel": 25600,
+            "reason": "independent_embedding"
+          },
+          {
+            "name": "model.encoder.layers.0.self_attn_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.encoder.layers.0.final_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.encoder.layers.1.self_attn_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.encoder.layers.1.final_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.encoder.layers.2.self_attn_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.encoder.layers.2.final_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.encoder.layers.3.self_attn_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.encoder.layers.3.final_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.encoder.layers.4.self_attn_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.encoder.layers.4.final_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.encoder.layers.5.self_attn_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.encoder.layers.5.final_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.decoder.layers.0.self_attn_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.decoder.layers.0.encoder_attn_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.decoder.layers.0.final_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.decoder.layers.1.self_attn_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.decoder.layers.1.encoder_attn_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.decoder.layers.1.final_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.decoder.layers.2.self_attn_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.decoder.layers.2.encoder_attn_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.decoder.layers.2.final_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.decoder.layers.3.self_attn_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.decoder.layers.3.encoder_attn_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.decoder.layers.3.final_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.decoder.layers.4.self_attn_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.decoder.layers.4.encoder_attn_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.decoder.layers.4.final_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.decoder.layers.5.self_attn_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.decoder.layers.5.encoder_attn_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.decoder.layers.5.final_layer_norm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "model.decoder.layernorm.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          }
+        ],
+        "frozen_bn_buffers": [
+          {
+            "name": "model.backbone.conv_encoder.model.bn1.weight",
+            "shape": [
+              64
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.bn1.bias",
+            "shape": [
+              64
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer1.0.bn1.weight",
+            "shape": [
+              64
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer1.0.bn1.bias",
+            "shape": [
+              64
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer1.0.bn2.weight",
+            "shape": [
+              64
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer1.0.bn2.bias",
+            "shape": [
+              64
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer1.0.bn3.weight",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer1.0.bn3.bias",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer1.0.downsample.1.weight",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer1.0.downsample.1.bias",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer1.1.bn1.weight",
+            "shape": [
+              64
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer1.1.bn1.bias",
+            "shape": [
+              64
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer1.1.bn2.weight",
+            "shape": [
+              64
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer1.1.bn2.bias",
+            "shape": [
+              64
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer1.1.bn3.weight",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer1.1.bn3.bias",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer1.2.bn1.weight",
+            "shape": [
+              64
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer1.2.bn1.bias",
+            "shape": [
+              64
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer1.2.bn2.weight",
+            "shape": [
+              64
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer1.2.bn2.bias",
+            "shape": [
+              64
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer1.2.bn3.weight",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer1.2.bn3.bias",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.0.bn1.weight",
+            "shape": [
+              128
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.0.bn1.bias",
+            "shape": [
+              128
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.0.bn2.weight",
+            "shape": [
+              128
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.0.bn2.bias",
+            "shape": [
+              128
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.0.bn3.weight",
+            "shape": [
+              512
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.0.bn3.bias",
+            "shape": [
+              512
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.0.downsample.1.weight",
+            "shape": [
+              512
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.0.downsample.1.bias",
+            "shape": [
+              512
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.1.bn1.weight",
+            "shape": [
+              128
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.1.bn1.bias",
+            "shape": [
+              128
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.1.bn2.weight",
+            "shape": [
+              128
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.1.bn2.bias",
+            "shape": [
+              128
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.1.bn3.weight",
+            "shape": [
+              512
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.1.bn3.bias",
+            "shape": [
+              512
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.2.bn1.weight",
+            "shape": [
+              128
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.2.bn1.bias",
+            "shape": [
+              128
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.2.bn2.weight",
+            "shape": [
+              128
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.2.bn2.bias",
+            "shape": [
+              128
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.2.bn3.weight",
+            "shape": [
+              512
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.2.bn3.bias",
+            "shape": [
+              512
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.3.bn1.weight",
+            "shape": [
+              128
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.3.bn1.bias",
+            "shape": [
+              128
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.3.bn2.weight",
+            "shape": [
+              128
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.3.bn2.bias",
+            "shape": [
+              128
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.3.bn3.weight",
+            "shape": [
+              512
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer2.3.bn3.bias",
+            "shape": [
+              512
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.0.bn1.weight",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.0.bn1.bias",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.0.bn2.weight",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.0.bn2.bias",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.0.bn3.weight",
+            "shape": [
+              1024
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.0.bn3.bias",
+            "shape": [
+              1024
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.0.downsample.1.weight",
+            "shape": [
+              1024
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.0.downsample.1.bias",
+            "shape": [
+              1024
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.1.bn1.weight",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.1.bn1.bias",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.1.bn2.weight",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.1.bn2.bias",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.1.bn3.weight",
+            "shape": [
+              1024
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.1.bn3.bias",
+            "shape": [
+              1024
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.2.bn1.weight",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.2.bn1.bias",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.2.bn2.weight",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.2.bn2.bias",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.2.bn3.weight",
+            "shape": [
+              1024
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.2.bn3.bias",
+            "shape": [
+              1024
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.3.bn1.weight",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.3.bn1.bias",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.3.bn2.weight",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.3.bn2.bias",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.3.bn3.weight",
+            "shape": [
+              1024
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.3.bn3.bias",
+            "shape": [
+              1024
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.4.bn1.weight",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.4.bn1.bias",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.4.bn2.weight",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.4.bn2.bias",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.4.bn3.weight",
+            "shape": [
+              1024
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.4.bn3.bias",
+            "shape": [
+              1024
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.5.bn1.weight",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.5.bn1.bias",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.5.bn2.weight",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.5.bn2.bias",
+            "shape": [
+              256
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.5.bn3.weight",
+            "shape": [
+              1024
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer3.5.bn3.bias",
+            "shape": [
+              1024
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer4.0.bn1.weight",
+            "shape": [
+              512
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer4.0.bn1.bias",
+            "shape": [
+              512
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer4.0.bn2.weight",
+            "shape": [
+              512
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer4.0.bn2.bias",
+            "shape": [
+              512
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer4.0.bn3.weight",
+            "shape": [
+              2048
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer4.0.bn3.bias",
+            "shape": [
+              2048
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer4.0.downsample.1.weight",
+            "shape": [
+              2048
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer4.0.downsample.1.bias",
+            "shape": [
+              2048
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer4.1.bn1.weight",
+            "shape": [
+              512
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer4.1.bn1.bias",
+            "shape": [
+              512
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer4.1.bn2.weight",
+            "shape": [
+              512
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer4.1.bn2.bias",
+            "shape": [
+              512
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer4.1.bn3.weight",
+            "shape": [
+              2048
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer4.1.bn3.bias",
+            "shape": [
+              2048
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer4.2.bn1.weight",
+            "shape": [
+              512
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer4.2.bn1.bias",
+            "shape": [
+              512
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer4.2.bn2.weight",
+            "shape": [
+              512
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer4.2.bn2.bias",
+            "shape": [
+              512
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer4.2.bn3.weight",
+            "shape": [
+              2048
+            ]
+          },
+          {
+            "name": "model.backbone.conv_encoder.model.layer4.2.bn3.bias",
+            "shape": [
+              2048
+            ]
+          }
+        ],
+        "requires_policy_review": true
+      },
+      "available_tags": null,
+      "promoted": false,
+      "proposed_policy": "exclude FrozenBatchNorm buffers from learnable-weight/bias scope only after model-specific audit; baseline and COCO mapping required"
+    },
+    "nfnet": {
+      "stage": "parameter_policy_review",
+      "original_checkpoint": "dm_nfnet_f0",
+      "audit": {
+        "eligible": 71444360,
+        "unknown": [
+          "stem.conv1.gain",
+          "stem.conv2.gain",
+          "stem.conv3.gain",
+          "stem.conv4.gain",
+          "stages.0.0.downsample.conv.gain",
+          "stages.0.0.conv1.gain",
+          "stages.0.0.conv2.gain",
+          "stages.0.0.conv2b.gain",
+          "stages.0.0.conv3.gain",
+          "stages.1.0.downsample.conv.gain",
+          "stages.1.0.conv1.gain",
+          "stages.1.0.conv2.gain",
+          "stages.1.0.conv2b.gain",
+          "stages.1.0.conv3.gain",
+          "stages.1.1.conv1.gain",
+          "stages.1.1.conv2.gain",
+          "stages.1.1.conv2b.gain",
+          "stages.1.1.conv3.gain",
+          "stages.2.0.downsample.conv.gain",
+          "stages.2.0.conv1.gain",
+          "stages.2.0.conv2.gain",
+          "stages.2.0.conv2b.gain",
+          "stages.2.0.conv3.gain",
+          "stages.2.1.conv1.gain",
+          "stages.2.1.conv2.gain",
+          "stages.2.1.conv2b.gain",
+          "stages.2.1.conv3.gain",
+          "stages.2.2.conv1.gain",
+          "stages.2.2.conv2.gain",
+          "stages.2.2.conv2b.gain",
+          "stages.2.2.conv3.gain",
+          "stages.2.3.conv1.gain",
+          "stages.2.3.conv2.gain",
+          "stages.2.3.conv2b.gain",
+          "stages.2.3.conv3.gain",
+          "stages.2.4.conv1.gain",
+          "stages.2.4.conv2.gain",
+          "stages.2.4.conv2b.gain",
+          "stages.2.4.conv3.gain",
+          "stages.2.5.conv1.gain",
+          "stages.2.5.conv2.gain",
+          "stages.2.5.conv2b.gain",
+          "stages.2.5.conv3.gain",
+          "stages.3.0.downsample.conv.gain",
+          "stages.3.0.conv1.gain",
+          "stages.3.0.conv2.gain",
+          "stages.3.0.conv2b.gain",
+          "stages.3.0.conv3.gain",
+          "stages.3.1.conv1.gain",
+          "stages.3.1.conv2.gain",
+          "stages.3.1.conv2b.gain",
+          "stages.3.1.conv3.gain",
+          "stages.3.2.conv1.gain",
+          "stages.3.2.conv2.gain",
+          "stages.3.2.conv2b.gain",
+          "stages.3.2.conv3.gain",
+          "final_conv.gain"
+        ],
+        "special_parameters": [
+          {
+            "name": "stem.conv1.gain",
+            "shape": [
+              16,
+              1,
+              1,
+              1
+            ],
+            "numel": 16,
+            "max_abs": 6.597079277038574,
+            "type": "gain"
+          },
+          {
+            "name": "stem.conv2.gain",
+            "shape": [
+              32,
+              1,
+              1,
+              1
+            ],
+            "numel": 32,
+            "max_abs": 1.4158157110214233,
+            "type": "gain"
+          },
+          {
+            "name": "stem.conv3.gain",
+            "shape": [
+              64,
+              1,
+              1,
+              1
+            ],
+            "numel": 64,
+            "max_abs": 1.4852004051208496,
+            "type": "gain"
+          },
+          {
+            "name": "stem.conv4.gain",
+            "shape": [
+              128,
+              1,
+              1,
+              1
+            ],
+            "numel": 128,
+            "max_abs": 1.1628856658935547,
+            "type": "gain"
+          },
+          {
+            "name": "stages.0.0.downsample.conv.gain",
+            "shape": [
+              256,
+              1,
+              1,
+              1
+            ],
+            "numel": 256,
+            "max_abs": 1.3088350296020508,
+            "type": "gain"
+          },
+          {
+            "name": "stages.0.0.conv1.gain",
+            "shape": [
+              128,
+              1,
+              1,
+              1
+            ],
+            "numel": 128,
+            "max_abs": 7.399011135101318,
+            "type": "gain"
+          },
+          {
+            "name": "stages.0.0.conv2.gain",
+            "shape": [
+              128,
+              1,
+              1,
+              1
+            ],
+            "numel": 128,
+            "max_abs": 2.2221462726593018,
+            "type": "gain"
+          },
+          {
+            "name": "stages.0.0.conv2b.gain",
+            "shape": [
+              128,
+              1,
+              1,
+              1
+            ],
+            "numel": 128,
+            "max_abs": 3.955998659133911,
+            "type": "gain"
+          },
+          {
+            "name": "stages.0.0.conv3.gain",
+            "shape": [
+              256,
+              1,
+              1,
+              1
+            ],
+            "numel": 256,
+            "max_abs": 3.705693483352661,
+            "type": "gain"
+          },
+          {
+            "name": "stages.1.0.downsample.conv.gain",
+            "shape": [
+              512,
+              1,
+              1,
+              1
+            ],
+            "numel": 512,
+            "max_abs": 1.5821444988250732,
+            "type": "gain"
+          },
+          {
+            "name": "stages.1.0.conv1.gain",
+            "shape": [
+              256,
+              1,
+              1,
+              1
+            ],
+            "numel": 256,
+            "max_abs": 1.5178884267807007,
+            "type": "gain"
+          },
+          {
+            "name": "stages.1.0.conv2.gain",
+            "shape": [
+              256,
+              1,
+              1,
+              1
+            ],
+            "numel": 256,
+            "max_abs": 1.170649528503418,
+            "type": "gain"
+          },
+          {
+            "name": "stages.1.0.conv2b.gain",
+            "shape": [
+              256,
+              1,
+              1,
+              1
+            ],
+            "numel": 256,
+            "max_abs": 3.4555368423461914,
+            "type": "gain"
+          },
+          {
+            "name": "stages.1.0.conv3.gain",
+            "shape": [
+              512,
+              1,
+              1,
+              1
+            ],
+            "numel": 512,
+            "max_abs": 3.840197801589966,
+            "type": "gain"
+          },
+          {
+            "name": "stages.1.1.conv1.gain",
+            "shape": [
+              256,
+              1,
+              1,
+              1
+            ],
+            "numel": 256,
+            "max_abs": 2.586988687515259,
+            "type": "gain"
+          },
+          {
+            "name": "stages.1.1.conv2.gain",
+            "shape": [
+              256,
+              1,
+              1,
+              1
+            ],
+            "numel": 256,
+            "max_abs": 2.553417682647705,
+            "type": "gain"
+          },
+          {
+            "name": "stages.1.1.conv2b.gain",
+            "shape": [
+              256,
+              1,
+              1,
+              1
+            ],
+            "numel": 256,
+            "max_abs": 2.7050817012786865,
+            "type": "gain"
+          },
+          {
+            "name": "stages.1.1.conv3.gain",
+            "shape": [
+              512,
+              1,
+              1,
+              1
+            ],
+            "numel": 512,
+            "max_abs": 3.9748330116271973,
+            "type": "gain"
+          },
+          {
+            "name": "stages.2.0.downsample.conv.gain",
+            "shape": [
+              1536,
+              1,
+              1,
+              1
+            ],
+            "numel": 1536,
+            "max_abs": 1.8839961290359497,
+            "type": "gain"
+          },
+          {
+            "name": "stages.2.0.conv1.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 2.178598165512085,
+            "type": "gain"
+          },
+          {
+            "name": "stages.2.0.conv2.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 1.7457541227340698,
+            "type": "gain"
+          },
+          {
+            "name": "stages.2.0.conv2b.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 2.2073678970336914,
+            "type": "gain"
+          },
+          {
+            "name": "stages.2.0.conv3.gain",
+            "shape": [
+              1536,
+              1,
+              1,
+              1
+            ],
+            "numel": 1536,
+            "max_abs": 3.565298557281494,
+            "type": "gain"
+          },
+          {
+            "name": "stages.2.1.conv1.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 3.316148519515991,
+            "type": "gain"
+          },
+          {
+            "name": "stages.2.1.conv2.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 2.118776559829712,
+            "type": "gain"
+          },
+          {
+            "name": "stages.2.1.conv2b.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 2.914416551589966,
+            "type": "gain"
+          },
+          {
+            "name": "stages.2.1.conv3.gain",
+            "shape": [
+              1536,
+              1,
+              1,
+              1
+            ],
+            "numel": 1536,
+            "max_abs": 3.2678589820861816,
+            "type": "gain"
+          },
+          {
+            "name": "stages.2.2.conv1.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 2.827578544616699,
+            "type": "gain"
+          },
+          {
+            "name": "stages.2.2.conv2.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 2.0710713863372803,
+            "type": "gain"
+          },
+          {
+            "name": "stages.2.2.conv2b.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 2.9765689373016357,
+            "type": "gain"
+          },
+          {
+            "name": "stages.2.2.conv3.gain",
+            "shape": [
+              1536,
+              1,
+              1,
+              1
+            ],
+            "numel": 1536,
+            "max_abs": 2.947906255722046,
+            "type": "gain"
+          },
+          {
+            "name": "stages.2.3.conv1.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 2.497379779815674,
+            "type": "gain"
+          },
+          {
+            "name": "stages.2.3.conv2.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 2.1535065174102783,
+            "type": "gain"
+          },
+          {
+            "name": "stages.2.3.conv2b.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 2.3638393878936768,
+            "type": "gain"
+          },
+          {
+            "name": "stages.2.3.conv3.gain",
+            "shape": [
+              1536,
+              1,
+              1,
+              1
+            ],
+            "numel": 1536,
+            "max_abs": 2.765378952026367,
+            "type": "gain"
+          },
+          {
+            "name": "stages.2.4.conv1.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 2.2141711711883545,
+            "type": "gain"
+          },
+          {
+            "name": "stages.2.4.conv2.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 1.697383165359497,
+            "type": "gain"
+          },
+          {
+            "name": "stages.2.4.conv2b.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 1.9056570529937744,
+            "type": "gain"
+          },
+          {
+            "name": "stages.2.4.conv3.gain",
+            "shape": [
+              1536,
+              1,
+              1,
+              1
+            ],
+            "numel": 1536,
+            "max_abs": 2.625034809112549,
+            "type": "gain"
+          },
+          {
+            "name": "stages.2.5.conv1.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 2.0268187522888184,
+            "type": "gain"
+          },
+          {
+            "name": "stages.2.5.conv2.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 1.982036828994751,
+            "type": "gain"
+          },
+          {
+            "name": "stages.2.5.conv2b.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 1.7644102573394775,
+            "type": "gain"
+          },
+          {
+            "name": "stages.2.5.conv3.gain",
+            "shape": [
+              1536,
+              1,
+              1,
+              1
+            ],
+            "numel": 1536,
+            "max_abs": 2.859874725341797,
+            "type": "gain"
+          },
+          {
+            "name": "stages.3.0.downsample.conv.gain",
+            "shape": [
+              1536,
+              1,
+              1,
+              1
+            ],
+            "numel": 1536,
+            "max_abs": 2.7035810947418213,
+            "type": "gain"
+          },
+          {
+            "name": "stages.3.0.conv1.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 2.278907060623169,
+            "type": "gain"
+          },
+          {
+            "name": "stages.3.0.conv2.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 2.0207080841064453,
+            "type": "gain"
+          },
+          {
+            "name": "stages.3.0.conv2b.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 2.6762633323669434,
+            "type": "gain"
+          },
+          {
+            "name": "stages.3.0.conv3.gain",
+            "shape": [
+              1536,
+              1,
+              1,
+              1
+            ],
+            "numel": 1536,
+            "max_abs": 1.9950037002563477,
+            "type": "gain"
+          },
+          {
+            "name": "stages.3.1.conv1.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 2.517003297805786,
+            "type": "gain"
+          },
+          {
+            "name": "stages.3.1.conv2.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 2.13057017326355,
+            "type": "gain"
+          },
+          {
+            "name": "stages.3.1.conv2b.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 2.729332208633423,
+            "type": "gain"
+          },
+          {
+            "name": "stages.3.1.conv3.gain",
+            "shape": [
+              1536,
+              1,
+              1,
+              1
+            ],
+            "numel": 1536,
+            "max_abs": 2.0781071186065674,
+            "type": "gain"
+          },
+          {
+            "name": "stages.3.2.conv1.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 2.2535386085510254,
+            "type": "gain"
+          },
+          {
+            "name": "stages.3.2.conv2.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 2.1479382514953613,
+            "type": "gain"
+          },
+          {
+            "name": "stages.3.2.conv2b.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "max_abs": 2.5314316749572754,
+            "type": "gain"
+          },
+          {
+            "name": "stages.3.2.conv3.gain",
+            "shape": [
+              1536,
+              1,
+              1,
+              1
+            ],
+            "numel": 1536,
+            "max_abs": 2.430772542953491,
+            "type": "gain"
+          },
+          {
+            "name": "final_conv.gain",
+            "shape": [
+              3072,
+              1,
+              1,
+              1
+            ],
+            "numel": 3072,
+            "max_abs": 2.5648393630981445,
+            "type": "gain"
+          }
+        ],
+        "excluded": [
+          {
+            "name": "stem.conv1.gain",
+            "shape": [
+              16,
+              1,
+              1,
+              1
+            ],
+            "numel": 16,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stem.conv2.gain",
+            "shape": [
+              32,
+              1,
+              1,
+              1
+            ],
+            "numel": 32,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stem.conv3.gain",
+            "shape": [
+              64,
+              1,
+              1,
+              1
+            ],
+            "numel": 64,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stem.conv4.gain",
+            "shape": [
+              128,
+              1,
+              1,
+              1
+            ],
+            "numel": 128,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.0.0.skipinit_gain",
+            "shape": [],
+            "numel": 1,
+            "reason": "other_vector_or_scalar_excluded"
+          },
+          {
+            "name": "stages.0.0.downsample.conv.gain",
+            "shape": [
+              256,
+              1,
+              1,
+              1
+            ],
+            "numel": 256,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.0.0.conv1.gain",
+            "shape": [
+              128,
+              1,
+              1,
+              1
+            ],
+            "numel": 128,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.0.0.conv2.gain",
+            "shape": [
+              128,
+              1,
+              1,
+              1
+            ],
+            "numel": 128,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.0.0.conv2b.gain",
+            "shape": [
+              128,
+              1,
+              1,
+              1
+            ],
+            "numel": 128,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.0.0.conv3.gain",
+            "shape": [
+              256,
+              1,
+              1,
+              1
+            ],
+            "numel": 256,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.1.0.skipinit_gain",
+            "shape": [],
+            "numel": 1,
+            "reason": "other_vector_or_scalar_excluded"
+          },
+          {
+            "name": "stages.1.0.downsample.conv.gain",
+            "shape": [
+              512,
+              1,
+              1,
+              1
+            ],
+            "numel": 512,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.1.0.conv1.gain",
+            "shape": [
+              256,
+              1,
+              1,
+              1
+            ],
+            "numel": 256,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.1.0.conv2.gain",
+            "shape": [
+              256,
+              1,
+              1,
+              1
+            ],
+            "numel": 256,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.1.0.conv2b.gain",
+            "shape": [
+              256,
+              1,
+              1,
+              1
+            ],
+            "numel": 256,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.1.0.conv3.gain",
+            "shape": [
+              512,
+              1,
+              1,
+              1
+            ],
+            "numel": 512,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.1.1.skipinit_gain",
+            "shape": [],
+            "numel": 1,
+            "reason": "other_vector_or_scalar_excluded"
+          },
+          {
+            "name": "stages.1.1.conv1.gain",
+            "shape": [
+              256,
+              1,
+              1,
+              1
+            ],
+            "numel": 256,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.1.1.conv2.gain",
+            "shape": [
+              256,
+              1,
+              1,
+              1
+            ],
+            "numel": 256,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.1.1.conv2b.gain",
+            "shape": [
+              256,
+              1,
+              1,
+              1
+            ],
+            "numel": 256,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.1.1.conv3.gain",
+            "shape": [
+              512,
+              1,
+              1,
+              1
+            ],
+            "numel": 512,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.0.skipinit_gain",
+            "shape": [],
+            "numel": 1,
+            "reason": "other_vector_or_scalar_excluded"
+          },
+          {
+            "name": "stages.2.0.downsample.conv.gain",
+            "shape": [
+              1536,
+              1,
+              1,
+              1
+            ],
+            "numel": 1536,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.0.conv1.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.0.conv2.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.0.conv2b.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.0.conv3.gain",
+            "shape": [
+              1536,
+              1,
+              1,
+              1
+            ],
+            "numel": 1536,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.1.skipinit_gain",
+            "shape": [],
+            "numel": 1,
+            "reason": "other_vector_or_scalar_excluded"
+          },
+          {
+            "name": "stages.2.1.conv1.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.1.conv2.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.1.conv2b.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.1.conv3.gain",
+            "shape": [
+              1536,
+              1,
+              1,
+              1
+            ],
+            "numel": 1536,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.2.skipinit_gain",
+            "shape": [],
+            "numel": 1,
+            "reason": "other_vector_or_scalar_excluded"
+          },
+          {
+            "name": "stages.2.2.conv1.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.2.conv2.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.2.conv2b.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.2.conv3.gain",
+            "shape": [
+              1536,
+              1,
+              1,
+              1
+            ],
+            "numel": 1536,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.3.skipinit_gain",
+            "shape": [],
+            "numel": 1,
+            "reason": "other_vector_or_scalar_excluded"
+          },
+          {
+            "name": "stages.2.3.conv1.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.3.conv2.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.3.conv2b.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.3.conv3.gain",
+            "shape": [
+              1536,
+              1,
+              1,
+              1
+            ],
+            "numel": 1536,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.4.skipinit_gain",
+            "shape": [],
+            "numel": 1,
+            "reason": "other_vector_or_scalar_excluded"
+          },
+          {
+            "name": "stages.2.4.conv1.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.4.conv2.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.4.conv2b.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.4.conv3.gain",
+            "shape": [
+              1536,
+              1,
+              1,
+              1
+            ],
+            "numel": 1536,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.5.skipinit_gain",
+            "shape": [],
+            "numel": 1,
+            "reason": "other_vector_or_scalar_excluded"
+          },
+          {
+            "name": "stages.2.5.conv1.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.5.conv2.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.5.conv2b.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.5.conv3.gain",
+            "shape": [
+              1536,
+              1,
+              1,
+              1
+            ],
+            "numel": 1536,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.3.0.skipinit_gain",
+            "shape": [],
+            "numel": 1,
+            "reason": "other_vector_or_scalar_excluded"
+          },
+          {
+            "name": "stages.3.0.downsample.conv.gain",
+            "shape": [
+              1536,
+              1,
+              1,
+              1
+            ],
+            "numel": 1536,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.3.0.conv1.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.3.0.conv2.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.3.0.conv2b.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.3.0.conv3.gain",
+            "shape": [
+              1536,
+              1,
+              1,
+              1
+            ],
+            "numel": 1536,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.3.1.skipinit_gain",
+            "shape": [],
+            "numel": 1,
+            "reason": "other_vector_or_scalar_excluded"
+          },
+          {
+            "name": "stages.3.1.conv1.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.3.1.conv2.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.3.1.conv2b.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.3.1.conv3.gain",
+            "shape": [
+              1536,
+              1,
+              1,
+              1
+            ],
+            "numel": 1536,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.3.2.skipinit_gain",
+            "shape": [],
+            "numel": 1,
+            "reason": "other_vector_or_scalar_excluded"
+          },
+          {
+            "name": "stages.3.2.conv1.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.3.2.conv2.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.3.2.conv2b.gain",
+            "shape": [
+              768,
+              1,
+              1,
+              1
+            ],
+            "numel": 768,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.3.2.conv3.gain",
+            "shape": [
+              1536,
+              1,
+              1,
+              1
+            ],
+            "numel": 1536,
+            "reason": "unmapped"
+          },
+          {
+            "name": "final_conv.gain",
+            "shape": [
+              3072,
+              1,
+              1,
+              1
+            ],
+            "numel": 3072,
+            "reason": "unmapped"
+          }
+        ],
+        "frozen_bn_buffers": [],
+        "requires_policy_review": true
+      },
+      "available_tags": null,
+      "promoted": false,
+      "proposed_policy": "audit scaled weight-standardization gain as multiplicative weight scale, require explicit separate mask policy"
+    },
+    "efficientformerv2": {
+      "stage": "parameter_policy_review",
+      "original_checkpoint": "efficientformerv2_s2.snap_dist_in1k",
+      "audit": {
+        "eligible": 12638368,
+        "unknown": [
+          "stages.2.blocks.8.token_mixer.attention_biases",
+          "stages.2.blocks.9.token_mixer.attention_biases",
+          "stages.2.blocks.10.token_mixer.attention_biases",
+          "stages.2.blocks.11.token_mixer.attention_biases",
+          "stages.3.downsample.attn.attention_biases",
+          "stages.3.blocks.4.token_mixer.attention_biases",
+          "stages.3.blocks.5.token_mixer.attention_biases",
+          "stages.3.blocks.6.token_mixer.attention_biases",
+          "stages.3.blocks.7.token_mixer.attention_biases"
+        ],
+        "special_parameters": [
+          {
+            "name": "stages.2.blocks.8.token_mixer.attention_biases",
+            "shape": [
+              8,
+              49
+            ],
+            "numel": 392,
+            "max_abs": 1.9405779838562012,
+            "type": "attention_biases"
+          },
+          {
+            "name": "stages.2.blocks.9.token_mixer.attention_biases",
+            "shape": [
+              8,
+              49
+            ],
+            "numel": 392,
+            "max_abs": 2.57250714302063,
+            "type": "attention_biases"
+          },
+          {
+            "name": "stages.2.blocks.10.token_mixer.attention_biases",
+            "shape": [
+              8,
+              49
+            ],
+            "numel": 392,
+            "max_abs": 2.0060508251190186,
+            "type": "attention_biases"
+          },
+          {
+            "name": "stages.2.blocks.11.token_mixer.attention_biases",
+            "shape": [
+              8,
+              49
+            ],
+            "numel": 392,
+            "max_abs": 2.343212842941284,
+            "type": "attention_biases"
+          },
+          {
+            "name": "stages.3.downsample.attn.attention_biases",
+            "shape": [
+              8,
+              196
+            ],
+            "numel": 1568,
+            "max_abs": 2.17434024810791,
+            "type": "attention_biases"
+          },
+          {
+            "name": "stages.3.blocks.4.token_mixer.attention_biases",
+            "shape": [
+              8,
+              49
+            ],
+            "numel": 392,
+            "max_abs": 1.812283992767334,
+            "type": "attention_biases"
+          },
+          {
+            "name": "stages.3.blocks.5.token_mixer.attention_biases",
+            "shape": [
+              8,
+              49
+            ],
+            "numel": 392,
+            "max_abs": 1.8437585830688477,
+            "type": "attention_biases"
+          },
+          {
+            "name": "stages.3.blocks.6.token_mixer.attention_biases",
+            "shape": [
+              8,
+              49
+            ],
+            "numel": 392,
+            "max_abs": 1.970726490020752,
+            "type": "attention_biases"
+          },
+          {
+            "name": "stages.3.blocks.7.token_mixer.attention_biases",
+            "shape": [
+              8,
+              49
+            ],
+            "numel": 392,
+            "max_abs": 2.007103681564331,
+            "type": "attention_biases"
+          }
+        ],
+        "excluded": [
+          {
+            "name": "stem.conv1.bn.weight",
+            "shape": [
+              16
+            ],
+            "numel": 16,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stem.conv2.bn.weight",
+            "shape": [
+              32
+            ],
+            "numel": 32,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.0.blocks.0.mlp.fc1.bn.weight",
+            "shape": [
+              128
+            ],
+            "numel": 128,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.0.blocks.0.mlp.mid.bn.weight",
+            "shape": [
+              128
+            ],
+            "numel": 128,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.0.blocks.0.mlp.fc2.bn.weight",
+            "shape": [
+              32
+            ],
+            "numel": 32,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.0.blocks.0.ls2.gamma",
+            "shape": [
+              32
+            ],
+            "numel": 32,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.0.blocks.1.mlp.fc1.bn.weight",
+            "shape": [
+              128
+            ],
+            "numel": 128,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.0.blocks.1.mlp.mid.bn.weight",
+            "shape": [
+              128
+            ],
+            "numel": 128,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.0.blocks.1.mlp.fc2.bn.weight",
+            "shape": [
+              32
+            ],
+            "numel": 32,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.0.blocks.1.ls2.gamma",
+            "shape": [
+              32
+            ],
+            "numel": 32,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.0.blocks.2.mlp.fc1.bn.weight",
+            "shape": [
+              128
+            ],
+            "numel": 128,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.0.blocks.2.mlp.mid.bn.weight",
+            "shape": [
+              128
+            ],
+            "numel": 128,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.0.blocks.2.mlp.fc2.bn.weight",
+            "shape": [
+              32
+            ],
+            "numel": 32,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.0.blocks.2.ls2.gamma",
+            "shape": [
+              32
+            ],
+            "numel": 32,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.0.blocks.3.mlp.fc1.bn.weight",
+            "shape": [
+              128
+            ],
+            "numel": 128,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.0.blocks.3.mlp.mid.bn.weight",
+            "shape": [
+              128
+            ],
+            "numel": 128,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.0.blocks.3.mlp.fc2.bn.weight",
+            "shape": [
+              32
+            ],
+            "numel": 32,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.0.blocks.3.ls2.gamma",
+            "shape": [
+              32
+            ],
+            "numel": 32,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.1.downsample.conv.bn.weight",
+            "shape": [
+              64
+            ],
+            "numel": 64,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.1.blocks.0.mlp.fc1.bn.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.1.blocks.0.mlp.mid.bn.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.1.blocks.0.mlp.fc2.bn.weight",
+            "shape": [
+              64
+            ],
+            "numel": 64,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.1.blocks.0.ls2.gamma",
+            "shape": [
+              64
+            ],
+            "numel": 64,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.1.blocks.1.mlp.fc1.bn.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.1.blocks.1.mlp.mid.bn.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.1.blocks.1.mlp.fc2.bn.weight",
+            "shape": [
+              64
+            ],
+            "numel": 64,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.1.blocks.1.ls2.gamma",
+            "shape": [
+              64
+            ],
+            "numel": 64,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.1.blocks.2.mlp.fc1.bn.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.1.blocks.2.mlp.mid.bn.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.1.blocks.2.mlp.fc2.bn.weight",
+            "shape": [
+              64
+            ],
+            "numel": 64,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.1.blocks.2.ls2.gamma",
+            "shape": [
+              64
+            ],
+            "numel": 64,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.1.blocks.3.mlp.fc1.bn.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.1.blocks.3.mlp.mid.bn.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.1.blocks.3.mlp.fc2.bn.weight",
+            "shape": [
+              64
+            ],
+            "numel": 64,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.1.blocks.3.ls2.gamma",
+            "shape": [
+              64
+            ],
+            "numel": 64,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.2.downsample.conv.bn.weight",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.0.mlp.fc1.bn.weight",
+            "shape": [
+              576
+            ],
+            "numel": 576,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.0.mlp.mid.bn.weight",
+            "shape": [
+              576
+            ],
+            "numel": 576,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.0.mlp.fc2.bn.weight",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.0.ls2.gamma",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.1.mlp.fc1.bn.weight",
+            "shape": [
+              576
+            ],
+            "numel": 576,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.1.mlp.mid.bn.weight",
+            "shape": [
+              576
+            ],
+            "numel": 576,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.1.mlp.fc2.bn.weight",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.1.ls2.gamma",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.2.mlp.fc1.bn.weight",
+            "shape": [
+              432
+            ],
+            "numel": 432,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.2.mlp.mid.bn.weight",
+            "shape": [
+              432
+            ],
+            "numel": 432,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.2.mlp.fc2.bn.weight",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.2.ls2.gamma",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.3.mlp.fc1.bn.weight",
+            "shape": [
+              432
+            ],
+            "numel": 432,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.3.mlp.mid.bn.weight",
+            "shape": [
+              432
+            ],
+            "numel": 432,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.3.mlp.fc2.bn.weight",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.3.ls2.gamma",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.4.mlp.fc1.bn.weight",
+            "shape": [
+              432
+            ],
+            "numel": 432,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.4.mlp.mid.bn.weight",
+            "shape": [
+              432
+            ],
+            "numel": 432,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.4.mlp.fc2.bn.weight",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.4.ls2.gamma",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.5.mlp.fc1.bn.weight",
+            "shape": [
+              432
+            ],
+            "numel": 432,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.5.mlp.mid.bn.weight",
+            "shape": [
+              432
+            ],
+            "numel": 432,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.5.mlp.fc2.bn.weight",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.5.ls2.gamma",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.6.mlp.fc1.bn.weight",
+            "shape": [
+              432
+            ],
+            "numel": 432,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.6.mlp.mid.bn.weight",
+            "shape": [
+              432
+            ],
+            "numel": 432,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.6.mlp.fc2.bn.weight",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.6.ls2.gamma",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.7.mlp.fc1.bn.weight",
+            "shape": [
+              432
+            ],
+            "numel": 432,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.7.mlp.mid.bn.weight",
+            "shape": [
+              432
+            ],
+            "numel": 432,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.7.mlp.fc2.bn.weight",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.7.ls2.gamma",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.8.token_mixer.attention_biases",
+            "shape": [
+              8,
+              49
+            ],
+            "numel": 392,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.blocks.8.token_mixer.stride_conv.bn.weight",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.8.token_mixer.q.bn.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.8.token_mixer.k.bn.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.8.token_mixer.v.bn.weight",
+            "shape": [
+              1024
+            ],
+            "numel": 1024,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.8.token_mixer.v_local.bn.weight",
+            "shape": [
+              1024
+            ],
+            "numel": 1024,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.8.token_mixer.proj.bn.weight",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.8.ls1.gamma",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.8.mlp.fc1.bn.weight",
+            "shape": [
+              576
+            ],
+            "numel": 576,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.8.mlp.mid.bn.weight",
+            "shape": [
+              576
+            ],
+            "numel": 576,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.8.mlp.fc2.bn.weight",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.8.ls2.gamma",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.9.token_mixer.attention_biases",
+            "shape": [
+              8,
+              49
+            ],
+            "numel": 392,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.blocks.9.token_mixer.stride_conv.bn.weight",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.9.token_mixer.q.bn.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.9.token_mixer.k.bn.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.9.token_mixer.v.bn.weight",
+            "shape": [
+              1024
+            ],
+            "numel": 1024,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.9.token_mixer.v_local.bn.weight",
+            "shape": [
+              1024
+            ],
+            "numel": 1024,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.9.token_mixer.proj.bn.weight",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.9.ls1.gamma",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.9.mlp.fc1.bn.weight",
+            "shape": [
+              576
+            ],
+            "numel": 576,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.9.mlp.mid.bn.weight",
+            "shape": [
+              576
+            ],
+            "numel": 576,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.9.mlp.fc2.bn.weight",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.9.ls2.gamma",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.10.token_mixer.attention_biases",
+            "shape": [
+              8,
+              49
+            ],
+            "numel": 392,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.blocks.10.token_mixer.stride_conv.bn.weight",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.10.token_mixer.q.bn.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.10.token_mixer.k.bn.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.10.token_mixer.v.bn.weight",
+            "shape": [
+              1024
+            ],
+            "numel": 1024,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.10.token_mixer.v_local.bn.weight",
+            "shape": [
+              1024
+            ],
+            "numel": 1024,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.10.token_mixer.proj.bn.weight",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.10.ls1.gamma",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.10.mlp.fc1.bn.weight",
+            "shape": [
+              576
+            ],
+            "numel": 576,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.10.mlp.mid.bn.weight",
+            "shape": [
+              576
+            ],
+            "numel": 576,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.10.mlp.fc2.bn.weight",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.10.ls2.gamma",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.11.token_mixer.attention_biases",
+            "shape": [
+              8,
+              49
+            ],
+            "numel": 392,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.2.blocks.11.token_mixer.stride_conv.bn.weight",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.11.token_mixer.q.bn.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.11.token_mixer.k.bn.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.11.token_mixer.v.bn.weight",
+            "shape": [
+              1024
+            ],
+            "numel": 1024,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.11.token_mixer.v_local.bn.weight",
+            "shape": [
+              1024
+            ],
+            "numel": 1024,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.11.token_mixer.proj.bn.weight",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.11.ls1.gamma",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.11.mlp.fc1.bn.weight",
+            "shape": [
+              576
+            ],
+            "numel": 576,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.11.mlp.mid.bn.weight",
+            "shape": [
+              576
+            ],
+            "numel": 576,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.11.mlp.fc2.bn.weight",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.2.blocks.11.ls2.gamma",
+            "shape": [
+              144
+            ],
+            "numel": 144,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.3.downsample.conv.bn.weight",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.downsample.attn.attention_biases",
+            "shape": [
+              8,
+              196
+            ],
+            "numel": 1568,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.3.downsample.attn.q.proj.bn.weight",
+            "shape": [
+              128
+            ],
+            "numel": 128,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.downsample.attn.k.bn.weight",
+            "shape": [
+              128
+            ],
+            "numel": 128,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.downsample.attn.v.bn.weight",
+            "shape": [
+              512
+            ],
+            "numel": 512,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.downsample.attn.v_local.bn.weight",
+            "shape": [
+              512
+            ],
+            "numel": 512,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.downsample.attn.proj.bn.weight",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.0.mlp.fc1.bn.weight",
+            "shape": [
+              1152
+            ],
+            "numel": 1152,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.0.mlp.mid.bn.weight",
+            "shape": [
+              1152
+            ],
+            "numel": 1152,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.0.mlp.fc2.bn.weight",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.0.ls2.gamma",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.1.mlp.fc1.bn.weight",
+            "shape": [
+              1152
+            ],
+            "numel": 1152,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.1.mlp.mid.bn.weight",
+            "shape": [
+              1152
+            ],
+            "numel": 1152,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.1.mlp.fc2.bn.weight",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.1.ls2.gamma",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.2.mlp.fc1.bn.weight",
+            "shape": [
+              864
+            ],
+            "numel": 864,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.2.mlp.mid.bn.weight",
+            "shape": [
+              864
+            ],
+            "numel": 864,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.2.mlp.fc2.bn.weight",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.2.ls2.gamma",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.3.mlp.fc1.bn.weight",
+            "shape": [
+              864
+            ],
+            "numel": 864,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.3.mlp.mid.bn.weight",
+            "shape": [
+              864
+            ],
+            "numel": 864,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.3.mlp.fc2.bn.weight",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.3.ls2.gamma",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.4.token_mixer.attention_biases",
+            "shape": [
+              8,
+              49
+            ],
+            "numel": 392,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.3.blocks.4.token_mixer.q.bn.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.4.token_mixer.k.bn.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.4.token_mixer.v.bn.weight",
+            "shape": [
+              1024
+            ],
+            "numel": 1024,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.4.token_mixer.v_local.bn.weight",
+            "shape": [
+              1024
+            ],
+            "numel": 1024,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.4.token_mixer.proj.bn.weight",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.4.ls1.gamma",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.4.mlp.fc1.bn.weight",
+            "shape": [
+              864
+            ],
+            "numel": 864,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.4.mlp.mid.bn.weight",
+            "shape": [
+              864
+            ],
+            "numel": 864,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.4.mlp.fc2.bn.weight",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.4.ls2.gamma",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.5.token_mixer.attention_biases",
+            "shape": [
+              8,
+              49
+            ],
+            "numel": 392,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.3.blocks.5.token_mixer.q.bn.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.5.token_mixer.k.bn.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.5.token_mixer.v.bn.weight",
+            "shape": [
+              1024
+            ],
+            "numel": 1024,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.5.token_mixer.v_local.bn.weight",
+            "shape": [
+              1024
+            ],
+            "numel": 1024,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.5.token_mixer.proj.bn.weight",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.5.ls1.gamma",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.5.mlp.fc1.bn.weight",
+            "shape": [
+              864
+            ],
+            "numel": 864,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.5.mlp.mid.bn.weight",
+            "shape": [
+              864
+            ],
+            "numel": 864,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.5.mlp.fc2.bn.weight",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.5.ls2.gamma",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.6.token_mixer.attention_biases",
+            "shape": [
+              8,
+              49
+            ],
+            "numel": 392,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.3.blocks.6.token_mixer.q.bn.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.6.token_mixer.k.bn.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.6.token_mixer.v.bn.weight",
+            "shape": [
+              1024
+            ],
+            "numel": 1024,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.6.token_mixer.v_local.bn.weight",
+            "shape": [
+              1024
+            ],
+            "numel": 1024,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.6.token_mixer.proj.bn.weight",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.6.ls1.gamma",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.6.mlp.fc1.bn.weight",
+            "shape": [
+              1152
+            ],
+            "numel": 1152,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.6.mlp.mid.bn.weight",
+            "shape": [
+              1152
+            ],
+            "numel": 1152,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.6.mlp.fc2.bn.weight",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.6.ls2.gamma",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.7.token_mixer.attention_biases",
+            "shape": [
+              8,
+              49
+            ],
+            "numel": 392,
+            "reason": "unmapped"
+          },
+          {
+            "name": "stages.3.blocks.7.token_mixer.q.bn.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.7.token_mixer.k.bn.weight",
+            "shape": [
+              256
+            ],
+            "numel": 256,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.7.token_mixer.v.bn.weight",
+            "shape": [
+              1024
+            ],
+            "numel": 1024,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.7.token_mixer.v_local.bn.weight",
+            "shape": [
+              1024
+            ],
+            "numel": 1024,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.7.token_mixer.proj.bn.weight",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.7.ls1.gamma",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.7.mlp.fc1.bn.weight",
+            "shape": [
+              1152
+            ],
+            "numel": 1152,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.7.mlp.mid.bn.weight",
+            "shape": [
+              1152
+            ],
+            "numel": 1152,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.7.mlp.fc2.bn.weight",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "normalization_scale_or_auxiliary"
+          },
+          {
+            "name": "stages.3.blocks.7.ls2.gamma",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "excluded_positional_or_auxiliary"
+          },
+          {
+            "name": "norm.weight",
+            "shape": [
+              288
+            ],
+            "numel": 288,
+            "reason": "normalization_scale_or_auxiliary"
+          }
+        ],
+        "frozen_bn_buffers": [],
+        "requires_policy_review": true
+      },
+      "available_tags": null,
+      "promoted": false,
+      "proposed_policy": "audit relative attention bias as auxiliary positional parameter versus compute bias, require explicit separate mask policy"
+    }
+  },
+  "policy_changed": false
+}
