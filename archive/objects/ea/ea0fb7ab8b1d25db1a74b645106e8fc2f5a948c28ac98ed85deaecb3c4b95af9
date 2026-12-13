@@ -1,0 +1,82 @@
+{
+  "version": "A3.1.0",
+  "phase": "I",
+  "models": {
+    "qwen7b": [
+      "llm",
+      "Qwen/Qwen2.5-7B",
+      7.61
+    ],
+    "qwen14b": [
+      "llm",
+      "Qwen/Qwen2.5-14B",
+      14.7
+    ],
+    "qwen3b": [
+      "llm",
+      "Qwen/Qwen2.5-3B",
+      3.09
+    ],
+    "qwen1p5b": [
+      "llm",
+      "Qwen/Qwen2.5-1.5B",
+      1.54
+    ],
+    "mistral12b": [
+      "llm",
+      "mistralai/Mistral-Nemo-Base-2407",
+      12
+    ],
+    "olmo13b": [
+      "llm",
+      "allenai/OLMo-2-1124-13B",
+      13
+    ],
+    "vitlarge": [
+      "vision",
+      "vit_large_patch16_224.augreg_in21k_ft_in1k",
+      0.304
+    ],
+    "vithuge": [
+      "vision",
+      "vit_huge_patch14_clip_224.laion2b_ft_in12k_in1k",
+      0.632
+    ],
+    "convnextxxl": [
+      "vision",
+      "convnext_xxlarge.clip_laion2b_soup_ft_in1k",
+      0.846
+    ],
+    "evagiant": [
+      "vision",
+      "eva_giant_patch14_336.clip_ft_in1k",
+      1.013
+    ]
+  },
+  "controls": {
+    "control_qwen": [
+      "llm",
+      "Qwen/Qwen2.5-0.5B",
+      0.49
+    ],
+    "control_vit": [
+      "vision",
+      "vit_base_patch16_224.augreg_in21k_ft_in1k",
+      0.086
+    ]
+  },
+  "levels": [
+    10,
+    20,
+    30
+  ],
+  "trials_per_level": 100,
+  "control_trials_per_level": 3,
+  "deadline_unix": 1796294624.1784692,
+  "initial_budget_hours": 12,
+  "max_wall_hours": 24,
+  "variation": "static relative Gaussian; same A2 eligible module types; per-tensor seeds plus chunked generation",
+  "imagenet_manifest": "5e19981caaf488ecf608da068116b60ca1b8deeef10ea68606b4ac539c0c1898",
+  "qwen_manifest": "62fac9978188405c124bad80d0c36b988c66c164b20b65e668f8bc1bd4859c75",
+  "code_commit": "b8166e08d726debec8b9a3818d9130d868681660"
+}
