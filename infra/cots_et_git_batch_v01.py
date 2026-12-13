@@ -195,6 +195,15 @@ def archive(root,stage):
         except (OSError,ValueError,TypeError,KeyError) as exc:ag.issue("outbox/"+p.name,type(exc).__name__)
     groups,pairs=ag.summary()
     formal=[r for r in groups if r["protocol"]=="B1.2"]
+    idx={(r["model"],str(r["sigma_pct"])):r for r in formal}
+    for p in (root/"jobs/nice-et-b-v12-store/models").glob("*/summary.json"):
+        saved=read_json(p)
+        if not isinstance(saved,dict):continue
+        for level,ref in saved.get("levels",{}).items():
+            if not ref.get("complete"):continue
+            row=idx.get((p.parent.name,level))
+            if not row or not row["complete"] or row["n"]!=ref["n"] or not math.isclose(row["minimum_retention"],ref["normalized_minimum"],rel_tol=1e-12,abs_tol=1e-12):
+                ag.issue(str(p.relative_to(root)),"completed group does not match raw ledger: "+level)
     formal_count=sum(r["n"] for r in formal)
     completed_levels=sum(bool(r["complete"]) for r in formal)
     levels=collections.defaultdict(set)
@@ -343,6 +352,8 @@ def main():
     args=ap.parse_args()
     if args.self_test:self_test();return 0
     root=args.root;state=root/"state/et-git-batch-v01";state.mkdir(parents=True,exist_ok=True)
+    if not (root/"jobs/nice-et-b-v12-store/identity.json").is_file():
+        raise RuntimeError("authoritative B1.2 identity missing")
     with (state/"publisher.lock").open("a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         if shutil.disk_usage(state).free<2*1024**3:raise RuntimeError("less than 2 GiB free staging space")
