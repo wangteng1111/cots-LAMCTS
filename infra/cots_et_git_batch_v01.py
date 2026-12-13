@@ -3,7 +3,7 @@
 import argparse,base64,collections,csv,fcntl,hashlib,io,json,math,os,re,shutil,statistics,subprocess,tempfile,time
 from pathlib import Path
 
-VERSION="0.1"
+VERSION="0.1.1"
 BRANCH="workstation-et-archive"
 REF="refs/bridge-recovery/et-archive-v01"
 CHUNK=512*1024
@@ -248,19 +248,34 @@ def archive(root,stage):
          "file_count":len(entries),"snapshot_end":audit["snapshot_end"]})
     return objects,outputs,audit
 class GitError(RuntimeError):pass
+class RetryableGitError(GitError):pass
 class Publisher:
     def __init__(self,mirror,stage):
         self.mirror=mirror;self.stage=stage;self.env=os.environ.copy()
         self.env.update(GIT_TERMINAL_PROMPT="0",GIT_AUTHOR_NAME="COTS ET Archive",GIT_AUTHOR_EMAIL="bridge@localhost",
                         GIT_COMMITTER_NAME="COTS ET Archive",GIT_COMMITTER_EMAIL="bridge@localhost")
         for k in list(self.env):
-            if k.startswith("GIT_TRACE") or k in ("GIT_CURL_VERBOSE","GIT_INDEX_FILE"):self.env.pop(k)
+            if k.startswith("GIT_TRACE") or k in ("GIT_CURL_VERBOSE","GIT_INDEX_FILE") or k.lower() in ("http_proxy","https_proxy","all_proxy","no_proxy"):self.env.pop(k)
     def git(self,args,data=None,env=None,timeout=180,allow=()):
-        p=subprocess.run(["git","-C",str(self.mirror),*args],input=data,env=env or self.env,
-             stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=timeout)
+        remote=args[0] in ("ls-remote","fetch","push")
+        # Explicit direct Git transport for this publisher only; retain authentication and TLS verification.
+        cmd=["git","-C",str(self.mirror)]
+        if remote:cmd+=["-c","http.proxy=","-c","remote.origin.proxy="]
+        try:
+            p=subprocess.run(cmd+args,input=data,env=env or self.env,
+                 stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=timeout)
+        except subprocess.TimeoutExpired:
+            if remote:raise RetryableGitError(args[0]+": timeout") from None
+            raise
         if p.returncode and p.returncode not in allow:
-            # Never print stderr, since it may contain credentials.
-            raise GitError(args[0]+": exit "+str(p.returncode))
+            # Classify, never disclose actual stderr (may contain credentials).
+            err=p.stderr.lower()
+            auth=any(x in err for x in (b"authentication failed",b"invalid username",b"permission denied",b"could not read username",b"403",b"401",b"repository not found"))
+            tls=any(x in err for x in (b"certificate verification",b"ssl certificate problem",b"server certificate verification"))
+            if remote and not (auth or tls):
+                category="non-fast-forward" if b"non-fast-forward" in err or b"fetch first" in err else "transport_or_remote"
+                raise RetryableGitError(args[0]+": "+category+" (exit "+str(p.returncode)+")")
+            raise GitError(args[0]+": "+("authentication_or_access" if auth else "certificate" if tls else "local_git")+" (exit "+str(p.returncode)+")")
         return p.stdout.strip(),p.returncode
     def parent(self):
         raw,rc=self.git(["ls-remote","--exit-code","origin","refs/heads/"+BRANCH],allow=(2,))
@@ -316,6 +331,17 @@ class Publisher:
         final=self.parent();remote=self.tree(final)
         if any(remote.get(k)!=v for k,v in {**needed,**meta}.items()):raise GitError("remote manifest verification failed")
         return final,done,total
+def sync_with_retry(pub,objects,outputs,on_retry=None,delays=(10,20,40,60,90,120)):
+    # Retry at whole-sync boundary, not blindly replaying an uncertain push.
+    # Each attempt re-reads remote HEAD and verifies existing content before continuing.
+    for attempt in range(len(delays)+1):
+        try:return pub.sync(objects,outputs)
+        except RetryableGitError as exc:
+            if attempt==len(delays):raise
+            delay=delays[attempt]
+            print("BATCH_RETRY",attempt+1,"/",len(delays),"delay",delay,"s",str(exc),flush=True)
+            if on_retry:on_retry(attempt+1,delay,str(exc))
+            time.sleep(delay)
 def self_test():
     # Synthetic authoritative fixture, duplicate test, fixed-prefix and local bare-Git test.
     with tempfile.TemporaryDirectory() as td:
@@ -343,7 +369,15 @@ def self_test():
         assert done==total and total>0
         commit2,done2,total2=pub.sync(objs,outputs)
         assert commit2==commit and done2==total2==0
-        print("SELF_TEST_PASS: prefix, statistics, duplicate detection, batch push, remote verification, idempotence",flush=True)
+        original=pub.sync;calls=[]
+        def transient(objects,outputs):
+            calls.append(1)
+            if len(calls)==1:raise RetryableGitError("synthetic transport failure")
+            return original(objects,outputs)
+        pub.sync=transient
+        c3,d3,t3=sync_with_retry(pub,objs,outputs,delays=(0,))
+        assert len(calls)==2 and c3==commit and d3==t3==0
+        print("SELF_TEST_PASS: prefix, statistics, duplicate detection, batch push, remote verification, idempotence, retry recovery",flush=True)
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--root",type=Path,default=Path("/var/lib/cots-lamcts"))
@@ -368,7 +402,11 @@ def main():
                 print("CAPTURED",json.dumps(audit,ensure_ascii=False),flush=True)
                 if args.dry_run:return 0
                 status["phase"]="publishing";atomic(state/"status.json",encode(status))
-                commit,done,total=Publisher(root/"repo",stage).sync(objects,outputs)
+                def retry_status(attempt,delay,reason):
+                    status.update(phase="publishing_retry",retry_count=attempt,retry_delay_sec=delay,
+                                  last_transport_error=reason,timestamp=time.time())
+                    atomic(state/"status.json",encode(status))
+                commit,done,total=sync_with_retry(Publisher(root/"repo",stage),objects,outputs,retry_status)
                 status.update(phase="verified",commit=commit,uploaded_chunks=done,
                               missing_chunks_at_start=total,timestamp=time.time())
                 atomic(state/"status.json",encode(status))
