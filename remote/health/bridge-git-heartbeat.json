@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797170009.8711123
+      "timestamp": 1797171393.5468323
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
-    "error_type": null,
-    "last_success_unix": 1797169998.113525
+    "error_type": "TimeoutExpired",
+    "last_success_unix": 1797171206.2438889
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1043,12 +1043,12 @@
   "gpu": [
     {
       "index": 0,
-      "memory_free_mb": 25804,
+      "memory_free_mb": 32107,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "51",
-      "utilization_pct": "25"
+      "temperature_c": "38",
+      "utilization_pct": "0"
     },
     {
       "index": 1,
@@ -1056,7 +1056,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "78",
+      "temperature_c": "77",
       "utilization_pct": "100"
     }
   ],
@@ -1087,16 +1087,9 @@
       "formal_ledger_read_only": true,
       "formal_rows_published": 293117,
       "gpu": {
-        "0": {
-          "model": "yolo11x",
-          "rows": 19,
-          "sigma": 50,
-          "started": 1797163741.1742709,
-          "task_kind": "nms"
-        },
         "1": {
           "model": "convnextv2huge",
-          "rows": 486,
+          "rows": 523,
           "sigma": 10,
           "started": 1797150762.5870426,
           "task_kind": "candidate"
@@ -3452,29 +3445,22 @@
           "state": "pending_adapter"
         }
       },
-      "timestamp": 1797169995.3010411,
+      "timestamp": 1797171405.7980247,
       "validation": {
-        "candidate_rows": 1486,
+        "candidate_rows": 1523,
         "extension_candidates": [],
         "formal_rows_added": 0,
         "formal_rows_preserved": 293117,
         "gpu": {
-          "0": {
-            "model": "yolo11x",
-            "rows": 19,
-            "sigma": 50,
-            "started": 1797163741.1742709,
-            "task_kind": "nms"
-          },
           "1": {
             "model": "convnextv2huge",
-            "rows": 486,
+            "rows": 523,
             "sigma": 10,
             "started": 1797150762.5870426,
             "task_kind": "candidate"
           }
         },
-        "nms_paired_trials": 59,
+        "nms_paired_trials": 60,
         "note": "Candidate and NMS validation rows are separate from original B1.2; no automatic promotion.",
         "phase": "validation",
         "priority_policy": "shard10-nms-heldout-repair-admission-v1",
@@ -3498,7 +3484,7 @@
             },
             "baseline_verified": true,
             "budget_sec": 21600,
-            "candidate_rows": 486,
+            "candidate_rows": 523,
             "final": null,
             "gpu": 1,
             "kind": "candidate",
@@ -3634,21 +3620,89 @@
           "yolo11x": {
             "budget_sec": 21600,
             "expected_trials": 20,
+            "finished": 1797170340.422411,
             "gpu": 0,
             "kind": "nms",
-            "paired_trials": 19,
+            "paired_trials": 20,
             "progress": {
-              "completed_trials": 19,
+              "completed_trials": 20,
               "expected_trials": 20,
               "latest_sigma": 50,
-              "latest_trial_id": 103,
+              "latest_trial_id": 104,
               "model": "yolo11x",
               "status": "running",
-              "timestamp": 1797169676.0345664
+              "timestamp": 1797170338.6542025
             },
+            "returncode": 0,
             "started": 1797163741.1742775,
-            "state": "running",
-            "summary": null
+            "state": "finished",
+            "summary": {
+              "expected_trials": 20,
+              "formal_rows_added": 0,
+              "gpu": 0,
+              "model": "yolo11x",
+              "nonfinite_trials": 0,
+              "preprocessing_seconds": 0.1570506040006876,
+              "promotion": "none; separate protocol required for cap change; finite paired validation is not proof",
+              "results": {
+                "reference": {
+                  "all_images_returned": true,
+                  "changed_semantics": false,
+                  "identical_detections_all": true,
+                  "max_abs_map_delta": 0.0,
+                  "median_reference_nms_sec": 333.89208195451647,
+                  "median_variant_nms_sec": 333.89208195451647,
+                  "paired_trials": 20,
+                  "reference_timeout_trials": 0,
+                  "variant_timeout_trials": 0
+                },
+                "topk_3000": {
+                  "all_images_returned": true,
+                  "changed_semantics": true,
+                  "identical_detections_all": true,
+                  "max_abs_map_delta": 0.0,
+                  "median_reference_nms_sec": 333.89208195451647,
+                  "median_variant_nms_sec": 35.06655828654766,
+                  "paired_trials": 20,
+                  "reference_timeout_trials": 0,
+                  "variant_timeout_trials": 0
+                }
+              },
+              "trial_ids": {
+                "0": [
+                  0
+                ],
+                "10": [
+                  100,
+                  101
+                ],
+                "20": [
+                  100,
+                  101
+                ],
+                "30": [
+                  100,
+                  101,
+                  102,
+                  103,
+                  104
+                ],
+                "40": [
+                  100,
+                  101,
+                  102,
+                  103,
+                  104
+                ],
+                "50": [
+                  100,
+                  101,
+                  102,
+                  103,
+                  104
+                ]
+              }
+            }
           },
           "yolov8": {
             "budget_sec": 18000,
@@ -3738,21 +3792,21 @@
             }
           }
         },
-        "timestamp": 1797169995.3010411
+        "timestamp": 1797171405.7980247
       }
     }
   },
   "loadavg": [
-    2.12451171875,
-    2.09716796875,
-    2.09033203125
+    1.14453125,
+    1.1201171875,
+    1.38134765625
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1797150339.2178366,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797170009.8711123,
+  "local_supervisor_updated_at": 1797171393.5468323,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 329,
+  "outbox_count": 316,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -3761,7 +3815,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797170009.8711123
+      "timestamp": 1797171393.5468323
     },
     {
       "exit_time": 1797132903.346098,
@@ -4038,8 +4092,8 @@
     }
   },
   "rest_publisher_health": {
-    "error_type": "URLError",
-    "observed_at": 1797169952.167037
+    "error_type": "RemoteDisconnected",
+    "observed_at": 1797171395.217019
   },
   "resume_audit": {
     "existing_rows": 293117,
@@ -4061,16 +4115,9 @@
     "formal_ledger_read_only": true,
     "formal_rows_published": 293117,
     "gpu": {
-      "0": {
-        "model": "yolo11x",
-        "rows": 19,
-        "sigma": 50,
-        "started": 1797163741.1742709,
-        "task_kind": "nms"
-      },
       "1": {
         "model": "convnextv2huge",
-        "rows": 486,
+        "rows": 523,
         "sigma": 10,
         "started": 1797150762.5870426,
         "task_kind": "candidate"
@@ -6426,29 +6473,22 @@
         "state": "pending_adapter"
       }
     },
-    "timestamp": 1797169995.3010411,
+    "timestamp": 1797171405.7980247,
     "validation": {
-      "candidate_rows": 1486,
+      "candidate_rows": 1523,
       "extension_candidates": [],
       "formal_rows_added": 0,
       "formal_rows_preserved": 293117,
       "gpu": {
-        "0": {
-          "model": "yolo11x",
-          "rows": 19,
-          "sigma": 50,
-          "started": 1797163741.1742709,
-          "task_kind": "nms"
-        },
         "1": {
           "model": "convnextv2huge",
-          "rows": 486,
+          "rows": 523,
           "sigma": 10,
           "started": 1797150762.5870426,
           "task_kind": "candidate"
         }
       },
-      "nms_paired_trials": 59,
+      "nms_paired_trials": 60,
       "note": "Candidate and NMS validation rows are separate from original B1.2; no automatic promotion.",
       "phase": "validation",
       "priority_policy": "shard10-nms-heldout-repair-admission-v1",
@@ -6472,7 +6512,7 @@
           },
           "baseline_verified": true,
           "budget_sec": 21600,
-          "candidate_rows": 486,
+          "candidate_rows": 523,
           "final": null,
           "gpu": 1,
           "kind": "candidate",
@@ -6608,21 +6648,89 @@
         "yolo11x": {
           "budget_sec": 21600,
           "expected_trials": 20,
+          "finished": 1797170340.422411,
           "gpu": 0,
           "kind": "nms",
-          "paired_trials": 19,
+          "paired_trials": 20,
           "progress": {
-            "completed_trials": 19,
+            "completed_trials": 20,
             "expected_trials": 20,
             "latest_sigma": 50,
-            "latest_trial_id": 103,
+            "latest_trial_id": 104,
             "model": "yolo11x",
             "status": "running",
-            "timestamp": 1797169676.0345664
+            "timestamp": 1797170338.6542025
           },
+          "returncode": 0,
           "started": 1797163741.1742775,
-          "state": "running",
-          "summary": null
+          "state": "finished",
+          "summary": {
+            "expected_trials": 20,
+            "formal_rows_added": 0,
+            "gpu": 0,
+            "model": "yolo11x",
+            "nonfinite_trials": 0,
+            "preprocessing_seconds": 0.1570506040006876,
+            "promotion": "none; separate protocol required for cap change; finite paired validation is not proof",
+            "results": {
+              "reference": {
+                "all_images_returned": true,
+                "changed_semantics": false,
+                "identical_detections_all": true,
+                "max_abs_map_delta": 0.0,
+                "median_reference_nms_sec": 333.89208195451647,
+                "median_variant_nms_sec": 333.89208195451647,
+                "paired_trials": 20,
+                "reference_timeout_trials": 0,
+                "variant_timeout_trials": 0
+              },
+              "topk_3000": {
+                "all_images_returned": true,
+                "changed_semantics": true,
+                "identical_detections_all": true,
+                "max_abs_map_delta": 0.0,
+                "median_reference_nms_sec": 333.89208195451647,
+                "median_variant_nms_sec": 35.06655828654766,
+                "paired_trials": 20,
+                "reference_timeout_trials": 0,
+                "variant_timeout_trials": 0
+              }
+            },
+            "trial_ids": {
+              "0": [
+                0
+              ],
+              "10": [
+                100,
+                101
+              ],
+              "20": [
+                100,
+                101
+              ],
+              "30": [
+                100,
+                101,
+                102,
+                103,
+                104
+              ],
+              "40": [
+                100,
+                101,
+                102,
+                103,
+                104
+              ],
+              "50": [
+                100,
+                101,
+                102,
+                103,
+                104
+              ]
+            }
+          }
         },
         "yolov8": {
           "budget_sec": 18000,
@@ -6712,13 +6820,13 @@
           }
         }
       },
-      "timestamp": 1797169995.3010411
+      "timestamp": 1797171405.7980247
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1797170012.1511855,
+  "timestamp": 1797171405.859301,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
