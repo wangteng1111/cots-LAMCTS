@@ -1,0 +1,91 @@
+{
+  "version": "A+1.0",
+  "imagenet_search_root": "/mnt/data/share/datasets/ILSVRC/Data/CLS",
+  "models": {
+    "resnet": [
+      "resnet50.a1_in1k",
+      "ImageNet-1K val",
+      "top1"
+    ],
+    "efficientnet": [
+      "efficientnet_b0.ra_in1k",
+      "ImageNet-1K val",
+      "top1"
+    ],
+    "mobilenet": [
+      "mobilenetv3_large_100.ra_in1k",
+      "ImageNet-1K val",
+      "top1"
+    ],
+    "convnext": [
+      "convnext_tiny.fb_in1k",
+      "ImageNet-1K val",
+      "top1"
+    ],
+    "swin": [
+      "swin_tiny_patch4_window7_224.ms_in1k",
+      "ImageNet-1K val",
+      "top1"
+    ],
+    "distilbert": [
+      "distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+      "GLUE SST-2 validation",
+      "accuracy"
+    ],
+    "clip": [
+      "openai/clip-vit-base-patch32",
+      "ImageNet-1K val",
+      "zero-shot top1"
+    ],
+    "dino": [
+      "facebookresearch/dinov2:main/dinov2_vits14_lc",
+      "ImageNet-1K val",
+      "top1"
+    ],
+    "qwen": [
+      "Qwen/Qwen2.5-0.5B",
+      "WikiText-2 raw test",
+      "inverse perplexity"
+    ],
+    "yolov8": [
+      "yolov8s.pt",
+      "COCO val2017",
+      "mAP50-95"
+    ],
+    "yolov10": [
+      "yolov10s.pt",
+      "COCO val2017",
+      "mAP50-95"
+    ]
+  },
+  "subset_sizes": {
+    "resnet": 5000,
+    "efficientnet": 5000,
+    "mobilenet": 5000,
+    "convnext": 5000,
+    "swin": 5000,
+    "distilbert": 872,
+    "clip": 5000,
+    "dino": 5000,
+    "qwen": 8192,
+    "yolov8": 1000,
+    "yolov10": 1000
+  },
+  "levels": [
+    10,
+    50,
+    100,
+    20,
+    30,
+    70,
+    90,
+    40,
+    60,
+    80
+  ],
+  "trials_per_level": 100,
+  "seed": 20261201,
+  "deadline_unix": 1796157941.5840368,
+  "commit": "29ff51e335efb274ad67f30d5770abd731ffde02",
+  "variation": "independent static Gaussian on Conv/Linear/MHA projection weights only"
+}
