@@ -1,0 +1,751 @@
+{
+  "model": "nfnet",
+  "checkpoint": "dm_nfnet_f0",
+  "dataset": "ImageNet-1K val",
+  "metric": "top1",
+  "full": 0.81416,
+  "subset": 0.8208,
+  "subset_size": 5000,
+  "manifest_sha256": "5e19981caaf488ecf608da068116b60ca1b8deeef10ea68606b4ac539c0c1898",
+  "perturbed_parameters": 71375792,
+  "precision": "FP16 inference; FP32 relative weight variation",
+  "parameters": [
+    {
+      "name": "stem.conv1.weight",
+      "shape": [
+        16,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stem.conv2.weight",
+      "shape": [
+        32,
+        16,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stem.conv3.weight",
+      "shape": [
+        64,
+        32,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stem.conv4.weight",
+      "shape": [
+        128,
+        64,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stages.0.0.downsample.conv.weight",
+      "shape": [
+        256,
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.0.0.conv1.weight",
+      "shape": [
+        128,
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.0.0.conv2.weight",
+      "shape": [
+        128,
+        128,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stages.0.0.conv2b.weight",
+      "shape": [
+        128,
+        128,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stages.0.0.conv3.weight",
+      "shape": [
+        256,
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.0.0.attn_last.fc1.weight",
+      "shape": [
+        128,
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.0.0.attn_last.fc2.weight",
+      "shape": [
+        256,
+        128,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.1.0.downsample.conv.weight",
+      "shape": [
+        512,
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.1.0.conv1.weight",
+      "shape": [
+        256,
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.1.0.conv2.weight",
+      "shape": [
+        256,
+        128,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stages.1.0.conv2b.weight",
+      "shape": [
+        256,
+        128,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stages.1.0.conv3.weight",
+      "shape": [
+        512,
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.1.0.attn_last.fc1.weight",
+      "shape": [
+        256,
+        512,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.1.0.attn_last.fc2.weight",
+      "shape": [
+        512,
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.1.1.conv1.weight",
+      "shape": [
+        256,
+        512,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.1.1.conv2.weight",
+      "shape": [
+        256,
+        128,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stages.1.1.conv2b.weight",
+      "shape": [
+        256,
+        128,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stages.1.1.conv3.weight",
+      "shape": [
+        512,
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.1.1.attn_last.fc1.weight",
+      "shape": [
+        256,
+        512,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.1.1.attn_last.fc2.weight",
+      "shape": [
+        512,
+        256,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.2.0.downsample.conv.weight",
+      "shape": [
+        1536,
+        512,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.2.0.conv1.weight",
+      "shape": [
+        768,
+        512,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.2.0.conv2.weight",
+      "shape": [
+        768,
+        128,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stages.2.0.conv2b.weight",
+      "shape": [
+        768,
+        128,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stages.2.0.conv3.weight",
+      "shape": [
+        1536,
+        768,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.2.0.attn_last.fc1.weight",
+      "shape": [
+        768,
+        1536,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.2.0.attn_last.fc2.weight",
+      "shape": [
+        1536,
+        768,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.2.1.conv1.weight",
+      "shape": [
+        768,
+        1536,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.2.1.conv2.weight",
+      "shape": [
+        768,
+        128,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stages.2.1.conv2b.weight",
+      "shape": [
+        768,
+        128,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stages.2.1.conv3.weight",
+      "shape": [
+        1536,
+        768,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.2.1.attn_last.fc1.weight",
+      "shape": [
+        768,
+        1536,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.2.1.attn_last.fc2.weight",
+      "shape": [
+        1536,
+        768,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.2.2.conv1.weight",
+      "shape": [
+        768,
+        1536,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.2.2.conv2.weight",
+      "shape": [
+        768,
+        128,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stages.2.2.conv2b.weight",
+      "shape": [
+        768,
+        128,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stages.2.2.conv3.weight",
+      "shape": [
+        1536,
+        768,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.2.2.attn_last.fc1.weight",
+      "shape": [
+        768,
+        1536,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.2.2.attn_last.fc2.weight",
+      "shape": [
+        1536,
+        768,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.2.3.conv1.weight",
+      "shape": [
+        768,
+        1536,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.2.3.conv2.weight",
+      "shape": [
+        768,
+        128,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stages.2.3.conv2b.weight",
+      "shape": [
+        768,
+        128,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stages.2.3.conv3.weight",
+      "shape": [
+        1536,
+        768,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.2.3.attn_last.fc1.weight",
+      "shape": [
+        768,
+        1536,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.2.3.attn_last.fc2.weight",
+      "shape": [
+        1536,
+        768,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.2.4.conv1.weight",
+      "shape": [
+        768,
+        1536,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.2.4.conv2.weight",
+      "shape": [
+        768,
+        128,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stages.2.4.conv2b.weight",
+      "shape": [
+        768,
+        128,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stages.2.4.conv3.weight",
+      "shape": [
+        1536,
+        768,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.2.4.attn_last.fc1.weight",
+      "shape": [
+        768,
+        1536,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.2.4.attn_last.fc2.weight",
+      "shape": [
+        1536,
+        768,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.2.5.conv1.weight",
+      "shape": [
+        768,
+        1536,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.2.5.conv2.weight",
+      "shape": [
+        768,
+        128,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stages.2.5.conv2b.weight",
+      "shape": [
+        768,
+        128,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stages.2.5.conv3.weight",
+      "shape": [
+        1536,
+        768,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.2.5.attn_last.fc1.weight",
+      "shape": [
+        768,
+        1536,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.2.5.attn_last.fc2.weight",
+      "shape": [
+        1536,
+        768,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.3.0.downsample.conv.weight",
+      "shape": [
+        1536,
+        1536,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.3.0.conv1.weight",
+      "shape": [
+        768,
+        1536,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.3.0.conv2.weight",
+      "shape": [
+        768,
+        128,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stages.3.0.conv2b.weight",
+      "shape": [
+        768,
+        128,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stages.3.0.conv3.weight",
+      "shape": [
+        1536,
+        768,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.3.0.attn_last.fc1.weight",
+      "shape": [
+        768,
+        1536,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.3.0.attn_last.fc2.weight",
+      "shape": [
+        1536,
+        768,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.3.1.conv1.weight",
+      "shape": [
+        768,
+        1536,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.3.1.conv2.weight",
+      "shape": [
+        768,
+        128,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stages.3.1.conv2b.weight",
+      "shape": [
+        768,
+        128,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stages.3.1.conv3.weight",
+      "shape": [
+        1536,
+        768,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.3.1.attn_last.fc1.weight",
+      "shape": [
+        768,
+        1536,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.3.1.attn_last.fc2.weight",
+      "shape": [
+        1536,
+        768,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.3.2.conv1.weight",
+      "shape": [
+        768,
+        1536,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.3.2.conv2.weight",
+      "shape": [
+        768,
+        128,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stages.3.2.conv2b.weight",
+      "shape": [
+        768,
+        128,
+        3,
+        3
+      ]
+    },
+    {
+      "name": "stages.3.2.conv3.weight",
+      "shape": [
+        1536,
+        768,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.3.2.attn_last.fc1.weight",
+      "shape": [
+        768,
+        1536,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "stages.3.2.attn_last.fc2.weight",
+      "shape": [
+        1536,
+        768,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "final_conv.weight",
+      "shape": [
+        3072,
+        1536,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "head.fc.weight",
+      "shape": [
+        1000,
+        3072
+      ]
+    }
+  ],
+  "setup_seconds": 97.0948293544352
+}
