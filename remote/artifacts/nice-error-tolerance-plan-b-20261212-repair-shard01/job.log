@@ -1,0 +1,748 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'sentencepiece'
+WARNING: The directory '/mnt/data/cotslamcts/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Collecting sentencepiece<0.3,>=0.2
+  Downloading sentencepiece-0.2.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (34 kB)
+Collecting protobuf<7,>=4.25
+  Downloading protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl.metadata (593 bytes)
+Downloading sentencepiece-0.2.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (1.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 2.5 MB/s eta 0:00:00
+Downloading protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl (323 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 323.4/323.4 kB 1.8 MB/s eta 0:00:00
+Installing collected packages: sentencepiece, protobuf
+Successfully installed protobuf-6.33.6 sentencepiece-0.2.3
+Traceback (most recent call last):
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/src/validation/nice_plan_b_repair_v02.py", line 187, in <module>
+    try:child(n)
+        ^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/src/validation/nice_plan_b_repair_v02.py", line 141, in child
+    tok=AutoTokenizer.from_pretrained(d["path"],local_files_only=True,trust_remote_code=False)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/src/validation/nice_plan_b_repair_v02.py", line 86, in fallback
+    try:return original_tokenizer(cls,path,*args,**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py", line 1156, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 2113, in from_pretrained
+    return cls._from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 2359, in _from_pretrained
+    tokenizer = cls(*init_inputs, **init_kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/transformers/models/llama/tokenization_llama_fast.py", line 154, in __init__
+    super().__init__(
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/transformers/tokenization_utils_fast.py", line 133, in __init__
+    slow_tokenizer = self.slow_tokenizer_class(*args, **kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/transformers/models/llama/tokenization_llama.py", line 171, in __init__
+    self.sp_model = self.get_spm_processor(kwargs.pop("from_slow", False))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/transformers/models/llama/tokenization_llama.py", line 203, in get_spm_processor
+    model_pb2 = import_protobuf(f"The new behaviour of {self.__class__.__name__} (with `self.legacy = False`)")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/transformers/convert_slow_tokenizer.py", line 39, in import_protobuf
+    from sentencepiece import sentencepiece_model_pb2
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/repair-deps/sentencepiece/sentencepiece_model_pb2.py", line 12, in <module>
+    _runtime_version.ValidateProtobufRuntimeVersion(
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/repair-deps/google/protobuf/runtime_version.py", line 100, in ValidateProtobufRuntimeVersion
+    _ReportVersionError(
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/repair-deps/google/protobuf/runtime_version.py", line 50, in _ReportVersionError
+    raise VersionError(msg)
+google.protobuf.runtime_version.VersionError: Detected incompatible Protobuf Gencode/Runtime versions when loading sentencepiece_model.proto: gencode 7.36.1 runtime 6.33.6. Runtime version cannot be older than the linked gencode version. See Protobuf version guarantees at https://protobuf.dev/support/cross-version-runtime-guarantee.
+Traceback (most recent call last):
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/src/validation/nice_plan_b_repair_v02.py", line 187, in <module>
+    try:child(n)
+        ^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/src/validation/nice_plan_b_repair_v02.py", line 138, in child
+    b.prep(n)
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/repair-src/nice_plan_b_v12.py", line 241, in prep
+    m=setup_legacy(n,torch.device("cpu"),True)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/repair-src/nice_plan_b_v12.py", line 223, in setup_legacy
+    return cls(n,dev)
+           ^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/repair-src/nice_weight_variation_plan_a2_v10.py", line 217, in __init__
+    tok=AutoTokenizer.from_pretrained(PLAN[name][0])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/src/validation/nice_plan_b_repair_v02.py", line 86, in fallback
+    try:return original_tokenizer(cls,path,*args,**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py", line 1175, in from_pretrained
+    return tokenizer_class_fast.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 2113, in from_pretrained
+    return cls._from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 2359, in _from_pretrained
+    tokenizer = cls(*init_inputs, **init_kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/transformers/models/albert/tokenization_albert_fast.py", line 112, in __init__
+    super().__init__(
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/transformers/tokenization_utils_fast.py", line 120, in __init__
+    fast_tokenizer = convert_slow_tokenizer(slow_tokenizer)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/transformers/convert_slow_tokenizer.py", line 1856, in convert_slow_tokenizer
+    return converter_class(transformer_tokenizer).converted()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/transformers/convert_slow_tokenizer.py", line 558, in __init__
+    model_pb2 = import_protobuf()
+                ^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/transformers/convert_slow_tokenizer.py", line 39, in import_protobuf
+    from sentencepiece import sentencepiece_model_pb2
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/repair-deps/sentencepiece/sentencepiece_model_pb2.py", line 12, in <module>
+    _runtime_version.ValidateProtobufRuntimeVersion(
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/repair-deps/google/protobuf/runtime_version.py", line 100, in ValidateProtobufRuntimeVersion
+    _ReportVersionError(
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/repair-deps/google/protobuf/runtime_version.py", line 50, in _ReportVersionError
+    raise VersionError(msg)
+google.protobuf.runtime_version.VersionError: Detected incompatible Protobuf Gencode/Runtime versions when loading sentencepiece_model.proto: gencode 7.36.1 runtime 6.33.6. Runtime version cannot be older than the linked gencode version. See Protobuf version guarantees at https://protobuf.dev/support/cross-version-runtime-guarantee.
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+ImageNet organized validation: /mnt/data/share/datasets/ILSVRC/Data/CLS/val
+B_READY repvit
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+ImageNet organized validation: /mnt/data/share/datasets/ILSVRC/Data/CLS/val
+B_READY convnextv2huge
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=60)"), '(Request ID: 9ed32452-7922-4663-ad24-06ebcef29c8a)')' thrown while requesting HEAD https://huggingface.co/facebook/detr-resnet-50/resolve/main/config.json
+Retrying in 1s [Retry 1/5].
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for conv1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for bn1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for bn1.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer1.0.conv1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer1.0.bn1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer1.0.bn1.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer1.0.conv2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer1.0.bn2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer1.0.bn2.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer1.0.conv3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer1.0.bn3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer1.0.bn3.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer1.0.downsample.0.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer1.0.downsample.1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer1.0.downsample.1.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer1.1.conv1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer1.1.bn1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer1.1.bn1.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer1.1.conv2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer1.1.bn2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer1.1.bn2.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer1.1.conv3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer1.1.bn3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer1.1.bn3.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer1.2.conv1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer1.2.bn1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer1.2.bn1.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer1.2.conv2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer1.2.bn2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer1.2.bn2.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer1.2.conv3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer1.2.bn3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer1.2.bn3.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer2.0.conv1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.0.bn1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.0.bn1.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer2.0.conv2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.0.bn2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.0.bn2.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer2.0.conv3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.0.bn3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.0.bn3.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer2.0.downsample.0.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.0.downsample.1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.0.downsample.1.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer2.1.conv1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.1.bn1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.1.bn1.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer2.1.conv2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.1.bn2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.1.bn2.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer2.1.conv3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.1.bn3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.1.bn3.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer2.2.conv1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.2.bn1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.2.bn1.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer2.2.conv2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.2.bn2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.2.bn2.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer2.2.conv3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.2.bn3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.2.bn3.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer2.3.conv1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.3.bn1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.3.bn1.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer2.3.conv2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.3.bn2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.3.bn2.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer2.3.conv3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.3.bn3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer2.3.bn3.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer3.0.conv1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.0.bn1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.0.bn1.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer3.0.conv2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.0.bn2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.0.bn2.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer3.0.conv3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.0.bn3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.0.bn3.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer3.0.downsample.0.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.0.downsample.1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.0.downsample.1.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer3.1.conv1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.1.bn1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.1.bn1.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer3.1.conv2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.1.bn2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.1.bn2.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer3.1.conv3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.1.bn3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.1.bn3.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer3.2.conv1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.2.bn1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.2.bn1.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer3.2.conv2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.2.bn2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.2.bn2.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer3.2.conv3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.2.bn3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.2.bn3.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer3.3.conv1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.3.bn1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.3.bn1.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer3.3.conv2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.3.bn2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.3.bn2.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer3.3.conv3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.3.bn3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.3.bn3.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer3.4.conv1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.4.bn1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.4.bn1.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer3.4.conv2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.4.bn2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.4.bn2.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer3.4.conv3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.4.bn3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.4.bn3.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer3.5.conv1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.5.bn1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.5.bn1.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer3.5.conv2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.5.bn2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.5.bn2.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer3.5.conv3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.5.bn3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer3.5.bn3.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer4.0.conv1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer4.0.bn1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer4.0.bn1.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer4.0.conv2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer4.0.bn2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer4.0.bn2.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer4.0.conv3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer4.0.bn3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer4.0.bn3.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer4.0.downsample.0.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer4.0.downsample.1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer4.0.downsample.1.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer4.1.conv1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer4.1.bn1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer4.1.bn1.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer4.1.conv2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer4.1.bn2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer4.1.bn2.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer4.1.conv3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer4.1.bn3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer4.1.bn3.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer4.2.conv1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer4.2.bn1.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer4.2.bn1.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer4.2.conv2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer4.2.bn2.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer4.2.bn2.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/module.py:2593: UserWarning: for layer4.2.conv3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  module._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer4.2.bn3.weight: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py:141: UserWarning: for layer4.2.bn3.bias: copying from a non-meta parameter in the checkpoint to a meta parameter in the current model, which is a no-op. (Did you mean to pass `assign=True` to assign items in the state dictionary to their corresponding key in the module instead of copying them in place?)
+  super()._load_from_state_dict(
+Some weights of the model checkpoint at facebook/detr-resnet-50 were not used when initializing DetrForObjectDetection: ['model.backbone.conv_encoder.model.layer1.0.downsample.1.num_batches_tracked', 'model.backbone.conv_encoder.model.layer2.0.downsample.1.num_batches_tracked', 'model.backbone.conv_encoder.model.layer3.0.downsample.1.num_batches_tracked', 'model.backbone.conv_encoder.model.layer4.0.downsample.1.num_batches_tracked']
+- This IS expected if you are initializing DetrForObjectDetection from the checkpoint of a model trained on another task or with another architecture (e.g. initializing a BertForSequenceClassification model from a BertForPreTraining model).
+- This IS NOT expected if you are initializing DetrForObjectDetection from the checkpoint of a model that you expect to be exactly identical (initializing a BertForSequenceClassification model from a BertForSequenceClassification model).
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+loading annotations into memory...
+Done (t=0.55s)
+creating index...
+index created!
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /timm/dm_nfnet_f0.dm_in1k/resolve/main/model.safetensors (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))"), '(Request ID: c97bb3a1-7e5b-4f9d-9826-d1f555c56abf)')' thrown while requesting HEAD https://huggingface.co/timm/dm_nfnet_f0.dm_in1k/resolve/main/model.safetensors
+Retrying in 1s [Retry 1/5].
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=60)"), '(Request ID: 18c9df8a-ef86-4668-8adc-936f5478b251)')' thrown while requesting HEAD https://huggingface.co/timm/dm_nfnet_f0.dm_in1k/resolve/main/model.safetensors
+Retrying in 2s [Retry 2/5].
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=60)"), '(Request ID: b14a2e82-5cfe-453d-a106-7e645fef7745)')' thrown while requesting HEAD https://huggingface.co/timm/dm_nfnet_f0.dm_in1k/resolve/main/model.safetensors
+Retrying in 4s [Retry 3/5].
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=60)"), '(Request ID: 78375552-63d2-49bb-9f8c-f3ef8881bc53)')' thrown while requesting HEAD https://huggingface.co/timm/dm_nfnet_f0.dm_in1k/resolve/main/model.safetensors
+Retrying in 8s [Retry 4/5].
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=60)"), '(Request ID: c2a06179-fa5a-4c4e-92a7-0d23f5eae5af)')' thrown while requesting HEAD https://huggingface.co/timm/dm_nfnet_f0.dm_in1k/resolve/main/model.safetensors
+Retrying in 8s [Retry 5/5].
+ImageNet organized validation: /mnt/data/share/datasets/ILSVRC/Data/CLS/val
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=60)"), '(Request ID: 748bfeb0-25c0-48df-bbfe-15fb7e9bb764)')' thrown while requesting HEAD https://huggingface.co/timm/efficientformerv2_s2.snap_dist_in1k/resolve/main/model.safetensors
+Retrying in 1s [Retry 1/5].
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=60)"), '(Request ID: b0b86f07-9222-46b7-91d9-9bdb63e64aca)')' thrown while requesting HEAD https://huggingface.co/timm/efficientformerv2_s2.snap_dist_in1k/resolve/main/model.safetensors
+Retrying in 2s [Retry 2/5].
+ImageNet organized validation: /mnt/data/share/datasets/ILSVRC/Data/CLS/val
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /allenai/Olmo-3-1025-7B/resolve/a81bae42db3975be1671e27b9c9a56da1a9f980f/config.json (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1001)')))"), '(Request ID: 2df3f43b-374a-4371-b892-1d1bea58c9ef)')' thrown while requesting HEAD https://huggingface.co/allenai/Olmo-3-1025-7B/resolve/a81bae42db3975be1671e27b9c9a56da1a9f980f/config.json
+Retrying in 1s [Retry 1/5].
+Fetching 11 files:  18%|█▊        | 2/11 [00:05<00:24,  2.73s/it]Fetching 11 files:  18%|█▊        | 2/11 [00:20<01:30, 10.00s/it]'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=60)"), '(Request ID: 1ee856e0-08d7-44c7-90e4-8590043e2f77)')' thrown while requesting HEAD https://huggingface.co/allenai/Olmo-3-1025-7B/resolve/a81bae42db3975be1671e27b9c9a56da1a9f980f/config.json
+Retrying in 2s [Retry 2/5].
+Fetching 11 files:  27%|██▋       | 3/11 [01:08<03:02, 22.87s/it]Fetching 11 files:  36%|███▋      | 4/11 [21:52<38:16, 328.06s/it]Fetching 11 files:  45%|████▌     | 5/11 [29:10<35:00, 350.12s/it]Fetching 11 files:  55%|█████▍    | 6/11 [29:10<24:18, 291.76s/it]Fetching 11 files:  82%|████████▏ | 9/11 [29:10<06:29, 194.51s/it]
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=60)"), '(Request ID: 6800661f-ac23-4a17-aee3-1f76ee915190)')' thrown while requesting HEAD https://huggingface.co/allenai/Olmo-3-1025-7B/resolve/a81bae42db3975be1671e27b9c9a56da1a9f980f/model.safetensors.index.json
+Retrying in 1s [Retry 1/5].
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=60)"), '(Request ID: d20a3d4a-88be-4052-8b90-8166a56dfef3)')' thrown while requesting HEAD https://huggingface.co/allenai/Olmo-3-1025-7B/resolve/a81bae42db3975be1671e27b9c9a56da1a9f980f/model.safetensors.index.json
+Retrying in 2s [Retry 2/5].
+Traceback (most recent call last):
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/src/validation/nice_plan_b_repair_v02.py", line 187, in <module>
+    try:child(n)
+        ^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/src/validation/nice_plan_b_repair_v02.py", line 138, in child
+    b.prep(n)
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/repair-src/nice_plan_b_v12.py", line 236, in prep
+    a31.download(n)
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/repair-src/nice_weight_variation_plan_a31_v10.py", line 103, in download
+    snapshot_download(repo_for(n),revision=rev,allow_patterns=weights+["*.json","*.model","*.txt","*.tiktoken","*.jinja"],max_workers=2)
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/huggingface_hub/_snapshot_download.py", line 332, in snapshot_download
+    thread_map(
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/tqdm/contrib/concurrent.py", line 191, in thread_map
+    return _executor_map(ThreadPoolExecutor, fn, *iterables, **tqdm_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/tqdm/contrib/concurrent.py", line 163, in _executor_map
+    return list(ex.map(
+           ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/huggingface_hub/_snapshot_download.py", line 306, in _inner_hf_hub_download
+    return hf_hub_download(
+           ^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1014, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1175, in _hf_hub_download_to_cache_dir
+    _download_to_tmp_and_move(
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1727, in _download_to_tmp_and_move
+    xet_get(
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 633, in xet_get
+    download_files(
+OSError: I/O error: I/O error: error decoding response body
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 777, in urlopen
+    self._prepare_proxy(conn)
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 1058, in _prepare_proxy
+    conn.connect()
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 642, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 783, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+               ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/util/ssl_.py", line 471, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/util/ssl_.py", line 515, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ssl.py", line 1055, in _create
+    self.do_handshake()
+  File "/usr/lib/python3.12/ssl.py", line 1333, in do_handshake
+    self._sslobj.do_handshake()
+TimeoutError: _ssl.c:984: The handshake operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 845, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/util/retry.py", line 472, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 779, in urlopen
+    self._raise_timeout(
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 371, in _raise_timeout
+    raise ReadTimeoutError(
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=60)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/src/validation/nice_plan_b_repair_v02.py", line 187, in <module>
+    try:child(n)
+        ^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/src/validation/nice_plan_b_repair_v02.py", line 101, in child
+    info=HfApi().model_info(chosen,timeout=60)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 2660, in model_info
+    r = get_session().get(path, headers=headers, timeout=timeout, params=params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 96, in send
+    return super().send(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: (ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=60)"), '(Request ID: bff1fda3-bcbf-4478-b25c-e43cba9eeae8)')
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 777, in urlopen
+    self._prepare_proxy(conn)
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 1058, in _prepare_proxy
+    conn.connect()
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 642, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 783, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+               ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/util/ssl_.py", line 471, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/util/ssl_.py", line 515, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ssl.py", line 1055, in _create
+    self.do_handshake()
+  File "/usr/lib/python3.12/ssl.py", line 1333, in do_handshake
+    self._sslobj.do_handshake()
+TimeoutError: _ssl.c:984: The handshake operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 845, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/util/retry.py", line 472, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 779, in urlopen
+    self._raise_timeout(
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 371, in _raise_timeout
+    raise ReadTimeoutError(
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=60)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/src/validation/nice_plan_b_repair_v02.py", line 187, in <module>
+    try:child(n)
+        ^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/src/validation/nice_plan_b_repair_v02.py", line 101, in child
+    info=HfApi().model_info(chosen,timeout=60)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 2660, in model_info
+    r = get_session().get(path, headers=headers, timeout=timeout, params=params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 96, in send
+    return super().send(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: (ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=60)"), '(Request ID: b87043c9-2772-43c5-88cc-6c7ea5c62ff3)')
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 777, in urlopen
+    self._prepare_proxy(conn)
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 1058, in _prepare_proxy
+    conn.connect()
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 642, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/connection.py", line 783, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+               ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/util/ssl_.py", line 471, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/util/ssl_.py", line 515, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ssl.py", line 1055, in _create
+    self.do_handshake()
+  File "/usr/lib/python3.12/ssl.py", line 1333, in do_handshake
+    self._sslobj.do_handshake()
+TimeoutError: _ssl.c:984: The handshake operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 845, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/util/retry.py", line 472, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 779, in urlopen
+    self._raise_timeout(
+  File "/usr/lib/python3/dist-packages/urllib3/connectionpool.py", line 371, in _raise_timeout
+    raise ReadTimeoutError(
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=60)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/src/validation/nice_plan_b_repair_v02.py", line 187, in <module>
+    try:child(n)
+        ^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261212-repair-shard01/src/validation/nice_plan_b_repair_v02.py", line 101, in child
+    info=HfApi().model_info(chosen,timeout=60)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 2660, in model_info
+    r = get_session().get(path, headers=headers, timeout=timeout, params=params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 96, in send
+    return super().send(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-weight-variation-plan-a-20261201-v11/nice-venv/lib/python3.12/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: (ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=60)"), '(Request ID: 2521ad69-8730-4d4a-9d5b-4422c7def2a7)')
