@@ -1,0 +1,49 @@
+{
+  "version": "1.2",
+  "imagenet_search_root": "/mnt/data/share/datasets",
+  "models": {
+    "yolo": [
+      "yolo11n.pt",
+      "COCO val2017",
+      "mAP50-95"
+    ],
+    "vit": [
+      "vit_base_patch16_224.augreg_in21k_ft_in1k",
+      "ImageNet-1K val",
+      "top1"
+    ],
+    "mixer": [
+      "mixer_b16_224.goog_in21k_ft_in1k",
+      "ImageNet-1K val",
+      "top1"
+    ],
+    "bert": [
+      "textattack/bert-base-uncased-SST-2",
+      "GLUE SST-2 validation",
+      "accuracy"
+    ]
+  },
+  "subset_sizes": {
+    "yolo": 1000,
+    "vit": 5000,
+    "mixer": 5000,
+    "bert": 872
+  },
+  "levels": [
+    10,
+    50,
+    100,
+    20,
+    30,
+    70,
+    90,
+    40,
+    60,
+    80
+  ],
+  "trials_per_level": 100,
+  "seed": 20261201,
+  "deadline_unix": 1796161604.059203,
+  "commit": "c5fa0fe9349f8d03d0447722337bfe42900bd005",
+  "variation": "independent static Gaussian on Conv/Linear/MHA projection weights only"
+}
