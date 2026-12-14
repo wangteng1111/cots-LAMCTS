@@ -45,6 +45,25 @@ def export(n):
     for name in ("candidate_identity.json","ready.json","checkpoint.json","baseline.json","floor_only.json","summary.json"):
         f=p/name
         if f.is_file():b.syncfile(f,ART/(n+"_candidate_"+name))
+def reconcile_candidate(n):
+    # Children have exited. Audit every complete raw record and refresh any lagging summary.
+    p=CANDIDATE/"models"/n
+    if not p.exists():return
+    meta=read_or(p/"baseline.json")
+    for a in BASE:
+        raw=rows(n,a)
+        if not raw:continue
+        if not meta or len(raw)>b.TRIALS or len({r["trial_id"] for r in raw})!=len(raw):
+            raise RuntimeError("candidate final count/baseline audit failed: "+n)
+        for r in raw:
+            k=r["trial_id"]
+            if r["model"]!=n or r["experiment"]!="B1.2" or r["sigma_pct"]!=a or not 0<=k<b.TRIALS or r["seed_weight"]!=b.seed(n,a,k,"w") or r["seed_bias"]!=b.seed(n,a,k,"b") or any(r[x]!=meta[x] for x in ("mask_sha256","model_state_sha256","manifest_sha256")) or r["baseline_score"]!=meta["subset"]:
+                raise RuntimeError("candidate final provenance audit failed: "+n)
+        old_store=b.STORE
+        try:
+            b.STORE=CANDIDATE
+            b.summarize(n,a,meta["subset"])
+        finally:b.STORE=old_store
 def formal_levels():
     return {n:{a:{"n":v["n"],"complete":v["complete"],"minimum_retention":v["normalized_minimum"]}
         for a,v in (read_or(STORE/"models"/n/"summary.json",{}) or {}).get("levels",{}).items()} for n in b.REG}
@@ -247,7 +266,9 @@ print('TOKENIZER_DEPS_OK',sentencepiece.__version__,google.protobuf.__version__,
             for n in prep_queue:tasks[n]["state"]="not_run_budget"
             for n in w.NAMES:
                 if all(count(n,a)==b.TRIALS for a in BASE):tasks[n]["state"]="completed_candidate_base"
-                if (CANDIDATE/"models"/n).exists():export(n)
+                if (CANDIDATE/"models"/n).exists():
+                    reconcile_candidate(n)
+                    export(n)
             if formal_levels()!=levels:raise RuntimeError("formal ledger summary changed")
             report=snapshot(True)
             b.atom(ART/"shard_completion.json",{"timestamp":time.time(),"formal_rows":prev["formal_rows"],
