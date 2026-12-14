@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Online Bridge policy: verified Git replay every 5 min, terminal-triggered ET archive.
+No external deletion of active outbox files; REST V0.6 owns queue acknowledgment.
+"""
+import argparse, collections, fcntl, hashlib, json, os, subprocess, sys, tempfile, time
+from pathlib import Path
+import cots_et_git_batch_v01 as batch
+import cots_rest_outbox_git_recovery_v01 as recovery
+
+VERSION="0.2"
+RESULTS="workstation-results"
+STATE="bridge-git-policy-v02"
+PREFIX=recovery.PREFIX
+def read(p,default=None):
+    try:return batch.strict_json(p.read_bytes())
+    except (OSError,ValueError,UnicodeError):return default
+def put(p,d):batch.atomic(p,batch.encode(d))
+def receipt_key(r):
+    return batch.digest([r["path"],r["sha256"]])
+def decision(path,data,existing):
+    # Never modify the independent Git heartbeat, even if a REST record exists.
+    if path=="remote/health/bridge-git-heartbeat.json":
+        return "independent_heartbeat_preserved"
+    act=recovery.decision(path,data,existing)
+    if act not in ("different_version_preserved","live_status_preserved"):return act
+    # Permit monotonic JSON observations for the same canonical artifact or known
+    # status producer. No arbitrary text replacement, terminal replacement, or
+    # inferred freshness based solely on local queue time.
+    if not path.endswith(".json"):return act
+    old,new=recovery.rank(existing),recovery.rank(data)
+    if not old or not new:return act
+    o,od=old;n,nd=new
+    if n<=o:
+        return "remote_newer" if n<o else act
+    if o[0] or (od.get("job_id") and od.get("job_id")!=nd.get("job_id")):return act
+    if path.startswith("remote/artifacts/"):
+        # Distinct model/experiment identities never silently replace each other.
+        if any(od.get(k)!=nd.get(k) for k in ("model","experiment","protocol","checkpoint","manifest_sha256","mask_sha256") if k in od or k in nd):return act
+        return "newer_artifact_status"
+    if path in ("remote/agent_status.json","remote/health/adopted-processes.json","remote/health/qfilm-three-verification.json"):
+        # These have no immutable job identity; agent_status may switch jobs.
+        # For differing explicit job_id the earlier guard preserves both.
+        return "newer_live_status"
+    return act
+class Replay(recovery.Recovery):
+    def recover(self,records,issues,started):
+        parent=self.parent();remote=self.tree(parent)
+        inventory=[];objects={};changes={};nbytes=0;commits=0
+        def queue(path,oid,size):
+            nonlocal nbytes
+            if remote.get(path)==oid or changes.get(path)==oid:return
+            changes[path]=oid;nbytes+=size
+        def flush():
+            nonlocal parent,nbytes,commits
+            if not changes:return
+            parent=self.commit(parent,changes,"Bridge policy verified Git replay")
+            remote.update(changes);changes.clear();nbytes=0;commits+=1
+        for r in records:
+            path=r["path"];data=r["data"];h=r["sha256"];parts=[]
+            for i in range(0,len(data),recovery.CHUNK):
+                part=data[i:i+recovery.CHUNK];ph=batch.sha(part)
+                key=f"{PREFIX}/objects/{ph[:2]}/{ph}";oid=self.blob(part)
+                objects[key]=oid;queue(key,oid,len(part))
+                parts.append({"path":key,"sha256":ph,"bytes":len(part)})
+            oid=self.blob(data);old=remote.get(path)
+            if old==oid:act="already_exact"
+            elif len(data)>recovery.MAX_CANONICAL:act="large_payload_archived"
+            else:
+                act=decision(path,data,self.raw(old) if old else None)
+                if act in ("missing","append","newer_job_status","newer_artifact_status","newer_live_status"):queue(path,oid,len(data))
+            inventory.append({"remote_path":path,"sha256":h,"bytes":len(data),"chunks":parts,
+                "decision":act,"queued_at":r.get("queued_at"),"freshness":r.get("freshness")})
+            if nbytes>=8*1024**2 or len(changes)>=100:flush()
+        flush()
+        parent=self.parent();remote=self.tree(parent)
+        if any(remote.get(k)!=v for k,v in objects.items()):raise batch.RetryableGitError("object verification mismatch")
+        report={"version":VERSION,"captured_at":started,"finished_at":time.time(),"records":inventory,
+            "records_captured":len(records),"issues":issues,"decisions":dict(collections.Counter(r["decision"] for r in inventory)),
+            "all_captured_payloads_verified":True,"outbox_deleted":0}
+        data=batch.encode(report);h=batch.sha(data);manifest=f"{PREFIX}/snapshots/{h}.json"
+        latest={"version":VERSION,"manifest_path":manifest,"manifest_sha256":h,
+            "records_captured":len(records),"issues":len(issues),"decisions":report["decisions"],
+            "all_captured_payloads_verified":True,"outbox_deleted":0,"timestamp":time.time()}
+        expected={manifest:self.blob(data),PREFIX+"/latest.json":self.blob(batch.encode(latest))}
+        parent=self.commit(parent,expected,"Bridge policy verified replay manifest")
+        final=self.parent();tree=self.tree(final)
+        if any(tree.get(k)!=v for k,v in {**objects,**expected}.items()):raise batch.RetryableGitError("manifest verification mismatch")
+        receipts={}
+        for r,m in zip(records,inventory):
+            oid=self.blob(r["data"]);exact=tree.get(r["path"])==oid
+            receipts[receipt_key(r)]={"path":r["path"],"sha256":r["sha256"],"freshness":r.get("freshness"),
+                "manifest_path":manifest,"manifest_sha256":h,"verified_commit":final,
+                "canonical_exact":exact,"decision":m["decision"],"verified_at":time.time()}
+        return {**latest,"commit":final,"canonical_exact":sum(v["canonical_exact"] for v in receipts.values()),
+            "batches":commits},receipts
+def replay(root,state):
+    batch.BRANCH=RESULTS
+    # Coordinate with the old manual recovery utility via its existing process lock.
+    lock_dir=root/"state/rest-outbox-git-recovery-v01";lock_dir.mkdir(parents=True,exist_ok=True)
+    with (lock_dir/"lock").open("a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        started=time.time();records,issues=recovery.capture(root)
+        # A queue file can disappear during capture because REST acknowledged it.
+        # Keep issues visible, but do not treat them as lost data.
+        receipts=read(state/"verified_receipts.json",{}) or {}
+        pending=[r for r in records if receipt_key(r) not in receipts]
+        active_keys={receipt_key(r) for r in records}
+        # Keep only receipts for still-present payloads; new versions receive new hashes.
+        receipts={k:v for k,v in receipts.items() if k in active_keys}
+        status={"version":VERSION,"phase":"captured","timestamp":started,"outbox_snapshot":len(records),
+                "previously_verified":len(records)-len(pending),"unverified":len(pending),"capture_issues":issues,
+                "outbox_deleted":0,"rest_role":"concurrent legacy publisher; only it may acknowledge live queue"}
+        put(state/"recovery_status.json",status)
+        if not pending:
+            put(state/"verified_receipts.json",receipts)
+            status.update(phase="no_new_payloads",timestamp=time.time())
+            put(state/"recovery_status.json",status);print("POLICY_NO_NEW",json.dumps(status),flush=True)
+            return 0
+        with tempfile.TemporaryDirectory(prefix="policy-replay-",dir=state) as td:
+            pub=Replay(root/"repo",Path(td))
+            for attempt,delay in enumerate((5,15,30,60,0),1):
+                try:
+                    summary,new=pub.recover(pending,issues,started)
+                    receipts.update(new);put(state/"verified_receipts.json",receipts)
+                    status.update(phase="verified",timestamp=time.time(),new_verified=len(new),
+                        verified_present=len(receipts),unverified=0,report=summary)
+                    put(state/"recovery_status.json",status)
+                    print("POLICY_REPLAY_VERIFIED",json.dumps(status),flush=True)
+                    return 0
+                except batch.RetryableGitError as e:
+                    if not delay:raise
+                    status.update(phase="retry",timestamp=time.time(),attempt=attempt,last_error=str(e))
+                    put(state/"recovery_status.json",status);time.sleep(delay)
+def terminal_fingerprint(root):
+    jobs={}
+    for p in sorted((root/"jobs").glob("nice-*/worker-exit.json")):
+        if not p.parent.name.startswith(("nice-error-tolerance-","nice-weight-variation-")):continue
+        d=read(p)
+        if not isinstance(d,dict) or d.get("job_id")!=p.parent.name or not isinstance(d.get("finished_at"),(int,float)):continue
+        jobs[p.parent.name]=batch.sha(p.read_bytes())
+    return batch.digest(jobs),jobs
+def archive(root,state,force=False):
+    fingerprint,jobs=terminal_fingerprint(root)
+    prior=read(state/"archive_status.json",{}) or {}
+    if not force and prior.get("terminal_fingerprint")==fingerprint and prior.get("phase") in ("verified","verified_with_audit_issues"):
+        print("POLICY_ARCHIVE_NO_NEW_TERMINAL",len(jobs),flush=True);return 0
+    status={"version":VERSION,"phase":"running","timestamp":time.time(),"terminal_fingerprint":fingerprint,"terminal_jobs":len(jobs)}
+    put(state/"archive_status.json",status)
+    p=subprocess.run([sys.executable,str(Path(__file__).with_name("cots_et_git_batch_v01.py")),"--root",str(root)])
+    result=read(root/"state/et-git-batch-v01/status.json",{}) or {}
+    if p.returncode in (0,2) and result.get("phase")=="verified":
+        status.update(phase="verified" if p.returncode==0 else "verified_with_audit_issues",timestamp=time.time(),
+            commit=result.get("commit"),audit=result.get("audit"),returncode=p.returncode)
+        put(state/"archive_status.json",status)
+        print("POLICY_ARCHIVE_VERIFIED",json.dumps(status),flush=True)
+        return p.returncode
+    status.update(phase="failed",timestamp=time.time(),returncode=p.returncode,error_type=result.get("error_type"))
+    put(state/"archive_status.json",status);return 1
+def self_test():
+    recovery.self_test()
+    assert decision("remote/health/bridge-git-heartbeat.json",b"new",None)=="independent_heartbeat_preserved"
+    assert decision("remote/artifacts/j/model_summary.json",b'{"model":"a","timestamp":2}',b'{"model":"a","timestamp":1}')=="newer_artifact_status"
+    assert decision("remote/artifacts/j/model_summary.json",b'{"model":"a","timestamp":2}',b'{"model":"b","timestamp":1}')=="different_version_preserved"
+    assert decision("remote/agent_status.json",b'{"timestamp":2}',b'{"timestamp":1}')=="newer_live_status"
+    assert decision("remote/finals/j.json",b"2",b"1")=="immutable_conflict"
+    assert receipt_key({"path":"a","sha256":"1"})!=receipt_key({"path":"a","sha256":"2"})
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td);p=root/"jobs/nice-error-tolerance-fixture/worker-exit.json"
+        h0,_=terminal_fingerprint(root)
+        put(p,{"job_id":p.parent.name,"finished_at":1,"returncode":0})
+        h1,jobs=terminal_fingerprint(root)
+        assert h0!=h1 and len(jobs)==1
+    print("POLICY_SELF_TEST_PASS: immutable files, monotonic updates, receipt identity, terminal trigger",flush=True)
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument("--root",type=Path,default=Path("/var/lib/cots-lamcts"))
+    ap.add_argument("--mode",choices=("recovery","archive"),default="recovery")
+    ap.add_argument("--force",action="store_true");ap.add_argument("--self-test",action="store_true");a=ap.parse_args()
+    if a.self_test:self_test();return 0
+    state=a.root/"state"/STATE;state.mkdir(parents=True,exist_ok=True)
+    with (state/(a.mode+".lock")).open("a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        try:return replay(a.root,state) if a.mode=="recovery" else archive(a.root,state,a.force)
+        except Exception as e:
+            file=state/(a.mode+"_status.json");status=read(file,{}) or {}
+            status.update(phase="failed",timestamp=time.time(),error_type=type(e).__name__)
+            put(file,status);print("POLICY_FAILED",a.mode,type(e).__name__,flush=True);return 1
+if __name__=="__main__":raise SystemExit(main())
