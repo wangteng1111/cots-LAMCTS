@@ -107,13 +107,14 @@ def replay(root,state):
         active_keys={receipt_key(r) for r in records}
         # Keep only receipts for still-present payloads; new versions receive new hashes.
         receipts={k:v for k,v in receipts.items() if k in active_keys}
-        status={"version":VERSION,"phase":"captured","timestamp":started,"outbox_snapshot":len(records),
+        previous=read(state/"recovery_status.json",{}) or {}
+        status={"version":VERSION,"phase":"captured","timestamp":started,"last_success_unix":previous.get("last_success_unix",0),"outbox_snapshot":len(records),
                 "previously_verified":len(records)-len(pending),"unverified":len(pending),"capture_issues":issues,
                 "outbox_deleted":0,"rest_role":"concurrent legacy publisher; only it may acknowledge live queue"}
         put(state/"recovery_status.json",status)
         if not pending:
             put(state/"verified_receipts.json",receipts)
-            status.update(phase="no_new_payloads",timestamp=time.time())
+            status.update(phase="no_new_payloads",timestamp=time.time(),last_success_unix=time.time())
             put(state/"recovery_status.json",status);print("POLICY_NO_NEW",json.dumps(status),flush=True)
             return 0
         with tempfile.TemporaryDirectory(prefix="policy-replay-",dir=state) as td:
@@ -122,7 +123,7 @@ def replay(root,state):
                 try:
                     summary,new=pub.recover(pending,issues,started)
                     receipts.update(new);put(state/"verified_receipts.json",receipts)
-                    status.update(phase="verified",timestamp=time.time(),new_verified=len(new),
+                    status.update(phase="verified",timestamp=time.time(),last_success_unix=time.time(),new_verified=len(new),
                         verified_present=len(receipts),unverified=0,report=summary)
                     put(state/"recovery_status.json",status)
                     print("POLICY_REPLAY_VERIFIED",json.dumps(status),flush=True)
