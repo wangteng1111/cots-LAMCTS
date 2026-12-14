@@ -3,7 +3,7 @@
 import argparse,base64,collections,csv,fcntl,hashlib,io,json,math,os,re,shutil,statistics,subprocess,tempfile,time
 from pathlib import Path
 
-VERSION="0.1.1"
+VERSION="0.1.2"
 BRANCH="workstation-et-archive"
 REF="refs/bridge-recovery/et-archive-v01"
 CHUNK=512*1024
@@ -12,7 +12,7 @@ BATCH_FILES=64
 SEED_VERSION="B-v1.2-20261203"
 BLOCK_RE=re.compile(r"s(\d{3})_b(\d{2})\.jsonl$")
 ET_JOB=re.compile(r"nice-(?:weight-variation-|error-tolerance-|et-)")
-SAFE_META=re.compile(r"(?:identity|summary|baseline|ready|floor_only|checkpoint|pin|candidate_identity|resume_audit|shard_completion|resume_manifest|priority_policy|repair_manifest|dependency_status|scheduler_status|shard10_validation_status|detection_pilot_status|repair_policy_review|pending_adapter_inventory|extension_eligibility|experiment_plan|plan|[A-Za-z0-9_-]+_(?:summary|baseline|manifest|ready|checkpoint|pin|floor_only|pilot_identity|pilot_summary|parameter_audit|timm_candidates|admission|admission_final|candidate_identity|candidate_ready|candidate_baseline|candidate_summary|candidate_floor_only))\.json$")
+SAFE_META=re.compile(r"(?:identity|summary|baseline|ready|floor_only|checkpoint|pin|candidate_identity|resume_audit|shard_completion|resume_manifest|priority_policy|repair_manifest|dependency_status|scheduler_status|shard[0-9]+_validation_status|candidate_lineage|detection_pilot_status|repair_policy_review|pending_adapter_inventory|extension_eligibility|experiment_plan|plan|[A-Za-z0-9_-]+_(?:summary|baseline|manifest|ready|checkpoint|pin|floor_only|pilot_identity|pilot_summary|parameter_audit|timm_candidates|admission|admission_final|candidate_identity|candidate_ready|candidate_baseline|candidate_summary|candidate_floor_only|fp32_diagnostic|parameter_policy|prepare_final|compute_final|tokenizer_preflight))\.json$")
 def sha(x):return hashlib.sha256(x).hexdigest()
 def encode(x):return (json.dumps(x,ensure_ascii=False,indent=2,sort_keys=True,allow_nan=False)+"\n").encode()
 def strict_json(x):
