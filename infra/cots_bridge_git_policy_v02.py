@@ -170,7 +170,27 @@ def self_test():
         put(p,{"job_id":p.parent.name,"finished_at":1,"returncode":0})
         h1,jobs=terminal_fingerprint(root)
         assert h0!=h1 and len(jobs)==1
-    print("POLICY_SELF_TEST_PASS: immutable files, monotonic updates, receipt identity, terminal trigger",flush=True)
+    # End-to-end verification against an isolated local bare repository.
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td);bare=root/"remote.git";mirror=root/"mirror";stage=root/"stage";stage.mkdir()
+        subprocess.run(["git","init","--bare",str(bare)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        subprocess.run(["git","init",str(mirror)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        subprocess.run(["git","-C",str(mirror),"remote","add","origin",str(bare)],check=True)
+        batch.BRANCH=RESULTS
+        pub=Replay(mirror,stage)
+        original=b'{"model":"toy","timestamp":1}'
+        target="remote/artifacts/j/toy_summary.json"
+        initial={"remote/finals/j.json":pub.blob(b"terminal"),target:pub.blob(original)}
+        pub.commit(None,initial,"fixture")
+        samples=[(target,b'{"model":"toy","timestamp":2}'),("remote/finals/j.json",b"other-terminal"),("remote/artifacts/j/raw.jsonl",b"one\n")]
+        records=[{"path":p,"data":d,"sha256":batch.sha(d),"queued_at":1,"freshness":[0,1]} for p,d in samples]
+        summary,receipts=pub.recover(records,[],time.time())
+        assert summary["records_captured"]==3 and summary["canonical_exact"]==2
+        assert receipts[receipt_key(records[0])]["canonical_exact"]
+        assert not receipts[receipt_key(records[1])]["canonical_exact"]
+        tree=pub.tree(pub.parent());assert pub.raw(tree["remote/finals/j.json"])==b"terminal"
+        assert pub.raw(tree[target])==samples[0][1]
+    print("POLICY_SELF_TEST_PASS: immutable files, monotonic updates, receipt identity, terminal trigger, isolated Git replay",flush=True)
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--root",type=Path,default=Path("/var/lib/cots-lamcts"))
     ap.add_argument("--mode",choices=("recovery","archive"),default="recovery")
