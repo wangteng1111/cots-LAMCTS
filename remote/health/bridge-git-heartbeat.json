@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797224998.3174329
+      "timestamp": 1797227225.9476638
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1797224949.1373813
+    "last_success_unix": 1797227243.1952584
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1047,17 +1047,17 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "71",
+      "temperature_c": "75",
       "utilization_pct": "100"
     },
     {
       "index": 1,
-      "memory_free_mb": 29304,
+      "memory_free_mb": 32107,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "64",
-      "utilization_pct": "33"
+      "temperature_c": "45",
+      "utilization_pct": "0"
     }
   ],
   "gpu_error": null,
@@ -1104,16 +1104,9 @@
       "gpu": {
         "0": {
           "model": "convnextv2huge",
-          "rows": 548,
+          "rows": 616,
           "sigma": 10,
           "started": 1797224908.3033607,
-          "task_kind": "compute"
-        },
-        "1": {
-          "model": "repvit",
-          "rows": 271,
-          "sigma": 20,
-          "started": 1797224965.3310678,
           "task_kind": "compute"
         }
       },
@@ -3475,9 +3468,9 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1797224998.3488615,
+      "timestamp": 1797227219.5264597,
       "validation": {
-        "candidate_base_complete": 0,
+        "candidate_base_complete": 1,
         "candidate_levels": {
           "albert": {
             "10": {
@@ -3515,8 +3508,8 @@
             "10": {
               "complete": false,
               "minimum_retention": 0.28481862964621585,
-              "n": 548,
-              "summary_n": 525
+              "n": 616,
+              "summary_n": 600
             },
             "20": {
               "complete": false,
@@ -3903,28 +3896,28 @@
               "summary_n": 1000
             },
             "20": {
-              "complete": false,
+              "complete": true,
               "minimum_retention": 0.0,
-              "n": 271,
-              "summary_n": 250
+              "n": 1000,
+              "summary_n": 1000
             },
             "30": {
-              "complete": false,
-              "minimum_retention": null,
-              "n": 0,
-              "summary_n": 0
+              "complete": true,
+              "minimum_retention": 0.0,
+              "n": 1000,
+              "summary_n": 1000
             },
             "40": {
-              "complete": false,
-              "minimum_retention": null,
-              "n": 0,
-              "summary_n": 0
+              "complete": true,
+              "minimum_retention": 0.0,
+              "n": 1000,
+              "summary_n": 1000
             },
             "50": {
-              "complete": false,
-              "minimum_retention": null,
-              "n": 0,
-              "summary_n": 0
+              "complete": true,
+              "minimum_retention": 0.0,
+              "n": 1000,
+              "summary_n": 1000
             }
           },
           "swinv2base": {
@@ -3960,7 +3953,7 @@
             }
           }
         },
-        "candidate_rows": 1819,
+        "candidate_rows": 5616,
         "deferred_detection": [
           "yolov8",
           "yolov10",
@@ -4144,21 +4137,14 @@
         "gpu": {
           "0": {
             "model": "convnextv2huge",
-            "rows": 548,
+            "rows": 616,
             "sigma": 10,
             "started": 1797224908.3033607,
-            "task_kind": "compute"
-          },
-          "1": {
-            "model": "repvit",
-            "rows": 271,
-            "sigma": 20,
-            "started": 1797224965.3310678,
             "task_kind": "compute"
           }
         },
         "inherited_candidate_rows": 1548,
-        "new_candidate_rows": 271,
+        "new_candidate_rows": 4068,
         "nms_paired_trials": 0,
         "non_detection_pending_adapter": 36,
         "note": "Candidate continuation totals include Shard10 inherited records; no automatic formal promotion",
@@ -4168,11 +4154,15 @@
           "albert": {
             "candidate_checkpoint": "textattack/albert-base-v2-SST-2",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "RuntimeError",
+            "gpu": 1,
+            "returncode": 1,
+            "sigma": 10,
+            "state": "budget_or_compute_blocked"
           },
           "convnextv2huge": {
             "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
-            "candidate_rows": 548,
+            "candidate_rows": 616,
             "gpu": 0,
             "sigma": 10,
             "state": "running"
@@ -4180,86 +4170,119 @@
           "deeplab": {
             "candidate_checkpoint": "deeplabv3_mobilenet_v3_large",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "RuntimeError",
+            "returncode": 1,
+            "state": "blocked_prepare"
           },
           "efficientformerv2": {
             "candidate_checkpoint": "efficientformerv2_s2.snap_dist_in1k",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "RuntimeError",
+            "gpu": 1,
+            "returncode": 1,
+            "sigma": 10,
+            "state": "budget_or_compute_blocked"
           },
           "gemma2_2b": {
             "candidate_checkpoint": "google/gemma-2-2b",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "LocalEntryNotFoundError",
+            "returncode": 1,
+            "state": "blocked_prepare"
           },
           "gemma2_9b": {
             "candidate_checkpoint": "google/gemma-2-9b",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "GatedRepoError",
+            "returncode": 1,
+            "state": "blocked_prepare"
           },
           "gemma3_1b": {
             "candidate_checkpoint": "google/gemma-3-1b-pt",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "GatedRepoError",
+            "returncode": 1,
+            "state": "blocked_prepare"
           },
           "llama31_8b": {
             "candidate_checkpoint": "meta-llama/Llama-3.1-8B",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "GatedRepoError",
+            "returncode": 1,
+            "state": "blocked_prepare"
           },
           "llama32_1b": {
             "candidate_checkpoint": "meta-llama/Llama-3.2-1B",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "ReadTimeout",
+            "returncode": 1,
+            "state": "blocked_prepare"
           },
           "llama32_3b": {
             "candidate_checkpoint": "meta-llama/Llama-3.2-3B",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "ReadTimeout",
+            "returncode": 1,
+            "state": "blocked_prepare"
           },
           "mistral7b": {
             "candidate_checkpoint": "mistralai/Mistral-7B-v0.3",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "RuntimeError",
+            "gpu": 1,
+            "returncode": 1,
+            "sigma": 10,
+            "state": "budget_or_compute_blocked"
           },
           "nfnet": {
             "candidate_checkpoint": "dm_nfnet_f0",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "RuntimeError",
+            "gpu": 1,
+            "returncode": 1,
+            "sigma": 10,
+            "state": "budget_or_compute_blocked"
           },
           "olmo3_7b": {
             "candidate_checkpoint": "allenai/Olmo-3-1025-7B",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "HfHubHTTPError",
+            "returncode": 1,
+            "state": "blocked_prepare"
           },
           "repvit": {
             "candidate_checkpoint": "repvit_m1_5.dist_450e_in1k",
-            "candidate_rows": 1271,
+            "candidate_rows": 5000,
             "gpu": 1,
-            "sigma": 20,
-            "state": "running"
+            "returncode": 0,
+            "sigma": 50,
+            "state": "completed_candidate_base"
           },
           "swinv2base": {
             "candidate_checkpoint": "swinv2_base_window12to16_192to256.ms_in22k_ft_in1k",
             "candidate_rows": 0,
-            "state": "preparing"
+            "error_type": "RuntimeError",
+            "gpu": 1,
+            "returncode": 1,
+            "sigma": 10,
+            "state": "budget_or_compute_blocked"
           }
         },
-        "timestamp": 1797224998.3488615
+        "timestamp": 1797227219.5264597
       }
     }
   },
   "loadavg": [
-    3.00927734375,
-    1.220703125,
-    0.48779296875
+    1.095703125,
+    1.05908203125,
+    1.07568359375
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1797224908.0028818,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797224998.3174329,
+  "local_supervisor_updated_at": 1797227225.9476638,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 23,
+  "outbox_count": 158,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -4268,7 +4291,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797224998.3174329
+      "timestamp": 1797227225.9476638
     },
     {
       "exit_time": 1797172367.6948745,
@@ -4546,7 +4569,7 @@
   },
   "rest_publisher_health": {
     "error_type": "URLError",
-    "observed_at": 1797224967.1847668
+    "observed_at": 1797227239.5232074
   },
   "resume_audit": {
     "deferred_detection": [
@@ -4585,16 +4608,9 @@
     "gpu": {
       "0": {
         "model": "convnextv2huge",
-        "rows": 548,
+        "rows": 616,
         "sigma": 10,
         "started": 1797224908.3033607,
-        "task_kind": "compute"
-      },
-      "1": {
-        "model": "repvit",
-        "rows": 271,
-        "sigma": 20,
-        "started": 1797224965.3310678,
         "task_kind": "compute"
       }
     },
@@ -6956,9 +6972,9 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1797224998.3488615,
+    "timestamp": 1797227219.5264597,
     "validation": {
-      "candidate_base_complete": 0,
+      "candidate_base_complete": 1,
       "candidate_levels": {
         "albert": {
           "10": {
@@ -6996,8 +7012,8 @@
           "10": {
             "complete": false,
             "minimum_retention": 0.28481862964621585,
-            "n": 548,
-            "summary_n": 525
+            "n": 616,
+            "summary_n": 600
           },
           "20": {
             "complete": false,
@@ -7384,28 +7400,28 @@
             "summary_n": 1000
           },
           "20": {
-            "complete": false,
+            "complete": true,
             "minimum_retention": 0.0,
-            "n": 271,
-            "summary_n": 250
+            "n": 1000,
+            "summary_n": 1000
           },
           "30": {
-            "complete": false,
-            "minimum_retention": null,
-            "n": 0,
-            "summary_n": 0
+            "complete": true,
+            "minimum_retention": 0.0,
+            "n": 1000,
+            "summary_n": 1000
           },
           "40": {
-            "complete": false,
-            "minimum_retention": null,
-            "n": 0,
-            "summary_n": 0
+            "complete": true,
+            "minimum_retention": 0.0,
+            "n": 1000,
+            "summary_n": 1000
           },
           "50": {
-            "complete": false,
-            "minimum_retention": null,
-            "n": 0,
-            "summary_n": 0
+            "complete": true,
+            "minimum_retention": 0.0,
+            "n": 1000,
+            "summary_n": 1000
           }
         },
         "swinv2base": {
@@ -7441,7 +7457,7 @@
           }
         }
       },
-      "candidate_rows": 1819,
+      "candidate_rows": 5616,
       "deferred_detection": [
         "yolov8",
         "yolov10",
@@ -7625,21 +7641,14 @@
       "gpu": {
         "0": {
           "model": "convnextv2huge",
-          "rows": 548,
+          "rows": 616,
           "sigma": 10,
           "started": 1797224908.3033607,
-          "task_kind": "compute"
-        },
-        "1": {
-          "model": "repvit",
-          "rows": 271,
-          "sigma": 20,
-          "started": 1797224965.3310678,
           "task_kind": "compute"
         }
       },
       "inherited_candidate_rows": 1548,
-      "new_candidate_rows": 271,
+      "new_candidate_rows": 4068,
       "nms_paired_trials": 0,
       "non_detection_pending_adapter": 36,
       "note": "Candidate continuation totals include Shard10 inherited records; no automatic formal promotion",
@@ -7649,11 +7658,15 @@
         "albert": {
           "candidate_checkpoint": "textattack/albert-base-v2-SST-2",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "RuntimeError",
+          "gpu": 1,
+          "returncode": 1,
+          "sigma": 10,
+          "state": "budget_or_compute_blocked"
         },
         "convnextv2huge": {
           "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
-          "candidate_rows": 548,
+          "candidate_rows": 616,
           "gpu": 0,
           "sigma": 10,
           "state": "running"
@@ -7661,78 +7674,111 @@
         "deeplab": {
           "candidate_checkpoint": "deeplabv3_mobilenet_v3_large",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "RuntimeError",
+          "returncode": 1,
+          "state": "blocked_prepare"
         },
         "efficientformerv2": {
           "candidate_checkpoint": "efficientformerv2_s2.snap_dist_in1k",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "RuntimeError",
+          "gpu": 1,
+          "returncode": 1,
+          "sigma": 10,
+          "state": "budget_or_compute_blocked"
         },
         "gemma2_2b": {
           "candidate_checkpoint": "google/gemma-2-2b",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "LocalEntryNotFoundError",
+          "returncode": 1,
+          "state": "blocked_prepare"
         },
         "gemma2_9b": {
           "candidate_checkpoint": "google/gemma-2-9b",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "GatedRepoError",
+          "returncode": 1,
+          "state": "blocked_prepare"
         },
         "gemma3_1b": {
           "candidate_checkpoint": "google/gemma-3-1b-pt",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "GatedRepoError",
+          "returncode": 1,
+          "state": "blocked_prepare"
         },
         "llama31_8b": {
           "candidate_checkpoint": "meta-llama/Llama-3.1-8B",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "GatedRepoError",
+          "returncode": 1,
+          "state": "blocked_prepare"
         },
         "llama32_1b": {
           "candidate_checkpoint": "meta-llama/Llama-3.2-1B",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "ReadTimeout",
+          "returncode": 1,
+          "state": "blocked_prepare"
         },
         "llama32_3b": {
           "candidate_checkpoint": "meta-llama/Llama-3.2-3B",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "ReadTimeout",
+          "returncode": 1,
+          "state": "blocked_prepare"
         },
         "mistral7b": {
           "candidate_checkpoint": "mistralai/Mistral-7B-v0.3",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "RuntimeError",
+          "gpu": 1,
+          "returncode": 1,
+          "sigma": 10,
+          "state": "budget_or_compute_blocked"
         },
         "nfnet": {
           "candidate_checkpoint": "dm_nfnet_f0",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "RuntimeError",
+          "gpu": 1,
+          "returncode": 1,
+          "sigma": 10,
+          "state": "budget_or_compute_blocked"
         },
         "olmo3_7b": {
           "candidate_checkpoint": "allenai/Olmo-3-1025-7B",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "HfHubHTTPError",
+          "returncode": 1,
+          "state": "blocked_prepare"
         },
         "repvit": {
           "candidate_checkpoint": "repvit_m1_5.dist_450e_in1k",
-          "candidate_rows": 1271,
+          "candidate_rows": 5000,
           "gpu": 1,
-          "sigma": 20,
-          "state": "running"
+          "returncode": 0,
+          "sigma": 50,
+          "state": "completed_candidate_base"
         },
         "swinv2base": {
           "candidate_checkpoint": "swinv2_base_window12to16_192to256.ms_in22k_ft_in1k",
           "candidate_rows": 0,
-          "state": "preparing"
+          "error_type": "RuntimeError",
+          "gpu": 1,
+          "returncode": 1,
+          "sigma": 10,
+          "state": "budget_or_compute_blocked"
         }
       },
-      "timestamp": 1797224998.3488615
+      "timestamp": 1797227219.5264597
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1797225013.172126,
+  "timestamp": 1797227247.6222386,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
