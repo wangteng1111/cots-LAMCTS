@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797314041.9292672,
+  "timestamp": 1797314402.21562,
   "phase": "non_detection",
   "priority_policy": "non-detection-first-canonical-repair-v2",
   "tasks": {
@@ -9,11 +9,11 @@
       "candidate_rows": 5000
     },
     "convnextv2huge": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
       "gpu": 0,
-      "sigma": 20,
-      "candidate_rows": 2000,
+      "sigma": 30,
+      "candidate_rows": 2007,
       "returncode": 0
     },
     "swinv2base": {
@@ -21,7 +21,7 @@
       "candidate_checkpoint": "swinv2_base_window12to16_192to256.ms_in22k_ft_in1k",
       "gpu": 1,
       "sigma": 20,
-      "candidate_rows": 1364,
+      "candidate_rows": 1432,
       "returncode": 0
     },
     "nfnet": {
@@ -48,9 +48,9 @@
       "error_type": "RuntimeError"
     },
     "albert": {
-      "state": "running",
+      "state": "ready",
       "candidate_checkpoint": "textattack/albert-base-v2-SST-2",
-      "candidate_rows": 1414,
+      "candidate_rows": 2000,
       "gpu": 0,
       "sigma": 20,
       "returncode": 0
@@ -147,15 +147,15 @@
       "model": "swinv2base",
       "sigma": 20,
       "task_kind": "compute",
-      "rows": 364,
+      "rows": 432,
       "started": 1797312123.55584
     },
     "0": {
-      "model": "albert",
-      "sigma": 20,
+      "model": "convnextv2huge",
+      "sigma": 30,
       "task_kind": "compute",
-      "rows": 414,
-      "started": 1797314002.8884113
+      "rows": 7,
+      "started": 1797314092.9698875
     }
   },
   "candidate_levels": {
@@ -205,10 +205,10 @@
         "minimum_retention": 0.0006717420510523958
       },
       "30": {
-        "n": 0,
+        "n": 7,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 1,
+        "minimum_retention": 0.0006717420510523958
       },
       "40": {
         "n": 0,
@@ -231,10 +231,10 @@
         "minimum_retention": 0.9819428571428571
       },
       "20": {
-        "n": 364,
+        "n": 432,
         "complete": false,
-        "summary_n": 350,
-        "minimum_retention": 0.8690285714285714
+        "summary_n": 425,
+        "minimum_retention": 0.8594285714285714
       },
       "30": {
         "n": 0,
@@ -359,9 +359,9 @@
         "minimum_retention": 0.922029702970297
       },
       "20": {
-        "n": 414,
-        "complete": false,
-        "summary_n": 400,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.5297029702970297
       },
       "30": {
@@ -768,9 +768,9 @@
       }
     }
   },
-  "candidate_rows": 13778,
+  "candidate_rows": 14439,
   "inherited_candidate_rows": 6763,
-  "new_candidate_rows": 7015,
+  "new_candidate_rows": 7676,
   "formal_rows_added": 0,
   "formal_rows_preserved": 293117,
   "nms_paired_trials": 0,
