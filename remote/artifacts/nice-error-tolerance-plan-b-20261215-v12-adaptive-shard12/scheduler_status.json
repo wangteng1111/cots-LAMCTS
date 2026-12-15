@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797313771.703866,
+  "timestamp": 1797314041.9292672,
   "deadline": 1797389125.8232737,
   "priority_policy": "non-detection-first-canonical-repair-v2",
   "states": {
@@ -2365,19 +2365,19 @@
       "model": "swinv2base",
       "sigma": 20,
       "task_kind": "compute",
-      "rows": 312,
+      "rows": 364,
       "started": 1797312123.55584
     },
     "0": {
-      "model": "nfnet",
+      "model": "albert",
       "sigma": 20,
       "task_kind": "compute",
-      "rows": 953,
-      "started": 1797312393.7535396
+      "rows": 414,
+      "started": 1797314002.8884113
     }
   },
   "validation": {
-    "timestamp": 1797313771.703866,
+    "timestamp": 1797314041.9292672,
     "phase": "non_detection",
     "priority_policy": "non-detection-first-canonical-repair-v2",
     "tasks": {
@@ -2399,13 +2399,13 @@
         "candidate_checkpoint": "swinv2_base_window12to16_192to256.ms_in22k_ft_in1k",
         "gpu": 1,
         "sigma": 20,
-        "candidate_rows": 1312,
+        "candidate_rows": 1364,
         "returncode": 0
       },
       "nfnet": {
-        "state": "running",
+        "state": "ready",
         "candidate_checkpoint": "dm_nfnet_f0",
-        "candidate_rows": 1953,
+        "candidate_rows": 2000,
         "gpu": 0,
         "sigma": 20,
         "returncode": 0
@@ -2413,9 +2413,9 @@
       "efficientformerv2": {
         "state": "ready",
         "candidate_checkpoint": "efficientformerv2_s2.snap_dist_in1k",
-        "candidate_rows": 1000,
-        "gpu": 1,
-        "sigma": 10,
+        "candidate_rows": 2000,
+        "gpu": 0,
+        "sigma": 20,
         "returncode": 0
       },
       "deeplab": {
@@ -2426,11 +2426,11 @@
         "error_type": "RuntimeError"
       },
       "albert": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "textattack/albert-base-v2-SST-2",
-        "candidate_rows": 1000,
-        "gpu": 1,
-        "sigma": 10,
+        "candidate_rows": 1414,
+        "gpu": 0,
+        "sigma": 20,
         "returncode": 0
       },
       "mistral7b": {
@@ -2525,15 +2525,15 @@
         "model": "swinv2base",
         "sigma": 20,
         "task_kind": "compute",
-        "rows": 312,
+        "rows": 364,
         "started": 1797312123.55584
       },
       "0": {
-        "model": "nfnet",
+        "model": "albert",
         "sigma": 20,
         "task_kind": "compute",
-        "rows": 953,
-        "started": 1797312393.7535396
+        "rows": 414,
+        "started": 1797314002.8884113
       }
     },
     "candidate_levels": {
@@ -2609,9 +2609,9 @@
           "minimum_retention": 0.9819428571428571
         },
         "20": {
-          "n": 312,
+          "n": 364,
           "complete": false,
-          "summary_n": 300,
+          "summary_n": 350,
           "minimum_retention": 0.8690285714285714
         },
         "30": {
@@ -2641,9 +2641,9 @@
           "minimum_retention": 0.9597953216374269
         },
         "20": {
-          "n": 953,
-          "complete": false,
-          "summary_n": 950,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.7487816764132554
         },
         "30": {
@@ -2673,10 +2673,10 @@
           "minimum_retention": 0.0
         },
         "20": {
-          "n": 0,
-          "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
+          "minimum_retention": 0.0
         },
         "30": {
           "n": 0,
@@ -2737,10 +2737,10 @@
           "minimum_retention": 0.922029702970297
         },
         "20": {
-          "n": 0,
+          "n": 414,
           "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "summary_n": 400,
+          "minimum_retention": 0.5297029702970297
         },
         "30": {
           "n": 0,
@@ -3146,9 +3146,9 @@
         }
       }
     },
-    "candidate_rows": 12265,
+    "candidate_rows": 13778,
     "inherited_candidate_rows": 6763,
-    "new_candidate_rows": 5502,
+    "new_candidate_rows": 7015,
     "formal_rows_added": 0,
     "formal_rows_preserved": 293117,
     "nms_paired_trials": 0,
