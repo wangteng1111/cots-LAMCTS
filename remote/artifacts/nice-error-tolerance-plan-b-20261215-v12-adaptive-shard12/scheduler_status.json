@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797338094.0686255,
+  "timestamp": 1797338814.9821982,
   "deadline": 1797389125.8232737,
   "priority_policy": "non-detection-first-canonical-repair-v2",
   "states": {
@@ -2365,19 +2365,12 @@
       "model": "convnextv2huge",
       "sigma": 30,
       "task_kind": "compute",
-      "rows": 727,
+      "rows": 749,
       "started": 1797314092.9698875
-    },
-    "1": {
-      "model": "nfnet",
-      "sigma": 50,
-      "task_kind": "compute",
-      "rows": 986,
-      "started": 1797336664.483973
     }
   },
   "validation": {
-    "timestamp": 1797338094.0686255,
+    "timestamp": 1797338814.9821982,
     "phase": "non_detection",
     "priority_policy": "non-detection-first-canonical-repair-v2",
     "tasks": {
@@ -2391,7 +2384,7 @@
         "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
         "gpu": 0,
         "sigma": 30,
-        "candidate_rows": 2727,
+        "candidate_rows": 2749,
         "returncode": 0
       },
       "swinv2base": {
@@ -2403,19 +2396,19 @@
         "returncode": 0
       },
       "nfnet": {
-        "state": "running",
+        "state": "completed_candidate_base",
         "candidate_checkpoint": "dm_nfnet_f0",
-        "candidate_rows": 4986,
+        "candidate_rows": 5000,
         "gpu": 1,
         "sigma": 50,
         "returncode": 0
       },
       "efficientformerv2": {
-        "state": "ready",
+        "state": "completed_candidate_base",
         "candidate_checkpoint": "efficientformerv2_s2.snap_dist_in1k",
-        "candidate_rows": 4000,
+        "candidate_rows": 5000,
         "gpu": 1,
-        "sigma": 40,
+        "sigma": 50,
         "returncode": 0
       },
       "deeplab": {
@@ -2426,11 +2419,11 @@
         "error_type": "RuntimeError"
       },
       "albert": {
-        "state": "ready",
+        "state": "completed_candidate_base",
         "candidate_checkpoint": "textattack/albert-base-v2-SST-2",
-        "candidate_rows": 4000,
+        "candidate_rows": 5000,
         "gpu": 1,
-        "sigma": 40,
+        "sigma": 50,
         "returncode": 0
       },
       "mistral7b": {
@@ -2525,15 +2518,8 @@
         "model": "convnextv2huge",
         "sigma": 30,
         "task_kind": "compute",
-        "rows": 727,
+        "rows": 749,
         "started": 1797314092.9698875
-      },
-      "1": {
-        "model": "nfnet",
-        "sigma": 50,
-        "task_kind": "compute",
-        "rows": 986,
-        "started": 1797336664.483973
       }
     },
     "candidate_levels": {
@@ -2583,7 +2569,7 @@
           "minimum_retention": 0.0006717420510523958
         },
         "30": {
-          "n": 727,
+          "n": 749,
           "complete": false,
           "summary_n": 725,
           "minimum_retention": 0.0
@@ -2659,9 +2645,9 @@
           "minimum_retention": 0.014376218323586746
         },
         "50": {
-          "n": 986,
-          "complete": false,
-          "summary_n": 975,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.0007309941520467836
         }
       },
@@ -2691,10 +2677,10 @@
           "minimum_retention": 0.0
         },
         "50": {
-          "n": 0,
-          "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
+          "minimum_retention": 0.0
         }
       },
       "deeplab": {
@@ -2755,10 +2741,10 @@
           "minimum_retention": 0.4752475247524753
         },
         "50": {
-          "n": 0,
-          "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
+          "minimum_retention": 0.41707920792079206
         }
       },
       "mistral7b": {
@@ -3146,9 +3132,9 @@
         }
       }
     },
-    "candidate_rows": 25713,
+    "candidate_rows": 27749,
     "inherited_candidate_rows": 6763,
-    "new_candidate_rows": 18950,
+    "new_candidate_rows": 20986,
     "formal_rows_added": 0,
     "formal_rows_preserved": 293117,
     "nms_paired_trials": 0,
@@ -3178,7 +3164,7 @@
       "returncode": 0
     },
     "non_detection_pending_adapter": 36,
-    "candidate_base_complete": 2,
+    "candidate_base_complete": 5,
     "note": "Candidate continuation totals include Shard11 inherited records; no automatic formal promotion"
   },
   "formal_ledger_read_only": true
