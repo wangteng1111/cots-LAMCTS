@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797304916.178486,
+  "timestamp": 1797305246.3620956,
   "deadline": 1797389125.8232737,
   "priority_policy": "non-detection-first-canonical-repair-v2",
   "states": {
@@ -2365,19 +2365,19 @@
       "model": "convnextv2huge",
       "sigma": 20,
       "task_kind": "compute",
-      "rows": 773,
+      "rows": 783,
       "started": 1797304525.952731
     },
     "1": {
       "model": "swinv2base",
       "sigma": 10,
       "task_kind": "compute",
-      "rows": 58,
+      "rows": 122,
       "started": 1797304525.959834
     }
   },
   "validation": {
-    "timestamp": 1797304916.178486,
+    "timestamp": 1797305246.3620956,
     "phase": "non_detection",
     "priority_policy": "non-detection-first-canonical-repair-v2",
     "tasks": {
@@ -2391,14 +2391,14 @@
         "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
         "gpu": 0,
         "sigma": 20,
-        "candidate_rows": 1773
+        "candidate_rows": 1783
       },
       "swinv2base": {
         "state": "running",
         "candidate_checkpoint": "swinv2_base_window12to16_192to256.ms_in22k_ft_in1k",
         "gpu": 1,
         "sigma": 10,
-        "candidate_rows": 58
+        "candidate_rows": 122
       },
       "nfnet": {
         "state": "ready",
@@ -2411,9 +2411,11 @@
         "candidate_rows": 0
       },
       "deeplab": {
-        "state": "pending_prepare",
+        "state": "blocked_prepare",
         "candidate_checkpoint": "deeplabv3_mobilenet_v3_large",
-        "candidate_rows": 0
+        "candidate_rows": 0,
+        "returncode": 1,
+        "error_type": "RuntimeError"
       },
       "albert": {
         "state": "ready",
@@ -2426,12 +2428,13 @@
         "candidate_rows": 0
       },
       "olmo3_7b": {
-        "state": "pending_prepare",
+        "state": "ready",
         "candidate_checkpoint": "allenai/Olmo-3-1025-7B",
-        "candidate_rows": 0
+        "candidate_rows": 0,
+        "returncode": 0
       },
       "llama32_1b": {
-        "state": "pending_prepare",
+        "state": "preparing",
         "candidate_checkpoint": "meta-llama/Llama-3.2-1B",
         "candidate_rows": 0
       },
@@ -2461,14 +2464,18 @@
         "candidate_rows": 0
       },
       "electra": {
-        "state": "preparing",
+        "state": "blocked_prepare",
         "candidate_checkpoint": "Hazqeel/electra-small-finetuned-sst2",
-        "candidate_rows": 0
+        "candidate_rows": 0,
+        "returncode": 1,
+        "error_type": "HfHubHTTPError"
       },
       "deberta": {
-        "state": "pending_prepare",
+        "state": "blocked_prepare",
         "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
-        "candidate_rows": 0
+        "candidate_rows": 0,
+        "returncode": 1,
+        "error_type": "ReadTimeout"
       },
       "mamba2": {
         "state": "policy_review",
@@ -2477,9 +2484,10 @@
         "returncode": 0
       },
       "vmamba": {
-        "state": "pending_prepare",
+        "state": "policy_review",
         "candidate_checkpoint": "vmamba_tiny",
-        "candidate_rows": 0
+        "candidate_rows": 0,
+        "returncode": 0
       }
     },
     "gpu": {
@@ -2487,14 +2495,14 @@
         "model": "convnextv2huge",
         "sigma": 20,
         "task_kind": "compute",
-        "rows": 773,
+        "rows": 783,
         "started": 1797304525.952731
       },
       "1": {
         "model": "swinv2base",
         "sigma": 10,
         "task_kind": "compute",
-        "rows": 58,
+        "rows": 122,
         "started": 1797304525.959834
       }
     },
@@ -2539,9 +2547,9 @@
           "minimum_retention": 0.28481862964621585
         },
         "20": {
-          "n": 773,
+          "n": 783,
           "complete": false,
-          "summary_n": 763,
+          "summary_n": 775,
           "minimum_retention": 0.0006717420510523958
         },
         "30": {
@@ -2565,10 +2573,10 @@
       },
       "swinv2base": {
         "10": {
-          "n": 58,
+          "n": 122,
           "complete": false,
-          "summary_n": 50,
-          "minimum_retention": 0.9849142857142857
+          "summary_n": 100,
+          "minimum_retention": 0.9824
         },
         "20": {
           "n": 0,
@@ -3108,9 +3116,9 @@
         }
       }
     },
-    "candidate_rows": 6831,
+    "candidate_rows": 6905,
     "inherited_candidate_rows": 6763,
-    "new_candidate_rows": 68,
+    "new_candidate_rows": 142,
     "formal_rows_added": 0,
     "formal_rows_preserved": 293117,
     "nms_paired_trials": 0,
