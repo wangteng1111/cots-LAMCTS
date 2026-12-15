@@ -1,0 +1,46 @@
+{
+  "model": "olmo3_7b",
+  "original_checkpoint": "allenai/Olmo-3-7B-Base",
+  "candidate_checkpoint": "allenai/Olmo-3-1025-7B",
+  "original_identity": {
+    "spec_hash": "4b29d2da109a009533a7d338f801c411ce9face0df02d5e5e2d71bbc0a17edbf",
+    "registry_hash": "1e6f8fb105a798738a8c96c445992bf8be32c6bab4108b93a09df031183722d0",
+    "engine_sha256": "1fc8e5ccdceeb936fe69e7588ccafa8da753abffad9a94d3579554fecb18346f",
+    "registry_source_sha256": "744830ac7686eeab44c7ba7e2c91c2a0c06004bac0b4d8714c698895629ace9c"
+  },
+  "candidate_registry_hash": "c9992f9929fd1c18dfa80671324086d63b6cfe4ba093f1b97c1ef74ba359f1c7",
+  "spec": {
+    "version": "B1.2",
+    "relative": "sigma*abs(theta)*N(0,1)",
+    "floor": "independent U(-0.1*LSB,+0.1*LSB)",
+    "reference_bits": 10,
+    "reference_levels": 1024,
+    "lsb": "2*max_abs_reference/(2**BITS-1); no actual quantization",
+    "weight_scale": "tensor max abs",
+    "bias_scale": "associated weight max abs; norm beta uses paired gamma max abs; MHA uses in_proj_weight or max across QKV",
+    "norm_scale_excluded": true,
+    "static": true,
+    "trials": 1000,
+    "levels": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100
+    ],
+    "block": 100,
+    "precision": "FP16 inference; FP32 noise arithmetic; native pristine CPU",
+    "seed_version": "B-v1.2-20261203",
+    "score": "higher is better; inverse PPL for LLM"
+  },
+  "source_ready_sha256": "5078cc9b71a53d2bec2aca9d71b75358c260b9df50c33a980994dc08419ec104",
+  "parameter_policy": "original B1.2 mask",
+  "protocol": "B1.2 noise; candidate checkpoint/adapter; manual review required",
+  "worker_sha256": "8ac1da961f544ac94c0ee35dfd74cc0b4ec2774a71c3d0fc1c053a282dd0c9f6",
+  "promotion": "none"
+}

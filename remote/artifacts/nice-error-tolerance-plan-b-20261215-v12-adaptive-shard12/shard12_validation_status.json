@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797311880.3755803,
+  "timestamp": 1797312210.6142714,
   "phase": "non_detection",
   "priority_policy": "non-detection-first-canonical-repair-v2",
   "tasks": {
@@ -13,14 +13,14 @@
       "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
       "gpu": 0,
       "sigma": 20,
-      "candidate_rows": 1984
+      "candidate_rows": 1994
     },
     "swinv2base": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "swinv2_base_window12to16_192to256.ms_in22k_ft_in1k",
       "gpu": 1,
-      "sigma": 10,
-      "candidate_rows": 1000,
+      "sigma": 20,
+      "candidate_rows": 1014,
       "returncode": 0
     },
     "nfnet": {
@@ -55,17 +55,22 @@
       "returncode": 0
     },
     "mistral7b": {
-      "state": "running",
+      "state": "budget_or_compute_blocked",
       "candidate_checkpoint": "mistralai/Mistral-7B-v0.3",
       "candidate_rows": 0,
       "gpu": 1,
-      "sigma": 10
+      "sigma": 10,
+      "returncode": 1,
+      "error_type": "OSError"
     },
     "olmo3_7b": {
-      "state": "ready",
+      "state": "budget_or_compute_blocked",
       "candidate_checkpoint": "allenai/Olmo-3-1025-7B",
       "candidate_rows": 0,
-      "returncode": 0
+      "returncode": 1,
+      "gpu": 1,
+      "sigma": 10,
+      "error_type": "OSError"
     },
     "llama32_1b": {
       "state": "blocked_prepare",
@@ -141,15 +146,15 @@
       "model": "convnextv2huge",
       "sigma": 20,
       "task_kind": "compute",
-      "rows": 984,
+      "rows": 994,
       "started": 1797304525.952731
     },
     "1": {
-      "model": "mistral7b",
-      "sigma": 10,
+      "model": "swinv2base",
+      "sigma": 20,
       "task_kind": "compute",
-      "rows": 0,
-      "started": 1797311667.217184
+      "rows": 14,
+      "started": 1797312123.55584
     }
   },
   "candidate_levels": {
@@ -193,7 +198,7 @@
         "minimum_retention": 0.28481862964621585
       },
       "20": {
-        "n": 984,
+        "n": 994,
         "complete": false,
         "summary_n": 975,
         "minimum_retention": 0.0006717420510523958
@@ -225,10 +230,10 @@
         "minimum_retention": 0.9819428571428571
       },
       "20": {
-        "n": 0,
+        "n": 14,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 1,
+        "minimum_retention": 0.9325714285714285
       },
       "30": {
         "n": 0,
@@ -762,9 +767,9 @@
       }
     }
   },
-  "candidate_rows": 10984,
+  "candidate_rows": 11008,
   "inherited_candidate_rows": 6763,
-  "new_candidate_rows": 4221,
+  "new_candidate_rows": 4245,
   "formal_rows_added": 0,
   "formal_rows_preserved": 293117,
   "nms_paired_trials": 0,
