@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797323919.8768222,
+  "timestamp": 1797324250.174405,
   "phase": "non_detection",
   "priority_policy": "non-detection-first-canonical-repair-v2",
   "tasks": {
@@ -13,7 +13,7 @@
       "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
       "gpu": 0,
       "sigma": 30,
-      "candidate_rows": 2296,
+      "candidate_rows": 2306,
       "returncode": 0
     },
     "swinv2base": {
@@ -25,19 +25,19 @@
       "returncode": 0
     },
     "nfnet": {
-      "state": "running",
+      "state": "ready",
       "candidate_checkpoint": "dm_nfnet_f0",
-      "candidate_rows": 2837,
+      "candidate_rows": 3000,
       "gpu": 1,
       "sigma": 30,
       "returncode": 0
     },
     "efficientformerv2": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "efficientformerv2_s2.snap_dist_in1k",
-      "candidate_rows": 2000,
-      "gpu": 0,
-      "sigma": 20,
+      "candidate_rows": 2448,
+      "gpu": 1,
+      "sigma": 30,
       "returncode": 0
     },
     "deeplab": {
@@ -147,15 +147,15 @@
       "model": "convnextv2huge",
       "sigma": 30,
       "task_kind": "compute",
-      "rows": 296,
+      "rows": 306,
       "started": 1797314092.9698875
     },
     "1": {
-      "model": "nfnet",
+      "model": "efficientformerv2",
       "sigma": 30,
       "task_kind": "compute",
-      "rows": 837,
-      "started": 1797322643.795354
+      "rows": 448,
+      "started": 1797324169.1059272
     }
   },
   "candidate_levels": {
@@ -205,9 +205,9 @@
         "minimum_retention": 0.0006717420510523958
       },
       "30": {
-        "n": 296,
+        "n": 306,
         "complete": false,
-        "summary_n": 275,
+        "summary_n": 300,
         "minimum_retention": 0.00022391401701746532
       },
       "40": {
@@ -269,9 +269,9 @@
         "minimum_retention": 0.7487816764132554
       },
       "30": {
-        "n": 837,
-        "complete": false,
-        "summary_n": 825,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.23757309941520469
       },
       "40": {
@@ -301,10 +301,10 @@
         "minimum_retention": 0.0
       },
       "30": {
-        "n": 0,
+        "n": 448,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 425,
+        "minimum_retention": 0.0
       },
       "40": {
         "n": 0,
@@ -768,9 +768,9 @@
       }
     }
   },
-  "candidate_rows": 17133,
+  "candidate_rows": 17754,
   "inherited_candidate_rows": 6763,
-  "new_candidate_rows": 10370,
+  "new_candidate_rows": 10991,
   "formal_rows_added": 0,
   "formal_rows_preserved": 293117,
   "nms_paired_trials": 0,
