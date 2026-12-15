@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797309658.9446602,
+  "timestamp": 1797309989.1510408,
   "deadline": 1797389125.8232737,
   "priority_policy": "non-detection-first-canonical-repair-v2",
   "states": {
@@ -2365,19 +2365,19 @@
       "model": "convnextv2huge",
       "sigma": 20,
       "task_kind": "compute",
-      "rows": 916,
+      "rows": 926,
       "started": 1797304525.952731
     },
     "1": {
-      "model": "swinv2base",
+      "model": "nfnet",
       "sigma": 10,
       "task_kind": "compute",
-      "rows": 965,
-      "started": 1797304525.959834
+      "rows": 60,
+      "started": 1797309845.0650287
     }
   },
   "validation": {
-    "timestamp": 1797309658.9446602,
+    "timestamp": 1797309989.1510408,
     "phase": "non_detection",
     "priority_policy": "non-detection-first-canonical-repair-v2",
     "tasks": {
@@ -2391,19 +2391,22 @@
         "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
         "gpu": 0,
         "sigma": 20,
-        "candidate_rows": 1916
+        "candidate_rows": 1926
       },
       "swinv2base": {
-        "state": "running",
+        "state": "ready",
         "candidate_checkpoint": "swinv2_base_window12to16_192to256.ms_in22k_ft_in1k",
         "gpu": 1,
         "sigma": 10,
-        "candidate_rows": 965
+        "candidate_rows": 1000,
+        "returncode": 0
       },
       "nfnet": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "dm_nfnet_f0",
-        "candidate_rows": 0
+        "candidate_rows": 60,
+        "gpu": 1,
+        "sigma": 10
       },
       "efficientformerv2": {
         "state": "ready",
@@ -2507,15 +2510,15 @@
         "model": "convnextv2huge",
         "sigma": 20,
         "task_kind": "compute",
-        "rows": 916,
+        "rows": 926,
         "started": 1797304525.952731
       },
       "1": {
-        "model": "swinv2base",
+        "model": "nfnet",
         "sigma": 10,
         "task_kind": "compute",
-        "rows": 965,
-        "started": 1797304525.959834
+        "rows": 60,
+        "started": 1797309845.0650287
       }
     },
     "candidate_levels": {
@@ -2559,9 +2562,9 @@
           "minimum_retention": 0.28481862964621585
         },
         "20": {
-          "n": 916,
+          "n": 926,
           "complete": false,
-          "summary_n": 900,
+          "summary_n": 925,
           "minimum_retention": 0.0006717420510523958
         },
         "30": {
@@ -2585,9 +2588,9 @@
       },
       "swinv2base": {
         "10": {
-          "n": 965,
-          "complete": false,
-          "summary_n": 950,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.9819428571428571
         },
         "20": {
@@ -2617,10 +2620,10 @@
       },
       "nfnet": {
         "10": {
-          "n": 0,
+          "n": 60,
           "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "summary_n": 50,
+          "minimum_retention": 0.9636939571150098
         },
         "20": {
           "n": 0,
@@ -3128,9 +3131,9 @@
         }
       }
     },
-    "candidate_rows": 7881,
+    "candidate_rows": 7986,
     "inherited_candidate_rows": 6763,
-    "new_candidate_rows": 1118,
+    "new_candidate_rows": 1223,
     "formal_rows_added": 0,
     "formal_rows_preserved": 293117,
     "nms_paired_trials": 0,
