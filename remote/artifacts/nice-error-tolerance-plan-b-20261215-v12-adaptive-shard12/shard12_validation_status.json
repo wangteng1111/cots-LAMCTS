@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797312210.6142714,
+  "timestamp": 1797312510.830867,
   "phase": "non_detection",
   "priority_policy": "non-detection-first-canonical-repair-v2",
   "tasks": {
@@ -9,26 +9,27 @@
       "candidate_rows": 5000
     },
     "convnextv2huge": {
-      "state": "running",
+      "state": "ready",
       "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
       "gpu": 0,
       "sigma": 20,
-      "candidate_rows": 1994
+      "candidate_rows": 2000,
+      "returncode": 0
     },
     "swinv2base": {
       "state": "running",
       "candidate_checkpoint": "swinv2_base_window12to16_192to256.ms_in22k_ft_in1k",
       "gpu": 1,
       "sigma": 20,
-      "candidate_rows": 1014,
+      "candidate_rows": 1071,
       "returncode": 0
     },
     "nfnet": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "dm_nfnet_f0",
-      "candidate_rows": 1000,
-      "gpu": 1,
-      "sigma": 10,
+      "candidate_rows": 1073,
+      "gpu": 0,
+      "sigma": 20,
       "returncode": 0
     },
     "efficientformerv2": {
@@ -142,19 +143,19 @@
     }
   },
   "gpu": {
-    "0": {
-      "model": "convnextv2huge",
-      "sigma": 20,
-      "task_kind": "compute",
-      "rows": 994,
-      "started": 1797304525.952731
-    },
     "1": {
       "model": "swinv2base",
       "sigma": 20,
       "task_kind": "compute",
-      "rows": 14,
+      "rows": 71,
       "started": 1797312123.55584
+    },
+    "0": {
+      "model": "nfnet",
+      "sigma": 20,
+      "task_kind": "compute",
+      "rows": 73,
+      "started": 1797312393.7535396
     }
   },
   "candidate_levels": {
@@ -198,9 +199,9 @@
         "minimum_retention": 0.28481862964621585
       },
       "20": {
-        "n": 994,
-        "complete": false,
-        "summary_n": 975,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.0006717420510523958
       },
       "30": {
@@ -230,10 +231,10 @@
         "minimum_retention": 0.9819428571428571
       },
       "20": {
-        "n": 14,
+        "n": 71,
         "complete": false,
-        "summary_n": 1,
-        "minimum_retention": 0.9325714285714285
+        "summary_n": 50,
+        "minimum_retention": 0.9204571428571429
       },
       "30": {
         "n": 0,
@@ -262,10 +263,10 @@
         "minimum_retention": 0.9597953216374269
       },
       "20": {
-        "n": 0,
+        "n": 73,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 50,
+        "minimum_retention": 0.7777777777777778
       },
       "30": {
         "n": 0,
@@ -767,9 +768,9 @@
       }
     }
   },
-  "candidate_rows": 11008,
+  "candidate_rows": 11144,
   "inherited_candidate_rows": 6763,
-  "new_candidate_rows": 4245,
+  "new_candidate_rows": 4381,
   "formal_rows_added": 0,
   "formal_rows_preserved": 293117,
   "nms_paired_trials": 0,
