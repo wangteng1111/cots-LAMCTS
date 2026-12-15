@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797311249.9214551,
+  "timestamp": 1797311550.1296911,
   "phase": "non_detection",
   "priority_policy": "non-detection-first-canonical-repair-v2",
   "tasks": {
@@ -13,7 +13,7 @@
       "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
       "gpu": 0,
       "sigma": 20,
-      "candidate_rows": 1965
+      "candidate_rows": 1974
     },
     "swinv2base": {
       "state": "ready",
@@ -24,16 +24,19 @@
       "returncode": 0
     },
     "nfnet": {
-      "state": "running",
+      "state": "ready",
       "candidate_checkpoint": "dm_nfnet_f0",
-      "candidate_rows": 931,
+      "candidate_rows": 1000,
       "gpu": 1,
-      "sigma": 10
+      "sigma": 10,
+      "returncode": 0
     },
     "efficientformerv2": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "efficientformerv2_s2.snap_dist_in1k",
-      "candidate_rows": 0
+      "candidate_rows": 868,
+      "gpu": 1,
+      "sigma": 10
     },
     "deeplab": {
       "state": "blocked_prepare",
@@ -132,15 +135,15 @@
       "model": "convnextv2huge",
       "sigma": 20,
       "task_kind": "compute",
-      "rows": 965,
+      "rows": 974,
       "started": 1797304525.952731
     },
     "1": {
-      "model": "nfnet",
+      "model": "efficientformerv2",
       "sigma": 10,
       "task_kind": "compute",
-      "rows": 931,
-      "started": 1797309845.0650287
+      "rows": 868,
+      "started": 1797311351.9916337
     }
   },
   "candidate_levels": {
@@ -184,7 +187,7 @@
         "minimum_retention": 0.28481862964621585
       },
       "20": {
-        "n": 965,
+        "n": 974,
         "complete": false,
         "summary_n": 950,
         "minimum_retention": 0.0006717420510523958
@@ -242,9 +245,9 @@
     },
     "nfnet": {
       "10": {
-        "n": 931,
-        "complete": false,
-        "summary_n": 925,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.9597953216374269
       },
       "20": {
@@ -274,10 +277,10 @@
     },
     "efficientformerv2": {
       "10": {
-        "n": 0,
+        "n": 868,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 850,
+        "minimum_retention": 0.0
       },
       "20": {
         "n": 0,
@@ -753,9 +756,9 @@
       }
     }
   },
-  "candidate_rows": 8896,
+  "candidate_rows": 9842,
   "inherited_candidate_rows": 6763,
-  "new_candidate_rows": 2133,
+  "new_candidate_rows": 3079,
   "formal_rows_added": 0,
   "formal_rows_preserved": 293117,
   "nms_paired_trials": 0,
