@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797330013.4083142
+      "timestamp": 1797331789.8713038
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
-    "error_type": null,
-    "last_success_unix": 1797330003.8388681
+    "error_type": "TimeoutExpired",
+    "last_success_unix": 1797331687.4823287
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1047,17 +1047,17 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "74",
+      "temperature_c": "73",
       "utilization_pct": "100"
     },
     {
       "index": 1,
-      "memory_free_mb": 29864,
+      "memory_free_mb": 25562,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "77",
-      "utilization_pct": "44"
+      "temperature_c": "80",
+      "utilization_pct": "100"
     }
   ],
   "gpu_error": null,
@@ -1104,16 +1104,16 @@
       "gpu": {
         "0": {
           "model": "convnextv2huge",
-          "rows": 481,
+          "rows": 535,
           "sigma": 30,
           "started": 1797314092.9698875,
           "task_kind": "compute"
         },
         "1": {
-          "model": "nfnet",
-          "rows": 222,
-          "sigma": 40,
-          "started": 1797329679.1895928,
+          "model": "swinv2base",
+          "rows": 67,
+          "sigma": 50,
+          "started": 1797331420.942991,
           "task_kind": "compute"
         }
       },
@@ -3475,7 +3475,7 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1797330015.5157428,
+      "timestamp": 1797331787.3364427,
       "validation": {
         "candidate_base_complete": 1,
         "candidate_levels": {
@@ -3499,10 +3499,10 @@
               "summary_n": 1000
             },
             "40": {
-              "complete": false,
-              "minimum_retention": null,
-              "n": 0,
-              "summary_n": 0
+              "complete": true,
+              "minimum_retention": 0.4752475247524753,
+              "n": 1000,
+              "summary_n": 1000
             },
             "50": {
               "complete": false,
@@ -3527,8 +3527,8 @@
             "30": {
               "complete": false,
               "minimum_retention": 0.0,
-              "n": 481,
-              "summary_n": 475
+              "n": 535,
+              "summary_n": 525
             },
             "40": {
               "complete": false,
@@ -3627,10 +3627,10 @@
               "summary_n": 1000
             },
             "40": {
-              "complete": false,
-              "minimum_retention": null,
-              "n": 0,
-              "summary_n": 0
+              "complete": true,
+              "minimum_retention": 0.0,
+              "n": 1000,
+              "summary_n": 1000
             },
             "50": {
               "complete": false,
@@ -3947,10 +3947,10 @@
               "summary_n": 1000
             },
             "40": {
-              "complete": false,
-              "minimum_retention": 0.01632553606237817,
-              "n": 222,
-              "summary_n": 200
+              "complete": true,
+              "minimum_retention": 0.014376218323586746,
+              "n": 1000,
+              "summary_n": 1000
             },
             "50": {
               "complete": false,
@@ -4050,9 +4050,9 @@
             },
             "50": {
               "complete": false,
-              "minimum_retention": null,
-              "n": 0,
-              "summary_n": 0
+              "minimum_retention": 0.0004571428571428572,
+              "n": 67,
+              "summary_n": 50
             }
           },
           "vmamba": {
@@ -4088,7 +4088,7 @@
             }
           }
         },
-        "candidate_rows": 20703,
+        "candidate_rows": 23602,
         "deferred_detection": [
           "yolov8",
           "yolov10",
@@ -4119,21 +4119,21 @@
         "gpu": {
           "0": {
             "model": "convnextv2huge",
-            "rows": 481,
+            "rows": 535,
             "sigma": 30,
             "started": 1797314092.9698875,
             "task_kind": "compute"
           },
           "1": {
-            "model": "nfnet",
-            "rows": 222,
-            "sigma": 40,
-            "started": 1797329679.1895928,
+            "model": "swinv2base",
+            "rows": 67,
+            "sigma": 50,
+            "started": 1797331420.942991,
             "task_kind": "compute"
           }
         },
         "inherited_candidate_rows": 6763,
-        "new_candidate_rows": 13940,
+        "new_candidate_rows": 16839,
         "nms_paired_trials": 0,
         "non_detection_pending_adapter": 36,
         "note": "Candidate continuation totals include Shard11 inherited records; no automatic formal promotion",
@@ -4142,15 +4142,15 @@
         "tasks": {
           "albert": {
             "candidate_checkpoint": "textattack/albert-base-v2-SST-2",
-            "candidate_rows": 3000,
+            "candidate_rows": 4000,
             "gpu": 1,
             "returncode": 0,
-            "sigma": 30,
+            "sigma": 40,
             "state": "ready"
           },
           "convnextv2huge": {
             "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
-            "candidate_rows": 2481,
+            "candidate_rows": 2535,
             "gpu": 0,
             "returncode": 0,
             "sigma": 30,
@@ -4172,10 +4172,10 @@
           },
           "efficientformerv2": {
             "candidate_checkpoint": "efficientformerv2_s2.snap_dist_in1k",
-            "candidate_rows": 3000,
+            "candidate_rows": 4000,
             "gpu": 1,
             "returncode": 0,
-            "sigma": 30,
+            "sigma": 40,
             "state": "ready"
           },
           "electra": {
@@ -4244,11 +4244,11 @@
           },
           "nfnet": {
             "candidate_checkpoint": "dm_nfnet_f0",
-            "candidate_rows": 3222,
+            "candidate_rows": 4000,
             "gpu": 1,
             "returncode": 0,
             "sigma": 40,
-            "state": "running"
+            "state": "ready"
           },
           "olmo3_7b": {
             "candidate_checkpoint": "allenai/Olmo-3-1025-7B",
@@ -4266,11 +4266,11 @@
           },
           "swinv2base": {
             "candidate_checkpoint": "swinv2_base_window12to16_192to256.ms_in22k_ft_in1k",
-            "candidate_rows": 4000,
+            "candidate_rows": 4067,
             "gpu": 1,
             "returncode": 0,
-            "sigma": 40,
-            "state": "ready"
+            "sigma": 50,
+            "state": "running"
           },
           "vmamba": {
             "candidate_checkpoint": "vmamba_tiny",
@@ -4279,21 +4279,21 @@
             "state": "policy_review"
           }
         },
-        "timestamp": 1797330015.5157428
+        "timestamp": 1797331787.3364427
       }
     }
   },
   "loadavg": [
-    2.1552734375,
-    2.1220703125,
-    2.0693359375
+    2.03515625,
+    2.13623046875,
+    2.083984375
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1797304525.3943517,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797330013.4083142,
+  "local_supervisor_updated_at": 1797331789.8713038,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 269,
+  "outbox_count": 319,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -4302,7 +4302,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797330013.4083142
+      "timestamp": 1797331789.8713038
     },
     {
       "exit_time": 1797265076.685772,
@@ -4579,8 +4579,8 @@
     }
   },
   "rest_publisher_health": {
-    "error_type": "RemoteDisconnected",
-    "observed_at": 1797330009.1043518
+    "error_type": "URLError",
+    "observed_at": 1797331744.9734738
   },
   "resume_audit": {
     "deferred_detection": [
@@ -4619,16 +4619,16 @@
     "gpu": {
       "0": {
         "model": "convnextv2huge",
-        "rows": 481,
+        "rows": 535,
         "sigma": 30,
         "started": 1797314092.9698875,
         "task_kind": "compute"
       },
       "1": {
-        "model": "nfnet",
-        "rows": 222,
-        "sigma": 40,
-        "started": 1797329679.1895928,
+        "model": "swinv2base",
+        "rows": 67,
+        "sigma": 50,
+        "started": 1797331420.942991,
         "task_kind": "compute"
       }
     },
@@ -6990,7 +6990,7 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1797330015.5157428,
+    "timestamp": 1797331787.3364427,
     "validation": {
       "candidate_base_complete": 1,
       "candidate_levels": {
@@ -7014,10 +7014,10 @@
             "summary_n": 1000
           },
           "40": {
-            "complete": false,
-            "minimum_retention": null,
-            "n": 0,
-            "summary_n": 0
+            "complete": true,
+            "minimum_retention": 0.4752475247524753,
+            "n": 1000,
+            "summary_n": 1000
           },
           "50": {
             "complete": false,
@@ -7042,8 +7042,8 @@
           "30": {
             "complete": false,
             "minimum_retention": 0.0,
-            "n": 481,
-            "summary_n": 475
+            "n": 535,
+            "summary_n": 525
           },
           "40": {
             "complete": false,
@@ -7142,10 +7142,10 @@
             "summary_n": 1000
           },
           "40": {
-            "complete": false,
-            "minimum_retention": null,
-            "n": 0,
-            "summary_n": 0
+            "complete": true,
+            "minimum_retention": 0.0,
+            "n": 1000,
+            "summary_n": 1000
           },
           "50": {
             "complete": false,
@@ -7462,10 +7462,10 @@
             "summary_n": 1000
           },
           "40": {
-            "complete": false,
-            "minimum_retention": 0.01632553606237817,
-            "n": 222,
-            "summary_n": 200
+            "complete": true,
+            "minimum_retention": 0.014376218323586746,
+            "n": 1000,
+            "summary_n": 1000
           },
           "50": {
             "complete": false,
@@ -7565,9 +7565,9 @@
           },
           "50": {
             "complete": false,
-            "minimum_retention": null,
-            "n": 0,
-            "summary_n": 0
+            "minimum_retention": 0.0004571428571428572,
+            "n": 67,
+            "summary_n": 50
           }
         },
         "vmamba": {
@@ -7603,7 +7603,7 @@
           }
         }
       },
-      "candidate_rows": 20703,
+      "candidate_rows": 23602,
       "deferred_detection": [
         "yolov8",
         "yolov10",
@@ -7634,21 +7634,21 @@
       "gpu": {
         "0": {
           "model": "convnextv2huge",
-          "rows": 481,
+          "rows": 535,
           "sigma": 30,
           "started": 1797314092.9698875,
           "task_kind": "compute"
         },
         "1": {
-          "model": "nfnet",
-          "rows": 222,
-          "sigma": 40,
-          "started": 1797329679.1895928,
+          "model": "swinv2base",
+          "rows": 67,
+          "sigma": 50,
+          "started": 1797331420.942991,
           "task_kind": "compute"
         }
       },
       "inherited_candidate_rows": 6763,
-      "new_candidate_rows": 13940,
+      "new_candidate_rows": 16839,
       "nms_paired_trials": 0,
       "non_detection_pending_adapter": 36,
       "note": "Candidate continuation totals include Shard11 inherited records; no automatic formal promotion",
@@ -7657,15 +7657,15 @@
       "tasks": {
         "albert": {
           "candidate_checkpoint": "textattack/albert-base-v2-SST-2",
-          "candidate_rows": 3000,
+          "candidate_rows": 4000,
           "gpu": 1,
           "returncode": 0,
-          "sigma": 30,
+          "sigma": 40,
           "state": "ready"
         },
         "convnextv2huge": {
           "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
-          "candidate_rows": 2481,
+          "candidate_rows": 2535,
           "gpu": 0,
           "returncode": 0,
           "sigma": 30,
@@ -7687,10 +7687,10 @@
         },
         "efficientformerv2": {
           "candidate_checkpoint": "efficientformerv2_s2.snap_dist_in1k",
-          "candidate_rows": 3000,
+          "candidate_rows": 4000,
           "gpu": 1,
           "returncode": 0,
-          "sigma": 30,
+          "sigma": 40,
           "state": "ready"
         },
         "electra": {
@@ -7759,11 +7759,11 @@
         },
         "nfnet": {
           "candidate_checkpoint": "dm_nfnet_f0",
-          "candidate_rows": 3222,
+          "candidate_rows": 4000,
           "gpu": 1,
           "returncode": 0,
           "sigma": 40,
-          "state": "running"
+          "state": "ready"
         },
         "olmo3_7b": {
           "candidate_checkpoint": "allenai/Olmo-3-1025-7B",
@@ -7781,11 +7781,11 @@
         },
         "swinv2base": {
           "candidate_checkpoint": "swinv2_base_window12to16_192to256.ms_in22k_ft_in1k",
-          "candidate_rows": 4000,
+          "candidate_rows": 4067,
           "gpu": 1,
           "returncode": 0,
-          "sigma": 40,
-          "state": "ready"
+          "sigma": 50,
+          "state": "running"
         },
         "vmamba": {
           "candidate_checkpoint": "vmamba_tiny",
@@ -7794,13 +7794,13 @@
           "state": "policy_review"
         }
       },
-      "timestamp": 1797330015.5157428
+      "timestamp": 1797331787.3364427
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1797330039.8412664,
+  "timestamp": 1797331802.55111,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
