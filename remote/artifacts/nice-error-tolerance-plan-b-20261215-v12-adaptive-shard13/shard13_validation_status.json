@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797389072.6094835,
+  "timestamp": 1797389372.9408073,
   "phase": "non_detection",
   "priority_policy": "non-detection-first-llm-cache-repair-v3",
   "tasks": {
@@ -13,7 +13,7 @@
       "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
       "gpu": 0,
       "sigma": 50,
-      "candidate_rows": 4274
+      "candidate_rows": 4282
     },
     "swinv2base": {
       "state": "completed_candidate_base",
@@ -50,7 +50,7 @@
       "candidate_checkpoint": "allenai/Olmo-3-1025-7B",
       "gpu": 1,
       "sigma": 10,
-      "candidate_rows": 0
+      "candidate_rows": 8
     },
     "llama32_1b": {
       "state": "pending_prepare",
@@ -93,9 +93,11 @@
       "candidate_rows": 0
     },
     "mamba2": {
-      "state": "preparing",
+      "state": "blocked_prepare",
       "candidate_checkpoint": "AntonV/mamba2-2.7b-hf",
-      "candidate_rows": 0
+      "candidate_rows": 0,
+      "returncode": 1,
+      "error_type": "ChunkedEncodingError"
     },
     "vmamba": {
       "state": "pending_prepare",
@@ -103,7 +105,7 @@
       "candidate_rows": 0
     },
     "clipl": {
-      "state": "pending_prepare",
+      "state": "preparing",
       "candidate_checkpoint": "openai/clip-vit-large-patch14",
       "candidate_rows": 0
     }
@@ -113,14 +115,14 @@
       "model": "convnextv2huge",
       "sigma": 50,
       "task_kind": "compute",
-      "rows": 274,
+      "rows": 282,
       "started": 1797389042.5271661
     },
     "1": {
       "model": "olmo3_7b",
       "sigma": 10,
       "task_kind": "compute",
-      "rows": 0,
+      "rows": 8,
       "started": 1797389042.5457752
     }
   },
@@ -183,9 +185,9 @@
         "minimum_retention": 0.0
       },
       "50": {
-        "n": 274,
+        "n": 282,
         "complete": false,
-        "summary_n": 274,
+        "summary_n": 275,
         "minimum_retention": 0.00022391401701746532
       }
     },
@@ -383,10 +385,10 @@
     },
     "olmo3_7b": {
       "10": {
-        "n": 0,
+        "n": 8,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 1,
+        "minimum_retention": 0.9677419896459155
       },
       "20": {
         "n": 0,
@@ -766,9 +768,9 @@
       }
     }
   },
-  "candidate_rows": 29274,
+  "candidate_rows": 29290,
   "inherited_candidate_rows": 29274,
-  "new_candidate_rows": 0,
+  "new_candidate_rows": 16,
   "formal_rows_added": 0,
   "formal_rows_preserved": 293117,
   "nms_paired_trials": 0,
