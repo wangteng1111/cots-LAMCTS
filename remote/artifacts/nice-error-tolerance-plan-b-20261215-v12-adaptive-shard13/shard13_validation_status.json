@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797389733.3560624,
+  "timestamp": 1797390033.6980014,
   "phase": "non_detection",
   "priority_policy": "non-detection-first-llm-cache-repair-v3",
   "tasks": {
@@ -13,7 +13,7 @@
       "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
       "gpu": 0,
       "sigma": 50,
-      "candidate_rows": 4293
+      "candidate_rows": 4302
     },
     "swinv2base": {
       "state": "completed_candidate_base",
@@ -50,7 +50,7 @@
       "candidate_checkpoint": "allenai/Olmo-3-1025-7B",
       "gpu": 1,
       "sigma": 10,
-      "candidate_rows": 69
+      "candidate_rows": 116
     },
     "llama32_1b": {
       "state": "pending_prepare",
@@ -83,12 +83,14 @@
       "candidate_rows": 0
     },
     "electra": {
-      "state": "pending_prepare",
+      "state": "blocked_prepare",
       "candidate_checkpoint": "Hazqeel/electra-small-finetuned-sst2",
-      "candidate_rows": 0
+      "candidate_rows": 0,
+      "returncode": 1,
+      "error_type": "HfHubHTTPError"
     },
     "deberta": {
-      "state": "pending_prepare",
+      "state": "preparing",
       "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
       "candidate_rows": 0
     },
@@ -105,9 +107,10 @@
       "candidate_rows": 0
     },
     "clipl": {
-      "state": "preparing",
+      "state": "ready",
       "candidate_checkpoint": "openai/clip-vit-large-patch14",
-      "candidate_rows": 0
+      "candidate_rows": 0,
+      "returncode": 0
     }
   },
   "gpu": {
@@ -115,14 +118,14 @@
       "model": "convnextv2huge",
       "sigma": 50,
       "task_kind": "compute",
-      "rows": 293,
+      "rows": 302,
       "started": 1797389042.5271661
     },
     "1": {
       "model": "olmo3_7b",
       "sigma": 10,
       "task_kind": "compute",
-      "rows": 69,
+      "rows": 116,
       "started": 1797389042.5457752
     }
   },
@@ -185,9 +188,9 @@
         "minimum_retention": 0.0
       },
       "50": {
-        "n": 293,
+        "n": 302,
         "complete": false,
-        "summary_n": 275,
+        "summary_n": 300,
         "minimum_retention": 0.00022391401701746532
       }
     },
@@ -385,10 +388,10 @@
     },
     "olmo3_7b": {
       "10": {
-        "n": 69,
+        "n": 116,
         "complete": false,
-        "summary_n": 50,
-        "minimum_retention": 0.9539984261327482
+        "summary_n": 100,
+        "minimum_retention": 0.9520174133480847
       },
       "20": {
         "n": 0,
@@ -768,9 +771,9 @@
       }
     }
   },
-  "candidate_rows": 29362,
+  "candidate_rows": 29418,
   "inherited_candidate_rows": 29274,
-  "new_candidate_rows": 88,
+  "new_candidate_rows": 144,
   "formal_rows_added": 0,
   "formal_rows_preserved": 293117,
   "nms_paired_trials": 0,
