@@ -62,7 +62,7 @@ def verify_inherited(n,expected):
 def export(n):
     p=CANDIDATE/"models"/n
     for f in sorted(p.glob("s*_b*.jsonl")):b.syncfile(f,ART/(n+"_candidate_"+f.name))
-    for name in ("candidate_identity.json","ready.json","checkpoint.json","baseline.json","floor_only.json","summary.json"):
+    for name in ("candidate_identity.json","ready.json","checkpoint.json","baseline.json","floor_only.json","summary.json","sst_checkpoint.json","clip_checkpoint.json","extra_checkpoint.json"):
         f=p/name
         if f.is_file():b.syncfile(f,ART/(n+"_candidate_"+name))
 def reconcile_candidate(n):
@@ -108,7 +108,7 @@ def initialize():
         expected={int(a):v["n"] for a,v in levels.items() if v["n"]}
         p=PREV/"candidate-store/models"/n
         # Only reuse zero-row models that actually passed preparation before compute.
-        if expected or (status["tasks"][n]["state"] in ("ready","budget_or_compute_blocked","completed_candidate_base","interrupted_or_budget") and (p/"candidate_identity.json").is_file() and (p/"ready.json").is_file()):
+        if expected or (status["tasks"][n]["state"] in ("ready","budget_or_compute_blocked","completed_candidate_base","interrupted_or_budget","held_compute_review","blocked_dependency") and (p/"candidate_identity.json").is_file() and (p/"ready.json").is_file()):
             INHERITED[n]=expected
     if sum(sum(x.values()) for x in INHERITED.values())!=INHERITED_ROWS:
         raise RuntimeError("inheritance counts do not reconcile")
@@ -199,6 +199,11 @@ print('REPAIR_DEPS_OK',sentencepiece.__version__,google.protobuf.__version__,tra
         tasks={n:{"state":"ready" if n in INHERITED else "pending_prepare" if n in scheduled else "held_not_scheduled",
                    "candidate_checkpoint":w.CHECKPOINTS.get(n,b.REG[n]["checkpoint"])} for n in w.NAMES}
         for n in KNOWN_DONE:tasks[n]["state"]="completed_candidate_base"
+        # A deterministic GPU admission error is not improved by repeating it daily.
+        for n in INHERITED:
+            h=HISTORY.get(n,{})
+            if h.get("stage")=="compute" and h.get("state")=="blocked_compute" and h.get("error_type") not in RETRYABLE|{"OSError"} and h.get("returncode") not in (-15,-9):
+                tasks[n].update(state="held_compute_review",error_type=h.get("error_type"))
         b.atom(ART/"campaign_plan.json",{"campaign_shard":SHARD,"timestamp":time.time(),"predecessor":PREV.name,
             "scheduled_preparations":scheduled,"all_stage_plans":PLANS,"budget_hours":23.5,"detectors_held":DEFERRED,
             "formal_ledger_read_only":True,"repair_dependency_paths":[str(p) for p in repair_deps],
@@ -295,13 +300,14 @@ print('REPAIR_DEPS_OK',sentencepiece.__version__,google.protobuf.__version__,tra
                         dep.update(state="ready" if p.returncode==0 else "failed",returncode=p.returncode)
                 for n,v in list(preps.items()):
                     p=v["proc"]
-                    if p.poll() is None and now-v["started"]>v["cap"]:stop(p)
+                    timed=p.poll() is None and now-v["started"]>v["cap"]
+                    if timed:stop(p)
                     if p.poll() is not None:
                         ok=p.returncode==0 and (CANDIDATE/"models"/n/"candidate_identity.json").is_file()
                         screened=n in w.SCREEN_ONLY and p.returncode==0 and (ART/(n+"_ssm_preflight.json")).is_file()
                         tasks[n].update(state="policy_review" if screened else "ready" if ok else "blocked_prepare",returncode=p.returncode)
                         err=read_or(ART/(n+"_prepare_error.json"),{}) or {}
-                        HISTORY[n]={"state":tasks[n]["state"],"error_type":err.get("error_type"),"shard":SHARD,"returncode":p.returncode}
+                        HISTORY[n]={"stage":"prepare","state":tasks[n]["state"],"error_type":"TimeoutError" if timed else err.get("error_type"),"shard":SHARD,"returncode":p.returncode}
                         del preps[n]
                 for i,v in list(gpus.items()):
                     p=v["proc"];n=v["model"];a=v["sigma"]
@@ -314,6 +320,8 @@ print('REPAIR_DEPS_OK',sentencepiece.__version__,google.protobuf.__version__,tra
                         else:
                             ok=p.returncode==0 and count(n,a)==b.TRIALS
                             tasks[n].update(state="ready" if ok else "budget_or_compute_blocked",returncode=p.returncode)
+                            err=read_or(ART/(n+"_compute_error.json"),{}) or {}
+                            HISTORY[n]={"stage":"compute","state":"ready" if ok else "blocked_compute","error_type":"TimeoutError" if timed else err.get("error_type"),"shard":SHARD,"returncode":p.returncode,"sigma":a}
                             export(n)
                         del gpus[i]
                 # One CPU/download lane (avoid concurrent large network downloads).
@@ -351,7 +359,8 @@ print('REPAIR_DEPS_OK',sentencepiece.__version__,google.protobuf.__version__,tra
             for n,v in preps.items():stop(v["proc"]);tasks[n]["state"]="interrupted_prepare"
             for i,v in gpus.items():
                 stop(v["proc"]);n=v["model"]
-                if v["mode"]=="compute":tasks[n]["state"]="interrupted_or_budget";export(n)
+                if v["mode"]=="compute":
+                    tasks[n]["state"]="interrupted_or_budget";HISTORY[n]={"stage":"compute","state":"interrupted_or_budget","error_type":"TimeoutError","shard":SHARD};export(n)
                 else:diagnostic["state"]="interrupted"
             preps.clear();gpus.clear()
             for n in prep_queue:
@@ -369,7 +378,12 @@ print('REPAIR_DEPS_OK',sentencepiece.__version__,google.protobuf.__version__,tra
                 "inherited_candidate_rows":INHERITED_ROWS,"new_candidate_rows":report["new_candidate_rows"],
                 "candidate_base_complete":report["candidate_base_complete"],"formal_rows_added":0,
                 "nms_paired_trials":0,"deferred_detection":DEFERRED,"note":"Non-detection candidate-only continuation; read lineage before combining archives"})
-            print("CAMPAIGN_SHARD_END",flush=True)
+            b.atom(ART/"campaign_audit.json",{"timestamp":time.time(),"campaign_shard":SHARD,"audit":"PASS","formal_rows":prev["formal_rows"],
+                "candidate_rows":report["candidate_rows"],"new_candidate_rows":report["new_candidate_rows"],
+                "candidate_base_complete":report["candidate_base_complete"],"candidate_levels":report["candidate_levels"],
+                "attempt_history":HISTORY,"formal_promotion":"none","detectors_held":DEFERRED,
+                "scientific_scope":"Candidate model results require independent admission; audio and SSM scope must remain distinct."})
+            print("CAMPAIGN_SHARD_END",SHARD,flush=True)
 if __name__=="__main__":
     try:main()
     except Exception as e:
