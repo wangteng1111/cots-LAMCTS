@@ -1,14 +1,15 @@
 {
-  "timestamp": 1797451162.4881094,
+  "timestamp": 1797451493.0648036,
   "campaign_shard": 14,
   "phase": "non_detection",
   "attempt_history": {
     "deeplab": {
-      "stage": "prepare",
+      "stage": "compute",
       "state": "ready",
       "error_type": null,
       "shard": 14,
-      "returncode": 0
+      "returncode": 0,
+      "sigma": 10
     },
     "llama32_1b": {
       "error_type": "ReadTimeout",
@@ -98,10 +99,10 @@
     "deeplab": {
       "state": "running",
       "candidate_checkpoint": "deeplabv3_mobilenet_v3_large",
-      "candidate_rows": 896,
+      "candidate_rows": 1493,
       "returncode": 0,
       "gpu": 0,
-      "sigma": 10
+      "sigma": 20
     },
     "albert": {
       "state": "completed_candidate_base",
@@ -248,10 +249,10 @@
   "gpu": {
     "0": {
       "model": "deeplab",
-      "sigma": 10,
+      "sigma": 20,
       "task_kind": "compute",
-      "rows": 896,
-      "started": 1797450627.6072931
+      "rows": 493,
+      "started": 1797451219.5542872
     }
   },
   "candidate_levels": {
@@ -417,16 +418,16 @@
     },
     "deeplab": {
       "10": {
-        "n": 896,
-        "complete": false,
-        "summary_n": 875,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.03789751923512058
       },
       "20": {
-        "n": 0,
+        "n": 493,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 475,
+        "minimum_retention": 0.0
       },
       "30": {
         "n": 0,
@@ -1312,9 +1313,9 @@
       }
     }
   },
-  "candidate_rows": 45896,
+  "candidate_rows": 46493,
   "inherited_candidate_rows": 45000,
-  "new_candidate_rows": 896,
+  "new_candidate_rows": 1493,
   "formal_rows_added": 0,
   "formal_rows_preserved": 293117,
   "nms_paired_trials": 0,
