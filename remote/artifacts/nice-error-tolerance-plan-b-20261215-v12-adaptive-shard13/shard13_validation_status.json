@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797419501.814234,
+  "timestamp": 1797419802.2613726,
   "phase": "non_detection",
   "priority_policy": "non-detection-first-llm-cache-repair-v3",
   "tasks": {
@@ -44,19 +44,19 @@
       "candidate_rows": 5000
     },
     "mistral7b": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "mistralai/Mistral-7B-v0.3",
       "candidate_rows": 2000,
-      "gpu": 1,
-      "sigma": 20,
+      "gpu": 0,
+      "sigma": 30,
       "returncode": 0
     },
     "olmo3_7b": {
-      "state": "running",
+      "state": "ready",
       "candidate_checkpoint": "allenai/Olmo-3-1025-7B",
       "gpu": 0,
       "sigma": 20,
-      "candidate_rows": 1966,
+      "candidate_rows": 2000,
       "returncode": 0
     },
     "llama32_1b": {
@@ -131,26 +131,26 @@
     "clipl": {
       "state": "running",
       "candidate_checkpoint": "openai/clip-vit-large-patch14",
-      "candidate_rows": 1526,
+      "candidate_rows": 1566,
       "returncode": 0,
       "gpu": 1,
       "sigma": 20
     }
   },
   "gpu": {
-    "0": {
-      "model": "olmo3_7b",
-      "sigma": 20,
-      "task_kind": "compute",
-      "rows": 966,
-      "started": 1797413045.6247177
-    },
     "1": {
       "model": "clipl",
       "sigma": 20,
       "task_kind": "compute",
-      "rows": 526,
+      "rows": 566,
       "started": 1797415587.2777104
+    },
+    "0": {
+      "model": "mistral7b",
+      "sigma": 30,
+      "task_kind": "compute",
+      "rows": 0,
+      "started": 1797419706.0996215
     }
   },
   "candidate_levels": {
@@ -418,9 +418,9 @@
         "minimum_retention": 0.9472536983788856
       },
       "20": {
-        "n": 966,
-        "complete": false,
-        "summary_n": 950,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.8212616196967146
       },
       "30": {
@@ -770,9 +770,9 @@
         "minimum_retention": 0.9363484087102176
       },
       "20": {
-        "n": 526,
+        "n": 566,
         "complete": false,
-        "summary_n": 525,
+        "summary_n": 550,
         "minimum_retention": 0.6655499720826353
       },
       "30": {
@@ -795,9 +795,9 @@
       }
     }
   },
-  "candidate_rows": 35492,
+  "candidate_rows": 35566,
   "inherited_candidate_rows": 29274,
-  "new_candidate_rows": 6218,
+  "new_candidate_rows": 6292,
   "formal_rows_added": 0,
   "formal_rows_preserved": 293117,
   "nms_paired_trials": 0,
