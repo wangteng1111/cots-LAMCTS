@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797400202.6508517
+      "timestamp": 1797401857.355891
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
-    "error_type": null,
-    "last_success_unix": 1797400215.1914783
+    "error_type": "TimeoutExpired",
+    "last_success_unix": 1797401791.002599
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1047,17 +1047,17 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "73",
+      "temperature_c": "74",
       "utilization_pct": "100"
     },
     {
       "index": 1,
-      "memory_free_mb": 17344,
+      "memory_free_mb": 26834,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "60",
-      "utilization_pct": "28"
+      "temperature_c": "70",
+      "utilization_pct": "22"
     }
   ],
   "gpu_error": null,
@@ -1104,16 +1104,16 @@
       "gpu": {
         "0": {
           "model": "convnextv2huge",
-          "rows": 611,
+          "rows": 661,
           "sigma": 50,
           "started": 1797389042.5271661,
           "task_kind": "compute"
         },
         "1": {
-          "model": "mistral7b",
-          "rows": 736,
+          "model": "clipl",
+          "rows": 0,
           "sigma": 10,
-          "started": 1797395401.173504,
+          "started": 1797401772.0836222,
           "task_kind": "compute"
         }
       },
@@ -3475,7 +3475,7 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1797400216.1090424,
+      "timestamp": 1797401868.2272367,
       "validation": {
         "candidate_base_complete": 5,
         "candidate_levels": {
@@ -3571,8 +3571,8 @@
             "50": {
               "complete": false,
               "minimum_retention": 0.0,
-              "n": 611,
-              "summary_n": 600
+              "n": 661,
+              "summary_n": 650
             }
           },
           "deberta": {
@@ -3929,10 +3929,10 @@
           },
           "mistral7b": {
             "10": {
-              "complete": false,
-              "minimum_retention": 0.934576156170833,
-              "n": 736,
-              "summary_n": 725
+              "complete": true,
+              "minimum_retention": 0.9316948045426166,
+              "n": 1000,
+              "summary_n": 1000
             },
             "20": {
               "complete": false,
@@ -4120,7 +4120,7 @@
             }
           }
         },
-        "candidate_rows": 31347,
+        "candidate_rows": 31661,
         "deferred_detection": [
           "yolov8",
           "yolov10",
@@ -4151,21 +4151,21 @@
         "gpu": {
           "0": {
             "model": "convnextv2huge",
-            "rows": 611,
+            "rows": 661,
             "sigma": 50,
             "started": 1797389042.5271661,
             "task_kind": "compute"
           },
           "1": {
-            "model": "mistral7b",
-            "rows": 736,
+            "model": "clipl",
+            "rows": 0,
             "sigma": 10,
-            "started": 1797395401.173504,
+            "started": 1797401772.0836222,
             "task_kind": "compute"
           }
         },
         "inherited_candidate_rows": 29274,
-        "new_candidate_rows": 2073,
+        "new_candidate_rows": 2387,
         "nms_paired_trials": 0,
         "non_detection_pending_adapter": 36,
         "note": "Candidate continuation totals include Shard12 inherited records; no automatic formal promotion",
@@ -4180,12 +4180,14 @@
           "clipl": {
             "candidate_checkpoint": "openai/clip-vit-large-patch14",
             "candidate_rows": 0,
+            "gpu": 1,
             "returncode": 0,
-            "state": "ready"
+            "sigma": 10,
+            "state": "running"
           },
           "convnextv2huge": {
             "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
-            "candidate_rows": 4611,
+            "candidate_rows": 4661,
             "gpu": 0,
             "sigma": 50,
             "state": "running"
@@ -4267,10 +4269,11 @@
           },
           "mistral7b": {
             "candidate_checkpoint": "mistralai/Mistral-7B-v0.3",
-            "candidate_rows": 736,
+            "candidate_rows": 1000,
             "gpu": 1,
+            "returncode": 0,
             "sigma": 10,
-            "state": "running"
+            "state": "ready"
           },
           "nfnet": {
             "candidate_checkpoint": "dm_nfnet_f0",
@@ -4302,21 +4305,21 @@
             "state": "policy_review"
           }
         },
-        "timestamp": 1797400216.1090424
+        "timestamp": 1797401868.2272367
       }
     }
   },
   "loadavg": [
-    4.58203125,
-    4.64404296875,
-    4.6591796875
+    5.763671875,
+    4.99853515625,
+    4.7685546875
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1797389041.3612158,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797400202.6508517,
+  "local_supervisor_updated_at": 1797401857.355891,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 11,
+  "outbox_count": 35,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -4325,7 +4328,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797400202.6508517
+      "timestamp": 1797401857.355891
     },
     {
       "exit_time": 1797389039.2057545,
@@ -4603,7 +4606,7 @@
   },
   "rest_publisher_health": {
     "error_type": "URLError",
-    "observed_at": 1797400189.9167774
+    "observed_at": 1797401860.619683
   },
   "resume_audit": {
     "deferred_detection": [
@@ -4642,16 +4645,16 @@
     "gpu": {
       "0": {
         "model": "convnextv2huge",
-        "rows": 611,
+        "rows": 661,
         "sigma": 50,
         "started": 1797389042.5271661,
         "task_kind": "compute"
       },
       "1": {
-        "model": "mistral7b",
-        "rows": 736,
+        "model": "clipl",
+        "rows": 0,
         "sigma": 10,
-        "started": 1797395401.173504,
+        "started": 1797401772.0836222,
         "task_kind": "compute"
       }
     },
@@ -7013,7 +7016,7 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1797400216.1090424,
+    "timestamp": 1797401868.2272367,
     "validation": {
       "candidate_base_complete": 5,
       "candidate_levels": {
@@ -7109,8 +7112,8 @@
           "50": {
             "complete": false,
             "minimum_retention": 0.0,
-            "n": 611,
-            "summary_n": 600
+            "n": 661,
+            "summary_n": 650
           }
         },
         "deberta": {
@@ -7467,10 +7470,10 @@
         },
         "mistral7b": {
           "10": {
-            "complete": false,
-            "minimum_retention": 0.934576156170833,
-            "n": 736,
-            "summary_n": 725
+            "complete": true,
+            "minimum_retention": 0.9316948045426166,
+            "n": 1000,
+            "summary_n": 1000
           },
           "20": {
             "complete": false,
@@ -7658,7 +7661,7 @@
           }
         }
       },
-      "candidate_rows": 31347,
+      "candidate_rows": 31661,
       "deferred_detection": [
         "yolov8",
         "yolov10",
@@ -7689,21 +7692,21 @@
       "gpu": {
         "0": {
           "model": "convnextv2huge",
-          "rows": 611,
+          "rows": 661,
           "sigma": 50,
           "started": 1797389042.5271661,
           "task_kind": "compute"
         },
         "1": {
-          "model": "mistral7b",
-          "rows": 736,
+          "model": "clipl",
+          "rows": 0,
           "sigma": 10,
-          "started": 1797395401.173504,
+          "started": 1797401772.0836222,
           "task_kind": "compute"
         }
       },
       "inherited_candidate_rows": 29274,
-      "new_candidate_rows": 2073,
+      "new_candidate_rows": 2387,
       "nms_paired_trials": 0,
       "non_detection_pending_adapter": 36,
       "note": "Candidate continuation totals include Shard12 inherited records; no automatic formal promotion",
@@ -7718,12 +7721,14 @@
         "clipl": {
           "candidate_checkpoint": "openai/clip-vit-large-patch14",
           "candidate_rows": 0,
+          "gpu": 1,
           "returncode": 0,
-          "state": "ready"
+          "sigma": 10,
+          "state": "running"
         },
         "convnextv2huge": {
           "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
-          "candidate_rows": 4611,
+          "candidate_rows": 4661,
           "gpu": 0,
           "sigma": 50,
           "state": "running"
@@ -7805,10 +7810,11 @@
         },
         "mistral7b": {
           "candidate_checkpoint": "mistralai/Mistral-7B-v0.3",
-          "candidate_rows": 736,
+          "candidate_rows": 1000,
           "gpu": 1,
+          "returncode": 0,
           "sigma": 10,
-          "state": "running"
+          "state": "ready"
         },
         "nfnet": {
           "candidate_checkpoint": "dm_nfnet_f0",
@@ -7840,13 +7846,13 @@
           "state": "policy_review"
         }
       },
-      "timestamp": 1797400216.1090424
+      "timestamp": 1797401868.2272367
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1797400218.040263,
+  "timestamp": 1797401868.512222,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
