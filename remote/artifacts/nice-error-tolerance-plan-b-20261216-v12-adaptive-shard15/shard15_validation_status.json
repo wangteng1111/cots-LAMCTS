@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797454985.1340861,
+  "timestamp": 1797455285.7189386,
   "campaign_shard": 15,
   "phase": "non_detection",
   "attempt_history": {
@@ -82,11 +82,12 @@
       "returncode": 1
     },
     "debertal": {
-      "stage": "prepare",
+      "stage": "compute",
       "state": "ready",
       "error_type": null,
       "shard": 15,
-      "returncode": 0
+      "returncode": 0,
+      "sigma": 10
     }
   },
   "scheduled_preparations": [
@@ -223,10 +224,10 @@
     "debertal": {
       "state": "running",
       "candidate_checkpoint": "Gladiator/microsoft-deberta-v3-large_cls_sst2",
-      "candidate_rows": 963,
+      "candidate_rows": 1507,
       "returncode": 0,
       "gpu": 0,
-      "sigma": 10
+      "sigma": 20
     },
     "qwen35_4b": {
       "state": "held_not_scheduled",
@@ -287,10 +288,10 @@
   "gpu": {
     "0": {
       "model": "debertal",
-      "sigma": 10,
+      "sigma": 20,
       "task_kind": "compute",
-      "rows": 963,
-      "started": 1797454468.1784368
+      "rows": 507,
+      "started": 1797455006.148123
     }
   },
   "candidate_levels": {
@@ -968,16 +969,16 @@
     },
     "debertal": {
       "10": {
-        "n": 963,
-        "complete": false,
-        "summary_n": 950,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.9880668257756563
       },
       "20": {
-        "n": 0,
+        "n": 507,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 500,
+        "minimum_retention": 0.9761336515513127
       },
       "30": {
         "n": 0,
@@ -1351,9 +1352,9 @@
       }
     }
   },
-  "candidate_rows": 50963,
+  "candidate_rows": 51507,
   "inherited_candidate_rows": 50000,
-  "new_candidate_rows": 963,
+  "new_candidate_rows": 1507,
   "formal_rows_added": 0,
   "formal_rows_preserved": 293117,
   "nms_paired_trials": 0,
