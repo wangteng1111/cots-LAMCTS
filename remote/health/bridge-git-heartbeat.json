@@ -3,18 +3,18 @@
   "active_jobs": [
     {
       "exit_time": null,
-      "job_id": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard13",
+      "job_id": "nice-error-tolerance-plan-b-20261216-v12-adaptive-shard14",
       "kind": "formal_shard",
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797450427.0382268
+      "timestamp": 1797451011.6772225
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1797450393.9989035
+    "last_success_unix": 1797451011.8971386
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1043,30 +1043,30 @@
   "gpu": [
     {
       "index": 0,
-      "memory_free_mb": 26834,
+      "memory_free_mb": 30660,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "74",
-      "utilization_pct": "100"
+      "temperature_c": "54",
+      "utilization_pct": "40"
     },
     {
       "index": 1,
-      "memory_free_mb": 32105,
+      "memory_free_mb": 32107,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "43",
+      "temperature_c": "40",
       "utilization_pct": "0"
     }
   ],
   "gpu_error": null,
   "hostname": "aipss-Rack-Server",
-  "job_id": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard13",
+  "job_id": "nice-error-tolerance-plan-b-20261216-v12-adaptive-shard14",
   "job_kind": "formal_shard",
   "latest_formal": {
     "completion": null,
-    "job_id": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard13",
+    "job_id": "nice-error-tolerance-plan-b-20261216-v12-adaptive-shard14",
     "live": true,
     "resume_audit": {
       "deferred_detection": [
@@ -1092,21 +1092,21 @@
         "registry_source_sha256": "744830ac7686eeab44c7ba7e2c91c2a0c06004bac0b4d8714c698895629ace9c",
         "spec_hash": "4b29d2da109a009533a7d338f801c411ce9face0df02d5e5e2d71bbc0a17edbf"
       },
-      "inherited_candidate_rows": 29274,
-      "previous_shard": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard12",
-      "priority_policy": "non-detection-first-llm-cache-repair-v3",
-      "timestamp": 1797389042.329137
+      "inherited_candidate_rows": 45000,
+      "previous_shard": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard13",
+      "priority_policy": "non-detection-five-shard-campaign-v01",
+      "timestamp": 1797450621.3912442
     },
     "scheduler": {
-      "deadline": 1797473642.329343,
+      "deadline": 1797535221.3914163,
       "formal_ledger_read_only": true,
       "formal_rows_published": 293117,
       "gpu": {
         "0": {
-          "model": "clipl",
-          "rows": 974,
-          "sigma": 50,
-          "started": 1797444239.979051,
+          "model": "deeplab",
+          "rows": 609,
+          "sigma": 10,
+          "started": 1797450627.6072931,
           "task_kind": "compute"
         }
       },
@@ -2763,7 +2763,7 @@
         },
         "yolov9c": {}
       },
-      "priority_policy": "non-detection-first-llm-cache-repair-v3",
+      "priority_policy": "non-detection-five-shard-campaign-v01",
       "states": {
         "albert": {
           "attempts": 3,
@@ -3468,9 +3468,68 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1797450451.334554,
+      "timestamp": 1797451012.228012,
       "validation": {
-        "candidate_base_complete": 8,
+        "attempt_history": {
+          "deberta": {
+            "error_type": "ReadTimeout",
+            "shard": 13,
+            "state": "blocked_prepare"
+          },
+          "deeplab": {
+            "error_type": null,
+            "returncode": 0,
+            "shard": 14,
+            "stage": "prepare",
+            "state": "ready"
+          },
+          "electra": {
+            "error_type": "HfHubHTTPError",
+            "returncode": 1,
+            "shard": 14,
+            "stage": "prepare",
+            "state": "blocked_prepare"
+          },
+          "gemma2_2b": {
+            "error_type": "GatedRepoError",
+            "shard": 13,
+            "state": "blocked_prepare"
+          },
+          "gemma2_9b": {
+            "error_type": "GatedRepoError",
+            "shard": 13,
+            "state": "blocked_prepare"
+          },
+          "gemma3_1b": {
+            "error_type": "ReadTimeout",
+            "shard": 13,
+            "state": "blocked_prepare"
+          },
+          "llama31_8b": {
+            "error_type": "GatedRepoError",
+            "shard": 13,
+            "state": "blocked_prepare"
+          },
+          "llama32_1b": {
+            "error_type": "ReadTimeout",
+            "shard": 13,
+            "state": "blocked_prepare"
+          },
+          "llama32_3b": {
+            "error_type": "GatedRepoError",
+            "shard": 13,
+            "state": "blocked_prepare"
+          },
+          "mamba2": {
+            "error_type": "ReadTimeout",
+            "returncode": 1,
+            "shard": 14,
+            "stage": "prepare",
+            "state": "blocked_prepare"
+          }
+        },
+        "campaign_shard": 14,
+        "candidate_base_complete": 9,
         "candidate_levels": {
           "albert": {
             "10": {
@@ -3530,10 +3589,10 @@
               "summary_n": 1000
             },
             "50": {
-              "complete": false,
+              "complete": true,
               "minimum_retention": 0.0,
-              "n": 974,
-              "summary_n": 950
+              "n": 1000,
+              "summary_n": 1000
             }
           },
           "convnextv2huge": {
@@ -3600,7 +3659,103 @@
               "summary_n": 0
             }
           },
+          "debertal": {
+            "10": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "20": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "30": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "40": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "50": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            }
+          },
           "deeplab": {
+            "10": {
+              "complete": false,
+              "minimum_retention": 0.03789751923512058,
+              "n": 609,
+              "summary_n": 600
+            },
+            "20": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "30": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "40": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "50": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            }
+          },
+          "deepseekmoe": {
+            "10": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "20": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "30": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "40": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "50": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            }
+          },
+          "dinov3": {
             "10": {
               "complete": false,
               "minimum_retention": null,
@@ -3760,7 +3915,71 @@
               "summary_n": 0
             }
           },
+          "gemma3_12b": {
+            "10": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "20": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "30": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "40": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "50": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            }
+          },
           "gemma3_1b": {
+            "10": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "20": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "30": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "40": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "50": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            }
+          },
+          "gemma3_4b": {
             "10": {
               "complete": false,
               "minimum_retention": null,
@@ -3952,6 +4171,38 @@
               "summary_n": 1000
             }
           },
+          "modernbert": {
+            "10": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "20": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "30": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "40": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "50": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            }
+          },
           "nfnet": {
             "10": {
               "complete": true,
@@ -4016,6 +4267,70 @@
               "summary_n": 1000
             }
           },
+          "qwen35_4b": {
+            "10": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "20": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "30": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "40": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "50": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            }
+          },
+          "qwen35_9b": {
+            "10": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "20": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "30": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "40": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "50": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            }
+          },
           "repvit": {
             "10": {
               "complete": true,
@@ -4046,6 +4361,38 @@
               "minimum_retention": 0.0,
               "n": 1000,
               "summary_n": 1000
+            }
+          },
+          "siglip2": {
+            "10": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "20": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "30": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "40": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "50": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
             }
           },
           "swinv2base": {
@@ -4111,9 +4458,137 @@
               "n": 0,
               "summary_n": 0
             }
+          },
+          "wav2vec2": {
+            "10": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "20": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "30": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "40": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "50": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            }
+          },
+          "whisperlarge": {
+            "10": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "20": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "30": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "40": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "50": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            }
+          },
+          "whispermedium": {
+            "10": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "20": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "30": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "40": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "50": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            }
+          },
+          "whispertiny": {
+            "10": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "20": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "30": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "40": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "50": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            }
           }
         },
-        "candidate_rows": 44974,
+        "candidate_rows": 45609,
         "deferred_detection": [
           "yolov8",
           "yolov10",
@@ -4130,33 +4605,38 @@
           "yolo11seg"
         ],
         "dependency": {
-          "cap": 600,
+          "cap": 120,
           "returncode": 0,
-          "started": 1797389042.5207515,
+          "started": 1797450621.5436883,
           "state": "ready"
         },
         "formal_rows_added": 0,
         "formal_rows_preserved": 293117,
         "fp32_diagnostic": {
-          "parent_job": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard12",
-          "state": "inherited"
+          "state": "not_scheduled"
         },
         "gpu": {
           "0": {
-            "model": "clipl",
-            "rows": 974,
-            "sigma": 50,
-            "started": 1797444239.979051,
+            "model": "deeplab",
+            "rows": 609,
+            "sigma": 10,
+            "started": 1797450627.6072931,
             "task_kind": "compute"
           }
         },
-        "inherited_candidate_rows": 29274,
-        "new_candidate_rows": 15700,
+        "inherited_candidate_rows": 45000,
+        "new_candidate_rows": 609,
         "nms_paired_trials": 0,
         "non_detection_pending_adapter": 36,
-        "note": "Candidate continuation totals include Shard12 inherited records; no automatic formal promotion",
+        "note": "Candidate continuation totals include all preceding records; no automatic formal promotion",
         "phase": "non_detection",
-        "priority_policy": "non-detection-first-llm-cache-repair-v3",
+        "priority_policy": "non-detection-five-shard-campaign-v01",
+        "scheduled_preparations": [
+          "deeplab",
+          "mamba2",
+          "electra",
+          "deberta"
+        ],
         "tasks": {
           "albert": {
             "candidate_checkpoint": "textattack/albert-base-v2-SST-2",
@@ -4165,33 +4645,41 @@
           },
           "clipl": {
             "candidate_checkpoint": "openai/clip-vit-large-patch14",
-            "candidate_rows": 4974,
-            "gpu": 0,
-            "returncode": 0,
-            "sigma": 50,
-            "state": "running"
+            "candidate_rows": 5000,
+            "state": "completed_candidate_base"
           },
           "convnextv2huge": {
             "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
             "candidate_rows": 5000,
-            "gpu": 0,
-            "returncode": 0,
-            "sigma": 50,
             "state": "completed_candidate_base"
           },
           "deberta": {
             "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
             "candidate_rows": 0,
-            "error_type": "ReadTimeout",
-            "returncode": 1,
-            "state": "blocked_prepare"
+            "state": "preparing"
+          },
+          "debertal": {
+            "candidate_checkpoint": "Gladiator/microsoft-deberta-v3-large_cls_sst2",
+            "candidate_rows": 0,
+            "state": "held_not_scheduled"
           },
           "deeplab": {
             "candidate_checkpoint": "deeplabv3_mobilenet_v3_large",
+            "candidate_rows": 609,
+            "gpu": 0,
+            "returncode": 0,
+            "sigma": 10,
+            "state": "running"
+          },
+          "deepseekmoe": {
+            "candidate_checkpoint": "deepseek-ai/deepseek-moe-16b-base",
             "candidate_rows": 0,
-            "error_type": "RuntimeError",
-            "returncode": 1,
-            "state": "blocked_prepare"
+            "state": "held_not_scheduled"
+          },
+          "dinov3": {
+            "candidate_checkpoint": "vit_base_patch16_dinov3.lvd1689m",
+            "candidate_rows": 0,
+            "state": "held_not_scheduled"
           },
           "efficientformerv2": {
             "candidate_checkpoint": "efficientformerv2_s2.snap_dist_in1k",
@@ -4208,59 +4696,59 @@
           "gemma2_2b": {
             "candidate_checkpoint": "google/gemma-2-2b",
             "candidate_rows": 0,
-            "error_type": "GatedRepoError",
-            "returncode": 1,
-            "state": "blocked_prepare"
+            "state": "held_not_scheduled"
           },
           "gemma2_9b": {
             "candidate_checkpoint": "google/gemma-2-9b",
             "candidate_rows": 0,
-            "error_type": "GatedRepoError",
-            "returncode": 1,
-            "state": "blocked_prepare"
+            "state": "held_not_scheduled"
+          },
+          "gemma3_12b": {
+            "candidate_checkpoint": "google/gemma-3-12b-pt",
+            "candidate_rows": 0,
+            "state": "held_not_scheduled"
           },
           "gemma3_1b": {
             "candidate_checkpoint": "google/gemma-3-1b-pt",
             "candidate_rows": 0,
-            "error_type": "ReadTimeout",
-            "returncode": 1,
-            "state": "blocked_prepare"
+            "state": "held_not_scheduled"
+          },
+          "gemma3_4b": {
+            "candidate_checkpoint": "google/gemma-3-4b-pt",
+            "candidate_rows": 0,
+            "state": "held_not_scheduled"
           },
           "llama31_8b": {
             "candidate_checkpoint": "meta-llama/Llama-3.1-8B",
             "candidate_rows": 0,
-            "error_type": "GatedRepoError",
-            "returncode": 1,
-            "state": "blocked_prepare"
+            "state": "held_not_scheduled"
           },
           "llama32_1b": {
             "candidate_checkpoint": "meta-llama/Llama-3.2-1B",
             "candidate_rows": 0,
-            "error_type": "ReadTimeout",
-            "returncode": 1,
-            "state": "blocked_prepare"
+            "state": "held_not_scheduled"
           },
           "llama32_3b": {
             "candidate_checkpoint": "meta-llama/Llama-3.2-3B",
             "candidate_rows": 0,
-            "error_type": "GatedRepoError",
-            "returncode": 1,
-            "state": "blocked_prepare"
+            "state": "held_not_scheduled"
           },
           "mamba2": {
             "candidate_checkpoint": "AntonV/mamba2-2.7b-hf",
             "candidate_rows": 0,
-            "error_type": "ChunkedEncodingError",
+            "error_type": "ReadTimeout",
             "returncode": 1,
             "state": "blocked_prepare"
           },
           "mistral7b": {
             "candidate_checkpoint": "mistralai/Mistral-7B-v0.3",
             "candidate_rows": 5000,
-            "gpu": 0,
-            "returncode": 0,
-            "sigma": 50,
             "state": "completed_candidate_base"
+          },
+          "modernbert": {
+            "candidate_checkpoint": "AnkitAI/Sensible-ModernBERT-Sentiment-Analysis",
+            "candidate_rows": 0,
+            "state": "held_not_scheduled"
           },
           "nfnet": {
             "candidate_checkpoint": "dm_nfnet_f0",
@@ -4270,15 +4758,27 @@
           "olmo3_7b": {
             "candidate_checkpoint": "allenai/Olmo-3-1025-7B",
             "candidate_rows": 5000,
-            "gpu": 1,
-            "returncode": 0,
-            "sigma": 50,
             "state": "completed_candidate_base"
+          },
+          "qwen35_4b": {
+            "candidate_checkpoint": "Qwen/Qwen3.5-4B-Base",
+            "candidate_rows": 0,
+            "state": "held_not_scheduled"
+          },
+          "qwen35_9b": {
+            "candidate_checkpoint": "Qwen/Qwen3.5-9B-Base",
+            "candidate_rows": 0,
+            "state": "held_not_scheduled"
           },
           "repvit": {
             "candidate_checkpoint": "repvit_m1_5.dist_450e_in1k",
             "candidate_rows": 5000,
             "state": "completed_candidate_base"
+          },
+          "siglip2": {
+            "candidate_checkpoint": "google/siglip2-base-patch16-224",
+            "candidate_rows": 0,
+            "state": "held_not_scheduled"
           },
           "swinv2base": {
             "candidate_checkpoint": "swinv2_base_window12to16_192to256.ms_in22k_ft_in1k",
@@ -4288,34 +4788,62 @@
           "vmamba": {
             "candidate_checkpoint": "vmamba_tiny",
             "candidate_rows": 0,
-            "returncode": 0,
-            "state": "policy_review"
+            "state": "held_not_scheduled"
+          },
+          "wav2vec2": {
+            "candidate_checkpoint": "facebook/wav2vec2-base-960h",
+            "candidate_rows": 0,
+            "state": "held_not_scheduled"
+          },
+          "whisperlarge": {
+            "candidate_checkpoint": "openai/whisper-large-v3-turbo",
+            "candidate_rows": 0,
+            "state": "held_not_scheduled"
+          },
+          "whispermedium": {
+            "candidate_checkpoint": "openai/whisper-medium",
+            "candidate_rows": 0,
+            "state": "held_not_scheduled"
+          },
+          "whispertiny": {
+            "candidate_checkpoint": "openai/whisper-tiny",
+            "candidate_rows": 0,
+            "state": "held_not_scheduled"
           }
         },
-        "timestamp": 1797450451.334554
+        "timestamp": 1797451012.228012
       }
     }
   },
   "loadavg": [
-    1.04248046875,
-    1.04443359375,
-    1.5283203125
+    1.01416015625,
+    1.13623046875,
+    1.36083984375
   ],
   "local_receipt_present": true,
-  "local_supervisor_started_at": 1797389041.3612158,
+  "local_supervisor_started_at": 1797450620.0690098,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797450427.0382268,
+  "local_supervisor_updated_at": 1797451011.6772225,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 151,
+  "outbox_count": 185,
   "recent_jobs": [
     {
       "exit_time": null,
-      "job_id": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard13",
+      "job_id": "nice-error-tolerance-plan-b-20261216-v12-adaptive-shard14",
       "kind": "formal_shard",
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797450427.0382268
+      "timestamp": 1797451011.6772225
+    },
+    {
+      "exit_time": 1797450618.176841,
+      "job_id": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard13",
+      "kind": "formal_shard",
+      "live": false,
+      "returncode": 0,
+      "state": "exited",
+      "timestamp": 1797450618.176841
     },
     {
       "exit_time": 1797389039.2057545,
@@ -4370,15 +4898,6 @@
       "returncode": 0,
       "state": "exited",
       "timestamp": 1797075599.709648
-    },
-    {
-      "exit_time": 1797071454.5397468,
-      "job_id": "nice-error-tolerance-plan-b-20261211-v12-adaptive-shard08",
-      "kind": "formal_shard",
-      "live": false,
-      "returncode": 0,
-      "state": "exited",
-      "timestamp": 1797071454.5397468
     }
   ],
   "repair": {
@@ -4593,7 +5112,7 @@
   },
   "rest_publisher_health": {
     "error_type": "URLError",
-    "observed_at": 1797450436.7053885
+    "observed_at": 1797450978.0756307
   },
   "resume_audit": {
     "deferred_detection": [
@@ -4619,22 +5138,22 @@
       "registry_source_sha256": "744830ac7686eeab44c7ba7e2c91c2a0c06004bac0b4d8714c698895629ace9c",
       "spec_hash": "4b29d2da109a009533a7d338f801c411ce9face0df02d5e5e2d71bbc0a17edbf"
     },
-    "inherited_candidate_rows": 29274,
-    "previous_shard": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard12",
-    "priority_policy": "non-detection-first-llm-cache-repair-v3",
-    "timestamp": 1797389042.329137
+    "inherited_candidate_rows": 45000,
+    "previous_shard": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard13",
+    "priority_policy": "non-detection-five-shard-campaign-v01",
+    "timestamp": 1797450621.3912442
   },
-  "running_job": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard13",
+  "running_job": "nice-error-tolerance-plan-b-20261216-v12-adaptive-shard14",
   "scheduler": {
-    "deadline": 1797473642.329343,
+    "deadline": 1797535221.3914163,
     "formal_ledger_read_only": true,
     "formal_rows_published": 293117,
     "gpu": {
       "0": {
-        "model": "clipl",
-        "rows": 974,
-        "sigma": 50,
-        "started": 1797444239.979051,
+        "model": "deeplab",
+        "rows": 609,
+        "sigma": 10,
+        "started": 1797450627.6072931,
         "task_kind": "compute"
       }
     },
@@ -6291,7 +6810,7 @@
       },
       "yolov9c": {}
     },
-    "priority_policy": "non-detection-first-llm-cache-repair-v3",
+    "priority_policy": "non-detection-five-shard-campaign-v01",
     "states": {
       "albert": {
         "attempts": 3,
@@ -6996,9 +7515,68 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1797450451.334554,
+    "timestamp": 1797451012.228012,
     "validation": {
-      "candidate_base_complete": 8,
+      "attempt_history": {
+        "deberta": {
+          "error_type": "ReadTimeout",
+          "shard": 13,
+          "state": "blocked_prepare"
+        },
+        "deeplab": {
+          "error_type": null,
+          "returncode": 0,
+          "shard": 14,
+          "stage": "prepare",
+          "state": "ready"
+        },
+        "electra": {
+          "error_type": "HfHubHTTPError",
+          "returncode": 1,
+          "shard": 14,
+          "stage": "prepare",
+          "state": "blocked_prepare"
+        },
+        "gemma2_2b": {
+          "error_type": "GatedRepoError",
+          "shard": 13,
+          "state": "blocked_prepare"
+        },
+        "gemma2_9b": {
+          "error_type": "GatedRepoError",
+          "shard": 13,
+          "state": "blocked_prepare"
+        },
+        "gemma3_1b": {
+          "error_type": "ReadTimeout",
+          "shard": 13,
+          "state": "blocked_prepare"
+        },
+        "llama31_8b": {
+          "error_type": "GatedRepoError",
+          "shard": 13,
+          "state": "blocked_prepare"
+        },
+        "llama32_1b": {
+          "error_type": "ReadTimeout",
+          "shard": 13,
+          "state": "blocked_prepare"
+        },
+        "llama32_3b": {
+          "error_type": "GatedRepoError",
+          "shard": 13,
+          "state": "blocked_prepare"
+        },
+        "mamba2": {
+          "error_type": "ReadTimeout",
+          "returncode": 1,
+          "shard": 14,
+          "stage": "prepare",
+          "state": "blocked_prepare"
+        }
+      },
+      "campaign_shard": 14,
+      "candidate_base_complete": 9,
       "candidate_levels": {
         "albert": {
           "10": {
@@ -7058,10 +7636,10 @@
             "summary_n": 1000
           },
           "50": {
-            "complete": false,
+            "complete": true,
             "minimum_retention": 0.0,
-            "n": 974,
-            "summary_n": 950
+            "n": 1000,
+            "summary_n": 1000
           }
         },
         "convnextv2huge": {
@@ -7128,7 +7706,103 @@
             "summary_n": 0
           }
         },
+        "debertal": {
+          "10": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "20": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "30": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "40": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "50": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          }
+        },
         "deeplab": {
+          "10": {
+            "complete": false,
+            "minimum_retention": 0.03789751923512058,
+            "n": 609,
+            "summary_n": 600
+          },
+          "20": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "30": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "40": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "50": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          }
+        },
+        "deepseekmoe": {
+          "10": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "20": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "30": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "40": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "50": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          }
+        },
+        "dinov3": {
           "10": {
             "complete": false,
             "minimum_retention": null,
@@ -7288,7 +7962,71 @@
             "summary_n": 0
           }
         },
+        "gemma3_12b": {
+          "10": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "20": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "30": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "40": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "50": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          }
+        },
         "gemma3_1b": {
+          "10": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "20": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "30": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "40": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "50": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          }
+        },
+        "gemma3_4b": {
           "10": {
             "complete": false,
             "minimum_retention": null,
@@ -7480,6 +8218,38 @@
             "summary_n": 1000
           }
         },
+        "modernbert": {
+          "10": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "20": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "30": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "40": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "50": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          }
+        },
         "nfnet": {
           "10": {
             "complete": true,
@@ -7544,6 +8314,70 @@
             "summary_n": 1000
           }
         },
+        "qwen35_4b": {
+          "10": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "20": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "30": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "40": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "50": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          }
+        },
+        "qwen35_9b": {
+          "10": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "20": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "30": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "40": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "50": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          }
+        },
         "repvit": {
           "10": {
             "complete": true,
@@ -7574,6 +8408,38 @@
             "minimum_retention": 0.0,
             "n": 1000,
             "summary_n": 1000
+          }
+        },
+        "siglip2": {
+          "10": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "20": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "30": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "40": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "50": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
           }
         },
         "swinv2base": {
@@ -7639,9 +8505,137 @@
             "n": 0,
             "summary_n": 0
           }
+        },
+        "wav2vec2": {
+          "10": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "20": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "30": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "40": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "50": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          }
+        },
+        "whisperlarge": {
+          "10": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "20": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "30": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "40": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "50": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          }
+        },
+        "whispermedium": {
+          "10": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "20": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "30": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "40": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "50": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          }
+        },
+        "whispertiny": {
+          "10": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "20": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "30": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "40": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "50": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          }
         }
       },
-      "candidate_rows": 44974,
+      "candidate_rows": 45609,
       "deferred_detection": [
         "yolov8",
         "yolov10",
@@ -7658,33 +8652,38 @@
         "yolo11seg"
       ],
       "dependency": {
-        "cap": 600,
+        "cap": 120,
         "returncode": 0,
-        "started": 1797389042.5207515,
+        "started": 1797450621.5436883,
         "state": "ready"
       },
       "formal_rows_added": 0,
       "formal_rows_preserved": 293117,
       "fp32_diagnostic": {
-        "parent_job": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard12",
-        "state": "inherited"
+        "state": "not_scheduled"
       },
       "gpu": {
         "0": {
-          "model": "clipl",
-          "rows": 974,
-          "sigma": 50,
-          "started": 1797444239.979051,
+          "model": "deeplab",
+          "rows": 609,
+          "sigma": 10,
+          "started": 1797450627.6072931,
           "task_kind": "compute"
         }
       },
-      "inherited_candidate_rows": 29274,
-      "new_candidate_rows": 15700,
+      "inherited_candidate_rows": 45000,
+      "new_candidate_rows": 609,
       "nms_paired_trials": 0,
       "non_detection_pending_adapter": 36,
-      "note": "Candidate continuation totals include Shard12 inherited records; no automatic formal promotion",
+      "note": "Candidate continuation totals include all preceding records; no automatic formal promotion",
       "phase": "non_detection",
-      "priority_policy": "non-detection-first-llm-cache-repair-v3",
+      "priority_policy": "non-detection-five-shard-campaign-v01",
+      "scheduled_preparations": [
+        "deeplab",
+        "mamba2",
+        "electra",
+        "deberta"
+      ],
       "tasks": {
         "albert": {
           "candidate_checkpoint": "textattack/albert-base-v2-SST-2",
@@ -7693,33 +8692,41 @@
         },
         "clipl": {
           "candidate_checkpoint": "openai/clip-vit-large-patch14",
-          "candidate_rows": 4974,
-          "gpu": 0,
-          "returncode": 0,
-          "sigma": 50,
-          "state": "running"
+          "candidate_rows": 5000,
+          "state": "completed_candidate_base"
         },
         "convnextv2huge": {
           "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
           "candidate_rows": 5000,
-          "gpu": 0,
-          "returncode": 0,
-          "sigma": 50,
           "state": "completed_candidate_base"
         },
         "deberta": {
           "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
           "candidate_rows": 0,
-          "error_type": "ReadTimeout",
-          "returncode": 1,
-          "state": "blocked_prepare"
+          "state": "preparing"
+        },
+        "debertal": {
+          "candidate_checkpoint": "Gladiator/microsoft-deberta-v3-large_cls_sst2",
+          "candidate_rows": 0,
+          "state": "held_not_scheduled"
         },
         "deeplab": {
           "candidate_checkpoint": "deeplabv3_mobilenet_v3_large",
+          "candidate_rows": 609,
+          "gpu": 0,
+          "returncode": 0,
+          "sigma": 10,
+          "state": "running"
+        },
+        "deepseekmoe": {
+          "candidate_checkpoint": "deepseek-ai/deepseek-moe-16b-base",
           "candidate_rows": 0,
-          "error_type": "RuntimeError",
-          "returncode": 1,
-          "state": "blocked_prepare"
+          "state": "held_not_scheduled"
+        },
+        "dinov3": {
+          "candidate_checkpoint": "vit_base_patch16_dinov3.lvd1689m",
+          "candidate_rows": 0,
+          "state": "held_not_scheduled"
         },
         "efficientformerv2": {
           "candidate_checkpoint": "efficientformerv2_s2.snap_dist_in1k",
@@ -7736,59 +8743,59 @@
         "gemma2_2b": {
           "candidate_checkpoint": "google/gemma-2-2b",
           "candidate_rows": 0,
-          "error_type": "GatedRepoError",
-          "returncode": 1,
-          "state": "blocked_prepare"
+          "state": "held_not_scheduled"
         },
         "gemma2_9b": {
           "candidate_checkpoint": "google/gemma-2-9b",
           "candidate_rows": 0,
-          "error_type": "GatedRepoError",
-          "returncode": 1,
-          "state": "blocked_prepare"
+          "state": "held_not_scheduled"
+        },
+        "gemma3_12b": {
+          "candidate_checkpoint": "google/gemma-3-12b-pt",
+          "candidate_rows": 0,
+          "state": "held_not_scheduled"
         },
         "gemma3_1b": {
           "candidate_checkpoint": "google/gemma-3-1b-pt",
           "candidate_rows": 0,
-          "error_type": "ReadTimeout",
-          "returncode": 1,
-          "state": "blocked_prepare"
+          "state": "held_not_scheduled"
+        },
+        "gemma3_4b": {
+          "candidate_checkpoint": "google/gemma-3-4b-pt",
+          "candidate_rows": 0,
+          "state": "held_not_scheduled"
         },
         "llama31_8b": {
           "candidate_checkpoint": "meta-llama/Llama-3.1-8B",
           "candidate_rows": 0,
-          "error_type": "GatedRepoError",
-          "returncode": 1,
-          "state": "blocked_prepare"
+          "state": "held_not_scheduled"
         },
         "llama32_1b": {
           "candidate_checkpoint": "meta-llama/Llama-3.2-1B",
           "candidate_rows": 0,
-          "error_type": "ReadTimeout",
-          "returncode": 1,
-          "state": "blocked_prepare"
+          "state": "held_not_scheduled"
         },
         "llama32_3b": {
           "candidate_checkpoint": "meta-llama/Llama-3.2-3B",
           "candidate_rows": 0,
-          "error_type": "GatedRepoError",
-          "returncode": 1,
-          "state": "blocked_prepare"
+          "state": "held_not_scheduled"
         },
         "mamba2": {
           "candidate_checkpoint": "AntonV/mamba2-2.7b-hf",
           "candidate_rows": 0,
-          "error_type": "ChunkedEncodingError",
+          "error_type": "ReadTimeout",
           "returncode": 1,
           "state": "blocked_prepare"
         },
         "mistral7b": {
           "candidate_checkpoint": "mistralai/Mistral-7B-v0.3",
           "candidate_rows": 5000,
-          "gpu": 0,
-          "returncode": 0,
-          "sigma": 50,
           "state": "completed_candidate_base"
+        },
+        "modernbert": {
+          "candidate_checkpoint": "AnkitAI/Sensible-ModernBERT-Sentiment-Analysis",
+          "candidate_rows": 0,
+          "state": "held_not_scheduled"
         },
         "nfnet": {
           "candidate_checkpoint": "dm_nfnet_f0",
@@ -7798,15 +8805,27 @@
         "olmo3_7b": {
           "candidate_checkpoint": "allenai/Olmo-3-1025-7B",
           "candidate_rows": 5000,
-          "gpu": 1,
-          "returncode": 0,
-          "sigma": 50,
           "state": "completed_candidate_base"
+        },
+        "qwen35_4b": {
+          "candidate_checkpoint": "Qwen/Qwen3.5-4B-Base",
+          "candidate_rows": 0,
+          "state": "held_not_scheduled"
+        },
+        "qwen35_9b": {
+          "candidate_checkpoint": "Qwen/Qwen3.5-9B-Base",
+          "candidate_rows": 0,
+          "state": "held_not_scheduled"
         },
         "repvit": {
           "candidate_checkpoint": "repvit_m1_5.dist_450e_in1k",
           "candidate_rows": 5000,
           "state": "completed_candidate_base"
+        },
+        "siglip2": {
+          "candidate_checkpoint": "google/siglip2-base-patch16-224",
+          "candidate_rows": 0,
+          "state": "held_not_scheduled"
         },
         "swinv2base": {
           "candidate_checkpoint": "swinv2_base_window12to16_192to256.ms_in22k_ft_in1k",
@@ -7816,17 +8835,36 @@
         "vmamba": {
           "candidate_checkpoint": "vmamba_tiny",
           "candidate_rows": 0,
-          "returncode": 0,
-          "state": "policy_review"
+          "state": "held_not_scheduled"
+        },
+        "wav2vec2": {
+          "candidate_checkpoint": "facebook/wav2vec2-base-960h",
+          "candidate_rows": 0,
+          "state": "held_not_scheduled"
+        },
+        "whisperlarge": {
+          "candidate_checkpoint": "openai/whisper-large-v3-turbo",
+          "candidate_rows": 0,
+          "state": "held_not_scheduled"
+        },
+        "whispermedium": {
+          "candidate_checkpoint": "openai/whisper-medium",
+          "candidate_rows": 0,
+          "state": "held_not_scheduled"
+        },
+        "whispertiny": {
+          "candidate_checkpoint": "openai/whisper-tiny",
+          "candidate_rows": 0,
+          "state": "held_not_scheduled"
         }
       },
-      "timestamp": 1797450451.334554
+      "timestamp": 1797451012.228012
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1797450456.8286057,
+  "timestamp": 1797451012.4741833,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
