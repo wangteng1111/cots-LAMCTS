@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797458100.0767846
+      "timestamp": 1797458431.620055
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1797458102.8769648
+    "last_success_unix": 1797458448.2761977
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1047,7 +1047,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "33",
+      "temperature_c": "32",
       "utilization_pct": "0"
     },
     {
@@ -1056,7 +1056,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "37",
+      "temperature_c": "35",
       "utilization_pct": "0"
     }
   ],
@@ -3460,13 +3460,13 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1797458101.2069793,
+      "timestamp": 1797458431.9173646,
       "validation": {
         "attempt_history": {
           "deberta": {
             "error_type": "ReadTimeout",
             "returncode": 1,
-            "shard": 14,
+            "shard": 18,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -3501,9 +3501,9 @@
             "state": "policy_review"
           },
           "electra": {
-            "error_type": "HfHubHTTPError",
+            "error_type": "ReadTimeout",
             "returncode": 1,
-            "shard": 14,
+            "shard": 18,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -3566,7 +3566,7 @@
           "mamba2": {
             "error_type": "ReadTimeout",
             "returncode": 1,
-            "shard": 14,
+            "shard": 18,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -3627,9 +3627,9 @@
             "state": "blocked_prepare"
           },
           "whispertiny": {
-            "error_type": "ReadTimeout",
+            "error_type": "ModuleNotFoundError",
             "returncode": 1,
-            "shard": 17,
+            "shard": 18,
             "stage": "prepare",
             "state": "blocked_prepare"
           }
@@ -4916,7 +4916,9 @@
           "deberta": {
             "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "ReadTimeout",
+            "returncode": 1,
+            "state": "blocked_prepare"
           },
           "debertal": {
             "candidate_checkpoint": "Gladiator/microsoft-deberta-v3-large_cls_sst2",
@@ -4948,7 +4950,9 @@
           "electra": {
             "candidate_checkpoint": "Hazqeel/electra-small-finetuned-sst2",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "ReadTimeout",
+            "returncode": 1,
+            "state": "blocked_prepare"
           },
           "gemma2_2b": {
             "candidate_checkpoint": "google/gemma-2-2b",
@@ -4995,7 +4999,9 @@
           "mamba2": {
             "candidate_checkpoint": "AntonV/mamba2-2.7b-hf",
             "candidate_rows": 0,
-            "state": "preparing"
+            "error_type": "ReadTimeout",
+            "returncode": 1,
+            "state": "blocked_prepare"
           },
           "mistral7b": {
             "candidate_checkpoint": "mistralai/Mistral-7B-v0.3",
@@ -5051,7 +5057,7 @@
           "wav2vec2": {
             "candidate_checkpoint": "facebook/wav2vec2-base-960h",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "state": "preparing"
           },
           "whisperlarge": {
             "candidate_checkpoint": "openai/whisper-large-v3-turbo",
@@ -5068,24 +5074,26 @@
           "whispertiny": {
             "candidate_checkpoint": "openai/whisper-tiny",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "ModuleNotFoundError",
+            "returncode": 1,
+            "state": "blocked_prepare"
           }
         },
-        "timestamp": 1797458101.2069793
+        "timestamp": 1797458431.9173646
       }
     }
   },
   "loadavg": [
-    0.359375,
-    0.63525390625,
-    0.76416015625
+    0.2177734375,
+    0.3017578125,
+    0.56689453125
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1797457768.735728,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797458100.0767846,
+  "local_supervisor_updated_at": 1797458431.620055,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 273,
+  "outbox_count": 247,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -5094,7 +5102,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797458100.0767846
+      "timestamp": 1797458431.620055
     },
     {
       "exit_time": 1797457766.4204216,
@@ -5372,7 +5380,7 @@
   },
   "rest_publisher_health": {
     "error_type": "URLError",
-    "observed_at": 1797458075.3610685
+    "observed_at": 1797458375.85041
   },
   "resume_audit": {
     "deferred_detection": [
@@ -7767,13 +7775,13 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1797458101.2069793,
+    "timestamp": 1797458431.9173646,
     "validation": {
       "attempt_history": {
         "deberta": {
           "error_type": "ReadTimeout",
           "returncode": 1,
-          "shard": 14,
+          "shard": 18,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -7808,9 +7816,9 @@
           "state": "policy_review"
         },
         "electra": {
-          "error_type": "HfHubHTTPError",
+          "error_type": "ReadTimeout",
           "returncode": 1,
-          "shard": 14,
+          "shard": 18,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -7873,7 +7881,7 @@
         "mamba2": {
           "error_type": "ReadTimeout",
           "returncode": 1,
-          "shard": 14,
+          "shard": 18,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -7934,9 +7942,9 @@
           "state": "blocked_prepare"
         },
         "whispertiny": {
-          "error_type": "ReadTimeout",
+          "error_type": "ModuleNotFoundError",
           "returncode": 1,
-          "shard": 17,
+          "shard": 18,
           "stage": "prepare",
           "state": "blocked_prepare"
         }
@@ -9223,7 +9231,9 @@
         "deberta": {
           "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "ReadTimeout",
+          "returncode": 1,
+          "state": "blocked_prepare"
         },
         "debertal": {
           "candidate_checkpoint": "Gladiator/microsoft-deberta-v3-large_cls_sst2",
@@ -9255,7 +9265,9 @@
         "electra": {
           "candidate_checkpoint": "Hazqeel/electra-small-finetuned-sst2",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "ReadTimeout",
+          "returncode": 1,
+          "state": "blocked_prepare"
         },
         "gemma2_2b": {
           "candidate_checkpoint": "google/gemma-2-2b",
@@ -9302,7 +9314,9 @@
         "mamba2": {
           "candidate_checkpoint": "AntonV/mamba2-2.7b-hf",
           "candidate_rows": 0,
-          "state": "preparing"
+          "error_type": "ReadTimeout",
+          "returncode": 1,
+          "state": "blocked_prepare"
         },
         "mistral7b": {
           "candidate_checkpoint": "mistralai/Mistral-7B-v0.3",
@@ -9358,7 +9372,7 @@
         "wav2vec2": {
           "candidate_checkpoint": "facebook/wav2vec2-base-960h",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "state": "preparing"
         },
         "whisperlarge": {
           "candidate_checkpoint": "openai/whisper-large-v3-turbo",
@@ -9375,16 +9389,18 @@
         "whispertiny": {
           "candidate_checkpoint": "openai/whisper-tiny",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "ModuleNotFoundError",
+          "returncode": 1,
+          "state": "blocked_prepare"
         }
       },
-      "timestamp": 1797458101.2069793
+      "timestamp": 1797458431.9173646
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1797458114.681924,
+  "timestamp": 1797458449.0887988,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
