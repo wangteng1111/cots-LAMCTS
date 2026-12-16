@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797454654.527385,
+  "timestamp": 1797454985.1340861,
   "deadline": 1797537631.20292,
   "priority_policy": "non-detection-five-shard-campaign-v01",
   "states": {
@@ -2365,12 +2365,12 @@
       "model": "debertal",
       "sigma": 10,
       "task_kind": "compute",
-      "rows": 322,
+      "rows": 963,
       "started": 1797454468.1784368
     }
   },
   "validation": {
-    "timestamp": 1797454654.527385,
+    "timestamp": 1797454985.1340861,
     "campaign_shard": 15,
     "phase": "non_detection",
     "attempt_history": {
@@ -2418,9 +2418,11 @@
         "returncode": 1
       },
       "gemma3_1b": {
-        "error_type": "ReadTimeout",
+        "stage": "prepare",
         "state": "blocked_prepare",
-        "shard": 13
+        "error_type": "ReadTimeout",
+        "shard": 15,
+        "returncode": 1
       },
       "electra": {
         "stage": "prepare",
@@ -2551,9 +2553,11 @@
         "error_type": "ReadTimeout"
       },
       "gemma3_1b": {
-        "state": "preparing",
+        "state": "blocked_prepare",
         "candidate_checkpoint": "google/gemma-3-1b-pt",
-        "candidate_rows": 0
+        "candidate_rows": 0,
+        "returncode": 1,
+        "error_type": "ReadTimeout"
       },
       "electra": {
         "state": "held_not_scheduled",
@@ -2590,7 +2594,7 @@
       "debertal": {
         "state": "running",
         "candidate_checkpoint": "Gladiator/microsoft-deberta-v3-large_cls_sst2",
-        "candidate_rows": 322,
+        "candidate_rows": 963,
         "returncode": 0,
         "gpu": 0,
         "sigma": 10
@@ -2656,7 +2660,7 @@
         "model": "debertal",
         "sigma": 10,
         "task_kind": "compute",
-        "rows": 322,
+        "rows": 963,
         "started": 1797454468.1784368
       }
     },
@@ -3335,9 +3339,9 @@
       },
       "debertal": {
         "10": {
-          "n": 322,
+          "n": 963,
           "complete": false,
-          "summary_n": 300,
+          "summary_n": 950,
           "minimum_retention": 0.9880668257756563
         },
         "20": {
@@ -3718,9 +3722,9 @@
         }
       }
     },
-    "candidate_rows": 50322,
+    "candidate_rows": 50963,
     "inherited_candidate_rows": 50000,
-    "new_candidate_rows": 322,
+    "new_candidate_rows": 963,
     "formal_rows_added": 0,
     "formal_rows_preserved": 293117,
     "nms_paired_trials": 0,
