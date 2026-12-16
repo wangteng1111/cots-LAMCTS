@@ -3,18 +3,18 @@
   "active_jobs": [
     {
       "exit_time": null,
-      "job_id": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard12",
+      "job_id": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard13",
       "kind": "formal_shard",
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797388730.6721733
+      "timestamp": 1797389703.3316681
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
-    "error_type": "TimeoutExpired",
-    "last_success_unix": 1797388652.5901418
+    "error_type": null,
+    "last_success_unix": 1797389698.8350449
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1052,21 +1052,21 @@
     },
     {
       "index": 1,
-      "memory_free_mb": 32107,
+      "memory_free_mb": 17056,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "43",
-      "utilization_pct": "0"
+      "temperature_c": "59",
+      "utilization_pct": "28"
     }
   ],
   "gpu_error": null,
   "hostname": "aipss-Rack-Server",
-  "job_id": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard12",
+  "job_id": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard13",
   "job_kind": "formal_shard",
   "latest_formal": {
     "completion": null,
-    "job_id": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard12",
+    "job_id": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard13",
     "live": true,
     "resume_audit": {
       "deferred_detection": [
@@ -1092,21 +1092,28 @@
         "registry_source_sha256": "744830ac7686eeab44c7ba7e2c91c2a0c06004bac0b4d8714c698895629ace9c",
         "spec_hash": "4b29d2da109a009533a7d338f801c411ce9face0df02d5e5e2d71bbc0a17edbf"
       },
-      "inherited_candidate_rows": 6763,
-      "previous_shard": "nice-error-tolerance-plan-b-20261214-v12-adaptive-shard11",
-      "priority_policy": "non-detection-first-canonical-repair-v2",
-      "timestamp": 1797304525.823086
+      "inherited_candidate_rows": 29274,
+      "previous_shard": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard12",
+      "priority_policy": "non-detection-first-llm-cache-repair-v3",
+      "timestamp": 1797389042.329137
     },
     "scheduler": {
-      "deadline": 1797389125.8232737,
+      "deadline": 1797473642.329343,
       "formal_ledger_read_only": true,
       "formal_rows_published": 293117,
       "gpu": {
         "0": {
           "model": "convnextv2huge",
-          "rows": 264,
+          "rows": 292,
           "sigma": 50,
-          "started": 1797379955.8467433,
+          "started": 1797389042.5271661,
+          "task_kind": "compute"
+        },
+        "1": {
+          "model": "olmo3_7b",
+          "rows": 64,
+          "sigma": 10,
+          "started": 1797389042.5457752,
           "task_kind": "compute"
         }
       },
@@ -2763,7 +2770,7 @@
         },
         "yolov9c": {}
       },
-      "priority_policy": "non-detection-first-canonical-repair-v2",
+      "priority_policy": "non-detection-first-llm-cache-repair-v3",
       "states": {
         "albert": {
           "attempts": 3,
@@ -3468,7 +3475,7 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1797388731.8978863,
+      "timestamp": 1797389703.320535,
       "validation": {
         "candidate_base_complete": 5,
         "candidate_levels": {
@@ -3504,6 +3511,38 @@
               "summary_n": 1000
             }
           },
+          "clipl": {
+            "10": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "20": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "30": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "40": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            },
+            "50": {
+              "complete": false,
+              "minimum_retention": null,
+              "n": 0,
+              "summary_n": 0
+            }
+          },
           "convnextv2huge": {
             "10": {
               "complete": true,
@@ -3532,8 +3571,8 @@
             "50": {
               "complete": false,
               "minimum_retention": 0.00022391401701746532,
-              "n": 264,
-              "summary_n": 250
+              "n": 292,
+              "summary_n": 275
             }
           },
           "deberta": {
@@ -3955,9 +3994,9 @@
           "olmo3_7b": {
             "10": {
               "complete": false,
-              "minimum_retention": null,
-              "n": 0,
-              "summary_n": 0
+              "minimum_retention": 0.9539984261327482,
+              "n": 64,
+              "summary_n": 50
             },
             "20": {
               "complete": false,
@@ -4081,7 +4120,7 @@
             }
           }
         },
-        "candidate_rows": 29264,
+        "candidate_rows": 29356,
         "deferred_detection": [
           "yolov8",
           "yolov10",
@@ -4100,150 +4139,129 @@
         "dependency": {
           "cap": 600,
           "returncode": 0,
-          "started": 1797304525.9515886,
+          "started": 1797389042.5207515,
           "state": "ready"
         },
         "formal_rows_added": 0,
         "formal_rows_preserved": 293117,
         "fp32_diagnostic": {
-          "parent_job": "nice-error-tolerance-plan-b-20261214-v12-adaptive-shard11",
+          "parent_job": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard12",
           "state": "inherited"
         },
         "gpu": {
           "0": {
             "model": "convnextv2huge",
-            "rows": 264,
+            "rows": 292,
             "sigma": 50,
-            "started": 1797379955.8467433,
+            "started": 1797389042.5271661,
+            "task_kind": "compute"
+          },
+          "1": {
+            "model": "olmo3_7b",
+            "rows": 64,
+            "sigma": 10,
+            "started": 1797389042.5457752,
             "task_kind": "compute"
           }
         },
-        "inherited_candidate_rows": 6763,
-        "new_candidate_rows": 22501,
+        "inherited_candidate_rows": 29274,
+        "new_candidate_rows": 82,
         "nms_paired_trials": 0,
         "non_detection_pending_adapter": 36,
-        "note": "Candidate continuation totals include Shard11 inherited records; no automatic formal promotion",
+        "note": "Candidate continuation totals include Shard12 inherited records; no automatic formal promotion",
         "phase": "non_detection",
-        "priority_policy": "non-detection-first-canonical-repair-v2",
+        "priority_policy": "non-detection-first-llm-cache-repair-v3",
         "tasks": {
           "albert": {
             "candidate_checkpoint": "textattack/albert-base-v2-SST-2",
             "candidate_rows": 5000,
-            "gpu": 1,
-            "returncode": 0,
-            "sigma": 50,
-            "state": "completed_candidate_base"
+            "state": "ready"
+          },
+          "clipl": {
+            "candidate_checkpoint": "openai/clip-vit-large-patch14",
+            "candidate_rows": 0,
+            "state": "preparing"
           },
           "convnextv2huge": {
             "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
-            "candidate_rows": 4264,
+            "candidate_rows": 4292,
             "gpu": 0,
-            "returncode": 0,
             "sigma": 50,
             "state": "running"
           },
           "deberta": {
             "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
             "candidate_rows": 0,
-            "error_type": "ReadTimeout",
-            "returncode": 1,
-            "state": "blocked_prepare"
+            "state": "pending_prepare"
           },
           "deeplab": {
             "candidate_checkpoint": "deeplabv3_mobilenet_v3_large",
             "candidate_rows": 0,
-            "error_type": "RuntimeError",
-            "returncode": 1,
-            "state": "blocked_prepare"
+            "state": "pending_prepare"
           },
           "efficientformerv2": {
             "candidate_checkpoint": "efficientformerv2_s2.snap_dist_in1k",
             "candidate_rows": 5000,
-            "gpu": 1,
-            "returncode": 0,
-            "sigma": 50,
             "state": "completed_candidate_base"
           },
           "electra": {
             "candidate_checkpoint": "Hazqeel/electra-small-finetuned-sst2",
             "candidate_rows": 0,
-            "error_type": "HfHubHTTPError",
-            "returncode": 1,
-            "state": "blocked_prepare"
+            "state": "pending_prepare"
           },
           "gemma2_2b": {
             "candidate_checkpoint": "google/gemma-2-2b",
             "candidate_rows": 0,
-            "error_type": "ConnectionError",
-            "returncode": 1,
-            "state": "blocked_prepare"
+            "state": "pending_prepare"
           },
           "gemma2_9b": {
             "candidate_checkpoint": "google/gemma-2-9b",
             "candidate_rows": 0,
-            "error_type": "ConnectionError",
-            "returncode": 1,
-            "state": "blocked_prepare"
+            "state": "pending_prepare"
           },
           "gemma3_1b": {
             "candidate_checkpoint": "google/gemma-3-1b-pt",
             "candidate_rows": 0,
-            "error_type": "ConnectionError",
-            "returncode": 1,
-            "state": "blocked_prepare"
+            "state": "pending_prepare"
           },
           "llama31_8b": {
             "candidate_checkpoint": "meta-llama/Llama-3.1-8B",
             "candidate_rows": 0,
-            "error_type": "ConnectionError",
-            "returncode": 1,
-            "state": "blocked_prepare"
+            "state": "pending_prepare"
           },
           "llama32_1b": {
             "candidate_checkpoint": "meta-llama/Llama-3.2-1B",
             "candidate_rows": 0,
-            "error_type": "LocalEntryNotFoundError",
-            "returncode": 1,
-            "state": "blocked_prepare"
+            "state": "pending_prepare"
           },
           "llama32_3b": {
             "candidate_checkpoint": "meta-llama/Llama-3.2-3B",
             "candidate_rows": 0,
-            "error_type": "ConnectionError",
-            "returncode": 1,
-            "state": "blocked_prepare"
+            "state": "pending_prepare"
           },
           "mamba2": {
             "candidate_checkpoint": "AntonV/mamba2-2.7b-hf",
             "candidate_rows": 0,
-            "returncode": 0,
-            "state": "policy_review"
+            "error_type": "ChunkedEncodingError",
+            "returncode": 1,
+            "state": "blocked_prepare"
           },
           "mistral7b": {
             "candidate_checkpoint": "mistralai/Mistral-7B-v0.3",
             "candidate_rows": 0,
-            "error_type": "OSError",
-            "gpu": 1,
-            "returncode": 1,
-            "sigma": 10,
-            "state": "budget_or_compute_blocked"
+            "state": "ready"
           },
           "nfnet": {
             "candidate_checkpoint": "dm_nfnet_f0",
             "candidate_rows": 5000,
-            "gpu": 1,
-            "returncode": 0,
-            "sigma": 50,
             "state": "completed_candidate_base"
           },
           "olmo3_7b": {
             "candidate_checkpoint": "allenai/Olmo-3-1025-7B",
-            "candidate_rows": 0,
-            "error_type": "OSError",
+            "candidate_rows": 64,
             "gpu": 1,
-            "returncode": 1,
             "sigma": 10,
-            "state": "budget_or_compute_blocked"
+            "state": "running"
           },
           "repvit": {
             "candidate_checkpoint": "repvit_m1_5.dist_450e_in1k",
@@ -4253,42 +4271,47 @@
           "swinv2base": {
             "candidate_checkpoint": "swinv2_base_window12to16_192to256.ms_in22k_ft_in1k",
             "candidate_rows": 5000,
-            "gpu": 1,
-            "returncode": 0,
-            "sigma": 50,
             "state": "completed_candidate_base"
           },
           "vmamba": {
             "candidate_checkpoint": "vmamba_tiny",
             "candidate_rows": 0,
-            "returncode": 0,
-            "state": "policy_review"
+            "state": "pending_prepare"
           }
         },
-        "timestamp": 1797388731.8978863
+        "timestamp": 1797389703.320535
       }
     }
   },
   "loadavg": [
-    1.80712890625,
-    1.34375,
-    1.130859375
+    4.76953125,
+    4.0908203125,
+    2.72021484375
   ],
   "local_receipt_present": true,
-  "local_supervisor_started_at": 1797304525.3943517,
+  "local_supervisor_started_at": 1797389041.3612158,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797388730.6721733,
+  "local_supervisor_updated_at": 1797389703.3316681,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 8,
+  "outbox_count": 39,
   "recent_jobs": [
     {
       "exit_time": null,
-      "job_id": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard12",
+      "job_id": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard13",
       "kind": "formal_shard",
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797388730.6721733
+      "timestamp": 1797389703.3316681
+    },
+    {
+      "exit_time": 1797389039.2057545,
+      "job_id": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard12",
+      "kind": "formal_shard",
+      "live": false,
+      "returncode": 0,
+      "state": "exited",
+      "timestamp": 1797389039.2057545
     },
     {
       "exit_time": 1797265076.685772,
@@ -4343,15 +4366,6 @@
       "returncode": 0,
       "state": "exited",
       "timestamp": 1797071454.5397468
-    },
-    {
-      "exit_time": 1796986846.2098367,
-      "job_id": "nice-error-tolerance-plan-b-20261210-v12-adaptive-shard07",
-      "kind": "formal_shard",
-      "live": false,
-      "returncode": 0,
-      "state": "exited",
-      "timestamp": 1796986846.2098367
     }
   ],
   "repair": {
@@ -4566,7 +4580,7 @@
   },
   "rest_publisher_health": {
     "error_type": "URLError",
-    "observed_at": 1797388730.8143911
+    "observed_at": 1797389705.7737565
   },
   "resume_audit": {
     "deferred_detection": [
@@ -4592,22 +4606,29 @@
       "registry_source_sha256": "744830ac7686eeab44c7ba7e2c91c2a0c06004bac0b4d8714c698895629ace9c",
       "spec_hash": "4b29d2da109a009533a7d338f801c411ce9face0df02d5e5e2d71bbc0a17edbf"
     },
-    "inherited_candidate_rows": 6763,
-    "previous_shard": "nice-error-tolerance-plan-b-20261214-v12-adaptive-shard11",
-    "priority_policy": "non-detection-first-canonical-repair-v2",
-    "timestamp": 1797304525.823086
+    "inherited_candidate_rows": 29274,
+    "previous_shard": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard12",
+    "priority_policy": "non-detection-first-llm-cache-repair-v3",
+    "timestamp": 1797389042.329137
   },
-  "running_job": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard12",
+  "running_job": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard13",
   "scheduler": {
-    "deadline": 1797389125.8232737,
+    "deadline": 1797473642.329343,
     "formal_ledger_read_only": true,
     "formal_rows_published": 293117,
     "gpu": {
       "0": {
         "model": "convnextv2huge",
-        "rows": 264,
+        "rows": 292,
         "sigma": 50,
-        "started": 1797379955.8467433,
+        "started": 1797389042.5271661,
+        "task_kind": "compute"
+      },
+      "1": {
+        "model": "olmo3_7b",
+        "rows": 64,
+        "sigma": 10,
+        "started": 1797389042.5457752,
         "task_kind": "compute"
       }
     },
@@ -6264,7 +6285,7 @@
       },
       "yolov9c": {}
     },
-    "priority_policy": "non-detection-first-canonical-repair-v2",
+    "priority_policy": "non-detection-first-llm-cache-repair-v3",
     "states": {
       "albert": {
         "attempts": 3,
@@ -6969,7 +6990,7 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1797388731.8978863,
+    "timestamp": 1797389703.320535,
     "validation": {
       "candidate_base_complete": 5,
       "candidate_levels": {
@@ -7005,6 +7026,38 @@
             "summary_n": 1000
           }
         },
+        "clipl": {
+          "10": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "20": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "30": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "40": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          },
+          "50": {
+            "complete": false,
+            "minimum_retention": null,
+            "n": 0,
+            "summary_n": 0
+          }
+        },
         "convnextv2huge": {
           "10": {
             "complete": true,
@@ -7033,8 +7086,8 @@
           "50": {
             "complete": false,
             "minimum_retention": 0.00022391401701746532,
-            "n": 264,
-            "summary_n": 250
+            "n": 292,
+            "summary_n": 275
           }
         },
         "deberta": {
@@ -7456,9 +7509,9 @@
         "olmo3_7b": {
           "10": {
             "complete": false,
-            "minimum_retention": null,
-            "n": 0,
-            "summary_n": 0
+            "minimum_retention": 0.9539984261327482,
+            "n": 64,
+            "summary_n": 50
           },
           "20": {
             "complete": false,
@@ -7582,7 +7635,7 @@
           }
         }
       },
-      "candidate_rows": 29264,
+      "candidate_rows": 29356,
       "deferred_detection": [
         "yolov8",
         "yolov10",
@@ -7601,150 +7654,129 @@
       "dependency": {
         "cap": 600,
         "returncode": 0,
-        "started": 1797304525.9515886,
+        "started": 1797389042.5207515,
         "state": "ready"
       },
       "formal_rows_added": 0,
       "formal_rows_preserved": 293117,
       "fp32_diagnostic": {
-        "parent_job": "nice-error-tolerance-plan-b-20261214-v12-adaptive-shard11",
+        "parent_job": "nice-error-tolerance-plan-b-20261215-v12-adaptive-shard12",
         "state": "inherited"
       },
       "gpu": {
         "0": {
           "model": "convnextv2huge",
-          "rows": 264,
+          "rows": 292,
           "sigma": 50,
-          "started": 1797379955.8467433,
+          "started": 1797389042.5271661,
+          "task_kind": "compute"
+        },
+        "1": {
+          "model": "olmo3_7b",
+          "rows": 64,
+          "sigma": 10,
+          "started": 1797389042.5457752,
           "task_kind": "compute"
         }
       },
-      "inherited_candidate_rows": 6763,
-      "new_candidate_rows": 22501,
+      "inherited_candidate_rows": 29274,
+      "new_candidate_rows": 82,
       "nms_paired_trials": 0,
       "non_detection_pending_adapter": 36,
-      "note": "Candidate continuation totals include Shard11 inherited records; no automatic formal promotion",
+      "note": "Candidate continuation totals include Shard12 inherited records; no automatic formal promotion",
       "phase": "non_detection",
-      "priority_policy": "non-detection-first-canonical-repair-v2",
+      "priority_policy": "non-detection-first-llm-cache-repair-v3",
       "tasks": {
         "albert": {
           "candidate_checkpoint": "textattack/albert-base-v2-SST-2",
           "candidate_rows": 5000,
-          "gpu": 1,
-          "returncode": 0,
-          "sigma": 50,
-          "state": "completed_candidate_base"
+          "state": "ready"
+        },
+        "clipl": {
+          "candidate_checkpoint": "openai/clip-vit-large-patch14",
+          "candidate_rows": 0,
+          "state": "preparing"
         },
         "convnextv2huge": {
           "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
-          "candidate_rows": 4264,
+          "candidate_rows": 4292,
           "gpu": 0,
-          "returncode": 0,
           "sigma": 50,
           "state": "running"
         },
         "deberta": {
           "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
           "candidate_rows": 0,
-          "error_type": "ReadTimeout",
-          "returncode": 1,
-          "state": "blocked_prepare"
+          "state": "pending_prepare"
         },
         "deeplab": {
           "candidate_checkpoint": "deeplabv3_mobilenet_v3_large",
           "candidate_rows": 0,
-          "error_type": "RuntimeError",
-          "returncode": 1,
-          "state": "blocked_prepare"
+          "state": "pending_prepare"
         },
         "efficientformerv2": {
           "candidate_checkpoint": "efficientformerv2_s2.snap_dist_in1k",
           "candidate_rows": 5000,
-          "gpu": 1,
-          "returncode": 0,
-          "sigma": 50,
           "state": "completed_candidate_base"
         },
         "electra": {
           "candidate_checkpoint": "Hazqeel/electra-small-finetuned-sst2",
           "candidate_rows": 0,
-          "error_type": "HfHubHTTPError",
-          "returncode": 1,
-          "state": "blocked_prepare"
+          "state": "pending_prepare"
         },
         "gemma2_2b": {
           "candidate_checkpoint": "google/gemma-2-2b",
           "candidate_rows": 0,
-          "error_type": "ConnectionError",
-          "returncode": 1,
-          "state": "blocked_prepare"
+          "state": "pending_prepare"
         },
         "gemma2_9b": {
           "candidate_checkpoint": "google/gemma-2-9b",
           "candidate_rows": 0,
-          "error_type": "ConnectionError",
-          "returncode": 1,
-          "state": "blocked_prepare"
+          "state": "pending_prepare"
         },
         "gemma3_1b": {
           "candidate_checkpoint": "google/gemma-3-1b-pt",
           "candidate_rows": 0,
-          "error_type": "ConnectionError",
-          "returncode": 1,
-          "state": "blocked_prepare"
+          "state": "pending_prepare"
         },
         "llama31_8b": {
           "candidate_checkpoint": "meta-llama/Llama-3.1-8B",
           "candidate_rows": 0,
-          "error_type": "ConnectionError",
-          "returncode": 1,
-          "state": "blocked_prepare"
+          "state": "pending_prepare"
         },
         "llama32_1b": {
           "candidate_checkpoint": "meta-llama/Llama-3.2-1B",
           "candidate_rows": 0,
-          "error_type": "LocalEntryNotFoundError",
-          "returncode": 1,
-          "state": "blocked_prepare"
+          "state": "pending_prepare"
         },
         "llama32_3b": {
           "candidate_checkpoint": "meta-llama/Llama-3.2-3B",
           "candidate_rows": 0,
-          "error_type": "ConnectionError",
-          "returncode": 1,
-          "state": "blocked_prepare"
+          "state": "pending_prepare"
         },
         "mamba2": {
           "candidate_checkpoint": "AntonV/mamba2-2.7b-hf",
           "candidate_rows": 0,
-          "returncode": 0,
-          "state": "policy_review"
+          "error_type": "ChunkedEncodingError",
+          "returncode": 1,
+          "state": "blocked_prepare"
         },
         "mistral7b": {
           "candidate_checkpoint": "mistralai/Mistral-7B-v0.3",
           "candidate_rows": 0,
-          "error_type": "OSError",
-          "gpu": 1,
-          "returncode": 1,
-          "sigma": 10,
-          "state": "budget_or_compute_blocked"
+          "state": "ready"
         },
         "nfnet": {
           "candidate_checkpoint": "dm_nfnet_f0",
           "candidate_rows": 5000,
-          "gpu": 1,
-          "returncode": 0,
-          "sigma": 50,
           "state": "completed_candidate_base"
         },
         "olmo3_7b": {
           "candidate_checkpoint": "allenai/Olmo-3-1025-7B",
-          "candidate_rows": 0,
-          "error_type": "OSError",
+          "candidate_rows": 64,
           "gpu": 1,
-          "returncode": 1,
           "sigma": 10,
-          "state": "budget_or_compute_blocked"
+          "state": "running"
         },
         "repvit": {
           "candidate_checkpoint": "repvit_m1_5.dist_450e_in1k",
@@ -7754,25 +7786,21 @@
         "swinv2base": {
           "candidate_checkpoint": "swinv2_base_window12to16_192to256.ms_in22k_ft_in1k",
           "candidate_rows": 5000,
-          "gpu": 1,
-          "returncode": 0,
-          "sigma": 50,
           "state": "completed_candidate_base"
         },
         "vmamba": {
           "candidate_checkpoint": "vmamba_tiny",
           "candidate_rows": 0,
-          "returncode": 0,
-          "state": "policy_review"
+          "state": "pending_prepare"
         }
       },
-      "timestamp": 1797388731.8978863
+      "timestamp": 1797389703.320535
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1797388743.6792986,
+  "timestamp": 1797389708.384789,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
