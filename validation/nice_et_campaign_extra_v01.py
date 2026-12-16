@@ -44,7 +44,8 @@ def audio_manifest(prepare=False):
         for f in files:
             ids.extend(str(x) for x in pq.read_table(f,columns=["id"])["id"].to_pylist())
         if len(ids)!=2620 or len(set(ids))!=2620:raise RuntimeError("LibriSpeech clean test identity mismatch")
-        wanted=set(sorted(ids,key=lambda x:hashlib.sha256(("ET-audio-20261216:"+x).encode()).digest())[:100])
+        order=sorted(ids,key=lambda x:hashlib.sha256(("ET-audio-20261216:"+x).encode()).digest())
+        wanted=set(order[:200]);rank={v:i for i,v in enumerate(order)}
         DATA_ROOT.mkdir(parents=True,exist_ok=True)
         rows=[]
         for f in files:
@@ -55,12 +56,14 @@ def audio_manifest(prepare=False):
                     raw=row["audio"]["bytes"]
                     if not raw:raise RuntimeError("missing audio bytes")
                     x,sr=sf.read(io.BytesIO(raw),dtype="float32")
-                    if sr!=16000 or x.ndim!=1 or not np.isfinite(x).all() or not 0<len(x)<=480000:raise RuntimeError("invalid audio example")
+                    if sr!=16000 or x.ndim!=1 or not np.isfinite(x).all() or not len(x):raise RuntimeError("invalid audio example")
+                    if len(x)>480000:continue # fixed Whisper 30-second input eligibility
                     h=hashlib.sha256(raw).hexdigest();name=h+".flac";(DATA_ROOT/name).write_bytes(raw)
                     rows.append({"id":ident,"text":str(row["text"]),"audio":name,"sha256":h,"samples":len(x)})
-        if len(rows)!=100 or {x["id"] for x in rows}!=wanted:raise RuntimeError("audio cohort incomplete")
+        if len(rows)<100 or len({x["id"] for x in rows})!=len(rows):raise RuntimeError("audio cohort incomplete")
+        rows=sorted(rows,key=lambda x:rank[x["id"]])[:100]
         rows.sort(key=lambda x:x["id"])
-        b.atom(path,{"repo":DATA_REPO,"revision":DATA_REV,"split":"clean/test","population":2620,"n":100,"selection":"100 smallest SHA256(ET-audio-20261216:+id)","rows":rows})
+        b.atom(path,{"repo":DATA_REPO,"revision":DATA_REV,"split":"clean/test","population":2620,"n":100,"selection":"100 smallest SHA256(ET-audio-20261216:+id) among clips <=30 seconds; first 200 ranks screened","rows":rows})
     data=b.read(path)
     if data["revision"]!=DATA_REV or len(data["rows"])!=100 or len({r["id"] for r in data["rows"]})!=100:raise RuntimeError("audio cohort differs")
     arrays=[]
