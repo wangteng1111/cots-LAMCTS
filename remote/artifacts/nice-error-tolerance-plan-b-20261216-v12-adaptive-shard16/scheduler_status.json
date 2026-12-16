@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797457458.3622048,
+  "timestamp": 1797457518.4841137,
   "deadline": 1797541757.5466793,
   "priority_policy": "non-detection-five-shard-campaign-v01",
   "states": {
@@ -2362,7 +2362,7 @@
   "formal_rows_published": 293117,
   "gpu": {},
   "validation": {
-    "timestamp": 1797457458.3622048,
+    "timestamp": 1797457518.4841137,
     "campaign_shard": 16,
     "phase": "non_detection",
     "attempt_history": {
@@ -2451,6 +2451,20 @@
         "shard": 15,
         "returncode": 0,
         "sigma": 50
+      },
+      "siglip2": {
+        "stage": "prepare",
+        "state": "blocked_prepare",
+        "error_type": "RuntimeError",
+        "shard": 16,
+        "returncode": 1
+      },
+      "qwen35_4b": {
+        "stage": "prepare",
+        "state": "blocked_prepare",
+        "error_type": "ValueError",
+        "shard": 16,
+        "returncode": 1
       }
     },
     "scheduled_preparations": [
@@ -2572,9 +2586,11 @@
         "candidate_rows": 5000
       },
       "qwen35_4b": {
-        "state": "pending_prepare",
+        "state": "blocked_prepare",
         "candidate_checkpoint": "Qwen/Qwen3.5-4B-Base",
-        "candidate_rows": 0
+        "candidate_rows": 0,
+        "returncode": 1,
+        "error_type": "ValueError"
       },
       "qwen35_9b": {
         "state": "pending_prepare",
@@ -2582,7 +2598,7 @@
         "candidate_rows": 0
       },
       "gemma3_4b": {
-        "state": "pending_prepare",
+        "state": "preparing",
         "candidate_checkpoint": "google/gemma-3-4b-pt",
         "candidate_rows": 0
       },
@@ -2602,9 +2618,11 @@
         "candidate_rows": 0
       },
       "siglip2": {
-        "state": "preparing",
+        "state": "blocked_prepare",
         "candidate_checkpoint": "google/siglip2-base-patch16-224",
-        "candidate_rows": 0
+        "candidate_rows": 0,
+        "returncode": 1,
+        "error_type": "RuntimeError"
       },
       "whispertiny": {
         "state": "held_not_scheduled",
