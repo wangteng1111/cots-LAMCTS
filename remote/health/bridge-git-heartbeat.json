@@ -3,18 +3,18 @@
   "active_jobs": [
     {
       "exit_time": null,
-      "job_id": "nice-error-tolerance-plan-b-20261216-v12-adaptive-shard16",
+      "job_id": "nice-error-tolerance-plan-b-20261216-v12-adaptive-shard18",
       "kind": "formal_shard",
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797457336.8411517
+      "timestamp": 1797458100.0767846
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1797457359.4811952
+    "last_success_unix": 1797458102.8769648
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1047,7 +1047,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "35",
+      "temperature_c": "33",
       "utilization_pct": "0"
     },
     {
@@ -1056,17 +1056,17 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "38",
+      "temperature_c": "37",
       "utilization_pct": "0"
     }
   ],
   "gpu_error": null,
   "hostname": "aipss-Rack-Server",
-  "job_id": "nice-error-tolerance-plan-b-20261216-v12-adaptive-shard16",
+  "job_id": "nice-error-tolerance-plan-b-20261216-v12-adaptive-shard18",
   "job_kind": "formal_shard",
   "latest_formal": {
     "completion": null,
-    "job_id": "nice-error-tolerance-plan-b-20261216-v12-adaptive-shard16",
+    "job_id": "nice-error-tolerance-plan-b-20261216-v12-adaptive-shard18",
     "live": true,
     "resume_audit": {
       "deferred_detection": [
@@ -1093,12 +1093,12 @@
         "spec_hash": "4b29d2da109a009533a7d338f801c411ce9face0df02d5e5e2d71bbc0a17edbf"
       },
       "inherited_candidate_rows": 55000,
-      "previous_shard": "nice-error-tolerance-plan-b-20261216-v12-adaptive-shard15",
+      "previous_shard": "nice-error-tolerance-plan-b-20261216-v12-adaptive-shard17",
       "priority_policy": "non-detection-five-shard-campaign-v01",
-      "timestamp": 1797457157.54654
+      "timestamp": 1797457770.293385
     },
     "scheduler": {
-      "deadline": 1797541757.5466793,
+      "deadline": 1797542370.2935615,
       "formal_ledger_read_only": true,
       "formal_rows_published": 293117,
       "gpu": {},
@@ -3460,7 +3460,7 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1797457338.1152875,
+      "timestamp": 1797458101.2069793,
       "validation": {
         "attempt_history": {
           "deberta": {
@@ -3486,6 +3486,20 @@
             "stage": "compute",
             "state": "ready"
           },
+          "deepseekmoe": {
+            "error_type": null,
+            "returncode": 0,
+            "shard": 18,
+            "stage": "prepare",
+            "state": "policy_review"
+          },
+          "dinov3": {
+            "error_type": null,
+            "returncode": 0,
+            "shard": 18,
+            "stage": "prepare",
+            "state": "policy_review"
+          },
           "electra": {
             "error_type": "HfHubHTTPError",
             "returncode": 1,
@@ -3507,10 +3521,24 @@
             "stage": "prepare",
             "state": "blocked_prepare"
           },
+          "gemma3_12b": {
+            "error_type": "ReadTimeout",
+            "returncode": 1,
+            "shard": 18,
+            "stage": "prepare",
+            "state": "blocked_prepare"
+          },
           "gemma3_1b": {
             "error_type": "ReadTimeout",
             "returncode": 1,
             "shard": 15,
+            "stage": "prepare",
+            "state": "blocked_prepare"
+          },
+          "gemma3_4b": {
+            "error_type": "ReadTimeout",
+            "returncode": 1,
+            "shard": 16,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -3548,9 +3576,65 @@
             "shard": 15,
             "stage": "prepare",
             "state": "blocked_prepare"
+          },
+          "qwen35_4b": {
+            "error_type": "ValueError",
+            "returncode": 1,
+            "shard": 16,
+            "stage": "prepare",
+            "state": "blocked_prepare"
+          },
+          "qwen35_9b": {
+            "error_type": "ValueError",
+            "returncode": 1,
+            "shard": 16,
+            "stage": "prepare",
+            "state": "blocked_prepare"
+          },
+          "siglip2": {
+            "error_type": "RuntimeError",
+            "returncode": 1,
+            "shard": 16,
+            "stage": "prepare",
+            "state": "blocked_prepare"
+          },
+          "vmamba": {
+            "error_type": null,
+            "returncode": 0,
+            "shard": 18,
+            "stage": "prepare",
+            "state": "policy_review"
+          },
+          "wav2vec2": {
+            "error_type": "ReadTimeout",
+            "returncode": 1,
+            "shard": 17,
+            "stage": "prepare",
+            "state": "blocked_prepare"
+          },
+          "whisperlarge": {
+            "error_type": "ModuleNotFoundError",
+            "returncode": 1,
+            "shard": 18,
+            "stage": "prepare",
+            "state": "blocked_prepare"
+          },
+          "whispermedium": {
+            "error_type": "ReadTimeout",
+            "returncode": 1,
+            "shard": 17,
+            "stage": "prepare",
+            "state": "blocked_prepare"
+          },
+          "whispertiny": {
+            "error_type": "ReadTimeout",
+            "returncode": 1,
+            "shard": 17,
+            "stage": "prepare",
+            "state": "blocked_prepare"
           }
         },
-        "campaign_shard": 16,
+        "campaign_shard": 18,
         "candidate_base_complete": 11,
         "candidate_levels": {
           "albert": {
@@ -4629,13 +4713,168 @@
         "dependency": {
           "cap": 120,
           "returncode": 0,
-          "started": 1797457157.690771,
+          "started": 1797457770.445752,
           "state": "ready"
         },
         "formal_rows_added": 0,
         "formal_rows_preserved": 293117,
         "fp32_diagnostic": {
-          "state": "not_scheduled"
+          "gpu": 0,
+          "model": "efficientformerv2",
+          "report": {
+            "baseline": 0.8292,
+            "model": "efficientformerv2",
+            "n": 20,
+            "protocol": "separate paired FP32 diagnostic; not a formal B1.2 trial",
+            "rows": [
+              {
+                "fp16_retention": 0.0,
+                "fp16_status": "numeric_failure",
+                "fp32_retention": 0.000723589001447178,
+                "fp32_status": "ok",
+                "trial_id": 0
+              },
+              {
+                "fp16_retention": 0.0,
+                "fp16_status": "numeric_failure",
+                "fp32_retention": 0.00120598166907863,
+                "fp32_status": "ok",
+                "trial_id": 1
+              },
+              {
+                "fp16_retention": 0.0,
+                "fp16_status": "numeric_failure",
+                "fp32_retention": 0.00120598166907863,
+                "fp32_status": "ok",
+                "trial_id": 2
+              },
+              {
+                "fp16_retention": 0.0,
+                "fp16_status": "numeric_failure",
+                "fp32_retention": 0.001929570670525808,
+                "fp32_status": "ok",
+                "trial_id": 3
+              },
+              {
+                "fp16_retention": 0.0,
+                "fp16_status": "numeric_failure",
+                "fp32_retention": 0.00120598166907863,
+                "fp32_status": "ok",
+                "trial_id": 4
+              },
+              {
+                "fp16_retention": 0.0,
+                "fp16_status": "numeric_failure",
+                "fp32_retention": 0.000964785335262904,
+                "fp32_status": "ok",
+                "trial_id": 5
+              },
+              {
+                "fp16_retention": 0.0,
+                "fp16_status": "numeric_failure",
+                "fp32_retention": 0.00120598166907863,
+                "fp32_status": "ok",
+                "trial_id": 6
+              },
+              {
+                "fp16_retention": 0.0,
+                "fp16_status": "numeric_failure",
+                "fp32_retention": 0.001447178002894356,
+                "fp32_status": "ok",
+                "trial_id": 7
+              },
+              {
+                "fp16_retention": 0.0,
+                "fp16_status": "numeric_failure",
+                "fp32_retention": 0.000964785335262904,
+                "fp32_status": "ok",
+                "trial_id": 8
+              },
+              {
+                "fp16_retention": 0.0,
+                "fp16_status": "numeric_failure",
+                "fp32_retention": 0.000964785335262904,
+                "fp32_status": "ok",
+                "trial_id": 9
+              },
+              {
+                "fp16_retention": 0.0,
+                "fp16_status": "numeric_failure",
+                "fp32_retention": 0.000482392667631452,
+                "fp32_status": "ok",
+                "trial_id": 10
+              },
+              {
+                "fp16_retention": 0.0,
+                "fp16_status": "numeric_failure",
+                "fp32_retention": 0.00120598166907863,
+                "fp32_status": "ok",
+                "trial_id": 11
+              },
+              {
+                "fp16_retention": 0.0,
+                "fp16_status": "numeric_failure",
+                "fp32_retention": 0.001447178002894356,
+                "fp32_status": "ok",
+                "trial_id": 12
+              },
+              {
+                "fp16_retention": 0.0,
+                "fp16_status": "numeric_failure",
+                "fp32_retention": 0.00120598166907863,
+                "fp32_status": "ok",
+                "trial_id": 13
+              },
+              {
+                "fp16_retention": 0.0,
+                "fp16_status": "numeric_failure",
+                "fp32_retention": 0.000964785335262904,
+                "fp32_status": "ok",
+                "trial_id": 14
+              },
+              {
+                "fp16_retention": 0.0,
+                "fp16_status": "numeric_failure",
+                "fp32_retention": 0.000964785335262904,
+                "fp32_status": "ok",
+                "trial_id": 15
+              },
+              {
+                "fp16_retention": 0.0,
+                "fp16_status": "numeric_failure",
+                "fp32_retention": 0.00120598166907863,
+                "fp32_status": "ok",
+                "trial_id": 16
+              },
+              {
+                "fp16_retention": 0.0,
+                "fp16_status": "numeric_failure",
+                "fp32_retention": 0.001447178002894356,
+                "fp32_status": "ok",
+                "trial_id": 17
+              },
+              {
+                "fp16_retention": 0.0,
+                "fp16_status": "numeric_failure",
+                "fp32_retention": 0.000723589001447178,
+                "fp32_status": "ok",
+                "trial_id": 18
+              },
+              {
+                "fp16_retention": 0.0,
+                "fp16_status": "numeric_failure",
+                "fp32_retention": 0.00120598166907863,
+                "fp32_status": "ok",
+                "trial_id": 19
+              }
+            ],
+            "status_counts": {
+              "ok": 20
+            },
+            "timestamp": 1797457906.3578827
+          },
+          "returncode": 0,
+          "state": "finished"
         },
         "gpu": {},
         "inherited_candidate_rows": 55000,
@@ -4646,10 +4885,17 @@
         "phase": "non_detection",
         "priority_policy": "non-detection-five-shard-campaign-v01",
         "scheduled_preparations": [
-          "siglip2",
-          "qwen35_4b",
-          "gemma3_4b",
-          "qwen35_9b"
+          "whisperlarge",
+          "gemma3_12b",
+          "vmamba",
+          "dinov3",
+          "deepseekmoe",
+          "mamba2",
+          "electra",
+          "deberta",
+          "whispertiny",
+          "wav2vec2",
+          "whispermedium"
         ],
         "tasks": {
           "albert": {
@@ -4670,7 +4916,7 @@
           "deberta": {
             "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
             "candidate_rows": 0,
-            "state": "held_not_scheduled"
+            "state": "pending_prepare"
           },
           "debertal": {
             "candidate_checkpoint": "Gladiator/microsoft-deberta-v3-large_cls_sst2",
@@ -4685,12 +4931,14 @@
           "deepseekmoe": {
             "candidate_checkpoint": "deepseek-ai/deepseek-moe-16b-base",
             "candidate_rows": 0,
-            "state": "held_not_scheduled"
+            "returncode": 0,
+            "state": "policy_review"
           },
           "dinov3": {
             "candidate_checkpoint": "vit_base_patch16_dinov3.lvd1689m",
             "candidate_rows": 0,
-            "state": "held_not_scheduled"
+            "returncode": 0,
+            "state": "policy_review"
           },
           "efficientformerv2": {
             "candidate_checkpoint": "efficientformerv2_s2.snap_dist_in1k",
@@ -4700,7 +4948,7 @@
           "electra": {
             "candidate_checkpoint": "Hazqeel/electra-small-finetuned-sst2",
             "candidate_rows": 0,
-            "state": "held_not_scheduled"
+            "state": "pending_prepare"
           },
           "gemma2_2b": {
             "candidate_checkpoint": "google/gemma-2-2b",
@@ -4715,7 +4963,9 @@
           "gemma3_12b": {
             "candidate_checkpoint": "google/gemma-3-12b-pt",
             "candidate_rows": 0,
-            "state": "held_not_scheduled"
+            "error_type": "ReadTimeout",
+            "returncode": 1,
+            "state": "blocked_prepare"
           },
           "gemma3_1b": {
             "candidate_checkpoint": "google/gemma-3-1b-pt",
@@ -4725,7 +4975,7 @@
           "gemma3_4b": {
             "candidate_checkpoint": "google/gemma-3-4b-pt",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "state": "held_not_scheduled"
           },
           "llama31_8b": {
             "candidate_checkpoint": "meta-llama/Llama-3.1-8B",
@@ -4745,7 +4995,7 @@
           "mamba2": {
             "candidate_checkpoint": "AntonV/mamba2-2.7b-hf",
             "candidate_rows": 0,
-            "state": "held_not_scheduled"
+            "state": "preparing"
           },
           "mistral7b": {
             "candidate_checkpoint": "mistralai/Mistral-7B-v0.3",
@@ -4770,12 +5020,12 @@
           "qwen35_4b": {
             "candidate_checkpoint": "Qwen/Qwen3.5-4B-Base",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "state": "held_not_scheduled"
           },
           "qwen35_9b": {
             "candidate_checkpoint": "Qwen/Qwen3.5-9B-Base",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "state": "held_not_scheduled"
           },
           "repvit": {
             "candidate_checkpoint": "repvit_m1_5.dist_450e_in1k",
@@ -4785,7 +5035,7 @@
           "siglip2": {
             "candidate_checkpoint": "google/siglip2-base-patch16-224",
             "candidate_rows": 0,
-            "state": "preparing"
+            "state": "held_not_scheduled"
           },
           "swinv2base": {
             "candidate_checkpoint": "swinv2_base_window12to16_192to256.ms_in22k_ft_in1k",
@@ -4795,53 +5045,74 @@
           "vmamba": {
             "candidate_checkpoint": "vmamba_tiny",
             "candidate_rows": 0,
-            "state": "held_not_scheduled"
+            "returncode": 0,
+            "state": "policy_review"
           },
           "wav2vec2": {
             "candidate_checkpoint": "facebook/wav2vec2-base-960h",
             "candidate_rows": 0,
-            "state": "held_not_scheduled"
+            "state": "pending_prepare"
           },
           "whisperlarge": {
             "candidate_checkpoint": "openai/whisper-large-v3-turbo",
             "candidate_rows": 0,
-            "state": "held_not_scheduled"
+            "error_type": "ModuleNotFoundError",
+            "returncode": 1,
+            "state": "blocked_prepare"
           },
           "whispermedium": {
             "candidate_checkpoint": "openai/whisper-medium",
             "candidate_rows": 0,
-            "state": "held_not_scheduled"
+            "state": "pending_prepare"
           },
           "whispertiny": {
             "candidate_checkpoint": "openai/whisper-tiny",
             "candidate_rows": 0,
-            "state": "held_not_scheduled"
+            "state": "pending_prepare"
           }
         },
-        "timestamp": 1797457338.1152875
+        "timestamp": 1797458101.2069793
       }
     }
   },
   "loadavg": [
-    0.322265625,
-    0.65478515625,
-    0.90380859375
+    0.359375,
+    0.63525390625,
+    0.76416015625
   ],
   "local_receipt_present": true,
-  "local_supervisor_started_at": 1797457156.0230255,
+  "local_supervisor_started_at": 1797457768.735728,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797457336.8411517,
+  "local_supervisor_updated_at": 1797458100.0767846,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 219,
+  "outbox_count": 273,
   "recent_jobs": [
     {
       "exit_time": null,
-      "job_id": "nice-error-tolerance-plan-b-20261216-v12-adaptive-shard16",
+      "job_id": "nice-error-tolerance-plan-b-20261216-v12-adaptive-shard18",
       "kind": "formal_shard",
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797457336.8411517
+      "timestamp": 1797458100.0767846
+    },
+    {
+      "exit_time": 1797457766.4204216,
+      "job_id": "nice-error-tolerance-plan-b-20261216-v12-adaptive-shard17",
+      "kind": "formal_shard",
+      "live": false,
+      "returncode": 0,
+      "state": "exited",
+      "timestamp": 1797457766.4204216
+    },
+    {
+      "exit_time": 1797457571.6350305,
+      "job_id": "nice-error-tolerance-plan-b-20261216-v12-adaptive-shard16",
+      "kind": "formal_shard",
+      "live": false,
+      "returncode": 0,
+      "state": "exited",
+      "timestamp": 1797457571.6350305
     },
     {
       "exit_time": 1797457154.4411595,
@@ -4887,24 +5158,6 @@
       "returncode": 0,
       "state": "exited",
       "timestamp": 1797265076.685772
-    },
-    {
-      "exit_time": 1797172367.6948745,
-      "job_id": "nice-error-tolerance-plan-b-20261213-v12-adaptive-shard10",
-      "kind": "formal_shard",
-      "live": false,
-      "returncode": 0,
-      "state": "exited",
-      "timestamp": 1797172367.6948745
-    },
-    {
-      "exit_time": 1797132903.346098,
-      "job_id": "nice-error-tolerance-plan-b-20261212-v12-adaptive-shard09-v3",
-      "kind": "formal_shard",
-      "live": false,
-      "returncode": 0,
-      "state": "exited",
-      "timestamp": 1797132903.346098
     }
   ],
   "repair": {
@@ -5119,7 +5372,7 @@
   },
   "rest_publisher_health": {
     "error_type": "URLError",
-    "observed_at": 1797457316.7418854
+    "observed_at": 1797458075.3610685
   },
   "resume_audit": {
     "deferred_detection": [
@@ -5146,13 +5399,13 @@
       "spec_hash": "4b29d2da109a009533a7d338f801c411ce9face0df02d5e5e2d71bbc0a17edbf"
     },
     "inherited_candidate_rows": 55000,
-    "previous_shard": "nice-error-tolerance-plan-b-20261216-v12-adaptive-shard15",
+    "previous_shard": "nice-error-tolerance-plan-b-20261216-v12-adaptive-shard17",
     "priority_policy": "non-detection-five-shard-campaign-v01",
-    "timestamp": 1797457157.54654
+    "timestamp": 1797457770.293385
   },
-  "running_job": "nice-error-tolerance-plan-b-20261216-v12-adaptive-shard16",
+  "running_job": "nice-error-tolerance-plan-b-20261216-v12-adaptive-shard18",
   "scheduler": {
-    "deadline": 1797541757.5466793,
+    "deadline": 1797542370.2935615,
     "formal_ledger_read_only": true,
     "formal_rows_published": 293117,
     "gpu": {},
@@ -7514,7 +7767,7 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1797457338.1152875,
+    "timestamp": 1797458101.2069793,
     "validation": {
       "attempt_history": {
         "deberta": {
@@ -7540,6 +7793,20 @@
           "stage": "compute",
           "state": "ready"
         },
+        "deepseekmoe": {
+          "error_type": null,
+          "returncode": 0,
+          "shard": 18,
+          "stage": "prepare",
+          "state": "policy_review"
+        },
+        "dinov3": {
+          "error_type": null,
+          "returncode": 0,
+          "shard": 18,
+          "stage": "prepare",
+          "state": "policy_review"
+        },
         "electra": {
           "error_type": "HfHubHTTPError",
           "returncode": 1,
@@ -7561,10 +7828,24 @@
           "stage": "prepare",
           "state": "blocked_prepare"
         },
+        "gemma3_12b": {
+          "error_type": "ReadTimeout",
+          "returncode": 1,
+          "shard": 18,
+          "stage": "prepare",
+          "state": "blocked_prepare"
+        },
         "gemma3_1b": {
           "error_type": "ReadTimeout",
           "returncode": 1,
           "shard": 15,
+          "stage": "prepare",
+          "state": "blocked_prepare"
+        },
+        "gemma3_4b": {
+          "error_type": "ReadTimeout",
+          "returncode": 1,
+          "shard": 16,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -7602,9 +7883,65 @@
           "shard": 15,
           "stage": "prepare",
           "state": "blocked_prepare"
+        },
+        "qwen35_4b": {
+          "error_type": "ValueError",
+          "returncode": 1,
+          "shard": 16,
+          "stage": "prepare",
+          "state": "blocked_prepare"
+        },
+        "qwen35_9b": {
+          "error_type": "ValueError",
+          "returncode": 1,
+          "shard": 16,
+          "stage": "prepare",
+          "state": "blocked_prepare"
+        },
+        "siglip2": {
+          "error_type": "RuntimeError",
+          "returncode": 1,
+          "shard": 16,
+          "stage": "prepare",
+          "state": "blocked_prepare"
+        },
+        "vmamba": {
+          "error_type": null,
+          "returncode": 0,
+          "shard": 18,
+          "stage": "prepare",
+          "state": "policy_review"
+        },
+        "wav2vec2": {
+          "error_type": "ReadTimeout",
+          "returncode": 1,
+          "shard": 17,
+          "stage": "prepare",
+          "state": "blocked_prepare"
+        },
+        "whisperlarge": {
+          "error_type": "ModuleNotFoundError",
+          "returncode": 1,
+          "shard": 18,
+          "stage": "prepare",
+          "state": "blocked_prepare"
+        },
+        "whispermedium": {
+          "error_type": "ReadTimeout",
+          "returncode": 1,
+          "shard": 17,
+          "stage": "prepare",
+          "state": "blocked_prepare"
+        },
+        "whispertiny": {
+          "error_type": "ReadTimeout",
+          "returncode": 1,
+          "shard": 17,
+          "stage": "prepare",
+          "state": "blocked_prepare"
         }
       },
-      "campaign_shard": 16,
+      "campaign_shard": 18,
       "candidate_base_complete": 11,
       "candidate_levels": {
         "albert": {
@@ -8683,13 +9020,168 @@
       "dependency": {
         "cap": 120,
         "returncode": 0,
-        "started": 1797457157.690771,
+        "started": 1797457770.445752,
         "state": "ready"
       },
       "formal_rows_added": 0,
       "formal_rows_preserved": 293117,
       "fp32_diagnostic": {
-        "state": "not_scheduled"
+        "gpu": 0,
+        "model": "efficientformerv2",
+        "report": {
+          "baseline": 0.8292,
+          "model": "efficientformerv2",
+          "n": 20,
+          "protocol": "separate paired FP32 diagnostic; not a formal B1.2 trial",
+          "rows": [
+            {
+              "fp16_retention": 0.0,
+              "fp16_status": "numeric_failure",
+              "fp32_retention": 0.000723589001447178,
+              "fp32_status": "ok",
+              "trial_id": 0
+            },
+            {
+              "fp16_retention": 0.0,
+              "fp16_status": "numeric_failure",
+              "fp32_retention": 0.00120598166907863,
+              "fp32_status": "ok",
+              "trial_id": 1
+            },
+            {
+              "fp16_retention": 0.0,
+              "fp16_status": "numeric_failure",
+              "fp32_retention": 0.00120598166907863,
+              "fp32_status": "ok",
+              "trial_id": 2
+            },
+            {
+              "fp16_retention": 0.0,
+              "fp16_status": "numeric_failure",
+              "fp32_retention": 0.001929570670525808,
+              "fp32_status": "ok",
+              "trial_id": 3
+            },
+            {
+              "fp16_retention": 0.0,
+              "fp16_status": "numeric_failure",
+              "fp32_retention": 0.00120598166907863,
+              "fp32_status": "ok",
+              "trial_id": 4
+            },
+            {
+              "fp16_retention": 0.0,
+              "fp16_status": "numeric_failure",
+              "fp32_retention": 0.000964785335262904,
+              "fp32_status": "ok",
+              "trial_id": 5
+            },
+            {
+              "fp16_retention": 0.0,
+              "fp16_status": "numeric_failure",
+              "fp32_retention": 0.00120598166907863,
+              "fp32_status": "ok",
+              "trial_id": 6
+            },
+            {
+              "fp16_retention": 0.0,
+              "fp16_status": "numeric_failure",
+              "fp32_retention": 0.001447178002894356,
+              "fp32_status": "ok",
+              "trial_id": 7
+            },
+            {
+              "fp16_retention": 0.0,
+              "fp16_status": "numeric_failure",
+              "fp32_retention": 0.000964785335262904,
+              "fp32_status": "ok",
+              "trial_id": 8
+            },
+            {
+              "fp16_retention": 0.0,
+              "fp16_status": "numeric_failure",
+              "fp32_retention": 0.000964785335262904,
+              "fp32_status": "ok",
+              "trial_id": 9
+            },
+            {
+              "fp16_retention": 0.0,
+              "fp16_status": "numeric_failure",
+              "fp32_retention": 0.000482392667631452,
+              "fp32_status": "ok",
+              "trial_id": 10
+            },
+            {
+              "fp16_retention": 0.0,
+              "fp16_status": "numeric_failure",
+              "fp32_retention": 0.00120598166907863,
+              "fp32_status": "ok",
+              "trial_id": 11
+            },
+            {
+              "fp16_retention": 0.0,
+              "fp16_status": "numeric_failure",
+              "fp32_retention": 0.001447178002894356,
+              "fp32_status": "ok",
+              "trial_id": 12
+            },
+            {
+              "fp16_retention": 0.0,
+              "fp16_status": "numeric_failure",
+              "fp32_retention": 0.00120598166907863,
+              "fp32_status": "ok",
+              "trial_id": 13
+            },
+            {
+              "fp16_retention": 0.0,
+              "fp16_status": "numeric_failure",
+              "fp32_retention": 0.000964785335262904,
+              "fp32_status": "ok",
+              "trial_id": 14
+            },
+            {
+              "fp16_retention": 0.0,
+              "fp16_status": "numeric_failure",
+              "fp32_retention": 0.000964785335262904,
+              "fp32_status": "ok",
+              "trial_id": 15
+            },
+            {
+              "fp16_retention": 0.0,
+              "fp16_status": "numeric_failure",
+              "fp32_retention": 0.00120598166907863,
+              "fp32_status": "ok",
+              "trial_id": 16
+            },
+            {
+              "fp16_retention": 0.0,
+              "fp16_status": "numeric_failure",
+              "fp32_retention": 0.001447178002894356,
+              "fp32_status": "ok",
+              "trial_id": 17
+            },
+            {
+              "fp16_retention": 0.0,
+              "fp16_status": "numeric_failure",
+              "fp32_retention": 0.000723589001447178,
+              "fp32_status": "ok",
+              "trial_id": 18
+            },
+            {
+              "fp16_retention": 0.0,
+              "fp16_status": "numeric_failure",
+              "fp32_retention": 0.00120598166907863,
+              "fp32_status": "ok",
+              "trial_id": 19
+            }
+          ],
+          "status_counts": {
+            "ok": 20
+          },
+          "timestamp": 1797457906.3578827
+        },
+        "returncode": 0,
+        "state": "finished"
       },
       "gpu": {},
       "inherited_candidate_rows": 55000,
@@ -8700,10 +9192,17 @@
       "phase": "non_detection",
       "priority_policy": "non-detection-five-shard-campaign-v01",
       "scheduled_preparations": [
-        "siglip2",
-        "qwen35_4b",
-        "gemma3_4b",
-        "qwen35_9b"
+        "whisperlarge",
+        "gemma3_12b",
+        "vmamba",
+        "dinov3",
+        "deepseekmoe",
+        "mamba2",
+        "electra",
+        "deberta",
+        "whispertiny",
+        "wav2vec2",
+        "whispermedium"
       ],
       "tasks": {
         "albert": {
@@ -8724,7 +9223,7 @@
         "deberta": {
           "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
           "candidate_rows": 0,
-          "state": "held_not_scheduled"
+          "state": "pending_prepare"
         },
         "debertal": {
           "candidate_checkpoint": "Gladiator/microsoft-deberta-v3-large_cls_sst2",
@@ -8739,12 +9238,14 @@
         "deepseekmoe": {
           "candidate_checkpoint": "deepseek-ai/deepseek-moe-16b-base",
           "candidate_rows": 0,
-          "state": "held_not_scheduled"
+          "returncode": 0,
+          "state": "policy_review"
         },
         "dinov3": {
           "candidate_checkpoint": "vit_base_patch16_dinov3.lvd1689m",
           "candidate_rows": 0,
-          "state": "held_not_scheduled"
+          "returncode": 0,
+          "state": "policy_review"
         },
         "efficientformerv2": {
           "candidate_checkpoint": "efficientformerv2_s2.snap_dist_in1k",
@@ -8754,7 +9255,7 @@
         "electra": {
           "candidate_checkpoint": "Hazqeel/electra-small-finetuned-sst2",
           "candidate_rows": 0,
-          "state": "held_not_scheduled"
+          "state": "pending_prepare"
         },
         "gemma2_2b": {
           "candidate_checkpoint": "google/gemma-2-2b",
@@ -8769,7 +9270,9 @@
         "gemma3_12b": {
           "candidate_checkpoint": "google/gemma-3-12b-pt",
           "candidate_rows": 0,
-          "state": "held_not_scheduled"
+          "error_type": "ReadTimeout",
+          "returncode": 1,
+          "state": "blocked_prepare"
         },
         "gemma3_1b": {
           "candidate_checkpoint": "google/gemma-3-1b-pt",
@@ -8779,7 +9282,7 @@
         "gemma3_4b": {
           "candidate_checkpoint": "google/gemma-3-4b-pt",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "state": "held_not_scheduled"
         },
         "llama31_8b": {
           "candidate_checkpoint": "meta-llama/Llama-3.1-8B",
@@ -8799,7 +9302,7 @@
         "mamba2": {
           "candidate_checkpoint": "AntonV/mamba2-2.7b-hf",
           "candidate_rows": 0,
-          "state": "held_not_scheduled"
+          "state": "preparing"
         },
         "mistral7b": {
           "candidate_checkpoint": "mistralai/Mistral-7B-v0.3",
@@ -8824,12 +9327,12 @@
         "qwen35_4b": {
           "candidate_checkpoint": "Qwen/Qwen3.5-4B-Base",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "state": "held_not_scheduled"
         },
         "qwen35_9b": {
           "candidate_checkpoint": "Qwen/Qwen3.5-9B-Base",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "state": "held_not_scheduled"
         },
         "repvit": {
           "candidate_checkpoint": "repvit_m1_5.dist_450e_in1k",
@@ -8839,7 +9342,7 @@
         "siglip2": {
           "candidate_checkpoint": "google/siglip2-base-patch16-224",
           "candidate_rows": 0,
-          "state": "preparing"
+          "state": "held_not_scheduled"
         },
         "swinv2base": {
           "candidate_checkpoint": "swinv2_base_window12to16_192to256.ms_in22k_ft_in1k",
@@ -8849,36 +9352,39 @@
         "vmamba": {
           "candidate_checkpoint": "vmamba_tiny",
           "candidate_rows": 0,
-          "state": "held_not_scheduled"
+          "returncode": 0,
+          "state": "policy_review"
         },
         "wav2vec2": {
           "candidate_checkpoint": "facebook/wav2vec2-base-960h",
           "candidate_rows": 0,
-          "state": "held_not_scheduled"
+          "state": "pending_prepare"
         },
         "whisperlarge": {
           "candidate_checkpoint": "openai/whisper-large-v3-turbo",
           "candidate_rows": 0,
-          "state": "held_not_scheduled"
+          "error_type": "ModuleNotFoundError",
+          "returncode": 1,
+          "state": "blocked_prepare"
         },
         "whispermedium": {
           "candidate_checkpoint": "openai/whisper-medium",
           "candidate_rows": 0,
-          "state": "held_not_scheduled"
+          "state": "pending_prepare"
         },
         "whispertiny": {
           "candidate_checkpoint": "openai/whisper-tiny",
           "candidate_rows": 0,
-          "state": "held_not_scheduled"
+          "state": "pending_prepare"
         }
       },
-      "timestamp": 1797457338.1152875
+      "timestamp": 1797458101.2069793
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1797457359.9240892,
+  "timestamp": 1797458114.681924,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
