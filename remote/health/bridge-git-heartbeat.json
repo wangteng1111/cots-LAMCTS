@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797389823.6725588
+      "timestamp": 1797390786.4346323
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1797389829.0482383
+    "last_success_unix": 1797390742.0708282
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1047,7 +1047,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "74",
+      "temperature_c": "73",
       "utilization_pct": "100"
     },
     {
@@ -1056,8 +1056,8 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "66",
-      "utilization_pct": "79"
+      "temperature_c": "59",
+      "utilization_pct": "27"
     }
   ],
   "gpu_error": null,
@@ -1104,14 +1104,14 @@
       "gpu": {
         "0": {
           "model": "convnextv2huge",
-          "rows": 295,
+          "rows": 324,
           "sigma": 50,
           "started": 1797389042.5271661,
           "task_kind": "compute"
         },
         "1": {
           "model": "olmo3_7b",
-          "rows": 83,
+          "rows": 240,
           "sigma": 10,
           "started": 1797389042.5457752,
           "task_kind": "compute"
@@ -3475,7 +3475,7 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1797389823.4579988,
+      "timestamp": 1797390784.5787253,
       "validation": {
         "candidate_base_complete": 5,
         "candidate_levels": {
@@ -3571,8 +3571,8 @@
             "50": {
               "complete": false,
               "minimum_retention": 0.00022391401701746532,
-              "n": 295,
-              "summary_n": 275
+              "n": 324,
+              "summary_n": 300
             }
           },
           "deberta": {
@@ -3994,9 +3994,9 @@
           "olmo3_7b": {
             "10": {
               "complete": false,
-              "minimum_retention": 0.9520174133480847,
-              "n": 83,
-              "summary_n": 75
+              "minimum_retention": 0.9503433329878168,
+              "n": 240,
+              "summary_n": 225
             },
             "20": {
               "complete": false,
@@ -4120,7 +4120,7 @@
             }
           }
         },
-        "candidate_rows": 29378,
+        "candidate_rows": 29564,
         "deferred_detection": [
           "yolov8",
           "yolov10",
@@ -4151,21 +4151,21 @@
         "gpu": {
           "0": {
             "model": "convnextv2huge",
-            "rows": 295,
+            "rows": 324,
             "sigma": 50,
             "started": 1797389042.5271661,
             "task_kind": "compute"
           },
           "1": {
             "model": "olmo3_7b",
-            "rows": 83,
+            "rows": 240,
             "sigma": 10,
             "started": 1797389042.5457752,
             "task_kind": "compute"
           }
         },
         "inherited_candidate_rows": 29274,
-        "new_candidate_rows": 104,
+        "new_candidate_rows": 290,
         "nms_paired_trials": 0,
         "non_detection_pending_adapter": 36,
         "note": "Candidate continuation totals include Shard12 inherited records; no automatic formal promotion",
@@ -4180,11 +4180,12 @@
           "clipl": {
             "candidate_checkpoint": "openai/clip-vit-large-patch14",
             "candidate_rows": 0,
-            "state": "preparing"
+            "returncode": 0,
+            "state": "ready"
           },
           "convnextv2huge": {
             "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
-            "candidate_rows": 4295,
+            "candidate_rows": 4324,
             "gpu": 0,
             "sigma": 50,
             "state": "running"
@@ -4192,12 +4193,16 @@
           "deberta": {
             "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "ReadTimeout",
+            "returncode": 1,
+            "state": "blocked_prepare"
           },
           "deeplab": {
             "candidate_checkpoint": "deeplabv3_mobilenet_v3_large",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "RuntimeError",
+            "returncode": 1,
+            "state": "blocked_prepare"
           },
           "efficientformerv2": {
             "candidate_checkpoint": "efficientformerv2_s2.snap_dist_in1k",
@@ -4207,37 +4212,51 @@
           "electra": {
             "candidate_checkpoint": "Hazqeel/electra-small-finetuned-sst2",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "HfHubHTTPError",
+            "returncode": 1,
+            "state": "blocked_prepare"
           },
           "gemma2_2b": {
             "candidate_checkpoint": "google/gemma-2-2b",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "GatedRepoError",
+            "returncode": 1,
+            "state": "blocked_prepare"
           },
           "gemma2_9b": {
             "candidate_checkpoint": "google/gemma-2-9b",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "GatedRepoError",
+            "returncode": 1,
+            "state": "blocked_prepare"
           },
           "gemma3_1b": {
             "candidate_checkpoint": "google/gemma-3-1b-pt",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "ReadTimeout",
+            "returncode": 1,
+            "state": "blocked_prepare"
           },
           "llama31_8b": {
             "candidate_checkpoint": "meta-llama/Llama-3.1-8B",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "GatedRepoError",
+            "returncode": 1,
+            "state": "blocked_prepare"
           },
           "llama32_1b": {
             "candidate_checkpoint": "meta-llama/Llama-3.2-1B",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "ReadTimeout",
+            "returncode": 1,
+            "state": "blocked_prepare"
           },
           "llama32_3b": {
             "candidate_checkpoint": "meta-llama/Llama-3.2-3B",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "GatedRepoError",
+            "returncode": 1,
+            "state": "blocked_prepare"
           },
           "mamba2": {
             "candidate_checkpoint": "AntonV/mamba2-2.7b-hf",
@@ -4258,7 +4277,7 @@
           },
           "olmo3_7b": {
             "candidate_checkpoint": "allenai/Olmo-3-1025-7B",
-            "candidate_rows": 83,
+            "candidate_rows": 240,
             "gpu": 1,
             "sigma": 10,
             "state": "running"
@@ -4276,24 +4295,25 @@
           "vmamba": {
             "candidate_checkpoint": "vmamba_tiny",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "returncode": 0,
+            "state": "policy_review"
           }
         },
-        "timestamp": 1797389823.4579988
+        "timestamp": 1797390784.5787253
       }
     }
   },
   "loadavg": [
-    4.94677734375,
-    4.3935546875,
-    3.00732421875
+    4.466796875,
+    4.6103515625,
+    4.07861328125
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1797389041.3612158,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797389823.6725588,
+  "local_supervisor_updated_at": 1797390786.4346323,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 32,
+  "outbox_count": 41,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -4302,7 +4322,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797389823.6725588
+      "timestamp": 1797390786.4346323
     },
     {
       "exit_time": 1797389039.2057545,
@@ -4579,8 +4599,8 @@
     }
   },
   "rest_publisher_health": {
-    "error_type": "TimeoutError",
-    "observed_at": 1797389815.0248084
+    "error_type": "URLError",
+    "observed_at": 1797390782.2379587
   },
   "resume_audit": {
     "deferred_detection": [
@@ -4619,14 +4639,14 @@
     "gpu": {
       "0": {
         "model": "convnextv2huge",
-        "rows": 295,
+        "rows": 324,
         "sigma": 50,
         "started": 1797389042.5271661,
         "task_kind": "compute"
       },
       "1": {
         "model": "olmo3_7b",
-        "rows": 83,
+        "rows": 240,
         "sigma": 10,
         "started": 1797389042.5457752,
         "task_kind": "compute"
@@ -6990,7 +7010,7 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1797389823.4579988,
+    "timestamp": 1797390784.5787253,
     "validation": {
       "candidate_base_complete": 5,
       "candidate_levels": {
@@ -7086,8 +7106,8 @@
           "50": {
             "complete": false,
             "minimum_retention": 0.00022391401701746532,
-            "n": 295,
-            "summary_n": 275
+            "n": 324,
+            "summary_n": 300
           }
         },
         "deberta": {
@@ -7509,9 +7529,9 @@
         "olmo3_7b": {
           "10": {
             "complete": false,
-            "minimum_retention": 0.9520174133480847,
-            "n": 83,
-            "summary_n": 75
+            "minimum_retention": 0.9503433329878168,
+            "n": 240,
+            "summary_n": 225
           },
           "20": {
             "complete": false,
@@ -7635,7 +7655,7 @@
           }
         }
       },
-      "candidate_rows": 29378,
+      "candidate_rows": 29564,
       "deferred_detection": [
         "yolov8",
         "yolov10",
@@ -7666,21 +7686,21 @@
       "gpu": {
         "0": {
           "model": "convnextv2huge",
-          "rows": 295,
+          "rows": 324,
           "sigma": 50,
           "started": 1797389042.5271661,
           "task_kind": "compute"
         },
         "1": {
           "model": "olmo3_7b",
-          "rows": 83,
+          "rows": 240,
           "sigma": 10,
           "started": 1797389042.5457752,
           "task_kind": "compute"
         }
       },
       "inherited_candidate_rows": 29274,
-      "new_candidate_rows": 104,
+      "new_candidate_rows": 290,
       "nms_paired_trials": 0,
       "non_detection_pending_adapter": 36,
       "note": "Candidate continuation totals include Shard12 inherited records; no automatic formal promotion",
@@ -7695,11 +7715,12 @@
         "clipl": {
           "candidate_checkpoint": "openai/clip-vit-large-patch14",
           "candidate_rows": 0,
-          "state": "preparing"
+          "returncode": 0,
+          "state": "ready"
         },
         "convnextv2huge": {
           "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
-          "candidate_rows": 4295,
+          "candidate_rows": 4324,
           "gpu": 0,
           "sigma": 50,
           "state": "running"
@@ -7707,12 +7728,16 @@
         "deberta": {
           "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "ReadTimeout",
+          "returncode": 1,
+          "state": "blocked_prepare"
         },
         "deeplab": {
           "candidate_checkpoint": "deeplabv3_mobilenet_v3_large",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "RuntimeError",
+          "returncode": 1,
+          "state": "blocked_prepare"
         },
         "efficientformerv2": {
           "candidate_checkpoint": "efficientformerv2_s2.snap_dist_in1k",
@@ -7722,37 +7747,51 @@
         "electra": {
           "candidate_checkpoint": "Hazqeel/electra-small-finetuned-sst2",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "HfHubHTTPError",
+          "returncode": 1,
+          "state": "blocked_prepare"
         },
         "gemma2_2b": {
           "candidate_checkpoint": "google/gemma-2-2b",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "GatedRepoError",
+          "returncode": 1,
+          "state": "blocked_prepare"
         },
         "gemma2_9b": {
           "candidate_checkpoint": "google/gemma-2-9b",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "GatedRepoError",
+          "returncode": 1,
+          "state": "blocked_prepare"
         },
         "gemma3_1b": {
           "candidate_checkpoint": "google/gemma-3-1b-pt",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "ReadTimeout",
+          "returncode": 1,
+          "state": "blocked_prepare"
         },
         "llama31_8b": {
           "candidate_checkpoint": "meta-llama/Llama-3.1-8B",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "GatedRepoError",
+          "returncode": 1,
+          "state": "blocked_prepare"
         },
         "llama32_1b": {
           "candidate_checkpoint": "meta-llama/Llama-3.2-1B",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "ReadTimeout",
+          "returncode": 1,
+          "state": "blocked_prepare"
         },
         "llama32_3b": {
           "candidate_checkpoint": "meta-llama/Llama-3.2-3B",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "GatedRepoError",
+          "returncode": 1,
+          "state": "blocked_prepare"
         },
         "mamba2": {
           "candidate_checkpoint": "AntonV/mamba2-2.7b-hf",
@@ -7773,7 +7812,7 @@
         },
         "olmo3_7b": {
           "candidate_checkpoint": "allenai/Olmo-3-1025-7B",
-          "candidate_rows": 83,
+          "candidate_rows": 240,
           "gpu": 1,
           "sigma": 10,
           "state": "running"
@@ -7791,16 +7830,17 @@
         "vmamba": {
           "candidate_checkpoint": "vmamba_tiny",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "returncode": 0,
+          "state": "policy_review"
         }
       },
-      "timestamp": 1797389823.4579988
+      "timestamp": 1797390784.5787253
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1797389832.5183096,
+  "timestamp": 1797390801.746796,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
