@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797451674.4107194
+      "timestamp": 1797452005.8639722
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
-    "error_type": null,
-    "last_success_unix": 1797451649.940316
+    "error_type": "TimeoutExpired",
+    "last_success_unix": 1797451867.1175137
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1047,8 +1047,8 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "54",
-      "utilization_pct": "38"
+      "temperature_c": "53",
+      "utilization_pct": "36"
     },
     {
       "index": 1,
@@ -1056,7 +1056,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "40",
+      "temperature_c": "39",
       "utilization_pct": "0"
     }
   ],
@@ -1104,9 +1104,9 @@
       "gpu": {
         "0": {
           "model": "deeplab",
-          "rows": 829,
-          "sigma": 20,
-          "started": 1797451219.5542872,
+          "rows": 413,
+          "sigma": 30,
+          "started": 1797451766.5497754,
           "task_kind": "compute"
         }
       },
@@ -3468,7 +3468,7 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1797451673.3756218,
+      "timestamp": 1797452003.9649308,
       "validation": {
         "attempt_history": {
           "deberta": {
@@ -3482,7 +3482,7 @@
             "error_type": null,
             "returncode": 0,
             "shard": 14,
-            "sigma": 10,
+            "sigma": 20,
             "stage": "compute",
             "state": "ready"
           },
@@ -3702,16 +3702,16 @@
               "summary_n": 1000
             },
             "20": {
-              "complete": false,
+              "complete": true,
               "minimum_retention": 0.0,
-              "n": 829,
-              "summary_n": 825
+              "n": 1000,
+              "summary_n": 1000
             },
             "30": {
               "complete": false,
-              "minimum_retention": null,
-              "n": 0,
-              "summary_n": 0
+              "minimum_retention": 0.0,
+              "n": 413,
+              "summary_n": 400
             },
             "40": {
               "complete": false,
@@ -4591,7 +4591,7 @@
             }
           }
         },
-        "candidate_rows": 46829,
+        "candidate_rows": 47413,
         "deferred_detection": [
           "yolov8",
           "yolov10",
@@ -4621,14 +4621,14 @@
         "gpu": {
           "0": {
             "model": "deeplab",
-            "rows": 829,
-            "sigma": 20,
-            "started": 1797451219.5542872,
+            "rows": 413,
+            "sigma": 30,
+            "started": 1797451766.5497754,
             "task_kind": "compute"
           }
         },
         "inherited_candidate_rows": 45000,
-        "new_candidate_rows": 1829,
+        "new_candidate_rows": 2413,
         "nms_paired_trials": 0,
         "non_detection_pending_adapter": 36,
         "note": "Candidate continuation totals include all preceding records; no automatic formal promotion",
@@ -4670,10 +4670,10 @@
           },
           "deeplab": {
             "candidate_checkpoint": "deeplabv3_mobilenet_v3_large",
-            "candidate_rows": 1829,
+            "candidate_rows": 2413,
             "gpu": 0,
             "returncode": 0,
-            "sigma": 20,
+            "sigma": 30,
             "state": "running"
           },
           "deepseekmoe": {
@@ -4816,21 +4816,21 @@
             "state": "held_not_scheduled"
           }
         },
-        "timestamp": 1797451673.3756218
+        "timestamp": 1797452003.9649308
       }
     }
   },
   "loadavg": [
-    1.0927734375,
-    1.0947265625,
-    1.2216796875
+    1.0166015625,
+    1.03271484375,
+    1.1484375
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1797450620.0690098,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797451674.4107194,
+  "local_supervisor_updated_at": 1797452005.8639722,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 200,
+  "outbox_count": 210,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -4839,7 +4839,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797451674.4107194
+      "timestamp": 1797452005.8639722
     },
     {
       "exit_time": 1797450618.176841,
@@ -5116,8 +5116,8 @@
     }
   },
   "rest_publisher_health": {
-    "error_type": "TimeoutError",
-    "observed_at": 1797451635.5577052
+    "error_type": "URLError",
+    "observed_at": 1797451999.1377213
   },
   "resume_audit": {
     "deferred_detection": [
@@ -5156,9 +5156,9 @@
     "gpu": {
       "0": {
         "model": "deeplab",
-        "rows": 829,
-        "sigma": 20,
-        "started": 1797451219.5542872,
+        "rows": 413,
+        "sigma": 30,
+        "started": 1797451766.5497754,
         "task_kind": "compute"
       }
     },
@@ -7520,7 +7520,7 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1797451673.3756218,
+    "timestamp": 1797452003.9649308,
     "validation": {
       "attempt_history": {
         "deberta": {
@@ -7534,7 +7534,7 @@
           "error_type": null,
           "returncode": 0,
           "shard": 14,
-          "sigma": 10,
+          "sigma": 20,
           "stage": "compute",
           "state": "ready"
         },
@@ -7754,16 +7754,16 @@
             "summary_n": 1000
           },
           "20": {
-            "complete": false,
+            "complete": true,
             "minimum_retention": 0.0,
-            "n": 829,
-            "summary_n": 825
+            "n": 1000,
+            "summary_n": 1000
           },
           "30": {
             "complete": false,
-            "minimum_retention": null,
-            "n": 0,
-            "summary_n": 0
+            "minimum_retention": 0.0,
+            "n": 413,
+            "summary_n": 400
           },
           "40": {
             "complete": false,
@@ -8643,7 +8643,7 @@
           }
         }
       },
-      "candidate_rows": 46829,
+      "candidate_rows": 47413,
       "deferred_detection": [
         "yolov8",
         "yolov10",
@@ -8673,14 +8673,14 @@
       "gpu": {
         "0": {
           "model": "deeplab",
-          "rows": 829,
-          "sigma": 20,
-          "started": 1797451219.5542872,
+          "rows": 413,
+          "sigma": 30,
+          "started": 1797451766.5497754,
           "task_kind": "compute"
         }
       },
       "inherited_candidate_rows": 45000,
-      "new_candidate_rows": 1829,
+      "new_candidate_rows": 2413,
       "nms_paired_trials": 0,
       "non_detection_pending_adapter": 36,
       "note": "Candidate continuation totals include all preceding records; no automatic formal promotion",
@@ -8722,10 +8722,10 @@
         },
         "deeplab": {
           "candidate_checkpoint": "deeplabv3_mobilenet_v3_large",
-          "candidate_rows": 1829,
+          "candidate_rows": 2413,
           "gpu": 0,
           "returncode": 0,
-          "sigma": 20,
+          "sigma": 30,
           "state": "running"
         },
         "deepseekmoe": {
@@ -8868,13 +8868,13 @@
           "state": "held_not_scheduled"
         }
       },
-      "timestamp": 1797451673.3756218
+      "timestamp": 1797452003.9649308
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1797451688.089484,
+  "timestamp": 1797452022.8485262,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
