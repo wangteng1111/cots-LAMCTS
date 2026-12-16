@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797450831.9312258,
+  "timestamp": 1797451162.4881094,
   "campaign_shard": 14,
   "phase": "non_detection",
   "attempt_history": {
@@ -41,14 +41,18 @@
       "shard": 13
     },
     "electra": {
-      "error_type": "HfHubHTTPError",
+      "stage": "prepare",
       "state": "blocked_prepare",
-      "shard": 13
+      "error_type": "HfHubHTTPError",
+      "shard": 14,
+      "returncode": 1
     },
     "deberta": {
-      "error_type": "ReadTimeout",
+      "stage": "prepare",
       "state": "blocked_prepare",
-      "shard": 13
+      "error_type": "ReadTimeout",
+      "shard": 14,
+      "returncode": 1
     },
     "mamba2": {
       "stage": "prepare",
@@ -94,7 +98,7 @@
     "deeplab": {
       "state": "running",
       "candidate_checkpoint": "deeplabv3_mobilenet_v3_large",
-      "candidate_rows": 265,
+      "candidate_rows": 896,
       "returncode": 0,
       "gpu": 0,
       "sigma": 10
@@ -145,14 +149,18 @@
       "candidate_rows": 0
     },
     "electra": {
-      "state": "preparing",
+      "state": "blocked_prepare",
       "candidate_checkpoint": "Hazqeel/electra-small-finetuned-sst2",
-      "candidate_rows": 0
+      "candidate_rows": 0,
+      "returncode": 1,
+      "error_type": "HfHubHTTPError"
     },
     "deberta": {
-      "state": "pending_prepare",
+      "state": "blocked_prepare",
       "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
-      "candidate_rows": 0
+      "candidate_rows": 0,
+      "returncode": 1,
+      "error_type": "ReadTimeout"
     },
     "mamba2": {
       "state": "blocked_prepare",
@@ -242,7 +250,7 @@
       "model": "deeplab",
       "sigma": 10,
       "task_kind": "compute",
-      "rows": 265,
+      "rows": 896,
       "started": 1797450627.6072931
     }
   },
@@ -409,10 +417,10 @@
     },
     "deeplab": {
       "10": {
-        "n": 265,
+        "n": 896,
         "complete": false,
-        "summary_n": 250,
-        "minimum_retention": 0.03896634681452644
+        "summary_n": 875,
+        "minimum_retention": 0.03789751923512058
       },
       "20": {
         "n": 0,
@@ -1304,9 +1312,9 @@
       }
     }
   },
-  "candidate_rows": 45265,
+  "candidate_rows": 45896,
   "inherited_candidate_rows": 45000,
-  "new_candidate_rows": 265,
+  "new_candidate_rows": 896,
   "formal_rows_added": 0,
   "formal_rows_preserved": 293117,
   "nms_paired_trials": 0,
