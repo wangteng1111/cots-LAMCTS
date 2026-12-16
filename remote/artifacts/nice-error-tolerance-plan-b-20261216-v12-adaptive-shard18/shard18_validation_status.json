@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797459183.5180488,
+  "timestamp": 1797459514.2294226,
   "campaign_shard": 18,
   "phase": "non_detection",
   "attempt_history": {
@@ -127,8 +127,8 @@
     "wav2vec2": {
       "stage": "prepare",
       "state": "blocked_prepare",
-      "error_type": "ReadTimeout",
-      "shard": 17,
+      "error_type": "ModuleNotFoundError",
+      "shard": 18,
       "returncode": 1
     },
     "whispermedium": {
@@ -353,7 +353,7 @@
       "error_type": "ModuleNotFoundError"
     },
     "whispermedium": {
-      "state": "pending_prepare",
+      "state": "preparing",
       "candidate_checkpoint": "openai/whisper-medium",
       "candidate_rows": 0
     },
@@ -365,9 +365,11 @@
       "error_type": "ModuleNotFoundError"
     },
     "wav2vec2": {
-      "state": "preparing",
+      "state": "blocked_prepare",
       "candidate_checkpoint": "facebook/wav2vec2-base-960h",
-      "candidate_rows": 0
+      "candidate_rows": 0,
+      "returncode": 1,
+      "error_type": "ModuleNotFoundError"
     }
   },
   "gpu": {},
