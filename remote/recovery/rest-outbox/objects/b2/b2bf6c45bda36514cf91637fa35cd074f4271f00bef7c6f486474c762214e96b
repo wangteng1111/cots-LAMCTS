@@ -1,0 +1,777 @@
+SHARD13_IDENTITY_SELF_TEST_PASS
+SHARD13_ASSIGN 0 compute convnextv2huge 50
+SHARD13_PREP mamba2
+SHARD13_ASSIGN 1 compute olmo3_7b 10
+GPU 1 NVIDIA GeForce RTX 5090 2.14.0+cu130
+GPU 0 NVIDIA GeForce RTX 5090 2.14.0+cu130
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+TOKENIZER_DEPS_OK 0.2.0 5.29.5
+ImageNet organized validation: /mnt/data/share/datasets/ILSVRC/Data/CLS/val
+Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+`rope_scaling`'s beta_fast field must be a float, got 32
+`rope_scaling`'s beta_slow field must be a float, got 1
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 123.17it/s]
+Token indices sequence length is longer than the specified maximum sequence length for this model (289305 > 65536). Running this sequence through the model will result in indexing errors
+Fetching 5 files:  20%|██        | 1/5 [00:20<01:20, 20.00s/it]'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=60)"), '(Request ID: c06ede21-b7f8-4f17-8c2c-ffbcef670177)')' thrown while requesting HEAD https://huggingface.co/AntonV/mamba2-2.7b-hf/resolve/ef542707386fa9ec86bbf8a35ed2952af84bf566/special_tokens_map.json
+Retrying in 1s [Retry 1/5].
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=60)"), '(Request ID: 683eeb4b-7186-42b5-a866-a7a4690fdc1d)')' thrown while requesting HEAD https://huggingface.co/AntonV/mamba2-2.7b-hf/resolve/ef542707386fa9ec86bbf8a35ed2952af84bf566/model.safetensors
+Retrying in 1s [Retry 1/5].
+B_BASELINE convnextv2huge 50 0.8932 659477984 557864 resume 274
+Fetching 5 files:  40%|████      | 2/5 [01:02<01:33, 31.19s/it]Fetching 5 files:  60%|██████    | 3/5 [01:05<00:43, 21.81s/it]Fetching 5 files:  80%|████████  | 4/5 [01:05<00:16, 16.47s/it]B_PROGRESS convnextv2huge 50 275 0.00112 ok secs 32.091
+Fetching 5 files: 100%|██████████| 5/5 [02:41<00:00, 32.25s/it]Fetching 5 files: 100%|██████████| 5/5 [02:41<00:00, 32.25s/it]
+SHARD13_PREP clipl
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  12%|█▎        | 1/8 [00:20<02:20, 20.00s/it]'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=60)"), '(Request ID: 30bf70be-1274-4f92-ae24-bfa49ff90f93)')' thrown while requesting HEAD https://huggingface.co/openai/clip-vit-large-patch14/resolve/32bd64288804d66eefd0ccbe215aa642df71cc41/config.json
+Retrying in 1s [Retry 1/5].
+Fetching 8 files:  25%|██▌       | 2/8 [01:02<03:06, 31.16s/it]Fetching 8 files:  38%|███▊      | 3/8 [01:02<01:44, 20.94s/it]Fetching 8 files:  50%|█████     | 4/8 [01:03<01:03, 15.81s/it]Fetching 8 files:  62%|██████▎   | 5/8 [01:04<00:38, 12.81s/it]Fetching 8 files:  75%|███████▌  | 6/8 [01:04<00:21, 10.74s/it]B_BASELINE olmo3_7b 10 0.08304539924938502 6886744064 0 resume 0
+B_PROGRESS olmo3_7b 10 1 0.967742 ok secs 5.473
+'(ReadTimeoutError("HTTPSConnectionPool(host='us.aws.cdn.hf.co', port=443): Read timed out. (read timeout=120)"), '(Request ID: 02c83a88-8d21-448f-a07b-241781eadde6)')' thrown while requesting GET https://huggingface.co/openai/clip-vit-large-patch14/resolve/32bd64288804d66eefd0ccbe215aa642df71cc41/model.safetensors
+Retrying in 1s [Retry 1/5].
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=120)"), '(Request ID: 1e4acba6-91f5-4c48-9c49-ad57c778da7c)')' thrown while requesting GET https://huggingface.co/api/resolve-cache/models/openai/clip-vit-large-patch14/32bd64288804d66eefd0ccbe215aa642df71cc41/vocab.json
+Retrying in 1s [Retry 1/5].
+Fetching 8 files:  88%|████████▊ | 7/8 [03:07<00:26, 26.72s/it]'(ReadTimeoutError("HTTPSConnectionPool(host='us.aws.cdn.hf.co', port=443): Read timed out. (read timeout=120)"), '(Request ID: 76fdb541-948c-4acb-a891-1b3395fbedd4)')' thrown while requesting GET https://huggingface.co/openai/clip-vit-large-patch14/resolve/32bd64288804d66eefd0ccbe215aa642df71cc41/model.safetensors
+Retrying in 2s [Retry 2/5].
+B_PROGRESS olmo3_7b 10 25 0.961911 ok secs 5.824
+B_PROGRESS olmo3_7b 10 50 0.953998 ok secs 6.063
+B_PROGRESS olmo3_7b 10 75 0.967087 ok secs 6.147
+Fetching 8 files: 100%|██████████| 8/8 [10:18<00:00, 77.32s/it]Fetching 8 files: 100%|██████████| 8/8 [10:18<00:00, 77.32s/it]
+ImageNet organized validation: /mnt/data/share/datasets/ILSVRC/Data/CLS/val
+SHARD13_PREP electra
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  83%|████████▎ | 5/6 [00:20<00:04,  4.00s/it]B_PROGRESS olmo3_7b 10 100 0.965559 ok secs 6.335
+B_PROGRESS convnextv2huge 50 300 0.000672 ok secs 32.922
+'(ReadTimeoutError("HTTPSConnectionPool(host='us.aws.cdn.hf.co', port=443): Read timed out. (read timeout=120)"), '(Request ID: 4381a75f-9d2a-40fb-ba2f-70d84df084ed)')' thrown while requesting GET https://huggingface.co/Hazqeel/electra-small-finetuned-sst2/resolve/c18f367b25b94ee55c9ef8679257afe748def143/pytorch_model.bin
+Retrying in 1s [Retry 1/5].
+Fetching 6 files: 100%|██████████| 6/6 [02:35<00:00, 25.96s/it]Fetching 6 files: 100%|██████████| 6/6 [02:35<00:00, 25.96s/it]
+SHARD13_PREP deberta
+SHARD13_PREP vmamba
+/var/lib/cots-lamcts/venv/lib/python3.12/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+SHARD13_PREP deeplab
+SHARD13_PREP llama32_1b
+B_PROGRESS olmo3_7b 10 125 0.973748 ok secs 5.864
+SHARD13_PREP gemma3_1b
+SHARD13_PREP gemma2_2b
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files:  50%|█████     | 5/10 [00:00<00:00,  6.59it/s]Fetching 10 files:  60%|██████    | 6/10 [00:00<00:00,  7.90it/s]Fetching 10 files:  80%|████████  | 8/10 [00:00<00:00, 10.53it/s]
+B_PROGRESS olmo3_7b 10 150 0.959488 ok secs 6.153
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=60)"), '(Request ID: 595eff80-2267-4d66-9741-11aa7f8d4a40)')' thrown while requesting HEAD https://huggingface.co/google/gemma-2-2b/resolve/c5ebcd40d208330abc697524c919956e692655cf/model.safetensors.index.json
+Retrying in 1s [Retry 1/5].
+SHARD13_PREP llama32_3b
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files:  18%|█▊        | 2/11 [00:01<00:05,  1.65it/s]Fetching 11 files:  27%|██▋       | 3/11 [00:01<00:03,  2.47it/s]Fetching 11 files:  82%|████████▏ | 9/11 [00:01<00:00,  7.39it/s]
+SHARD13_PREP llama31_8b
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Fetching 12 files:  17%|█▋        | 2/12 [00:01<00:06,  1.59it/s]Fetching 12 files:  33%|███▎      | 4/12 [00:01<00:02,  2.81it/s]Fetching 12 files:  83%|████████▎ | 10/12 [00:01<00:00,  7.01it/s]
+SHARD13_PREP gemma2_9b
+Fetching 15 files:   0%|          | 0/15 [00:00<?, ?it/s]Fetching 15 files: 100%|██████████| 15/15 [00:01<00:00, 13.04it/s]Fetching 15 files: 100%|██████████| 15/15 [00:01<00:00, 13.03it/s]
+B_PROGRESS olmo3_7b 10 175 0.97063 ok secs 5.753
+B_PROGRESS olmo3_7b 10 200 0.963602 ok secs 6.023
+B_PROGRESS olmo3_7b 10 225 0.96451 ok secs 6.421
+B_PROGRESS convnextv2huge 50 325 0.000224 ok secs 32.929
+B_PROGRESS olmo3_7b 10 250 0.968174 ok secs 5.794
+B_PROGRESS olmo3_7b 10 275 0.961862 ok secs 5.949
+B_PROGRESS olmo3_7b 10 300 0.968597 ok secs 5.541
+B_PROGRESS olmo3_7b 10 325 0.973093 ok secs 6.004
+B_PROGRESS olmo3_7b 10 350 0.981238 ok secs 5.998
+B_PROGRESS olmo3_7b 10 375 0.974912 ok secs 5.591
+B_PROGRESS convnextv2huge 50 350 0.00112 ok secs 32.953
+B_PROGRESS olmo3_7b 10 400 0.960497 ok secs 6.323
+B_PROGRESS olmo3_7b 10 425 0.965422 ok secs 6.104
+B_PROGRESS olmo3_7b 10 450 0.96715 ok secs 5.754
+B_PROGRESS olmo3_7b 10 475 0.960675 ok secs 5.615
+B_PROGRESS olmo3_7b 10 500 0.957861 ok secs 6.302
+B_PROGRESS convnextv2huge 50 375 0.001343 ok secs 32.942
+B_PROGRESS olmo3_7b 10 525 0.966956 ok secs 5.709
+B_PROGRESS olmo3_7b 10 550 0.955738 ok secs 6.259
+B_PROGRESS olmo3_7b 10 575 0.971515 ok secs 5.695
+B_PROGRESS olmo3_7b 10 600 0.972453 ok secs 5.568
+B_PROGRESS olmo3_7b 10 625 0.964443 ok secs 6.552
+B_PROGRESS olmo3_7b 10 650 0.971903 ok secs 6.437
+B_PROGRESS convnextv2huge 50 400 0.001567 ok secs 32.974
+B_PROGRESS olmo3_7b 10 675 0.967651 ok secs 5.995
+B_PROGRESS olmo3_7b 10 700 0.961799 ok secs 5.709
+B_PROGRESS olmo3_7b 10 725 0.955914 ok secs 6.497
+B_PROGRESS olmo3_7b 10 750 0.961151 ok secs 6.204
+B_PROGRESS olmo3_7b 10 775 0.958265 ok secs 6.108
+B_PROGRESS convnextv2huge 50 425 0.00112 ok secs 32.957
+B_PROGRESS olmo3_7b 10 800 0.9611 ok secs 6.481
+B_PROGRESS olmo3_7b 10 825 0.965072 ok secs 6.125
+B_PROGRESS olmo3_7b 10 850 0.963196 ok secs 5.625
+B_PROGRESS olmo3_7b 10 875 0.966233 ok secs 6.107
+B_PROGRESS olmo3_7b 10 900 0.965841 ok secs 6.254
+B_PROGRESS convnextv2huge 50 450 0.000896 ok secs 32.983
+B_PROGRESS olmo3_7b 10 925 0.954025 ok secs 6.155
+B_PROGRESS olmo3_7b 10 950 0.974161 ok secs 6.098
+B_PROGRESS olmo3_7b 10 975 0.970596 ok secs 5.951
+B_PROGRESS olmo3_7b 10 1000 0.964583 ok secs 6.19
+SHARD13_ASSIGN 1 compute mistral7b 10
+GPU 1 NVIDIA GeForce RTX 5090 2.14.0+cu130
+Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 152.61it/s]
+B_BASELINE mistral7b 10 0.1184475257504452 7113539584 0 resume 0
+B_PROGRESS mistral7b 10 1 0.957389 ok secs 5.755
+B_PROGRESS convnextv2huge 50 475 0.00112 ok secs 32.926
+B_PROGRESS mistral7b 10 25 0.945451 ok secs 6.869
+B_PROGRESS mistral7b 10 50 0.95442 ok secs 6.153
+B_PROGRESS mistral7b 10 75 0.966252 ok secs 6.146
+B_PROGRESS mistral7b 10 100 0.943695 ok secs 6.584
+B_PROGRESS mistral7b 10 125 0.960467 ok secs 6.516
+B_PROGRESS convnextv2huge 50 500 0.00112 ok secs 32.919
+B_PROGRESS mistral7b 10 150 0.973375 ok secs 6.307
+B_PROGRESS mistral7b 10 175 0.964856 ok secs 6.529
+B_PROGRESS mistral7b 10 200 0.952748 ok secs 6.376
+B_PROGRESS mistral7b 10 225 0.974992 ok secs 6.06
+B_PROGRESS mistral7b 10 250 0.961501 ok secs 6.161
+B_PROGRESS convnextv2huge 50 525 0.000672 ok secs 32.934
+B_PROGRESS mistral7b 10 275 0.951915 ok secs 5.542
+B_PROGRESS mistral7b 10 300 0.954676 ok secs 6.49
+B_PROGRESS mistral7b 10 325 0.9583 ok secs 5.782
+B_PROGRESS mistral7b 10 350 0.973876 ok secs 6.617
+B_PROGRESS mistral7b 10 375 0.950366 ok secs 7.024
+B_PROGRESS convnextv2huge 50 550 0.001567 ok secs 32.939
+B_PROGRESS mistral7b 10 400 0.962266 ok secs 6.743
+B_PROGRESS mistral7b 10 425 0.963481 ok secs 6.773
+B_PROGRESS mistral7b 10 450 0.951392 ok secs 5.992
+B_PROGRESS mistral7b 10 475 0.946091 ok secs 5.672
+B_PROGRESS mistral7b 10 500 0.975091 ok secs 5.734
+B_PROGRESS mistral7b 10 525 0.978851 ok secs 5.7
+B_PROGRESS convnextv2huge 50 575 0.00112 ok secs 32.992
+B_PROGRESS mistral7b 10 550 0.96214 ok secs 5.709
+B_PROGRESS mistral7b 10 575 0.970761 ok secs 5.736
+B_PROGRESS mistral7b 10 600 0.968735 ok secs 6.155
+B_PROGRESS mistral7b 10 625 0.94898 ok secs 5.723
+B_PROGRESS mistral7b 10 650 0.958736 ok secs 6.097
+B_PROGRESS convnextv2huge 50 600 0.00112 ok secs 32.846
+B_PROGRESS mistral7b 10 675 0.964806 ok secs 6.123
+B_PROGRESS mistral7b 10 700 0.96572 ok secs 5.668
+B_PROGRESS mistral7b 10 725 0.958856 ok secs 5.581
+B_PROGRESS mistral7b 10 750 0.962629 ok secs 5.965
+B_PROGRESS mistral7b 10 775 0.954496 ok secs 5.655
+B_PROGRESS mistral7b 10 800 0.953952 ok secs 5.595
+B_PROGRESS convnextv2huge 50 625 0.00112 ok secs 32.926
+B_PROGRESS mistral7b 10 825 0.960562 ok secs 6.139
+B_PROGRESS mistral7b 10 850 0.943835 ok secs 6.727
+B_PROGRESS mistral7b 10 875 0.963637 ok secs 6.103
+B_PROGRESS mistral7b 10 900 0.971499 ok secs 6.052
+B_PROGRESS mistral7b 10 925 0.956388 ok secs 6.446
+B_PROGRESS mistral7b 10 950 0.975987 ok secs 5.877
+B_PROGRESS convnextv2huge 50 650 0.00112 ok secs 32.966
+B_PROGRESS mistral7b 10 975 0.961422 ok secs 5.562
+B_PROGRESS mistral7b 10 1000 0.952804 ok secs 5.571
+SHARD13_ASSIGN 1 compute clipl 10
+GPU 1 NVIDIA GeForce RTX 5090 2.14.0+cu130
+ImageNet organized validation: /mnt/data/share/datasets/ILSVRC/Data/CLS/val
+B_BASELINE clipl 10 0.7164 388902912 374528 resume 0
+B_PROGRESS clipl 10 1 0.971245 ok secs 7.734
+B_PROGRESS clipl 10 25 0.952261 ok secs 7.274
+B_PROGRESS clipl 10 50 0.936348 ok secs 7.303
+B_PROGRESS convnextv2huge 50 675 0.00112 ok secs 32.993
+B_PROGRESS clipl 10 75 0.964545 ok secs 7.286
+B_PROGRESS clipl 10 100 0.970966 ok secs 7.474
+B_PROGRESS clipl 10 125 0.96957 ok secs 7.308
+B_PROGRESS clipl 10 150 0.966778 ok secs 7.294
+B_PROGRESS convnextv2huge 50 700 0.00112 ok secs 33.003
+B_PROGRESS clipl 10 175 0.959799 ok secs 7.285
+B_PROGRESS clipl 10 200 0.954774 ok secs 7.289
+B_PROGRESS clipl 10 225 0.980458 ok secs 7.288
+B_PROGRESS clipl 10 250 0.972362 ok secs 7.3
+B_PROGRESS clipl 10 275 0.965103 ok secs 7.477
+B_PROGRESS convnextv2huge 50 725 0.00112 ok secs 32.987
+B_PROGRESS clipl 10 300 0.961195 ok secs 7.296
+B_PROGRESS clipl 10 325 0.968174 ok secs 7.481
+B_PROGRESS clipl 10 350 0.96957 ok secs 7.3
+B_PROGRESS clipl 10 375 0.972083 ok secs 7.309
+B_PROGRESS convnextv2huge 50 750 0.000896 ok secs 33.0
+B_PROGRESS clipl 10 400 0.964266 ok secs 7.429
+B_PROGRESS clipl 10 425 0.95952 ok secs 7.304
+B_PROGRESS clipl 10 450 0.977387 ok secs 7.298
+B_PROGRESS clipl 10 475 0.972362 ok secs 7.299
+B_PROGRESS clipl 10 500 0.963987 ok secs 7.441
+B_PROGRESS convnextv2huge 50 775 0.00112 ok secs 32.984
+B_PROGRESS clipl 10 525 0.962312 ok secs 7.295
+B_PROGRESS clipl 10 550 0.948632 ok secs 7.488
+B_PROGRESS clipl 10 575 0.975154 ok secs 7.296
+B_PROGRESS clipl 10 600 0.965662 ok secs 7.297
+B_PROGRESS convnextv2huge 50 800 0.000672 ok secs 32.996
+B_PROGRESS clipl 10 625 0.955053 ok secs 7.302
+B_PROGRESS clipl 10 650 0.959241 ok secs 7.302
+B_PROGRESS clipl 10 675 0.967058 ok secs 7.452
+B_PROGRESS clipl 10 700 0.95617 ok secs 7.314
+B_PROGRESS clipl 10 725 0.967058 ok secs 7.492
+B_PROGRESS convnextv2huge 50 825 0.00112 ok secs 33.008
+B_PROGRESS clipl 10 750 0.973758 ok secs 7.309
+B_PROGRESS clipl 10 775 0.951703 ok secs 7.449
+B_PROGRESS clipl 10 800 0.961195 ok secs 7.424
+B_PROGRESS clipl 10 825 0.964545 ok secs 7.296
+B_PROGRESS convnextv2huge 50 850 0.002015 ok secs 33.007
+B_PROGRESS clipl 10 850 0.956728 ok secs 7.306
+B_PROGRESS clipl 10 875 0.961753 ok secs 7.303
+B_PROGRESS clipl 10 900 0.962032 ok secs 7.42
+B_PROGRESS clipl 10 925 0.963707 ok secs 7.308
+B_PROGRESS clipl 10 950 0.964266 ok secs 7.432
+B_PROGRESS convnextv2huge 50 875 0.001567 ok secs 33.013
+B_PROGRESS clipl 10 975 0.960078 ok secs 7.304
+B_PROGRESS clipl 10 1000 0.968453 ok secs 7.311
+SHARD13_ASSIGN 1 compute mistral7b 20
+GPU 1 NVIDIA GeForce RTX 5090 2.14.0+cu130
+Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 147.67it/s]
+B_BASELINE mistral7b 20 0.1184475257504452 7113539584 0 resume 0
+B_PROGRESS mistral7b 20 1 0.856455 ok secs 5.155
+B_PROGRESS mistral7b 20 25 0.836029 ok secs 5.672
+B_PROGRESS convnextv2huge 50 900 0.001343 ok secs 32.976
+B_PROGRESS mistral7b 20 50 0.832376 ok secs 6.154
+B_PROGRESS mistral7b 20 75 0.852824 ok secs 6.015
+B_PROGRESS mistral7b 20 100 0.869774 ok secs 6.665
+B_PROGRESS mistral7b 20 125 0.818599 ok secs 5.992
+B_PROGRESS mistral7b 20 150 0.839284 ok secs 5.63
+B_PROGRESS mistral7b 20 175 0.85781 ok secs 5.815
+B_PROGRESS convnextv2huge 50 925 0.001343 ok secs 32.968
+B_PROGRESS mistral7b 20 200 0.820567 ok secs 6.069
+B_PROGRESS mistral7b 20 225 0.855266 ok secs 5.68
+B_PROGRESS mistral7b 20 250 0.87685 ok secs 5.933
+B_PROGRESS mistral7b 20 275 0.848626 ok secs 6.781
+B_PROGRESS mistral7b 20 300 0.848272 ok secs 6.269
+B_PROGRESS convnextv2huge 50 950 0.00112 ok secs 32.959
+B_PROGRESS mistral7b 20 325 0.859207 ok secs 5.003
+B_PROGRESS mistral7b 20 350 0.865106 ok secs 5.727
+B_PROGRESS mistral7b 20 375 0.863561 ok secs 6.16
+B_PROGRESS mistral7b 20 400 0.858443 ok secs 6.078
+B_PROGRESS mistral7b 20 425 0.853375 ok secs 6.169
+B_PROGRESS mistral7b 20 450 0.849017 ok secs 6.697
+B_PROGRESS convnextv2huge 50 975 0.00112 ok secs 32.952
+B_PROGRESS mistral7b 20 475 0.846987 ok secs 6.812
+B_PROGRESS mistral7b 20 500 0.86822 ok secs 6.864
+B_PROGRESS mistral7b 20 525 0.850443 ok secs 6.206
+B_PROGRESS mistral7b 20 550 0.853088 ok secs 7.906
+B_PROGRESS mistral7b 20 575 0.848106 ok secs 6.672
+B_PROGRESS convnextv2huge 50 1000 0.0 ok secs 32.97
+SHARD13_ASSIGN 0 compute olmo3_7b 20
+GPU 0 NVIDIA GeForce RTX 5090 2.14.0+cu130
+Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+`rope_scaling`'s beta_fast field must be a float, got 32
+`rope_scaling`'s beta_slow field must be a float, got 1
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 119.65it/s]
+Token indices sequence length is longer than the specified maximum sequence length for this model (289305 > 65536). Running this sequence through the model will result in indexing errors
+B_PROGRESS mistral7b 20 600 0.843307 ok secs 6.393
+B_BASELINE olmo3_7b 20 0.08304539924938502 6886744064 0 resume 0
+B_PROGRESS olmo3_7b 20 1 0.859999 ok secs 7.376
+B_PROGRESS mistral7b 20 625 0.843128 ok secs 5.591
+B_PROGRESS olmo3_7b 20 25 0.867528 ok secs 7.164
+B_PROGRESS mistral7b 20 650 0.849936 ok secs 7.584
+B_PROGRESS olmo3_7b 20 50 0.853233 ok secs 7.23
+B_PROGRESS mistral7b 20 675 0.855551 ok secs 7.475
+B_PROGRESS olmo3_7b 20 75 0.861224 ok secs 6.529
+B_PROGRESS mistral7b 20 700 0.856417 ok secs 7.09
+B_PROGRESS olmo3_7b 20 100 0.865159 ok secs 6.601
+B_PROGRESS mistral7b 20 725 0.853097 ok secs 5.577
+B_PROGRESS olmo3_7b 20 125 0.85368 ok secs 7.42
+B_PROGRESS mistral7b 20 750 0.851985 ok secs 6.979
+B_PROGRESS mistral7b 20 775 0.856747 ok secs 5.596
+B_PROGRESS olmo3_7b 20 150 0.871223 ok secs 7.491
+B_PROGRESS mistral7b 20 800 0.835802 ok secs 5.331
+B_PROGRESS olmo3_7b 20 175 0.854751 ok secs 7.931
+B_PROGRESS mistral7b 20 825 0.873034 ok secs 6.41
+B_PROGRESS olmo3_7b 20 200 0.858492 ok secs 7.167
+B_PROGRESS mistral7b 20 850 0.861702 ok secs 5.546
+B_PROGRESS olmo3_7b 20 225 0.877239 ok secs 7.602
+B_PROGRESS mistral7b 20 875 0.87027 ok secs 5.307
+B_PROGRESS mistral7b 20 900 0.863348 ok secs 5.295
+B_PROGRESS olmo3_7b 20 250 0.854398 ok secs 6.924
+B_PROGRESS mistral7b 20 925 0.845274 ok secs 5.626
+B_PROGRESS olmo3_7b 20 275 0.845189 ok secs 7.018
+B_PROGRESS mistral7b 20 950 0.852938 ok secs 5.225
+B_PROGRESS olmo3_7b 20 300 0.846142 ok secs 6.404
+B_PROGRESS mistral7b 20 975 0.873961 ok secs 5.365
+B_PROGRESS olmo3_7b 20 325 0.858929 ok secs 7.332
+B_PROGRESS mistral7b 20 1000 0.847806 ok secs 5.219
+SHARD13_ASSIGN 1 compute clipl 20
+GPU 1 NVIDIA GeForce RTX 5090 2.14.0+cu130
+ImageNet organized validation: /mnt/data/share/datasets/ILSVRC/Data/CLS/val
+B_BASELINE clipl 20 0.7164 388902912 374528 resume 0
+B_PROGRESS clipl 20 1 0.75321 ok secs 6.964
+B_PROGRESS olmo3_7b 20 350 0.852239 ok secs 6.26
+B_PROGRESS clipl 20 25 0.801228 ok secs 7.331
+B_PROGRESS olmo3_7b 20 375 0.859842 ok secs 6.288
+B_PROGRESS clipl 20 50 0.782524 ok secs 7.345
+B_PROGRESS olmo3_7b 20 400 0.875275 ok secs 6.228
+B_PROGRESS clipl 20 75 0.778615 ok secs 7.371
+B_PROGRESS olmo3_7b 20 425 0.854141 ok secs 6.255
+B_PROGRESS clipl 20 100 0.775265 ok secs 7.359
+B_PROGRESS olmo3_7b 20 450 0.856942 ok secs 6.157
+B_PROGRESS olmo3_7b 20 475 0.859004 ok secs 6.378
+B_PROGRESS clipl 20 125 0.796482 ok secs 7.528
+B_PROGRESS olmo3_7b 20 500 0.862577 ok secs 6.167
+B_PROGRESS clipl 20 150 0.793412 ok secs 7.367
+B_PROGRESS olmo3_7b 20 525 0.864729 ok secs 6.228
+B_PROGRESS clipl 20 175 0.816304 ok secs 7.453
+B_PROGRESS olmo3_7b 20 550 0.861978 ok secs 6.298
+B_PROGRESS clipl 20 200 0.787828 ok secs 7.261
+B_PROGRESS olmo3_7b 20 575 0.859656 ok secs 6.091
+B_PROGRESS clipl 20 225 0.79732 ok secs 7.372
+B_PROGRESS olmo3_7b 20 600 0.839153 ok secs 6.351
+B_PROGRESS clipl 20 250 0.794807 ok secs 7.381
+B_PROGRESS olmo3_7b 20 625 0.863066 ok secs 5.93
+B_PROGRESS olmo3_7b 20 650 0.849486 ok secs 6.263
+B_PROGRESS clipl 20 275 0.789224 ok secs 7.568
+B_PROGRESS olmo3_7b 20 675 0.872585 ok secs 5.861
+B_PROGRESS clipl 20 300 0.778615 ok secs 7.516
+B_PROGRESS olmo3_7b 20 700 0.869762 ok secs 5.847
+B_PROGRESS clipl 20 325 0.792016 ok secs 7.272
+B_PROGRESS olmo3_7b 20 725 0.860929 ok secs 5.907
+B_PROGRESS clipl 20 350 0.806253 ok secs 7.261
+B_PROGRESS olmo3_7b 20 750 0.857048 ok secs 5.86
+B_PROGRESS olmo3_7b 20 775 0.869973 ok secs 5.848
+B_PROGRESS clipl 20 375 0.758236 ok secs 7.357
+B_PROGRESS olmo3_7b 20 800 0.861895 ok secs 5.952
+B_PROGRESS clipl 20 400 0.798995 ok secs 7.348
+B_PROGRESS olmo3_7b 20 825 0.853282 ok secs 5.908
+B_PROGRESS clipl 20 425 0.763819 ok secs 7.575
+B_PROGRESS olmo3_7b 20 850 0.842784 ok secs 5.971
+B_PROGRESS clipl 20 450 0.807929 ok secs 7.354
+B_PROGRESS olmo3_7b 20 875 0.848606 ok secs 5.835
+B_PROGRESS olmo3_7b 20 900 0.875066 ok secs 6.13
+B_PROGRESS clipl 20 475 0.781965 ok secs 7.49
+B_PROGRESS olmo3_7b 20 925 0.857631 ok secs 5.934
+B_PROGRESS clipl 20 500 0.788386 ok secs 7.347
+B_PROGRESS olmo3_7b 20 950 0.846907 ok secs 5.909
+B_PROGRESS clipl 20 525 0.73311 ok secs 7.348
+B_PROGRESS olmo3_7b 20 975 0.853016 ok secs 6.748
+B_PROGRESS clipl 20 550 0.764657 ok secs 7.361
+B_PROGRESS olmo3_7b 20 1000 0.859184 ok secs 6.234
+SHARD13_ASSIGN 0 compute mistral7b 30
+GPU 0 NVIDIA GeForce RTX 5090 2.14.0+cu130
+Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 155.76it/s]
+B_PROGRESS clipl 20 575 0.793691 ok secs 7.346
+B_BASELINE mistral7b 30 0.1184475257504452 7113539584 0 resume 0
+B_PROGRESS mistral7b 30 1 0.680474 ok secs 5.782
+B_PROGRESS clipl 20 600 0.796203 ok secs 7.52
+B_PROGRESS mistral7b 30 25 0.628792 ok secs 5.542
+B_PROGRESS clipl 20 625 0.809604 ok secs 7.497
+B_PROGRESS mistral7b 30 50 0.63384 ok secs 6.079
+B_PROGRESS mistral7b 30 75 0.630636 ok secs 5.809
+B_PROGRESS clipl 20 650 0.705472 ok secs 7.334
+B_PROGRESS mistral7b 30 100 0.672961 ok secs 5.873
+B_PROGRESS clipl 20 675 0.802066 ok secs 7.313
+B_PROGRESS mistral7b 30 125 0.678081 ok secs 5.902
+B_PROGRESS clipl 20 700 0.768565 ok secs 7.46
+B_PROGRESS mistral7b 30 150 0.65539 ok secs 5.884
+B_PROGRESS mistral7b 30 175 0.684142 ok secs 5.767
+B_PROGRESS clipl 20 725 0.785315 ok secs 7.495
+B_PROGRESS mistral7b 30 200 0.660733 ok secs 5.967
+B_PROGRESS clipl 20 750 0.789782 ok secs 7.334
+B_PROGRESS mistral7b 30 225 0.658075 ok secs 5.641
+B_PROGRESS clipl 20 775 0.729202 ok secs 7.327
+B_PROGRESS mistral7b 30 250 0.648949 ok secs 5.84
+B_PROGRESS clipl 20 800 0.803462 ok secs 7.348
+B_PROGRESS mistral7b 30 275 0.66766 ok secs 5.479
+B_PROGRESS mistral7b 30 300 0.662648 ok secs 5.557
+B_PROGRESS clipl 20 825 0.786711 ok secs 7.371
+B_PROGRESS mistral7b 30 325 0.671218 ok secs 5.847
+B_PROGRESS clipl 20 850 0.738973 ok secs 7.31
+B_PROGRESS mistral7b 30 350 0.669875 ok secs 5.804
+B_PROGRESS clipl 20 875 0.775824 ok secs 7.366
+B_PROGRESS mistral7b 30 375 0.686322 ok secs 5.998
+B_PROGRESS clipl 20 900 0.773311 ok secs 7.375
+B_PROGRESS mistral7b 30 400 0.677587 ok secs 6.609
+B_PROGRESS mistral7b 30 425 0.656064 ok secs 5.641
+B_PROGRESS clipl 20 925 0.795366 ok secs 7.228
+B_PROGRESS mistral7b 30 450 0.565891 ok secs 6.372
+B_PROGRESS clipl 20 950 0.780011 ok secs 7.352
+B_PROGRESS mistral7b 30 475 0.67761 ok secs 5.704
+B_PROGRESS clipl 20 975 0.744835 ok secs 7.386
+B_PROGRESS mistral7b 30 500 0.673431 ok secs 5.899
+B_PROGRESS clipl 20 1000 0.751256 ok secs 7.391
+SHARD13_ASSIGN 1 compute olmo3_7b 30
+GPU 1 NVIDIA GeForce RTX 5090 2.14.0+cu130
+Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+`rope_scaling`'s beta_fast field must be a float, got 32
+`rope_scaling`'s beta_slow field must be a float, got 1
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 111.89it/s]
+Token indices sequence length is longer than the specified maximum sequence length for this model (289305 > 65536). Running this sequence through the model will result in indexing errors
+B_PROGRESS mistral7b 30 525 0.641814 ok secs 5.835
+B_PROGRESS mistral7b 30 550 0.660145 ok secs 5.552
+B_BASELINE olmo3_7b 30 0.08304539924938502 6886744064 0 resume 0
+B_PROGRESS olmo3_7b 30 1 0.686731 ok secs 4.797
+B_PROGRESS mistral7b 30 575 0.661239 ok secs 6.172
+B_PROGRESS olmo3_7b 30 25 0.68296 ok secs 6.208
+B_PROGRESS mistral7b 30 600 0.616787 ok secs 5.341
+B_PROGRESS olmo3_7b 30 50 0.682031 ok secs 5.713
+B_PROGRESS mistral7b 30 625 0.661754 ok secs 4.995
+B_PROGRESS olmo3_7b 30 75 0.695753 ok secs 6.42
+B_PROGRESS mistral7b 30 650 0.664977 ok secs 5.643
+B_PROGRESS mistral7b 30 675 0.669999 ok secs 4.868
+B_PROGRESS olmo3_7b 30 100 0.664584 ok secs 6.515
+B_PROGRESS mistral7b 30 700 0.669544 ok secs 5.037
+B_PROGRESS olmo3_7b 30 125 0.660144 ok secs 5.947
+B_PROGRESS mistral7b 30 725 0.651198 ok secs 4.472
+B_PROGRESS olmo3_7b 30 150 0.671487 ok secs 5.798
+B_PROGRESS mistral7b 30 750 0.680708 ok secs 4.568
+B_PROGRESS olmo3_7b 30 175 0.675767 ok secs 6.356
+B_PROGRESS mistral7b 30 775 0.575601 ok secs 5.5
+B_PROGRESS olmo3_7b 30 200 0.67779 ok secs 5.582
+B_PROGRESS mistral7b 30 800 0.67353 ok secs 4.765
+B_PROGRESS olmo3_7b 30 225 0.6923 ok secs 6.1
+B_PROGRESS mistral7b 30 825 0.634475 ok secs 4.612
+B_PROGRESS mistral7b 30 850 0.66706 ok secs 4.716
+B_PROGRESS olmo3_7b 30 250 0.682349 ok secs 5.272
+B_PROGRESS mistral7b 30 875 0.657034 ok secs 6.132
+B_PROGRESS olmo3_7b 30 275 0.632756 ok secs 6.322
+B_PROGRESS mistral7b 30 900 0.684107 ok secs 5.07
+B_PROGRESS olmo3_7b 30 300 0.703085 ok secs 4.819
+B_PROGRESS mistral7b 30 925 0.659573 ok secs 5.05
+B_PROGRESS olmo3_7b 30 325 0.650013 ok secs 4.616
+B_PROGRESS mistral7b 30 950 0.673478 ok secs 4.599
+B_PROGRESS olmo3_7b 30 350 0.66837 ok secs 6.145
+B_PROGRESS mistral7b 30 975 0.676042 ok secs 5.584
+B_PROGRESS olmo3_7b 30 375 0.684735 ok secs 5.636
+B_PROGRESS mistral7b 30 1000 0.6707 ok secs 5.355
+SHARD13_ASSIGN 0 compute clipl 30
+GPU 0 NVIDIA GeForce RTX 5090 2.14.0+cu130
+ImageNet organized validation: /mnt/data/share/datasets/ILSVRC/Data/CLS/val
+B_BASELINE clipl 30 0.7164 388902912 374528 resume 0
+B_PROGRESS clipl 30 1 0.242044 ok secs 6.078
+B_PROGRESS olmo3_7b 30 400 0.637138 ok secs 6.159
+B_PROGRESS clipl 30 25 0.254606 ok secs 6.413
+B_PROGRESS olmo3_7b 30 425 0.617104 ok secs 6.117
+B_PROGRESS clipl 30 50 0.373255 ok secs 6.266
+B_PROGRESS olmo3_7b 30 450 0.639982 ok secs 5.974
+B_PROGRESS clipl 30 75 0.404802 ok secs 6.423
+B_PROGRESS olmo3_7b 30 475 0.686196 ok secs 6.075
+B_PROGRESS clipl 30 100 0.177834 ok secs 6.271
+B_PROGRESS olmo3_7b 30 500 0.635613 ok secs 6.609
+B_PROGRESS clipl 30 125 0.236739 ok secs 6.305
+B_PROGRESS olmo3_7b 30 525 0.667093 ok secs 6.141
+B_PROGRESS clipl 30 150 0.286153 ok secs 6.304
+B_PROGRESS olmo3_7b 30 550 0.659343 ok secs 6.344
+B_PROGRESS clipl 30 175 0.302903 ok secs 6.276
+B_PROGRESS olmo3_7b 30 575 0.662821 ok secs 5.979
+B_PROGRESS clipl 30 200 0.313512 ok secs 6.434
+B_PROGRESS olmo3_7b 30 600 0.625391 ok secs 6.11
+B_PROGRESS clipl 30 225 0.197376 ok secs 6.276
+B_PROGRESS olmo3_7b 30 625 0.689623 ok secs 5.917
+B_PROGRESS clipl 30 250 0.268007 ok secs 6.311
+B_PROGRESS olmo3_7b 30 650 0.67947 ok secs 6.073
+B_PROGRESS clipl 30 275 0.273869 ok secs 6.278
+B_PROGRESS olmo3_7b 30 675 0.681956 ok secs 5.908
+B_PROGRESS clipl 30 300 0.303741 ok secs 6.307
+B_PROGRESS olmo3_7b 30 700 0.663633 ok secs 6.107
+B_PROGRESS clipl 30 325 0.306812 ok secs 6.425
+B_PROGRESS olmo3_7b 30 725 0.681838 ok secs 5.895
+B_PROGRESS clipl 30 350 0.187046 ok secs 6.27
+B_PROGRESS olmo3_7b 30 750 0.674816 ok secs 5.83
+B_PROGRESS clipl 30 375 0.372697 ok secs 6.376
+B_PROGRESS olmo3_7b 30 775 0.653465 ok secs 5.929
+B_PROGRESS olmo3_7b 30 800 0.676611 ok secs 5.77
+B_PROGRESS clipl 30 400 0.232552 ok secs 6.269
+B_PROGRESS olmo3_7b 30 825 0.671749 ok secs 5.77
+B_PROGRESS clipl 30 425 0.339475 ok secs 6.271
+B_PROGRESS olmo3_7b 30 850 0.669996 ok secs 5.884
+B_PROGRESS clipl 30 450 0.255165 ok secs 6.302
+B_PROGRESS olmo3_7b 30 875 0.672207 ok secs 5.917
+B_PROGRESS clipl 30 475 0.179229 ok secs 6.26
+B_PROGRESS olmo3_7b 30 900 0.648416 ok secs 5.7
+B_PROGRESS clipl 30 500 0.277778 ok secs 6.271
+B_PROGRESS olmo3_7b 30 925 0.668885 ok secs 6.073
+B_PROGRESS clipl 30 525 0.301787 ok secs 6.27
+B_PROGRESS olmo3_7b 30 950 0.653262 ok secs 6.077
+B_PROGRESS clipl 30 550 0.265215 ok secs 6.419
+B_PROGRESS olmo3_7b 30 975 0.654645 ok secs 6.074
+B_PROGRESS clipl 30 575 0.182021 ok secs 6.268
+B_PROGRESS olmo3_7b 30 1000 0.668447 ok secs 5.921
+SHARD13_ASSIGN 1 compute mistral7b 40
+GPU 1 NVIDIA GeForce RTX 5090 2.14.0+cu130
+Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 156.29it/s]
+B_PROGRESS clipl 30 600 0.307929 ok secs 6.424
+B_BASELINE mistral7b 40 0.1184475257504452 7113539584 0 resume 0
+B_PROGRESS mistral7b 40 1 0.342625 ok secs 6.004
+B_PROGRESS clipl 30 625 0.261027 ok secs 6.344
+B_PROGRESS mistral7b 40 25 0.350908 ok secs 5.777
+B_PROGRESS clipl 30 650 0.285036 ok secs 6.331
+B_PROGRESS mistral7b 40 50 0.381216 ok secs 7.388
+B_PROGRESS clipl 30 675 0.383305 ok secs 6.569
+B_PROGRESS mistral7b 40 75 0.343558 ok secs 5.688
+B_PROGRESS clipl 30 700 0.270519 ok secs 6.319
+B_PROGRESS mistral7b 40 100 0.355197 ok secs 5.866
+B_PROGRESS clipl 30 725 0.277778 ok secs 6.456
+B_PROGRESS mistral7b 40 125 0.334963 ok secs 6.774
+B_PROGRESS clipl 30 750 0.221385 ok secs 6.299
+B_PROGRESS mistral7b 40 150 0.315702 ok secs 5.691
+B_PROGRESS clipl 30 775 0.325796 ok secs 6.313
+B_PROGRESS mistral7b 40 175 0.297969 ok secs 5.794
+B_PROGRESS clipl 30 800 0.331658 ok secs 6.31
+B_PROGRESS mistral7b 40 200 0.000568 ok secs 6.633
+B_PROGRESS clipl 30 825 0.297041 ok secs 6.54
+B_PROGRESS mistral7b 40 225 0.321768 ok secs 6.015
+B_PROGRESS clipl 30 850 0.325237 ok secs 6.327
+B_PROGRESS mistral7b 40 250 0.272085 ok secs 5.737
+B_PROGRESS clipl 30 875 0.231435 ok secs 6.273
+B_PROGRESS mistral7b 40 275 0.34957 ok secs 5.924
+B_PROGRESS clipl 30 900 0.353713 ok secs 6.46
+B_PROGRESS mistral7b 40 300 0.373304 ok secs 5.924
+B_PROGRESS clipl 30 925 0.335846 ok secs 6.371
+B_PROGRESS mistral7b 40 325 0.42025 ok secs 5.71
+B_PROGRESS clipl 30 950 0.310441 ok secs 6.43
+B_PROGRESS mistral7b 40 350 0.33559 ok secs 6.942
+B_PROGRESS clipl 30 975 0.300391 ok secs 6.325
+B_PROGRESS mistral7b 40 375 0.272342 ok secs 6.269
+B_PROGRESS clipl 30 1000 0.274707 ok secs 6.306
+SHARD13_ASSIGN 0 compute olmo3_7b 40
+GPU 0 NVIDIA GeForce RTX 5090 2.14.0+cu130
+Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+`rope_scaling`'s beta_fast field must be a float, got 32
+`rope_scaling`'s beta_slow field must be a float, got 1
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 119.05it/s]
+Token indices sequence length is longer than the specified maximum sequence length for this model (289305 > 65536). Running this sequence through the model will result in indexing errors
+B_PROGRESS mistral7b 40 400 0.331588 ok secs 6.164
+B_BASELINE olmo3_7b 40 0.08304539924938502 6886744064 0 resume 0
+B_PROGRESS olmo3_7b 40 1 0.354326 ok secs 5.234
+B_PROGRESS mistral7b 40 425 0.343102 ok secs 6.906
+B_PROGRESS olmo3_7b 40 25 0.386404 ok secs 5.911
+B_PROGRESS mistral7b 40 450 0.372857 ok secs 5.274
+B_PROGRESS mistral7b 40 475 0.000704 ok secs 5.403
+B_PROGRESS olmo3_7b 40 50 0.386466 ok secs 5.302
+B_PROGRESS mistral7b 40 500 0.312583 ok secs 5.552
+B_PROGRESS olmo3_7b 40 75 0.394134 ok secs 5.514
+B_PROGRESS mistral7b 40 525 0.362337 ok secs 5.251
+B_PROGRESS olmo3_7b 40 100 0.380023 ok secs 5.645
+B_PROGRESS mistral7b 40 550 0.280575 ok secs 4.874
+B_PROGRESS olmo3_7b 40 125 0.376576 ok secs 5.445
+B_PROGRESS mistral7b 40 575 0.349021 ok secs 5.629
+B_PROGRESS olmo3_7b 40 150 0.373205 ok secs 6.293
+B_PROGRESS mistral7b 40 600 0.339882 ok secs 5.813
+B_PROGRESS olmo3_7b 40 175 0.388425 ok secs 5.573
+B_PROGRESS mistral7b 40 625 0.283963 ok secs 5.339
+B_PROGRESS olmo3_7b 40 200 0.404648 ok secs 5.523
+B_PROGRESS mistral7b 40 650 0.393796 ok secs 5.387
+B_PROGRESS olmo3_7b 40 225 0.416037 ok secs 5.948
+B_PROGRESS mistral7b 40 675 0.355641 ok secs 5.519
+B_PROGRESS olmo3_7b 40 250 0.401676 ok secs 6.212
+B_PROGRESS mistral7b 40 700 0.347181 ok secs 6.752
+B_PROGRESS olmo3_7b 40 275 0.407348 ok secs 5.422
+B_PROGRESS mistral7b 40 725 0.202043 ok secs 5.391
+B_PROGRESS olmo3_7b 40 300 0.367069 ok secs 6.451
+B_PROGRESS mistral7b 40 750 0.358795 ok secs 5.393
+B_PROGRESS olmo3_7b 40 325 0.393647 ok secs 5.645
+B_PROGRESS mistral7b 40 775 0.126396 ok secs 5.371
+B_PROGRESS olmo3_7b 40 350 0.387151 ok secs 5.767
+B_PROGRESS mistral7b 40 800 0.328986 ok secs 5.914
+B_PROGRESS olmo3_7b 40 375 0.398571 ok secs 6.896
+B_PROGRESS mistral7b 40 825 0.329323 ok secs 6.596
+B_PROGRESS olmo3_7b 40 400 0.388763 ok secs 5.363
+B_PROGRESS mistral7b 40 850 0.31231 ok secs 5.495
+B_PROGRESS olmo3_7b 40 425 0.400215 ok secs 5.353
+B_PROGRESS mistral7b 40 875 0.344611 ok secs 5.284
+B_PROGRESS olmo3_7b 40 450 0.408652 ok secs 5.908
+B_PROGRESS mistral7b 40 900 0.006781 ok secs 5.743
+B_PROGRESS mistral7b 40 925 0.312192 ok secs 5.213
+B_PROGRESS olmo3_7b 40 475 0.372995 ok secs 5.461
+B_PROGRESS mistral7b 40 950 0.371347 ok secs 5.253
+B_PROGRESS olmo3_7b 40 500 0.378686 ok secs 6.284
+B_PROGRESS mistral7b 40 975 0.29739 ok secs 5.492
+B_PROGRESS olmo3_7b 40 525 0.409888 ok secs 6.023
+B_PROGRESS mistral7b 40 1000 0.323789 ok secs 5.54
+SHARD13_ASSIGN 1 compute clipl 40
+GPU 1 NVIDIA GeForce RTX 5090 2.14.0+cu130
+ImageNet organized validation: /mnt/data/share/datasets/ILSVRC/Data/CLS/val
+B_BASELINE clipl 40 0.7164 388902912 374528 resume 0
+B_PROGRESS clipl 40 1 0.003908 ok secs 6.931
+B_PROGRESS olmo3_7b 40 550 0.38126 ok secs 7.197
+B_PROGRESS olmo3_7b 40 575 0.369779 ok secs 6.071
+B_PROGRESS clipl 40 25 0.002513 ok secs 7.401
+B_PROGRESS olmo3_7b 40 600 0.38128 ok secs 6.1
+B_PROGRESS clipl 40 50 0.003908 ok secs 7.333
+B_PROGRESS olmo3_7b 40 625 0.373805 ok secs 6.11
+B_PROGRESS clipl 40 75 0.001675 ok secs 7.181
+B_PROGRESS olmo3_7b 40 650 0.380165 ok secs 6.311
+B_PROGRESS clipl 40 100 0.003071 ok secs 7.179
+B_PROGRESS olmo3_7b 40 675 0.401825 ok secs 6.337
+B_PROGRESS clipl 40 125 0.002513 ok secs 7.19
+B_PROGRESS olmo3_7b 40 700 0.40123 ok secs 6.038
+B_PROGRESS clipl 40 150 0.002792 ok secs 7.364
+B_PROGRESS olmo3_7b 40 725 0.382281 ok secs 6.113
+B_PROGRESS olmo3_7b 40 750 0.397524 ok secs 6.47
+B_PROGRESS clipl 40 175 0.00335 ok secs 7.188
+B_PROGRESS olmo3_7b 40 775 0.383047 ok secs 6.028
+B_PROGRESS clipl 40 200 0.003071 ok secs 7.181
+B_PROGRESS olmo3_7b 40 800 0.372421 ok secs 6.074
+B_PROGRESS clipl 40 225 0.002233 ok secs 7.196
+B_PROGRESS olmo3_7b 40 825 0.389221 ok secs 6.354
+B_PROGRESS clipl 40 250 0.002233 ok secs 7.305
+B_PROGRESS olmo3_7b 40 850 0.35351 ok secs 6.173
+B_PROGRESS clipl 40 275 0.001954 ok secs 7.226
+B_PROGRESS olmo3_7b 40 875 0.368065 ok secs 6.027
+B_PROGRESS olmo3_7b 40 900 0.406807 ok secs 6.107
+B_PROGRESS clipl 40 300 0.001675 ok secs 7.347
+B_PROGRESS olmo3_7b 40 925 0.380844 ok secs 6.134
+B_PROGRESS clipl 40 325 0.00335 ok secs 7.22
+B_PROGRESS olmo3_7b 40 950 0.378943 ok secs 6.265
+B_PROGRESS clipl 40 350 0.003071 ok secs 7.199
+B_PROGRESS olmo3_7b 40 975 0.3674 ok secs 5.885
+B_PROGRESS clipl 40 375 0.004467 ok secs 7.359
+B_PROGRESS olmo3_7b 40 1000 0.414957 ok secs 6.244
+SHARD13_ASSIGN 0 compute mistral7b 50
+GPU 0 NVIDIA GeForce RTX 5090 2.14.0+cu130
+Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 154.69it/s]
+B_PROGRESS clipl 40 400 0.001396 ok secs 7.2
+B_BASELINE mistral7b 50 0.1184475257504452 7113539584 0 resume 0
+B_PROGRESS mistral7b 50 1 0.048289 ok secs 6.248
+B_PROGRESS clipl 40 425 0.003071 ok secs 7.218
+B_PROGRESS mistral7b 50 25 0.02891 ok secs 5.877
+B_PROGRESS clipl 40 450 0.001954 ok secs 7.57
+B_PROGRESS mistral7b 50 50 0.02424 ok secs 6.287
+B_PROGRESS clipl 40 475 0.002792 ok secs 7.206
+B_PROGRESS mistral7b 50 75 0.042244 ok secs 6.729
+B_PROGRESS clipl 40 500 0.004467 ok secs 7.193
+B_PROGRESS mistral7b 50 100 0.036107 ok secs 6.542
+B_PROGRESS mistral7b 50 125 0.029167 ok secs 5.835
+B_PROGRESS clipl 40 525 0.001396 ok secs 7.205
+B_PROGRESS mistral7b 50 150 0.042426 ok secs 5.943
+B_PROGRESS clipl 40 550 0.002513 ok secs 7.204
+B_PROGRESS mistral7b 50 175 0.001056 ok secs 5.849
+B_PROGRESS clipl 40 575 0.002513 ok secs 7.204
+B_PROGRESS mistral7b 50 200 0.036941 ok secs 5.771
+B_PROGRESS clipl 40 600 0.003629 ok secs 7.208
+B_PROGRESS mistral7b 50 225 0.001386 ok secs 5.795
+B_PROGRESS mistral7b 50 250 0.008553 ok secs 5.92
+B_PROGRESS clipl 40 625 0.001954 ok secs 7.197
+B_PROGRESS mistral7b 50 275 0.032743 ok secs 5.878
+B_PROGRESS clipl 40 650 0.008934 ok secs 7.2
+B_PROGRESS mistral7b 50 300 0.046694 ok secs 5.753
+B_PROGRESS clipl 40 675 0.002233 ok secs 7.197
+B_PROGRESS mistral7b 50 325 0.044095 ok secs 5.967
+B_PROGRESS clipl 40 700 0.002233 ok secs 7.197
+B_PROGRESS mistral7b 50 350 0.002996 ok secs 5.725
+B_PROGRESS clipl 40 725 0.003071 ok secs 7.192
+B_PROGRESS mistral7b 50 375 0.041797 ok secs 5.936
+B_PROGRESS mistral7b 50 400 0.033894 ok secs 5.968
+B_PROGRESS clipl 40 750 0.002233 ok secs 7.196
+B_PROGRESS mistral7b 50 425 0.001887 ok secs 5.823
+B_PROGRESS clipl 40 775 0.007817 ok secs 7.293
+B_PROGRESS mistral7b 50 450 0.031943 ok secs 5.753
+B_PROGRESS clipl 40 800 0.004188 ok secs 7.403
+B_PROGRESS mistral7b 50 475 0.047354 ok secs 5.941
+B_PROGRESS clipl 40 825 0.001117 ok secs 7.221
+B_PROGRESS mistral7b 50 500 0.047293 ok secs 5.865
+B_PROGRESS mistral7b 50 525 0.020243 ok secs 5.863
+B_PROGRESS clipl 40 850 0.000838 ok secs 7.184
+B_PROGRESS mistral7b 50 550 0.044581 ok secs 5.744
+B_PROGRESS clipl 40 875 0.001675 ok secs 7.18
+B_PROGRESS mistral7b 50 575 0.057293 ok secs 5.878
+B_PROGRESS clipl 40 900 0.001396 ok secs 7.21
+B_PROGRESS mistral7b 50 600 0.038277 ok secs 5.83
+B_PROGRESS clipl 40 925 0.002233 ok secs 7.345
+B_PROGRESS mistral7b 50 625 0.03356 ok secs 5.994
+B_PROGRESS mistral7b 50 650 0.003275 ok secs 6.025
+B_PROGRESS clipl 40 950 0.002792 ok secs 7.329
+B_PROGRESS mistral7b 50 675 0.013099 ok secs 5.846
+B_PROGRESS clipl 40 975 0.004746 ok secs 7.199
+B_PROGRESS mistral7b 50 700 0.015587 ok secs 5.956
+B_PROGRESS clipl 40 1000 0.001675 ok secs 7.196
+SHARD13_ASSIGN 1 compute olmo3_7b 50
+GPU 1 NVIDIA GeForce RTX 5090 2.14.0+cu130
+Token indices sequence length is longer than the specified maximum sequence length for this model (299078 > 131072). Running this sequence through the model will result in indexing errors
+`rope_scaling`'s beta_fast field must be a float, got 32
+`rope_scaling`'s beta_slow field must be a float, got 1
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 122.63it/s]
+Token indices sequence length is longer than the specified maximum sequence length for this model (289305 > 65536). Running this sequence through the model will result in indexing errors
+B_PROGRESS mistral7b 50 725 0.058692 ok secs 6.244
+B_PROGRESS mistral7b 50 750 0.017019 ok secs 6.143
+B_BASELINE olmo3_7b 50 0.08304539924938502 6886744064 0 resume 0
+B_PROGRESS olmo3_7b 50 1 0.078356 ok secs 4.912
+B_PROGRESS olmo3_7b 50 25 0.115678 ok secs 4.723
+B_PROGRESS mistral7b 50 775 0.02296 ok secs 4.805
+B_PROGRESS olmo3_7b 50 50 0.091891 ok secs 5.042
+B_PROGRESS mistral7b 50 800 0.021168 ok secs 6.177
+B_PROGRESS olmo3_7b 50 75 0.109922 ok secs 4.903
+B_PROGRESS mistral7b 50 825 0.028908 ok secs 6.358
+B_PROGRESS olmo3_7b 50 100 0.054805 ok secs 4.599
+B_PROGRESS mistral7b 50 850 0.046515 ok secs 5.965
+B_PROGRESS olmo3_7b 50 125 0.088925 ok secs 5.912
+B_PROGRESS mistral7b 50 875 0.053737 ok secs 5.363
+B_PROGRESS olmo3_7b 50 150 0.090776 ok secs 4.632
+B_PROGRESS mistral7b 50 900 0.060449 ok secs 5.164
+B_PROGRESS olmo3_7b 50 175 0.104319 ok secs 5.019
+B_PROGRESS mistral7b 50 925 0.052942 ok secs 5.013
+B_PROGRESS olmo3_7b 50 200 0.094181 ok secs 5.132
+B_PROGRESS mistral7b 50 950 0.022551 ok secs 4.842
+B_PROGRESS olmo3_7b 50 225 0.07282 ok secs 4.6
+B_PROGRESS mistral7b 50 975 0.053689 ok secs 6.898
+B_PROGRESS olmo3_7b 50 250 0.083269 ok secs 5.567
+B_PROGRESS mistral7b 50 1000 0.040459 ok secs 4.936
+SHARD13_ASSIGN 0 compute clipl 50
+GPU 0 NVIDIA GeForce RTX 5090 2.14.0+cu130
+B_PROGRESS olmo3_7b 50 275 0.073419 ok secs 5.077
+ImageNet organized validation: /mnt/data/share/datasets/ILSVRC/Data/CLS/val
+B_BASELINE clipl 50 0.7164 388902912 374528 resume 0
+B_PROGRESS clipl 50 1 0.001675 ok secs 6.095
+B_PROGRESS olmo3_7b 50 300 0.091846 ok secs 6.664
+B_PROGRESS clipl 50 25 0.000838 ok secs 6.448
+B_PROGRESS olmo3_7b 50 325 0.107973 ok secs 6.349
+B_PROGRESS clipl 50 50 0.000838 ok secs 6.374
+B_PROGRESS olmo3_7b 50 350 0.071665 ok secs 7.015
+B_PROGRESS clipl 50 75 0.001117 ok secs 6.294
+B_PROGRESS olmo3_7b 50 375 0.070183 ok secs 7.142
+B_PROGRESS clipl 50 100 0.000838 ok secs 6.306
+B_PROGRESS olmo3_7b 50 400 0.090431 ok secs 6.002
+B_PROGRESS clipl 50 125 0.000279 ok secs 6.302
+B_PROGRESS olmo3_7b 50 425 0.095443 ok secs 5.887
+B_PROGRESS clipl 50 150 0.001396 ok secs 6.306
+B_PROGRESS olmo3_7b 50 450 0.081866 ok secs 5.924
+B_PROGRESS clipl 50 175 0.001396 ok secs 6.303
+B_PROGRESS olmo3_7b 50 475 0.088272 ok secs 6.188
+B_PROGRESS clipl 50 200 0.001117 ok secs 6.306
+B_PROGRESS olmo3_7b 50 500 0.082734 ok secs 5.852
+B_PROGRESS clipl 50 225 0.001396 ok secs 6.303
+B_PROGRESS olmo3_7b 50 525 0.072172 ok secs 5.969
+B_PROGRESS clipl 50 250 0.000838 ok secs 6.335
+B_PROGRESS olmo3_7b 50 550 0.092521 ok secs 5.918
+B_PROGRESS clipl 50 275 0.001396 ok secs 6.335
+B_PROGRESS olmo3_7b 50 575 0.098119 ok secs 6.556
+B_PROGRESS clipl 50 300 0.001954 ok secs 6.304
+B_PROGRESS olmo3_7b 50 600 0.081361 ok secs 6.052
+B_PROGRESS clipl 50 325 0.000838 ok secs 6.302
+B_PROGRESS olmo3_7b 50 625 0.094911 ok secs 5.709
+B_PROGRESS clipl 50 350 0.001117 ok secs 6.303
+B_PROGRESS olmo3_7b 50 650 0.079277 ok secs 5.687
+B_PROGRESS clipl 50 375 0.000558 ok secs 6.384
+B_PROGRESS olmo3_7b 50 675 0.098594 ok secs 6.051
+B_PROGRESS clipl 50 400 0.001117 ok secs 6.306
+B_PROGRESS olmo3_7b 50 700 0.093508 ok secs 5.8
+B_PROGRESS clipl 50 425 0.001396 ok secs 6.326
+B_PROGRESS olmo3_7b 50 725 0.077416 ok secs 6.173
+B_PROGRESS clipl 50 450 0.000838 ok secs 6.459
+B_PROGRESS olmo3_7b 50 750 0.097512 ok secs 5.759
+B_PROGRESS clipl 50 475 0.001675 ok secs 6.328
+B_PROGRESS olmo3_7b 50 775 0.089235 ok secs 6.167
+B_PROGRESS clipl 50 500 0.001117 ok secs 6.299
+B_PROGRESS olmo3_7b 50 800 0.085825 ok secs 6.091
+B_PROGRESS clipl 50 525 0.001117 ok secs 6.385
+B_PROGRESS olmo3_7b 50 825 0.11086 ok secs 5.55
+B_PROGRESS clipl 50 550 0.00335 ok secs 6.413
+B_PROGRESS olmo3_7b 50 850 0.091469 ok secs 6.243
+B_PROGRESS clipl 50 575 0.001675 ok secs 6.492
+B_PROGRESS olmo3_7b 50 875 0.107244 ok secs 5.525
+B_PROGRESS clipl 50 600 0.000838 ok secs 6.466
+B_PROGRESS olmo3_7b 50 900 0.065326 ok secs 5.436
+B_PROGRESS olmo3_7b 50 925 0.101262 ok secs 5.594
+B_PROGRESS clipl 50 625 0.001954 ok secs 6.298
+B_PROGRESS olmo3_7b 50 950 0.107315 ok secs 5.482
+B_PROGRESS clipl 50 650 0.001396 ok secs 6.3
+B_PROGRESS olmo3_7b 50 975 0.094715 ok secs 5.665
+B_PROGRESS clipl 50 675 0.001675 ok secs 6.304
+B_PROGRESS olmo3_7b 50 1000 0.090076 ok secs 6.74
+B_PROGRESS clipl 50 700 0.001396 ok secs 6.312
+B_PROGRESS clipl 50 725 0.001117 ok secs 6.312
+B_PROGRESS clipl 50 750 0.001954 ok secs 6.321
+B_PROGRESS clipl 50 775 0.001954 ok secs 6.329
+B_PROGRESS clipl 50 800 0.001396 ok secs 6.336
+B_PROGRESS clipl 50 825 0.001117 ok secs 6.298
+B_PROGRESS clipl 50 850 0.001117 ok secs 6.304
+B_PROGRESS clipl 50 875 0.002233 ok secs 6.305
+B_PROGRESS clipl 50 900 0.002233 ok secs 6.307
+B_PROGRESS clipl 50 925 0.001396 ok secs 6.307
+B_PROGRESS clipl 50 950 0.001675 ok secs 6.332
+B_PROGRESS clipl 50 975 0.000838 ok secs 6.312
+B_PROGRESS clipl 50 1000 0.001117 ok secs 6.313
+SHARD13_END
