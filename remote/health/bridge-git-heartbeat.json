@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797534352.4425545
+      "timestamp": 1797534473.1621723
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1797534345.5008423
+    "last_success_unix": 1797534469.7645504
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1047,17 +1047,17 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "60",
-      "utilization_pct": "14"
+      "temperature_c": "63",
+      "utilization_pct": "25"
     },
     {
       "index": 1,
-      "memory_free_mb": 31106,
+      "memory_free_mb": 32107,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "78",
-      "utilization_pct": "79"
+      "temperature_c": "48",
+      "utilization_pct": "0"
     }
   ],
   "gpu_error": null,
@@ -1104,16 +1104,9 @@
       "gpu": {
         "0": {
           "model": "debertal",
-          "rows": 965,
-          "sigma": 60,
-          "started": 1797533835.434828,
-          "task_kind": "compute"
-        },
-        "1": {
-          "model": "albert",
-          "rows": 428,
-          "sigma": 100,
-          "started": 1797534307.8643427,
+          "rows": 157,
+          "sigma": 70,
+          "started": 1797534374.0378828,
           "task_kind": "compute"
         }
       },
@@ -3475,14 +3468,14 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1797534353.0133448,
+      "timestamp": 1797534473.3403955,
       "validation": {
         "attempt_history": {
           "albert": {
             "error_type": null,
             "returncode": 0,
             "shard": 21,
-            "sigma": 90,
+            "sigma": 100,
             "stage": "compute",
             "state": "ready"
           },
@@ -3505,8 +3498,8 @@
           "debertal": {
             "error_type": null,
             "returncode": 0,
-            "shard": 15,
-            "sigma": 50,
+            "shard": 21,
+            "sigma": 60,
             "stage": "compute",
             "state": "ready"
           },
@@ -3713,10 +3706,10 @@
               "summary_n": 1000
             },
             "100": {
-              "complete": false,
-              "minimum_retention": 0.5061881188118812,
-              "n": 427,
-              "summary_n": 425
+              "complete": true,
+              "minimum_retention": 0.47896039603960394,
+              "n": 1000,
+              "summary_n": 1000
             },
             "20": {
               "complete": true,
@@ -4053,16 +4046,16 @@
               "summary_n": 1000
             },
             "60": {
-              "complete": false,
+              "complete": true,
               "minimum_retention": 0.5501193317422435,
-              "n": 965,
-              "summary_n": 950
+              "n": 1000,
+              "summary_n": 1000
             },
             "70": {
               "complete": false,
-              "minimum_retention": null,
-              "n": 0,
-              "summary_n": 0
+              "minimum_retention": 0.4809069212410501,
+              "n": 157,
+              "summary_n": 150
             },
             "80": {
               "complete": false,
@@ -6062,7 +6055,7 @@
             }
           }
         },
-        "candidate_rows": 65392,
+        "candidate_rows": 66157,
         "deferred_detection": [
           "yolov8",
           "yolov10",
@@ -6407,21 +6400,14 @@
         "gpu": {
           "0": {
             "model": "debertal",
-            "rows": 965,
-            "sigma": 60,
-            "started": 1797533835.434828,
-            "task_kind": "compute"
-          },
-          "1": {
-            "model": "albert",
-            "rows": 428,
-            "sigma": 100,
-            "started": 1797534307.8643427,
+            "rows": 157,
+            "sigma": 70,
+            "started": 1797534374.0378828,
             "task_kind": "compute"
           }
         },
         "inherited_candidate_rows": 60000,
-        "new_candidate_rows": 5392,
+        "new_candidate_rows": 6157,
         "nms_paired_trials": 0,
         "non_detection_pending_adapter": 36,
         "note": "Candidate continuation totals include all preceding records; no automatic formal promotion",
@@ -6431,11 +6417,11 @@
         "tasks": {
           "albert": {
             "candidate_checkpoint": "textattack/albert-base-v2-SST-2",
-            "candidate_rows": 9427,
+            "candidate_rows": 10000,
             "gpu": 1,
             "returncode": 0,
             "sigma": 100,
-            "state": "running"
+            "state": "completed_candidate_base"
           },
           "bart": {
             "candidate_checkpoint": "facebook/bart-large-mnli",
@@ -6460,9 +6446,10 @@
           },
           "debertal": {
             "candidate_checkpoint": "Gladiator/microsoft-deberta-v3-large_cls_sst2",
-            "candidate_rows": 5965,
+            "candidate_rows": 6157,
             "gpu": 0,
-            "sigma": 60,
+            "returncode": 0,
+            "sigma": 70,
             "state": "running"
           },
           "deeplab": {
@@ -6646,21 +6633,21 @@
             "state": "held_repair_last"
           }
         },
-        "timestamp": 1797534353.0133448
+        "timestamp": 1797534473.3403955
       }
     }
   },
   "loadavg": [
-    2.04296875,
-    1.91552734375,
-    1.22216796875
+    1.25341796875,
+    1.69482421875,
+    1.232421875
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1797533779.4748125,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797534352.4425545,
+  "local_supervisor_updated_at": 1797534473.1621723,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 246,
+  "outbox_count": 245,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -6669,7 +6656,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797534352.4425545
+      "timestamp": 1797534473.1621723
     },
     {
       "exit_time": 1797533777.6057425,
@@ -6947,7 +6934,7 @@
   },
   "rest_publisher_health": {
     "error_type": "URLError",
-    "observed_at": 1797534341.5848286
+    "observed_at": 1797534484.3478198
   },
   "resume_audit": {
     "deferred_detection": [
@@ -6986,16 +6973,9 @@
     "gpu": {
       "0": {
         "model": "debertal",
-        "rows": 965,
-        "sigma": 60,
-        "started": 1797533835.434828,
-        "task_kind": "compute"
-      },
-      "1": {
-        "model": "albert",
-        "rows": 428,
-        "sigma": 100,
-        "started": 1797534307.8643427,
+        "rows": 157,
+        "sigma": 70,
+        "started": 1797534374.0378828,
         "task_kind": "compute"
       }
     },
@@ -9357,14 +9337,14 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1797534353.0133448,
+    "timestamp": 1797534473.3403955,
     "validation": {
       "attempt_history": {
         "albert": {
           "error_type": null,
           "returncode": 0,
           "shard": 21,
-          "sigma": 90,
+          "sigma": 100,
           "stage": "compute",
           "state": "ready"
         },
@@ -9387,8 +9367,8 @@
         "debertal": {
           "error_type": null,
           "returncode": 0,
-          "shard": 15,
-          "sigma": 50,
+          "shard": 21,
+          "sigma": 60,
           "stage": "compute",
           "state": "ready"
         },
@@ -9595,10 +9575,10 @@
             "summary_n": 1000
           },
           "100": {
-            "complete": false,
-            "minimum_retention": 0.5061881188118812,
-            "n": 427,
-            "summary_n": 425
+            "complete": true,
+            "minimum_retention": 0.47896039603960394,
+            "n": 1000,
+            "summary_n": 1000
           },
           "20": {
             "complete": true,
@@ -9935,16 +9915,16 @@
             "summary_n": 1000
           },
           "60": {
-            "complete": false,
+            "complete": true,
             "minimum_retention": 0.5501193317422435,
-            "n": 965,
-            "summary_n": 950
+            "n": 1000,
+            "summary_n": 1000
           },
           "70": {
             "complete": false,
-            "minimum_retention": null,
-            "n": 0,
-            "summary_n": 0
+            "minimum_retention": 0.4809069212410501,
+            "n": 157,
+            "summary_n": 150
           },
           "80": {
             "complete": false,
@@ -11944,7 +11924,7 @@
           }
         }
       },
-      "candidate_rows": 65392,
+      "candidate_rows": 66157,
       "deferred_detection": [
         "yolov8",
         "yolov10",
@@ -12289,21 +12269,14 @@
       "gpu": {
         "0": {
           "model": "debertal",
-          "rows": 965,
-          "sigma": 60,
-          "started": 1797533835.434828,
-          "task_kind": "compute"
-        },
-        "1": {
-          "model": "albert",
-          "rows": 428,
-          "sigma": 100,
-          "started": 1797534307.8643427,
+          "rows": 157,
+          "sigma": 70,
+          "started": 1797534374.0378828,
           "task_kind": "compute"
         }
       },
       "inherited_candidate_rows": 60000,
-      "new_candidate_rows": 5392,
+      "new_candidate_rows": 6157,
       "nms_paired_trials": 0,
       "non_detection_pending_adapter": 36,
       "note": "Candidate continuation totals include all preceding records; no automatic formal promotion",
@@ -12313,11 +12286,11 @@
       "tasks": {
         "albert": {
           "candidate_checkpoint": "textattack/albert-base-v2-SST-2",
-          "candidate_rows": 9427,
+          "candidate_rows": 10000,
           "gpu": 1,
           "returncode": 0,
           "sigma": 100,
-          "state": "running"
+          "state": "completed_candidate_base"
         },
         "bart": {
           "candidate_checkpoint": "facebook/bart-large-mnli",
@@ -12342,9 +12315,10 @@
         },
         "debertal": {
           "candidate_checkpoint": "Gladiator/microsoft-deberta-v3-large_cls_sst2",
-          "candidate_rows": 5965,
+          "candidate_rows": 6157,
           "gpu": 0,
-          "sigma": 60,
+          "returncode": 0,
+          "sigma": 70,
           "state": "running"
         },
         "deeplab": {
@@ -12528,13 +12502,13 @@
           "state": "held_repair_last"
         }
       },
-      "timestamp": 1797534353.0133448
+      "timestamp": 1797534473.3403955
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1797534361.7418997,
+  "timestamp": 1797534484.3921952,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
