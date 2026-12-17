@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797531637.7634718,
+  "timestamp": 1797531938.4020183,
   "campaign_shard": 20,
   "phase": "non_detection",
   "attempt_history": {
@@ -14,9 +14,10 @@
     "llama32_1b": {
       "stage": "prepare",
       "state": "blocked_prepare",
-      "error_type": "ReadTimeout",
-      "shard": 15,
-      "returncode": 1
+      "error_type": "GatedRepoError",
+      "shard": 20,
+      "returncode": 1,
+      "attempts": 1
     },
     "llama32_3b": {
       "stage": "prepare",
@@ -269,9 +270,11 @@
       "candidate_rows": 5000
     },
     "llama32_1b": {
-      "state": "preparing",
+      "state": "blocked_prepare",
       "candidate_checkpoint": "meta-llama/Llama-3.2-1B",
-      "candidate_rows": 0
+      "candidate_rows": 0,
+      "returncode": 1,
+      "error_type": "GatedRepoError"
     },
     "llama32_3b": {
       "state": "held_repair_last",
@@ -301,7 +304,7 @@
       "candidate_rows": 0
     },
     "electra": {
-      "state": "pending_prepare",
+      "state": "preparing",
       "candidate_checkpoint": "Hazqeel/electra-small-finetuned-sst2",
       "candidate_rows": 0
     },
@@ -1671,9 +1674,10 @@
     "state": "not_scheduled"
   },
   "dependency": {
-    "state": "running",
+    "state": "ready",
     "started": 1797531637.7085328,
-    "cap": 120
+    "cap": 120,
+    "returncode": 0
   },
   "non_detection_pending_adapter": 36,
   "candidate_base_complete": 11,
