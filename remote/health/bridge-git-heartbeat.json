@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797532570.5594797
+      "timestamp": 1797532691.33184
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1797532562.5050504
+    "last_success_unix": 1797532686.839103
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1043,16 +1043,16 @@
   "gpu": [
     {
       "index": 0,
-      "memory_free_mb": 31386,
+      "memory_free_mb": 32110,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "55",
-      "utilization_pct": "28"
+      "temperature_c": "40",
+      "utilization_pct": "0"
     },
     {
       "index": 1,
-      "memory_free_mb": 32107,
+      "memory_free_mb": 32110,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
@@ -1101,15 +1101,7 @@
       "deadline": 1797702637.381871,
       "formal_ledger_read_only": true,
       "formal_rows_published": 293117,
-      "gpu": {
-        "0": {
-          "model": "electra",
-          "rows": 32,
-          "sigma": 50,
-          "started": 1797532560.6879625,
-          "task_kind": "compute"
-        }
-      },
+      "gpu": {},
       "levels": {
         "albert": {},
         "alexnet": {
@@ -3468,7 +3460,7 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1797532569.7454588,
+      "timestamp": 1797532690.0248642,
       "validation": {
         "attempt_history": {
           "bart": {
@@ -3521,7 +3513,7 @@
             "error_type": null,
             "returncode": 0,
             "shard": 20,
-            "sigma": 40,
+            "sigma": 50,
             "stage": "compute",
             "state": "ready"
           },
@@ -3588,9 +3580,10 @@
             "state": "blocked_prepare"
           },
           "mamba2": {
-            "error_type": "ReadTimeout",
+            "attempts": 1,
+            "error_type": "ChunkedEncodingError",
             "returncode": 1,
-            "shard": 18,
+            "shard": 20,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -3687,7 +3680,7 @@
           }
         },
         "campaign_shard": 20,
-        "candidate_base_complete": 11,
+        "candidate_base_complete": 12,
         "candidate_levels": {
           "albert": {
             "10": {
@@ -4035,10 +4028,10 @@
               "summary_n": 1000
             },
             "50": {
-              "complete": false,
-              "minimum_retention": 0.52125,
-              "n": 32,
-              "summary_n": 25
+              "complete": true,
+              "minimum_retention": 0.48124999999999996,
+              "n": 1000,
+              "summary_n": 1000
             }
           },
           "gemma2_2b": {
@@ -4906,7 +4899,7 @@
             }
           }
         },
-        "candidate_rows": 59032,
+        "candidate_rows": 60000,
         "deferred_detection": [
           "yolov8",
           "yolov10",
@@ -4933,17 +4926,9 @@
         "fp32_diagnostic": {
           "state": "not_scheduled"
         },
-        "gpu": {
-          "0": {
-            "model": "electra",
-            "rows": 32,
-            "sigma": 50,
-            "started": 1797532560.6879625,
-            "task_kind": "compute"
-          }
-        },
+        "gpu": {},
         "inherited_candidate_rows": 55000,
-        "new_candidate_rows": 4032,
+        "new_candidate_rows": 5000,
         "nms_paired_trials": 0,
         "non_detection_pending_adapter": 36,
         "note": "Candidate continuation totals include all preceding records; no automatic formal promotion",
@@ -4989,7 +4974,7 @@
             "candidate_rows": 0,
             "previous_error": "ReadTimeout",
             "returncode": 1,
-            "state": "pending_prepare"
+            "state": "preparing"
           },
           "debertal": {
             "candidate_checkpoint": "Gladiator/microsoft-deberta-v3-large_cls_sst2",
@@ -5020,11 +5005,11 @@
           },
           "electra": {
             "candidate_checkpoint": "Hazqeel/electra-small-finetuned-sst2",
-            "candidate_rows": 4032,
+            "candidate_rows": 5000,
             "gpu": 0,
             "returncode": 0,
             "sigma": 50,
-            "state": "running"
+            "state": "completed_candidate_base"
           },
           "gemma2_2b": {
             "candidate_checkpoint": "google/gemma-2-2b",
@@ -5085,7 +5070,9 @@
           "mamba2": {
             "candidate_checkpoint": "AntonV/mamba2-2.7b-hf",
             "candidate_rows": 0,
-            "state": "preparing"
+            "previous_error": "ChunkedEncodingError",
+            "returncode": 1,
+            "state": "pending_prepare"
           },
           "mistral7b": {
             "candidate_checkpoint": "mistralai/Mistral-7B-v0.3",
@@ -5187,21 +5174,21 @@
             "state": "held_repair_last"
           }
         },
-        "timestamp": 1797532569.7454588
+        "timestamp": 1797532690.0248642
       }
     }
   },
   "loadavg": [
-    1.16455078125,
-    0.99658203125,
-    0.546875
+    0.75,
+    0.93505859375,
+    0.5810546875
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1797531635.722786,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797532570.5594797,
+  "local_supervisor_updated_at": 1797532691.33184,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 105,
+  "outbox_count": 127,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -5210,7 +5197,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797532570.5594797
+      "timestamp": 1797532691.33184
     },
     {
       "exit_time": 1797509056.5509179,
@@ -5487,8 +5474,8 @@
     }
   },
   "rest_publisher_health": {
-    "error_type": "URLError",
-    "observed_at": 1797532541.788792
+    "error_type": "RemoteDisconnected",
+    "observed_at": 1797532628.4596984
   },
   "resume_audit": {
     "deferred_detection": [
@@ -5524,15 +5511,7 @@
     "deadline": 1797702637.381871,
     "formal_ledger_read_only": true,
     "formal_rows_published": 293117,
-    "gpu": {
-      "0": {
-        "model": "electra",
-        "rows": 32,
-        "sigma": 50,
-        "started": 1797532560.6879625,
-        "task_kind": "compute"
-      }
-    },
+    "gpu": {},
     "levels": {
       "albert": {},
       "alexnet": {
@@ -7891,7 +7870,7 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1797532569.7454588,
+    "timestamp": 1797532690.0248642,
     "validation": {
       "attempt_history": {
         "bart": {
@@ -7944,7 +7923,7 @@
           "error_type": null,
           "returncode": 0,
           "shard": 20,
-          "sigma": 40,
+          "sigma": 50,
           "stage": "compute",
           "state": "ready"
         },
@@ -8011,9 +7990,10 @@
           "state": "blocked_prepare"
         },
         "mamba2": {
-          "error_type": "ReadTimeout",
+          "attempts": 1,
+          "error_type": "ChunkedEncodingError",
           "returncode": 1,
-          "shard": 18,
+          "shard": 20,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -8110,7 +8090,7 @@
         }
       },
       "campaign_shard": 20,
-      "candidate_base_complete": 11,
+      "candidate_base_complete": 12,
       "candidate_levels": {
         "albert": {
           "10": {
@@ -8458,10 +8438,10 @@
             "summary_n": 1000
           },
           "50": {
-            "complete": false,
-            "minimum_retention": 0.52125,
-            "n": 32,
-            "summary_n": 25
+            "complete": true,
+            "minimum_retention": 0.48124999999999996,
+            "n": 1000,
+            "summary_n": 1000
           }
         },
         "gemma2_2b": {
@@ -9329,7 +9309,7 @@
           }
         }
       },
-      "candidate_rows": 59032,
+      "candidate_rows": 60000,
       "deferred_detection": [
         "yolov8",
         "yolov10",
@@ -9356,17 +9336,9 @@
       "fp32_diagnostic": {
         "state": "not_scheduled"
       },
-      "gpu": {
-        "0": {
-          "model": "electra",
-          "rows": 32,
-          "sigma": 50,
-          "started": 1797532560.6879625,
-          "task_kind": "compute"
-        }
-      },
+      "gpu": {},
       "inherited_candidate_rows": 55000,
-      "new_candidate_rows": 4032,
+      "new_candidate_rows": 5000,
       "nms_paired_trials": 0,
       "non_detection_pending_adapter": 36,
       "note": "Candidate continuation totals include all preceding records; no automatic formal promotion",
@@ -9412,7 +9384,7 @@
           "candidate_rows": 0,
           "previous_error": "ReadTimeout",
           "returncode": 1,
-          "state": "pending_prepare"
+          "state": "preparing"
         },
         "debertal": {
           "candidate_checkpoint": "Gladiator/microsoft-deberta-v3-large_cls_sst2",
@@ -9443,11 +9415,11 @@
         },
         "electra": {
           "candidate_checkpoint": "Hazqeel/electra-small-finetuned-sst2",
-          "candidate_rows": 4032,
+          "candidate_rows": 5000,
           "gpu": 0,
           "returncode": 0,
           "sigma": 50,
-          "state": "running"
+          "state": "completed_candidate_base"
         },
         "gemma2_2b": {
           "candidate_checkpoint": "google/gemma-2-2b",
@@ -9508,7 +9480,9 @@
         "mamba2": {
           "candidate_checkpoint": "AntonV/mamba2-2.7b-hf",
           "candidate_rows": 0,
-          "state": "preparing"
+          "previous_error": "ChunkedEncodingError",
+          "returncode": 1,
+          "state": "pending_prepare"
         },
         "mistral7b": {
           "candidate_checkpoint": "mistralai/Mistral-7B-v0.3",
@@ -9610,13 +9584,13 @@
           "state": "held_repair_last"
         }
       },
-      "timestamp": 1797532569.7454588
+      "timestamp": 1797532690.0248642
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1797532574.4192195,
+  "timestamp": 1797532697.2201297,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
