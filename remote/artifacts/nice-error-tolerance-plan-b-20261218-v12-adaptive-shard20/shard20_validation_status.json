@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797532449.4583793,
+  "timestamp": 1797532930.5681326,
   "campaign_shard": 20,
   "phase": "non_detection",
   "attempt_history": {
@@ -63,7 +63,7 @@
       "error_type": null,
       "shard": 20,
       "returncode": 0,
-      "sigma": 20
+      "sigma": 50
     },
     "deberta": {
       "stage": "prepare",
@@ -71,14 +71,15 @@
       "error_type": "ReadTimeout",
       "shard": 20,
       "returncode": 1,
-      "attempts": 1
+      "attempts": 2
     },
     "mamba2": {
       "stage": "prepare",
       "state": "blocked_prepare",
-      "error_type": "ReadTimeout",
-      "shard": 18,
-      "returncode": 1
+      "error_type": "ChunkedEncodingError",
+      "shard": 20,
+      "returncode": 1,
+      "attempts": 1
     },
     "modernbert": {
       "stage": "prepare",
@@ -194,7 +195,7 @@
       "error_type": "ReadTimeout",
       "shard": 20,
       "returncode": 1,
-      "attempts": 1
+      "attempts": 2
     },
     "t5": {
       "stage": "prepare",
@@ -320,24 +321,27 @@
       "error_type": "NumericFailure"
     },
     "electra": {
-      "state": "running",
+      "state": "completed_candidate_base",
       "candidate_checkpoint": "Hazqeel/electra-small-finetuned-sst2",
-      "candidate_rows": 2956,
+      "candidate_rows": 5000,
       "returncode": 0,
       "gpu": 0,
-      "sigma": 30
+      "sigma": 50
     },
     "deberta": {
-      "state": "pending_prepare",
+      "state": "blocked_prepare",
       "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
       "candidate_rows": 0,
       "returncode": 1,
-      "previous_error": "ReadTimeout"
+      "previous_error": "ReadTimeout",
+      "error_type": "ReadTimeout"
     },
     "mamba2": {
       "state": "preparing",
       "candidate_checkpoint": "AntonV/mamba2-2.7b-hf",
-      "candidate_rows": 0
+      "candidate_rows": 0,
+      "returncode": 1,
+      "previous_error": "ChunkedEncodingError"
     },
     "vmamba": {
       "state": "held_repair_last",
@@ -430,11 +434,12 @@
       "candidate_rows": 0
     },
     "bart": {
-      "state": "pending_prepare",
+      "state": "blocked_prepare",
       "candidate_checkpoint": "facebook/bart-large-mnli",
       "candidate_rows": 0,
       "returncode": 1,
-      "previous_error": "ReadTimeout"
+      "previous_error": "ReadTimeout",
+      "error_type": "ReadTimeout"
     },
     "t5": {
       "state": "held_not_scheduled",
@@ -457,15 +462,7 @@
       "candidate_rows": 0
     }
   },
-  "gpu": {
-    "0": {
-      "model": "electra",
-      "sigma": 30,
-      "task_kind": "compute",
-      "rows": 956,
-      "started": 1797532353.2264364
-    }
-  },
+  "gpu": {},
   "candidate_levels": {
     "repvit": {
       "10": {
@@ -961,22 +958,22 @@
         "minimum_retention": 0.7475
       },
       "30": {
-        "n": 956,
-        "complete": false,
-        "summary_n": 950,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.54
       },
       "40": {
-        "n": 0,
-        "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
+        "minimum_retention": 0.51125
       },
       "50": {
-        "n": 0,
-        "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
+        "minimum_retention": 0.48124999999999996
       }
     },
     "deberta": {
@@ -1684,9 +1681,9 @@
       }
     }
   },
-  "candidate_rows": 57956,
+  "candidate_rows": 60000,
   "inherited_candidate_rows": 55000,
-  "new_candidate_rows": 2956,
+  "new_candidate_rows": 5000,
   "formal_rows_added": 0,
   "formal_rows_preserved": 293117,
   "nms_paired_trials": 0,
@@ -1715,6 +1712,6 @@
     "returncode": 0
   },
   "non_detection_pending_adapter": 36,
-  "candidate_base_complete": 11,
+  "candidate_base_complete": 12,
   "note": "Candidate continuation totals include all preceding records; no automatic formal promotion"
 }
