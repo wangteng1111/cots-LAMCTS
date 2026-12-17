@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797533871.5694132,
+  "timestamp": 1797533961.8056357,
   "deadline": 1797704780.921663,
   "priority_policy": "resume-ready-nondetection-plus-high-sigma-and-fp32-shard21",
   "states": {
@@ -2361,23 +2361,23 @@
   },
   "formal_rows_published": 293117,
   "gpu": {
-    "1": {
-      "model": "efficientformerv2",
-      "sigma": 0,
-      "task_kind": "fp32",
-      "rows": 0,
-      "started": 1797533781.311832
-    },
     "0": {
       "model": "debertal",
       "sigma": 60,
       "task_kind": "compute",
-      "rows": 35,
+      "rows": 209,
       "started": 1797533835.434828
+    },
+    "1": {
+      "model": "albert",
+      "sigma": 60,
+      "task_kind": "compute",
+      "rows": 454,
+      "started": 1797533916.6625257
     }
   },
   "validation": {
-    "timestamp": 1797533871.5694132,
+    "timestamp": 1797533961.8056357,
     "campaign_shard": 21,
     "phase": "non_detection",
     "attempt_history": {
@@ -2631,9 +2631,11 @@
         "candidate_rows": 5000
       },
       "albert": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "textattack/albert-base-v2-SST-2",
-        "candidate_rows": 5000
+        "candidate_rows": 5454,
+        "gpu": 1,
+        "sigma": 60
       },
       "mistral7b": {
         "state": "completed_candidate_base",
@@ -2718,7 +2720,7 @@
       "debertal": {
         "state": "running",
         "candidate_checkpoint": "Gladiator/microsoft-deberta-v3-large_cls_sst2",
-        "candidate_rows": 5035,
+        "candidate_rows": 5209,
         "gpu": 0,
         "sigma": 60
       },
@@ -2815,19 +2817,19 @@
       }
     },
     "gpu": {
-      "1": {
-        "model": "efficientformerv2",
-        "sigma": 0,
-        "task_kind": "fp32",
-        "rows": 0,
-        "started": 1797533781.311832
-      },
       "0": {
         "model": "debertal",
         "sigma": 60,
         "task_kind": "compute",
-        "rows": 35,
+        "rows": 209,
         "started": 1797533835.434828
+      },
+      "1": {
+        "model": "albert",
+        "sigma": 60,
+        "task_kind": "compute",
+        "rows": 454,
+        "started": 1797533916.6625257
       }
     },
     "candidate_levels": {
@@ -3235,10 +3237,10 @@
           "minimum_retention": 0.41707920792079206
         },
         "60": {
-          "n": 0,
+          "n": 454,
           "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "summary_n": 450,
+          "minimum_retention": 0.46905940594059403
         },
         "70": {
           "n": 0,
@@ -4165,10 +4167,10 @@
           "minimum_retention": 0.7541766109785203
         },
         "60": {
-          "n": 35,
+          "n": 209,
           "complete": false,
-          "summary_n": 25,
-          "minimum_retention": 0.5859188544152745
+          "summary_n": 200,
+          "minimum_retention": 0.5501193317422435
         },
         "70": {
           "n": 0,
@@ -5188,9 +5190,9 @@
         }
       }
     },
-    "candidate_rows": 60035,
+    "candidate_rows": 60663,
     "inherited_candidate_rows": 60000,
-    "new_candidate_rows": 35,
+    "new_candidate_rows": 663,
     "formal_rows_added": 0,
     "formal_rows_preserved": 293117,
     "nms_paired_trials": 0,
@@ -5369,9 +5371,162 @@
         }
       },
       "efficientformerv2": {
-        "state": "running",
+        "state": "finished",
         "gpu": 1,
-        "model": "efficientformerv2"
+        "model": "efficientformerv2",
+        "returncode": 0,
+        "report": {
+          "model": "efficientformerv2",
+          "protocol": "separate paired FP32 diagnostic; not a formal B1.2 trial",
+          "baseline": 0.8292,
+          "n": 20,
+          "rows": [
+            {
+              "trial_id": 0,
+              "fp16_status": "numeric_failure",
+              "fp16_retention": 0.0,
+              "fp32_status": "ok",
+              "fp32_retention": 0.000723589001447178
+            },
+            {
+              "trial_id": 1,
+              "fp16_status": "numeric_failure",
+              "fp16_retention": 0.0,
+              "fp32_status": "ok",
+              "fp32_retention": 0.00120598166907863
+            },
+            {
+              "trial_id": 2,
+              "fp16_status": "numeric_failure",
+              "fp16_retention": 0.0,
+              "fp32_status": "ok",
+              "fp32_retention": 0.00120598166907863
+            },
+            {
+              "trial_id": 3,
+              "fp16_status": "numeric_failure",
+              "fp16_retention": 0.0,
+              "fp32_status": "ok",
+              "fp32_retention": 0.001929570670525808
+            },
+            {
+              "trial_id": 4,
+              "fp16_status": "numeric_failure",
+              "fp16_retention": 0.0,
+              "fp32_status": "ok",
+              "fp32_retention": 0.00120598166907863
+            },
+            {
+              "trial_id": 5,
+              "fp16_status": "numeric_failure",
+              "fp16_retention": 0.0,
+              "fp32_status": "ok",
+              "fp32_retention": 0.000964785335262904
+            },
+            {
+              "trial_id": 6,
+              "fp16_status": "numeric_failure",
+              "fp16_retention": 0.0,
+              "fp32_status": "ok",
+              "fp32_retention": 0.00120598166907863
+            },
+            {
+              "trial_id": 7,
+              "fp16_status": "numeric_failure",
+              "fp16_retention": 0.0,
+              "fp32_status": "ok",
+              "fp32_retention": 0.001447178002894356
+            },
+            {
+              "trial_id": 8,
+              "fp16_status": "numeric_failure",
+              "fp16_retention": 0.0,
+              "fp32_status": "ok",
+              "fp32_retention": 0.000964785335262904
+            },
+            {
+              "trial_id": 9,
+              "fp16_status": "numeric_failure",
+              "fp16_retention": 0.0,
+              "fp32_status": "ok",
+              "fp32_retention": 0.000964785335262904
+            },
+            {
+              "trial_id": 10,
+              "fp16_status": "numeric_failure",
+              "fp16_retention": 0.0,
+              "fp32_status": "ok",
+              "fp32_retention": 0.000482392667631452
+            },
+            {
+              "trial_id": 11,
+              "fp16_status": "numeric_failure",
+              "fp16_retention": 0.0,
+              "fp32_status": "ok",
+              "fp32_retention": 0.00120598166907863
+            },
+            {
+              "trial_id": 12,
+              "fp16_status": "numeric_failure",
+              "fp16_retention": 0.0,
+              "fp32_status": "ok",
+              "fp32_retention": 0.001447178002894356
+            },
+            {
+              "trial_id": 13,
+              "fp16_status": "numeric_failure",
+              "fp16_retention": 0.0,
+              "fp32_status": "ok",
+              "fp32_retention": 0.00120598166907863
+            },
+            {
+              "trial_id": 14,
+              "fp16_status": "numeric_failure",
+              "fp16_retention": 0.0,
+              "fp32_status": "ok",
+              "fp32_retention": 0.000964785335262904
+            },
+            {
+              "trial_id": 15,
+              "fp16_status": "numeric_failure",
+              "fp16_retention": 0.0,
+              "fp32_status": "ok",
+              "fp32_retention": 0.000964785335262904
+            },
+            {
+              "trial_id": 16,
+              "fp16_status": "numeric_failure",
+              "fp16_retention": 0.0,
+              "fp32_status": "ok",
+              "fp32_retention": 0.00120598166907863
+            },
+            {
+              "trial_id": 17,
+              "fp16_status": "numeric_failure",
+              "fp16_retention": 0.0,
+              "fp32_status": "ok",
+              "fp32_retention": 0.001447178002894356
+            },
+            {
+              "trial_id": 18,
+              "fp16_status": "numeric_failure",
+              "fp16_retention": 0.0,
+              "fp32_status": "ok",
+              "fp32_retention": 0.000723589001447178
+            },
+            {
+              "trial_id": 19,
+              "fp16_status": "numeric_failure",
+              "fp16_retention": 0.0,
+              "fp32_status": "ok",
+              "fp32_retention": 0.00120598166907863
+            }
+          ],
+          "status_counts": {
+            "ok": 20
+          },
+          "timestamp": 1797533915.8317156
+        }
       }
     },
     "dependency": {
