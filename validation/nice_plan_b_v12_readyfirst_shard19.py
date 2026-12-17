@@ -186,7 +186,9 @@ print('REPAIR_DEPS_OK',sentencepiece.__version__,google.protobuf.__version__,tra
         if any(n in HISTORY or n in PREVIOUS_STATUS["tasks"] or n in INHERITED for n in scheduled):raise RuntimeError("first-attempt allowlist overlaps prior work")
         tasks={n:{"state":"ready" if n in INHERITED else "pending_prepare" if n in scheduled else "held_not_scheduled",
                    "candidate_checkpoint":w.CHECKPOINTS.get(n,b.REG[n]["checkpoint"])} for n in w.NAMES}
-        for n in KNOWN_DONE:tasks[n]["state"]="completed_candidate_base"
+        for n in KNOWN_DONE:
+            tasks[n]["state"]="completed_candidate_base"
+            tasks[n]["candidate_checkpoint"]=PREVIOUS_STATUS["tasks"][n]["candidate_checkpoint"]
         for n in w.OLD:
             if n not in KNOWN_DONE:tasks[n].update(state="held_repair_last",previous_error=HISTORY.get(n,{}).get("error_type"))
         # A deterministic GPU admission error is not improved by repeating it daily.
