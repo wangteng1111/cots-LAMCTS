@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797508489.756232,
+  "timestamp": 1797508820.4661846,
   "deadline": 1797593089.5479324,
   "priority_policy": "first-attempt-non-detection-only-shard19",
   "states": {
@@ -2362,7 +2362,7 @@
   "formal_rows_published": 293117,
   "gpu": {},
   "validation": {
-    "timestamp": 1797508489.756232,
+    "timestamp": 1797508820.4661846,
     "campaign_shard": 19,
     "phase": "non_detection",
     "attempt_history": {
@@ -2535,6 +2535,20 @@
         "error_type": null,
         "shard": 18,
         "returncode": 0
+      },
+      "segformerb0": {
+        "stage": "prepare",
+        "state": "blocked_prepare",
+        "error_type": "RuntimeError",
+        "shard": 19,
+        "returncode": 1
+      },
+      "bart": {
+        "stage": "prepare",
+        "state": "blocked_prepare",
+        "error_type": "ChunkedEncodingError",
+        "shard": 19,
+        "returncode": 1
       }
     },
     "scheduled_preparations": [
@@ -2734,19 +2748,23 @@
         "candidate_rows": 0
       },
       "bart": {
-        "state": "pending_prepare",
+        "state": "blocked_prepare",
         "candidate_checkpoint": "facebook/bart-large-mnli",
-        "candidate_rows": 0
+        "candidate_rows": 0,
+        "returncode": 1,
+        "error_type": "ChunkedEncodingError"
       },
       "t5": {
-        "state": "pending_prepare",
+        "state": "preparing",
         "candidate_checkpoint": "tanganke/flan-t5-base_glue-sst2",
         "candidate_rows": 0
       },
       "segformerb0": {
-        "state": "preparing",
+        "state": "blocked_prepare",
         "candidate_checkpoint": "nvidia/segformer-b0-finetuned-ade-512-512",
-        "candidate_rows": 0
+        "candidate_rows": 0,
+        "returncode": 1,
+        "error_type": "RuntimeError"
       },
       "segformerb5": {
         "state": "pending_prepare",
@@ -4003,9 +4021,10 @@
       "state": "not_scheduled"
     },
     "dependency": {
-      "state": "running",
+      "state": "ready",
       "started": 1797508489.7009766,
-      "cap": 120
+      "cap": 120,
+      "returncode": 0
     },
     "non_detection_pending_adapter": 36,
     "candidate_base_complete": 11,
