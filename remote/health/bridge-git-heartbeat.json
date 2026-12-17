@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797532178.2462082
+      "timestamp": 1797532298.8798895
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1797532189.1503117
+    "last_success_unix": 1797532313.8257012
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1047,8 +1047,8 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "50",
-      "utilization_pct": "28"
+      "temperature_c": "56",
+      "utilization_pct": "27"
     },
     {
       "index": 1,
@@ -1056,7 +1056,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "35",
+      "temperature_c": "40",
       "utilization_pct": "0"
     }
   ],
@@ -1104,9 +1104,16 @@
       "gpu": {
         "0": {
           "model": "electra",
-          "rows": 280,
+          "rows": 451,
+          "sigma": 20,
+          "started": 1797532251.0398052,
+          "task_kind": "compute"
+        },
+        "1": {
+          "model": "gemma3_1b",
+          "rows": 0,
           "sigma": 10,
-          "started": 1797532145.7920344,
+          "started": 1797532284.1058304,
           "task_kind": "compute"
         }
       },
@@ -3468,20 +3475,22 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1797532178.9041896,
+      "timestamp": 1797532299.1549044,
       "validation": {
         "attempt_history": {
           "bart": {
-            "error_type": "ChunkedEncodingError",
+            "attempts": 1,
+            "error_type": "ReadTimeout",
             "returncode": 1,
-            "shard": 19,
+            "shard": 20,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
           "deberta": {
+            "attempts": 1,
             "error_type": "ReadTimeout",
             "returncode": 1,
-            "shard": 18,
+            "shard": 20,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -3516,11 +3525,11 @@
             "state": "policy_review"
           },
           "electra": {
-            "attempts": 1,
             "error_type": null,
             "returncode": 0,
             "shard": 20,
-            "stage": "prepare",
+            "sigma": 10,
+            "stage": "compute",
             "state": "ready"
           },
           "gemma2_2b": {
@@ -3531,9 +3540,10 @@
             "state": "blocked_prepare"
           },
           "gemma2_9b": {
-            "error_type": "ReadTimeout",
+            "attempts": 1,
+            "error_type": "GatedRepoError",
             "returncode": 1,
-            "shard": 15,
+            "shard": 20,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -3545,16 +3555,18 @@
             "state": "blocked_prepare"
           },
           "gemma3_1b": {
-            "error_type": "ReadTimeout",
-            "returncode": 1,
-            "shard": 15,
+            "attempts": 1,
+            "error_type": null,
+            "returncode": 0,
+            "shard": 20,
             "stage": "prepare",
-            "state": "blocked_prepare"
+            "state": "ready"
           },
           "gemma3_4b": {
-            "error_type": "ReadTimeout",
+            "attempts": 1,
+            "error_type": "GatedRepoError",
             "returncode": 1,
-            "shard": 16,
+            "shard": 20,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -4004,16 +4016,16 @@
           },
           "electra": {
             "10": {
-              "complete": false,
-              "minimum_retention": 0.965,
-              "n": 279,
-              "summary_n": 275
+              "complete": true,
+              "minimum_retention": 0.94875,
+              "n": 1000,
+              "summary_n": 1000
             },
             "20": {
               "complete": false,
-              "minimum_retention": null,
-              "n": 0,
-              "summary_n": 0
+              "minimum_retention": 0.7749999999999999,
+              "n": 451,
+              "summary_n": 450
             },
             "30": {
               "complete": false,
@@ -4899,7 +4911,7 @@
             }
           }
         },
-        "candidate_rows": 55279,
+        "candidate_rows": 56451,
         "deferred_detection": [
           "yolov8",
           "yolov10",
@@ -4929,14 +4941,21 @@
         "gpu": {
           "0": {
             "model": "electra",
-            "rows": 280,
+            "rows": 451,
+            "sigma": 20,
+            "started": 1797532251.0398052,
+            "task_kind": "compute"
+          },
+          "1": {
+            "model": "gemma3_1b",
+            "rows": 0,
             "sigma": 10,
-            "started": 1797532145.7920344,
+            "started": 1797532284.1058304,
             "task_kind": "compute"
           }
         },
         "inherited_candidate_rows": 55000,
-        "new_candidate_rows": 279,
+        "new_candidate_rows": 1451,
         "nms_paired_trials": 0,
         "non_detection_pending_adapter": 36,
         "note": "Candidate continuation totals include all preceding records; no automatic formal promotion",
@@ -4963,6 +4982,8 @@
           "bart": {
             "candidate_checkpoint": "facebook/bart-large-mnli",
             "candidate_rows": 0,
+            "previous_error": "ReadTimeout",
+            "returncode": 1,
             "state": "pending_prepare"
           },
           "clipl": {
@@ -4978,7 +4999,9 @@
           "deberta": {
             "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
             "candidate_rows": 0,
-            "state": "preparing"
+            "previous_error": "ReadTimeout",
+            "returncode": 1,
+            "state": "pending_prepare"
           },
           "debertal": {
             "candidate_checkpoint": "Gladiator/microsoft-deberta-v3-large_cls_sst2",
@@ -5009,10 +5032,10 @@
           },
           "electra": {
             "candidate_checkpoint": "Hazqeel/electra-small-finetuned-sst2",
-            "candidate_rows": 279,
+            "candidate_rows": 1451,
             "gpu": 0,
             "returncode": 0,
-            "sigma": 10,
+            "sigma": 20,
             "state": "running"
           },
           "gemma2_2b": {
@@ -5024,7 +5047,9 @@
           "gemma2_9b": {
             "candidate_checkpoint": "google/gemma-2-9b",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "GatedRepoError",
+            "returncode": 1,
+            "state": "blocked_prepare"
           },
           "gemma3_12b": {
             "candidate_checkpoint": "google/gemma-3-12b-pt",
@@ -5034,17 +5059,22 @@
           "gemma3_1b": {
             "candidate_checkpoint": "google/gemma-3-1b-pt",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "gpu": 1,
+            "returncode": 0,
+            "sigma": 10,
+            "state": "running"
           },
           "gemma3_4b": {
             "candidate_checkpoint": "google/gemma-3-4b-pt",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "error_type": "GatedRepoError",
+            "returncode": 1,
+            "state": "blocked_prepare"
           },
           "llama31_8b": {
             "candidate_checkpoint": "meta-llama/Llama-3.1-8B",
             "candidate_rows": 0,
-            "state": "pending_prepare"
+            "state": "preparing"
           },
           "llama32_1b": {
             "candidate_checkpoint": "meta-llama/Llama-3.2-1B",
@@ -5164,21 +5194,21 @@
             "state": "held_repair_last"
           }
         },
-        "timestamp": 1797532178.9041896
+        "timestamp": 1797532299.1549044
       }
     }
   },
   "loadavg": [
-    0.67626953125,
-    0.2421875,
-    0.13525390625
+    2.08935546875,
+    0.8388671875,
+    0.36474609375
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1797531635.722786,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797532178.2462082,
+  "local_supervisor_updated_at": 1797532298.8798895,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 25,
+  "outbox_count": 50,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -5187,7 +5217,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797532178.2462082
+      "timestamp": 1797532298.8798895
     },
     {
       "exit_time": 1797509056.5509179,
@@ -5465,7 +5495,7 @@
   },
   "rest_publisher_health": {
     "error_type": "URLError",
-    "observed_at": 1797532194.3664749
+    "observed_at": 1797532265.9413474
   },
   "resume_audit": {
     "deferred_detection": [
@@ -5504,9 +5534,16 @@
     "gpu": {
       "0": {
         "model": "electra",
-        "rows": 280,
+        "rows": 451,
+        "sigma": 20,
+        "started": 1797532251.0398052,
+        "task_kind": "compute"
+      },
+      "1": {
+        "model": "gemma3_1b",
+        "rows": 0,
         "sigma": 10,
-        "started": 1797532145.7920344,
+        "started": 1797532284.1058304,
         "task_kind": "compute"
       }
     },
@@ -7868,20 +7905,22 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1797532178.9041896,
+    "timestamp": 1797532299.1549044,
     "validation": {
       "attempt_history": {
         "bart": {
-          "error_type": "ChunkedEncodingError",
+          "attempts": 1,
+          "error_type": "ReadTimeout",
           "returncode": 1,
-          "shard": 19,
+          "shard": 20,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
         "deberta": {
+          "attempts": 1,
           "error_type": "ReadTimeout",
           "returncode": 1,
-          "shard": 18,
+          "shard": 20,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -7916,11 +7955,11 @@
           "state": "policy_review"
         },
         "electra": {
-          "attempts": 1,
           "error_type": null,
           "returncode": 0,
           "shard": 20,
-          "stage": "prepare",
+          "sigma": 10,
+          "stage": "compute",
           "state": "ready"
         },
         "gemma2_2b": {
@@ -7931,9 +7970,10 @@
           "state": "blocked_prepare"
         },
         "gemma2_9b": {
-          "error_type": "ReadTimeout",
+          "attempts": 1,
+          "error_type": "GatedRepoError",
           "returncode": 1,
-          "shard": 15,
+          "shard": 20,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -7945,16 +7985,18 @@
           "state": "blocked_prepare"
         },
         "gemma3_1b": {
-          "error_type": "ReadTimeout",
-          "returncode": 1,
-          "shard": 15,
+          "attempts": 1,
+          "error_type": null,
+          "returncode": 0,
+          "shard": 20,
           "stage": "prepare",
-          "state": "blocked_prepare"
+          "state": "ready"
         },
         "gemma3_4b": {
-          "error_type": "ReadTimeout",
+          "attempts": 1,
+          "error_type": "GatedRepoError",
           "returncode": 1,
-          "shard": 16,
+          "shard": 20,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -8404,16 +8446,16 @@
         },
         "electra": {
           "10": {
-            "complete": false,
-            "minimum_retention": 0.965,
-            "n": 279,
-            "summary_n": 275
+            "complete": true,
+            "minimum_retention": 0.94875,
+            "n": 1000,
+            "summary_n": 1000
           },
           "20": {
             "complete": false,
-            "minimum_retention": null,
-            "n": 0,
-            "summary_n": 0
+            "minimum_retention": 0.7749999999999999,
+            "n": 451,
+            "summary_n": 450
           },
           "30": {
             "complete": false,
@@ -9299,7 +9341,7 @@
           }
         }
       },
-      "candidate_rows": 55279,
+      "candidate_rows": 56451,
       "deferred_detection": [
         "yolov8",
         "yolov10",
@@ -9329,14 +9371,21 @@
       "gpu": {
         "0": {
           "model": "electra",
-          "rows": 280,
+          "rows": 451,
+          "sigma": 20,
+          "started": 1797532251.0398052,
+          "task_kind": "compute"
+        },
+        "1": {
+          "model": "gemma3_1b",
+          "rows": 0,
           "sigma": 10,
-          "started": 1797532145.7920344,
+          "started": 1797532284.1058304,
           "task_kind": "compute"
         }
       },
       "inherited_candidate_rows": 55000,
-      "new_candidate_rows": 279,
+      "new_candidate_rows": 1451,
       "nms_paired_trials": 0,
       "non_detection_pending_adapter": 36,
       "note": "Candidate continuation totals include all preceding records; no automatic formal promotion",
@@ -9363,6 +9412,8 @@
         "bart": {
           "candidate_checkpoint": "facebook/bart-large-mnli",
           "candidate_rows": 0,
+          "previous_error": "ReadTimeout",
+          "returncode": 1,
           "state": "pending_prepare"
         },
         "clipl": {
@@ -9378,7 +9429,9 @@
         "deberta": {
           "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
           "candidate_rows": 0,
-          "state": "preparing"
+          "previous_error": "ReadTimeout",
+          "returncode": 1,
+          "state": "pending_prepare"
         },
         "debertal": {
           "candidate_checkpoint": "Gladiator/microsoft-deberta-v3-large_cls_sst2",
@@ -9409,10 +9462,10 @@
         },
         "electra": {
           "candidate_checkpoint": "Hazqeel/electra-small-finetuned-sst2",
-          "candidate_rows": 279,
+          "candidate_rows": 1451,
           "gpu": 0,
           "returncode": 0,
-          "sigma": 10,
+          "sigma": 20,
           "state": "running"
         },
         "gemma2_2b": {
@@ -9424,7 +9477,9 @@
         "gemma2_9b": {
           "candidate_checkpoint": "google/gemma-2-9b",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "GatedRepoError",
+          "returncode": 1,
+          "state": "blocked_prepare"
         },
         "gemma3_12b": {
           "candidate_checkpoint": "google/gemma-3-12b-pt",
@@ -9434,17 +9489,22 @@
         "gemma3_1b": {
           "candidate_checkpoint": "google/gemma-3-1b-pt",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "gpu": 1,
+          "returncode": 0,
+          "sigma": 10,
+          "state": "running"
         },
         "gemma3_4b": {
           "candidate_checkpoint": "google/gemma-3-4b-pt",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "error_type": "GatedRepoError",
+          "returncode": 1,
+          "state": "blocked_prepare"
         },
         "llama31_8b": {
           "candidate_checkpoint": "meta-llama/Llama-3.1-8B",
           "candidate_rows": 0,
-          "state": "pending_prepare"
+          "state": "preparing"
         },
         "llama32_1b": {
           "candidate_checkpoint": "meta-llama/Llama-3.2-1B",
@@ -9564,13 +9624,13 @@
           "state": "held_repair_last"
         }
       },
-      "timestamp": 1797532178.9041896
+      "timestamp": 1797532299.1549044
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1797532206.211963,
+  "timestamp": 1797532328.9132533,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
