@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797533961.8056357,
+  "timestamp": 1797535135.0472612,
   "deadline": 1797704780.921663,
   "priority_policy": "resume-ready-nondetection-plus-high-sigma-and-fp32-shard21",
   "states": {
@@ -2363,21 +2363,14 @@
   "gpu": {
     "0": {
       "model": "debertal",
-      "sigma": 60,
+      "sigma": 80,
       "task_kind": "compute",
-      "rows": 209,
-      "started": 1797533835.434828
-    },
-    "1": {
-      "model": "albert",
-      "sigma": 60,
-      "task_kind": "compute",
-      "rows": 454,
-      "started": 1797533916.6625257
+      "rows": 395,
+      "started": 1797534912.4400632
     }
   },
   "validation": {
-    "timestamp": 1797533961.8056357,
+    "timestamp": 1797535135.0472612,
     "campaign_shard": 21,
     "phase": "non_detection",
     "attempt_history": {
@@ -2470,9 +2463,9 @@
         "stage": "compute",
         "state": "ready",
         "error_type": null,
-        "shard": 15,
+        "shard": 21,
         "returncode": 0,
-        "sigma": 50
+        "sigma": 70
       },
       "siglip2": {
         "stage": "prepare",
@@ -2595,6 +2588,14 @@
         "error_type": "RuntimeError",
         "shard": 19,
         "returncode": 1
+      },
+      "albert": {
+        "stage": "compute",
+        "state": "ready",
+        "error_type": null,
+        "shard": 21,
+        "returncode": 0,
+        "sigma": 100
       }
     },
     "scheduled_preparations": [],
@@ -2631,11 +2632,12 @@
         "candidate_rows": 5000
       },
       "albert": {
-        "state": "running",
+        "state": "completed_candidate_base",
         "candidate_checkpoint": "textattack/albert-base-v2-SST-2",
-        "candidate_rows": 5454,
+        "candidate_rows": 10000,
         "gpu": 1,
-        "sigma": 60
+        "sigma": 100,
+        "returncode": 0
       },
       "mistral7b": {
         "state": "completed_candidate_base",
@@ -2720,9 +2722,10 @@
       "debertal": {
         "state": "running",
         "candidate_checkpoint": "Gladiator/microsoft-deberta-v3-large_cls_sst2",
-        "candidate_rows": 5209,
+        "candidate_rows": 7395,
         "gpu": 0,
-        "sigma": 60
+        "sigma": 80,
+        "returncode": 0
       },
       "qwen35_4b": {
         "state": "held_repair_last",
@@ -2819,17 +2822,10 @@
     "gpu": {
       "0": {
         "model": "debertal",
-        "sigma": 60,
+        "sigma": 80,
         "task_kind": "compute",
-        "rows": 209,
-        "started": 1797533835.434828
-      },
-      "1": {
-        "model": "albert",
-        "sigma": 60,
-        "task_kind": "compute",
-        "rows": 454,
-        "started": 1797533916.6625257
+        "rows": 395,
+        "started": 1797534912.4400632
       }
     },
     "candidate_levels": {
@@ -3237,34 +3233,34 @@
           "minimum_retention": 0.41707920792079206
         },
         "60": {
-          "n": 454,
-          "complete": false,
-          "summary_n": 450,
-          "minimum_retention": 0.46905940594059403
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
+          "minimum_retention": 0.4591584158415841
         },
         "70": {
-          "n": 0,
-          "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
+          "minimum_retention": 0.47896039603960394
         },
         "80": {
-          "n": 0,
-          "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
+          "minimum_retention": 0.46658415841584155
         },
         "90": {
-          "n": 0,
-          "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
+          "minimum_retention": 0.49257425742574257
         },
         "100": {
-          "n": 0,
-          "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
+          "minimum_retention": 0.47896039603960394
         }
       },
       "mistral7b": {
@@ -4167,22 +4163,22 @@
           "minimum_retention": 0.7541766109785203
         },
         "60": {
-          "n": 209,
-          "complete": false,
-          "summary_n": 200,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.5501193317422435
         },
         "70": {
-          "n": 0,
-          "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
+          "minimum_retention": 0.4534606205250597
         },
         "80": {
-          "n": 0,
+          "n": 395,
           "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "summary_n": 375,
+          "minimum_retention": 0.48448687350835323
         },
         "90": {
           "n": 0,
@@ -5190,9 +5186,9 @@
         }
       }
     },
-    "candidate_rows": 60663,
+    "candidate_rows": 67395,
     "inherited_candidate_rows": 60000,
-    "new_candidate_rows": 663,
+    "new_candidate_rows": 7395,
     "formal_rows_added": 0,
     "formal_rows_preserved": 293117,
     "nms_paired_trials": 0,
