@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797531938.4020183,
+  "timestamp": 1797532208.9657917,
   "deadline": 1797702637.381871,
   "priority_policy": "transient-only-zero-row-nondetection-shard20",
   "states": {
@@ -2360,9 +2360,17 @@
     "sd35": {}
   },
   "formal_rows_published": 293117,
-  "gpu": {},
+  "gpu": {
+    "0": {
+      "model": "electra",
+      "sigma": 10,
+      "task_kind": "compute",
+      "rows": 598,
+      "started": 1797532145.7920344
+    }
+  },
   "validation": {
-    "timestamp": 1797531938.4020183,
+    "timestamp": 1797532208.9657917,
     "campaign_shard": 20,
     "phase": "non_detection",
     "attempt_history": {
@@ -2419,17 +2427,19 @@
       },
       "electra": {
         "stage": "prepare",
-        "state": "blocked_prepare",
-        "error_type": "ReadTimeout",
-        "shard": 18,
-        "returncode": 1
+        "state": "ready",
+        "error_type": null,
+        "shard": 20,
+        "returncode": 0,
+        "attempts": 1
       },
       "deberta": {
         "stage": "prepare",
         "state": "blocked_prepare",
         "error_type": "ReadTimeout",
-        "shard": 18,
-        "returncode": 1
+        "shard": 20,
+        "returncode": 1,
+        "attempts": 1
       },
       "mamba2": {
         "stage": "prepare",
@@ -2667,14 +2677,19 @@
         "candidate_rows": 0
       },
       "electra": {
-        "state": "preparing",
+        "state": "running",
         "candidate_checkpoint": "Hazqeel/electra-small-finetuned-sst2",
-        "candidate_rows": 0
+        "candidate_rows": 598,
+        "returncode": 0,
+        "gpu": 0,
+        "sigma": 10
       },
       "deberta": {
         "state": "pending_prepare",
         "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
-        "candidate_rows": 0
+        "candidate_rows": 0,
+        "returncode": 1,
+        "previous_error": "ReadTimeout"
       },
       "mamba2": {
         "state": "pending_prepare",
@@ -2768,7 +2783,7 @@
         "candidate_rows": 0
       },
       "bart": {
-        "state": "pending_prepare",
+        "state": "preparing",
         "candidate_checkpoint": "facebook/bart-large-mnli",
         "candidate_rows": 0
       },
@@ -2793,7 +2808,15 @@
         "candidate_rows": 0
       }
     },
-    "gpu": {},
+    "gpu": {
+      "0": {
+        "model": "electra",
+        "sigma": 10,
+        "task_kind": "compute",
+        "rows": 598,
+        "started": 1797532145.7920344
+      }
+    },
     "candidate_levels": {
       "repvit": {
         "10": {
@@ -3277,10 +3300,10 @@
       },
       "electra": {
         "10": {
-          "n": 0,
+          "n": 598,
           "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "summary_n": 575,
+          "minimum_retention": 0.94875
         },
         "20": {
           "n": 0,
@@ -4012,9 +4035,9 @@
         }
       }
     },
-    "candidate_rows": 55000,
+    "candidate_rows": 55598,
     "inherited_candidate_rows": 55000,
-    "new_candidate_rows": 0,
+    "new_candidate_rows": 598,
     "formal_rows_added": 0,
     "formal_rows_preserved": 293117,
     "nms_paired_trials": 0,
