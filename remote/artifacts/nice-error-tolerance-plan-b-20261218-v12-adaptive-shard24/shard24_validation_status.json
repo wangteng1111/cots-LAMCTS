@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797603698.3715067,
+  "timestamp": 1797603766.9605017,
   "campaign_shard": 24,
   "phase": "non_detection",
   "priority_policy": "verified-transport-recovery-cache-first-shard24",
@@ -230,7 +230,7 @@
     "regnetx032": {
       "state": "running",
       "candidate_checkpoint": "regnetx_032.pycls_in1k",
-      "candidate_rows": 210,
+      "candidate_rows": 299,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -241,7 +241,7 @@
     "regnety032": {
       "state": "running",
       "candidate_checkpoint": "regnety_032.pycls_in1k",
-      "candidate_rows": 129,
+      "candidate_rows": 202,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -286,20 +286,22 @@
       "online_attempts": 1
     },
     "hrnet": {
+      "state": "ready",
+      "candidate_checkpoint": "hrnet_w32.ms_in1k",
+      "candidate_rows": 0,
+      "error_type": null,
+      "returncode": 0,
+      "cache_only": false,
+      "online_attempts": 1
+    },
+    "levit": {
       "state": "preparing",
-      "candidate_checkpoint": "hrnet_w32",
+      "candidate_checkpoint": "levit_128",
       "candidate_rows": 0,
       "error_type": "ConnectionError",
       "returncode": 1,
       "cache_only": false,
       "online_attempts": 1
-    },
-    "levit": {
-      "state": "pending_prepare",
-      "candidate_checkpoint": "levit_128",
-      "candidate_rows": 0,
-      "error_type": "ConnectionError",
-      "returncode": 1
     },
     "coat": {
       "state": "pending_prepare",
@@ -634,10 +636,10 @@
     },
     "hrnet": {
       "stage": "prepare",
-      "state": "blocked_prepare",
-      "error_type": "ConnectionError",
-      "returncode": 1,
-      "shard": 22
+      "state": "ready",
+      "error_type": null,
+      "returncode": 0,
+      "shard": 24
     },
     "levit": {
       "stage": "prepare",
@@ -3098,9 +3100,9 @@
     },
     "regnetx032": {
       "10": {
-        "n": 210,
+        "n": 299,
         "complete": false,
-        "summary_n": 200,
+        "summary_n": 275,
         "minimum_retention": 0.8122952884857648
       },
       "20": {
@@ -3160,10 +3162,10 @@
     },
     "regnety032": {
       "10": {
-        "n": 129,
+        "n": 202,
         "complete": false,
-        "summary_n": 125,
-        "minimum_retention": 0.8491183879093199
+        "summary_n": 200,
+        "minimum_retention": 0.8425692695214105
       },
       "20": {
         "n": 0,
@@ -4089,9 +4091,9 @@
       }
     }
   },
-  "candidate_rows": 75339,
+  "candidate_rows": 75501,
   "inherited_candidate_rows": 75000,
-  "new_candidate_rows": 339,
+  "new_candidate_rows": 501,
   "candidate_base_complete": 12,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4315,14 +4317,14 @@
     "0": {
       "model": "regnetx032",
       "sigma": 10,
-      "rows": 210,
+      "rows": 299,
       "started": 1797603480.8186963,
       "task_kind": "compute"
     },
     "1": {
       "model": "regnety032",
       "sigma": 10,
-      "rows": 129,
+      "rows": 202,
       "started": 1797603523.2307913,
       "task_kind": "compute"
     }
@@ -4348,7 +4350,7 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 17,
+    "outbox_present": 15,
     "verified_recovery": {
       "timestamp": 1797603489.3382459,
       "phase": "verified",
@@ -4374,7 +4376,7 @@
     "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
   },
   "network": {
-    "timestamp": 1797603456.5287492,
+    "timestamp": 1797603766.7348423,
     "checks": {
       "huggingface.co": {
         "dns": true,
@@ -4388,25 +4390,25 @@
         "reachable": true,
         "status": 200,
         "read_bytes": 1024,
-        "seconds": 1.39
+        "seconds": 1.14
       },
       "hf_config": {
         "reachable": true,
         "status": 200,
         "read_bytes": 756,
-        "seconds": 2.13
+        "seconds": 3.03
       },
       "hf_weight_range": {
         "reachable": true,
         "status": 206,
         "read_bytes": 1024,
-        "seconds": 3.39
+        "seconds": 2.17
       },
       "github_rest_transport": {
         "reachable": true,
         "status": 200,
         "read_bytes": 424,
-        "seconds": 0.95
+        "seconds": 1.66
       }
     },
     "hub_api_ready": true,
