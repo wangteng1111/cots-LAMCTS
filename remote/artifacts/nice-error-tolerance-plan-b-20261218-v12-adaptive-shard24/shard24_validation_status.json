@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797603978.4105964,
+  "timestamp": 1797604079.9653587,
   "campaign_shard": 24,
   "phase": "non_detection",
   "priority_policy": "verified-transport-recovery-cache-first-shard24",
@@ -230,7 +230,7 @@
     "regnetx032": {
       "state": "running",
       "candidate_checkpoint": "regnetx_032.pycls_in1k",
-      "candidate_rows": 575,
+      "candidate_rows": 707,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -241,7 +241,7 @@
     "regnety032": {
       "state": "running",
       "candidate_checkpoint": "regnety_032.pycls_in1k",
-      "candidate_rows": 426,
+      "candidate_rows": 534,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -340,20 +340,22 @@
       "online_attempts": 1
     },
     "ast": {
-      "state": "preparing",
+      "state": "blocked_prepare",
       "candidate_checkpoint": "MIT/ast-finetuned-speech-commands-v2",
       "candidate_rows": 0,
-      "error_type": "ChunkedEncodingError",
+      "error_type": "ModuleNotFoundError",
       "returncode": 1,
       "cache_only": false,
       "online_attempts": 1
     },
     "sam": {
-      "state": "pending_prepare",
+      "state": "preparing",
       "candidate_checkpoint": "facebook/sam-vit-base",
       "candidate_rows": 0,
       "error_type": "ConnectionError",
-      "returncode": 1
+      "returncode": 1,
+      "cache_only": false,
+      "online_attempts": 1
     },
     "mask2former": {
       "state": "pending_prepare",
@@ -705,9 +707,9 @@
     "ast": {
       "stage": "prepare",
       "state": "blocked_prepare",
-      "error_type": "ChunkedEncodingError",
+      "error_type": "ModuleNotFoundError",
       "returncode": 1,
-      "shard": 23
+      "shard": 24
     },
     "sam": {
       "stage": "prepare",
@@ -3110,9 +3112,9 @@
     },
     "regnetx032": {
       "10": {
-        "n": 575,
+        "n": 707,
         "complete": false,
-        "summary_n": 575,
+        "summary_n": 700,
         "minimum_retention": 0.781305114638448
       },
       "20": {
@@ -3172,10 +3174,10 @@
     },
     "regnety032": {
       "10": {
-        "n": 426,
+        "n": 534,
         "complete": false,
-        "summary_n": 425,
-        "minimum_retention": 0.8380352644836272
+        "summary_n": 525,
+        "minimum_retention": 0.8073047858942065
       },
       "20": {
         "n": 0,
@@ -4101,9 +4103,9 @@
       }
     }
   },
-  "candidate_rows": 76001,
+  "candidate_rows": 76241,
   "inherited_candidate_rows": 75000,
-  "new_candidate_rows": 1001,
+  "new_candidate_rows": 1241,
   "candidate_base_complete": 12,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4327,14 +4329,14 @@
     "0": {
       "model": "regnetx032",
       "sigma": 10,
-      "rows": 575,
+      "rows": 708,
       "started": 1797603480.8186963,
       "task_kind": "compute"
     },
     "1": {
       "model": "regnety032",
       "sigma": 10,
-      "rows": 427,
+      "rows": 534,
       "started": 1797603523.2307913,
       "task_kind": "compute"
     }
@@ -4386,7 +4388,7 @@
     "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
   },
   "network": {
-    "timestamp": 1797603766.7348423,
+    "timestamp": 1797604079.7372997,
     "checks": {
       "huggingface.co": {
         "dns": true,
@@ -4400,25 +4402,25 @@
         "reachable": true,
         "status": 200,
         "read_bytes": 1024,
-        "seconds": 1.14
+        "seconds": 1.89
       },
       "hf_config": {
         "reachable": true,
         "status": 200,
         "read_bytes": 756,
-        "seconds": 3.03
+        "seconds": 2.48
       },
       "hf_weight_range": {
         "reachable": true,
         "status": 206,
         "read_bytes": 1024,
-        "seconds": 2.17
+        "seconds": 5.1
       },
       "github_rest_transport": {
         "reachable": true,
         "status": 200,
         "read_bytes": 424,
-        "seconds": 1.66
+        "seconds": 1.31
       }
     },
     "hub_api_ready": true,
