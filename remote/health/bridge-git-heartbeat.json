@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797633777.8835664
+      "timestamp": 1797633898.6499918
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1797633783.1766298
+    "last_success_unix": 1797633909.7671983
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1047,17 +1047,17 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "70",
-      "utilization_pct": "66"
+      "temperature_c": "67",
+      "utilization_pct": "69"
     },
     {
       "index": 1,
-      "memory_free_mb": 30820,
+      "memory_free_mb": 29988,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "72",
-      "utilization_pct": "50"
+      "temperature_c": "76",
+      "utilization_pct": "88"
     }
   ],
   "gpu_error": null,
@@ -1104,16 +1104,16 @@
       "gpu": {
         "0": {
           "model": "sam",
-          "rows": 434,
+          "rows": 485,
           "sigma": 50,
           "started": 1797632773.139069,
           "task_kind": "compute"
         },
         "1": {
-          "model": "deberta",
-          "rows": 719,
+          "model": "bart",
+          "rows": 44,
           "sigma": 50,
-          "started": 1797633612.7388256,
+          "started": 1797633852.0630565,
           "task_kind": "compute"
         }
       },
@@ -3475,7 +3475,7 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1797633785.394955,
+      "timestamp": 1797633906.6790104,
       "validation": {
         "attempt_history": {
           "albert": {
@@ -3528,7 +3528,7 @@
             "error_type": null,
             "returncode": 0,
             "shard": 24,
-            "sigma": 40,
+            "sigma": 50,
             "stage": "compute",
             "state": "ready"
           },
@@ -3850,7 +3850,7 @@
           }
         },
         "campaign_shard": 24,
-        "candidate_base_complete": 22,
+        "candidate_base_complete": 23,
         "candidate_levels": {
           "albert": {
             "10": {
@@ -4009,9 +4009,9 @@
             },
             "50": {
               "complete": false,
-              "minimum_retention": null,
-              "n": 0,
-              "summary_n": 0
+              "minimum_retention": 0.5377483443708608,
+              "n": 43,
+              "summary_n": 25
             },
             "60": {
               "complete": false,
@@ -4318,10 +4318,10 @@
               "summary_n": 1000
             },
             "50": {
-              "complete": false,
+              "complete": true,
               "minimum_retention": 0.43010752688172044,
-              "n": 719,
-              "summary_n": 700
+              "n": 1000,
+              "summary_n": 1000
             },
             "60": {
               "complete": false,
@@ -6366,8 +6366,8 @@
             "50": {
               "complete": false,
               "minimum_retention": 1.1196441268431464e-05,
-              "n": 434,
-              "summary_n": 425
+              "n": 485,
+              "summary_n": 475
             },
             "60": {
               "complete": false,
@@ -7201,7 +7201,7 @@
             }
           }
         },
-        "candidate_rows": 138153,
+        "candidate_rows": 138528,
         "deferred_detection": [
           "yolov8",
           "yolov10",
@@ -7438,16 +7438,16 @@
         "gpu": {
           "0": {
             "model": "sam",
-            "rows": 434,
+            "rows": 485,
             "sigma": 50,
             "started": 1797632773.139069,
             "task_kind": "compute"
           },
           "1": {
-            "model": "deberta",
-            "rows": 719,
+            "model": "bart",
+            "rows": 44,
             "sigma": 50,
-            "started": 1797633612.7388256,
+            "started": 1797633852.0630565,
             "task_kind": "compute"
           }
         },
@@ -7494,7 +7494,7 @@
           "timestamp": 1797604704.435325,
           "weight_probe_ready": true
         },
-        "new_candidate_rows": 63153,
+        "new_candidate_rows": 63528,
         "nms_paired_trials": 0,
         "non_detection_pending_adapter": 36,
         "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
@@ -7542,13 +7542,13 @@
           "bart": {
             "cache_only": false,
             "candidate_checkpoint": "facebook/bart-large-mnli",
-            "candidate_rows": 4000,
+            "candidate_rows": 4043,
             "error_type": null,
-            "gpu": 0,
+            "gpu": 1,
             "online_attempts": 1,
             "returncode": 0,
-            "sigma": 40,
-            "state": "ready"
+            "sigma": 50,
+            "state": "running"
           },
           "clipl": {
             "candidate_checkpoint": "openai/clip-vit-large-patch14",
@@ -7583,14 +7583,14 @@
           "deberta": {
             "cache_only": false,
             "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
-            "candidate_rows": 4719,
+            "candidate_rows": 5000,
             "error_type": null,
             "gpu": 1,
             "online_attempts": 1,
             "previous_error": "ReadTimeout",
             "returncode": 0,
             "sigma": 50,
-            "state": "running"
+            "state": "completed_candidate_base"
           },
           "debertal": {
             "candidate_checkpoint": "Gladiator/microsoft-deberta-v3-large_cls_sst2",
@@ -7831,7 +7831,7 @@
           "sam": {
             "cache_only": false,
             "candidate_checkpoint": "facebook/sam-vit-base",
-            "candidate_rows": 4434,
+            "candidate_rows": 4485,
             "error_type": null,
             "gpu": 0,
             "online_attempts": 1,
@@ -7923,7 +7923,7 @@
             "state": "completed_candidate_base"
           }
         },
-        "timestamp": 1797633785.394955,
+        "timestamp": 1797633906.6790104,
         "transport_recovery": {
           "archive": {
             "commit": "9db821ff5cbe3f892efe0527b8797477bd457af3",
@@ -7956,16 +7956,16 @@
     }
   },
   "loadavg": [
-    3.12158203125,
-    3.01318359375,
-    2.8310546875
+    3.10107421875,
+    3.05810546875,
+    2.87060546875
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1797603443.9876735,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797633777.8835664,
+  "local_supervisor_updated_at": 1797633898.6499918,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 42,
+  "outbox_count": 48,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -7974,7 +7974,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797633777.8835664
+      "timestamp": 1797633898.6499918
     },
     {
       "exit_time": 1797599999.1283035,
@@ -8291,16 +8291,16 @@
     "gpu": {
       "0": {
         "model": "sam",
-        "rows": 434,
+        "rows": 485,
         "sigma": 50,
         "started": 1797632773.139069,
         "task_kind": "compute"
       },
       "1": {
-        "model": "deberta",
-        "rows": 719,
+        "model": "bart",
+        "rows": 44,
         "sigma": 50,
-        "started": 1797633612.7388256,
+        "started": 1797633852.0630565,
         "task_kind": "compute"
       }
     },
@@ -10662,7 +10662,7 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1797633785.394955,
+    "timestamp": 1797633906.6790104,
     "validation": {
       "attempt_history": {
         "albert": {
@@ -10715,7 +10715,7 @@
           "error_type": null,
           "returncode": 0,
           "shard": 24,
-          "sigma": 40,
+          "sigma": 50,
           "stage": "compute",
           "state": "ready"
         },
@@ -11037,7 +11037,7 @@
         }
       },
       "campaign_shard": 24,
-      "candidate_base_complete": 22,
+      "candidate_base_complete": 23,
       "candidate_levels": {
         "albert": {
           "10": {
@@ -11196,9 +11196,9 @@
           },
           "50": {
             "complete": false,
-            "minimum_retention": null,
-            "n": 0,
-            "summary_n": 0
+            "minimum_retention": 0.5377483443708608,
+            "n": 43,
+            "summary_n": 25
           },
           "60": {
             "complete": false,
@@ -11505,10 +11505,10 @@
             "summary_n": 1000
           },
           "50": {
-            "complete": false,
+            "complete": true,
             "minimum_retention": 0.43010752688172044,
-            "n": 719,
-            "summary_n": 700
+            "n": 1000,
+            "summary_n": 1000
           },
           "60": {
             "complete": false,
@@ -13553,8 +13553,8 @@
           "50": {
             "complete": false,
             "minimum_retention": 1.1196441268431464e-05,
-            "n": 434,
-            "summary_n": 425
+            "n": 485,
+            "summary_n": 475
           },
           "60": {
             "complete": false,
@@ -14388,7 +14388,7 @@
           }
         }
       },
-      "candidate_rows": 138153,
+      "candidate_rows": 138528,
       "deferred_detection": [
         "yolov8",
         "yolov10",
@@ -14625,16 +14625,16 @@
       "gpu": {
         "0": {
           "model": "sam",
-          "rows": 434,
+          "rows": 485,
           "sigma": 50,
           "started": 1797632773.139069,
           "task_kind": "compute"
         },
         "1": {
-          "model": "deberta",
-          "rows": 719,
+          "model": "bart",
+          "rows": 44,
           "sigma": 50,
-          "started": 1797633612.7388256,
+          "started": 1797633852.0630565,
           "task_kind": "compute"
         }
       },
@@ -14681,7 +14681,7 @@
         "timestamp": 1797604704.435325,
         "weight_probe_ready": true
       },
-      "new_candidate_rows": 63153,
+      "new_candidate_rows": 63528,
       "nms_paired_trials": 0,
       "non_detection_pending_adapter": 36,
       "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
@@ -14729,13 +14729,13 @@
         "bart": {
           "cache_only": false,
           "candidate_checkpoint": "facebook/bart-large-mnli",
-          "candidate_rows": 4000,
+          "candidate_rows": 4043,
           "error_type": null,
-          "gpu": 0,
+          "gpu": 1,
           "online_attempts": 1,
           "returncode": 0,
-          "sigma": 40,
-          "state": "ready"
+          "sigma": 50,
+          "state": "running"
         },
         "clipl": {
           "candidate_checkpoint": "openai/clip-vit-large-patch14",
@@ -14770,14 +14770,14 @@
         "deberta": {
           "cache_only": false,
           "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
-          "candidate_rows": 4719,
+          "candidate_rows": 5000,
           "error_type": null,
           "gpu": 1,
           "online_attempts": 1,
           "previous_error": "ReadTimeout",
           "returncode": 0,
           "sigma": 50,
-          "state": "running"
+          "state": "completed_candidate_base"
         },
         "debertal": {
           "candidate_checkpoint": "Gladiator/microsoft-deberta-v3-large_cls_sst2",
@@ -15018,7 +15018,7 @@
         "sam": {
           "cache_only": false,
           "candidate_checkpoint": "facebook/sam-vit-base",
-          "candidate_rows": 4434,
+          "candidate_rows": 4485,
           "error_type": null,
           "gpu": 0,
           "online_attempts": 1,
@@ -15110,7 +15110,7 @@
           "state": "completed_candidate_base"
         }
       },
-      "timestamp": 1797633785.394955,
+      "timestamp": 1797633906.6790104,
       "transport_recovery": {
         "archive": {
           "commit": "9db821ff5cbe3f892efe0527b8797477bd457af3",
@@ -15144,7 +15144,7 @@
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1797633798.0986855,
+  "timestamp": 1797633921.3800995,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
