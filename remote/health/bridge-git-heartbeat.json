@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797633536.2961488
+      "timestamp": 1797633656.972761
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1797633551.8532221
+    "last_success_unix": 1797633657.2876153
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1048,16 +1048,16 @@
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
       "temperature_c": "70",
-      "utilization_pct": "69"
+      "utilization_pct": "72"
     },
     {
       "index": 1,
-      "memory_free_mb": 28164,
+      "memory_free_mb": 30820,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "80",
-      "utilization_pct": "99"
+      "temperature_c": "74",
+      "utilization_pct": "65"
     }
   ],
   "gpu_error": null,
@@ -1104,16 +1104,16 @@
       "gpu": {
         "0": {
           "model": "sam",
-          "rows": 328,
+          "rows": 381,
           "sigma": 50,
           "started": 1797632773.139069,
           "task_kind": "compute"
         },
         "1": {
-          "model": "twins",
-          "rows": 920,
+          "model": "deberta",
+          "rows": 178,
           "sigma": 50,
-          "started": 1797632748.7892692,
+          "started": 1797633612.7388256,
           "task_kind": "compute"
         }
       },
@@ -3475,7 +3475,7 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1797633543.0783315,
+      "timestamp": 1797633664.2967713,
       "validation": {
         "attempt_history": {
           "albert": {
@@ -3794,7 +3794,7 @@
             "error_type": null,
             "returncode": 0,
             "shard": 24,
-            "sigma": 40,
+            "sigma": 50,
             "stage": "compute",
             "state": "ready"
           },
@@ -3850,7 +3850,7 @@
           }
         },
         "campaign_shard": 24,
-        "candidate_base_complete": 21,
+        "candidate_base_complete": 22,
         "candidate_levels": {
           "albert": {
             "10": {
@@ -4319,9 +4319,9 @@
             },
             "50": {
               "complete": false,
-              "minimum_retention": null,
-              "n": 0,
-              "summary_n": 0
+              "minimum_retention": 0.48745519713261654,
+              "n": 177,
+              "summary_n": 175
             },
             "60": {
               "complete": false,
@@ -6366,8 +6366,8 @@
             "50": {
               "complete": false,
               "minimum_retention": 1.1196441268431464e-05,
-              "n": 328,
-              "summary_n": 325
+              "n": 381,
+              "summary_n": 375
             },
             "60": {
               "complete": false,
@@ -6736,10 +6736,10 @@
               "summary_n": 1000
             },
             "50": {
-              "complete": false,
+              "complete": true,
               "minimum_retention": 0.0,
-              "n": 920,
-              "summary_n": 900
+              "n": 1000,
+              "summary_n": 1000
             },
             "60": {
               "complete": false,
@@ -7201,7 +7201,7 @@
             }
           }
         },
-        "candidate_rows": 137248,
+        "candidate_rows": 137558,
         "deferred_detection": [
           "yolov8",
           "yolov10",
@@ -7438,16 +7438,16 @@
         "gpu": {
           "0": {
             "model": "sam",
-            "rows": 328,
+            "rows": 381,
             "sigma": 50,
             "started": 1797632773.139069,
             "task_kind": "compute"
           },
           "1": {
-            "model": "twins",
-            "rows": 920,
+            "model": "deberta",
+            "rows": 178,
             "sigma": 50,
-            "started": 1797632748.7892692,
+            "started": 1797633612.7388256,
             "task_kind": "compute"
           }
         },
@@ -7494,7 +7494,7 @@
           "timestamp": 1797604704.435325,
           "weight_probe_ready": true
         },
-        "new_candidate_rows": 62248,
+        "new_candidate_rows": 62558,
         "nms_paired_trials": 0,
         "non_detection_pending_adapter": 36,
         "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
@@ -7583,14 +7583,14 @@
           "deberta": {
             "cache_only": false,
             "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
-            "candidate_rows": 4000,
+            "candidate_rows": 4177,
             "error_type": null,
-            "gpu": 0,
+            "gpu": 1,
             "online_attempts": 1,
             "previous_error": "ReadTimeout",
             "returncode": 0,
-            "sigma": 40,
-            "state": "ready"
+            "sigma": 50,
+            "state": "running"
           },
           "debertal": {
             "candidate_checkpoint": "Gladiator/microsoft-deberta-v3-large_cls_sst2",
@@ -7831,7 +7831,7 @@
           "sam": {
             "cache_only": false,
             "candidate_checkpoint": "facebook/sam-vit-base",
-            "candidate_rows": 4328,
+            "candidate_rows": 4381,
             "error_type": null,
             "gpu": 0,
             "online_attempts": 1,
@@ -7868,13 +7868,13 @@
           "twins": {
             "cache_only": false,
             "candidate_checkpoint": "twins_svt_small.in1k",
-            "candidate_rows": 4920,
+            "candidate_rows": 5000,
             "error_type": null,
             "gpu": 1,
             "online_attempts": 1,
             "returncode": 0,
             "sigma": 50,
-            "state": "running"
+            "state": "completed_candidate_base"
           },
           "upernet": {
             "candidate_checkpoint": "openmmlab/upernet-swin-base",
@@ -7923,7 +7923,7 @@
             "state": "completed_candidate_base"
           }
         },
-        "timestamp": 1797633543.0783315,
+        "timestamp": 1797633664.2967713,
         "transport_recovery": {
           "archive": {
             "commit": "9db821ff5cbe3f892efe0527b8797477bd457af3",
@@ -7933,7 +7933,7 @@
             "timestamp": 1797600276.7081556
           },
           "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate.",
-          "outbox_present": 8,
+          "outbox_present": 29,
           "rest_health": {
             "error_type": "RuntimeError",
             "observed_at": 1797633432.9395993
@@ -7956,16 +7956,16 @@
     }
   },
   "loadavg": [
-    3.177734375,
-    3.09423828125,
-    2.798828125
+    2.96630859375,
+    3.0888671875,
+    2.83447265625
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1797603443.9876735,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797633536.2961488,
+  "local_supervisor_updated_at": 1797633656.972761,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 8,
+  "outbox_count": 27,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -7974,7 +7974,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797633536.2961488
+      "timestamp": 1797633656.972761
     },
     {
       "exit_time": 1797599999.1283035,
@@ -8291,16 +8291,16 @@
     "gpu": {
       "0": {
         "model": "sam",
-        "rows": 328,
+        "rows": 381,
         "sigma": 50,
         "started": 1797632773.139069,
         "task_kind": "compute"
       },
       "1": {
-        "model": "twins",
-        "rows": 920,
+        "model": "deberta",
+        "rows": 178,
         "sigma": 50,
-        "started": 1797632748.7892692,
+        "started": 1797633612.7388256,
         "task_kind": "compute"
       }
     },
@@ -10662,7 +10662,7 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1797633543.0783315,
+    "timestamp": 1797633664.2967713,
     "validation": {
       "attempt_history": {
         "albert": {
@@ -10981,7 +10981,7 @@
           "error_type": null,
           "returncode": 0,
           "shard": 24,
-          "sigma": 40,
+          "sigma": 50,
           "stage": "compute",
           "state": "ready"
         },
@@ -11037,7 +11037,7 @@
         }
       },
       "campaign_shard": 24,
-      "candidate_base_complete": 21,
+      "candidate_base_complete": 22,
       "candidate_levels": {
         "albert": {
           "10": {
@@ -11506,9 +11506,9 @@
           },
           "50": {
             "complete": false,
-            "minimum_retention": null,
-            "n": 0,
-            "summary_n": 0
+            "minimum_retention": 0.48745519713261654,
+            "n": 177,
+            "summary_n": 175
           },
           "60": {
             "complete": false,
@@ -13553,8 +13553,8 @@
           "50": {
             "complete": false,
             "minimum_retention": 1.1196441268431464e-05,
-            "n": 328,
-            "summary_n": 325
+            "n": 381,
+            "summary_n": 375
           },
           "60": {
             "complete": false,
@@ -13923,10 +13923,10 @@
             "summary_n": 1000
           },
           "50": {
-            "complete": false,
+            "complete": true,
             "minimum_retention": 0.0,
-            "n": 920,
-            "summary_n": 900
+            "n": 1000,
+            "summary_n": 1000
           },
           "60": {
             "complete": false,
@@ -14388,7 +14388,7 @@
           }
         }
       },
-      "candidate_rows": 137248,
+      "candidate_rows": 137558,
       "deferred_detection": [
         "yolov8",
         "yolov10",
@@ -14625,16 +14625,16 @@
       "gpu": {
         "0": {
           "model": "sam",
-          "rows": 328,
+          "rows": 381,
           "sigma": 50,
           "started": 1797632773.139069,
           "task_kind": "compute"
         },
         "1": {
-          "model": "twins",
-          "rows": 920,
+          "model": "deberta",
+          "rows": 178,
           "sigma": 50,
-          "started": 1797632748.7892692,
+          "started": 1797633612.7388256,
           "task_kind": "compute"
         }
       },
@@ -14681,7 +14681,7 @@
         "timestamp": 1797604704.435325,
         "weight_probe_ready": true
       },
-      "new_candidate_rows": 62248,
+      "new_candidate_rows": 62558,
       "nms_paired_trials": 0,
       "non_detection_pending_adapter": 36,
       "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
@@ -14770,14 +14770,14 @@
         "deberta": {
           "cache_only": false,
           "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
-          "candidate_rows": 4000,
+          "candidate_rows": 4177,
           "error_type": null,
-          "gpu": 0,
+          "gpu": 1,
           "online_attempts": 1,
           "previous_error": "ReadTimeout",
           "returncode": 0,
-          "sigma": 40,
-          "state": "ready"
+          "sigma": 50,
+          "state": "running"
         },
         "debertal": {
           "candidate_checkpoint": "Gladiator/microsoft-deberta-v3-large_cls_sst2",
@@ -15018,7 +15018,7 @@
         "sam": {
           "cache_only": false,
           "candidate_checkpoint": "facebook/sam-vit-base",
-          "candidate_rows": 4328,
+          "candidate_rows": 4381,
           "error_type": null,
           "gpu": 0,
           "online_attempts": 1,
@@ -15055,13 +15055,13 @@
         "twins": {
           "cache_only": false,
           "candidate_checkpoint": "twins_svt_small.in1k",
-          "candidate_rows": 4920,
+          "candidate_rows": 5000,
           "error_type": null,
           "gpu": 1,
           "online_attempts": 1,
           "returncode": 0,
           "sigma": 50,
-          "state": "running"
+          "state": "completed_candidate_base"
         },
         "upernet": {
           "candidate_checkpoint": "openmmlab/upernet-swin-base",
@@ -15110,7 +15110,7 @@
           "state": "completed_candidate_base"
         }
       },
-      "timestamp": 1797633543.0783315,
+      "timestamp": 1797633664.2967713,
       "transport_recovery": {
         "archive": {
           "commit": "9db821ff5cbe3f892efe0527b8797477bd457af3",
@@ -15120,7 +15120,7 @@
           "timestamp": 1797600276.7081556
         },
         "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate.",
-        "outbox_present": 8,
+        "outbox_present": 29,
         "rest_health": {
           "error_type": "RuntimeError",
           "observed_at": 1797633432.9395993
@@ -15144,7 +15144,7 @@
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1797633552.5454,
+  "timestamp": 1797633675.1387422,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
