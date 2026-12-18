@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797604231.0451725,
+  "timestamp": 1797604321.6721003,
   "campaign_shard": 24,
   "phase": "non_detection",
   "priority_policy": "verified-transport-recovery-cache-first-shard24",
@@ -228,9 +228,9 @@
       "candidate_rows": 0
     },
     "regnetx032": {
-      "state": "running",
+      "state": "ready",
       "candidate_checkpoint": "regnetx_032.pycls_in1k",
-      "candidate_rows": 904,
+      "candidate_rows": 1000,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -241,7 +241,7 @@
     "regnety032": {
       "state": "running",
       "candidate_checkpoint": "regnety_032.pycls_in1k",
-      "candidate_rows": 693,
+      "candidate_rows": 789,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -250,13 +250,15 @@
       "sigma": 10
     },
     "resnext50": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "resnext50_32x4d.a1_in1k",
       "candidate_rows": 0,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
-      "online_attempts": 1
+      "online_attempts": 1,
+      "gpu": 0,
+      "sigma": 10
     },
     "wideresnet50": {
       "state": "ready",
@@ -349,20 +351,22 @@
       "online_attempts": 1
     },
     "sam": {
-      "state": "preparing",
+      "state": "ready",
       "candidate_checkpoint": "facebook/sam-vit-base",
+      "candidate_rows": 0,
+      "error_type": null,
+      "returncode": 0,
+      "cache_only": false,
+      "online_attempts": 1
+    },
+    "mask2former": {
+      "state": "preparing",
+      "candidate_checkpoint": "facebook/mask2former-swin-base-ade-semantic",
       "candidate_rows": 0,
       "error_type": "ConnectionError",
       "returncode": 1,
       "cache_only": false,
       "online_attempts": 1
-    },
-    "mask2former": {
-      "state": "pending_prepare",
-      "candidate_checkpoint": "facebook/mask2former-swin-base-ade-semantic",
-      "candidate_rows": 0,
-      "error_type": "ConnectionError",
-      "returncode": 1
     },
     "depthanything": {
       "state": "pending_prepare",
@@ -597,10 +601,11 @@
       "sigma": 100
     },
     "regnetx032": {
-      "stage": "prepare",
+      "stage": "compute",
       "state": "ready",
       "error_type": null,
       "returncode": 0,
+      "sigma": 10,
       "shard": 24
     },
     "regnety032": {
@@ -713,10 +718,10 @@
     },
     "sam": {
       "stage": "prepare",
-      "state": "blocked_prepare",
-      "error_type": "ConnectionError",
-      "returncode": 1,
-      "shard": 23
+      "state": "ready",
+      "error_type": null,
+      "returncode": 0,
+      "shard": 24
     },
     "mask2former": {
       "stage": "prepare",
@@ -3112,9 +3117,9 @@
     },
     "regnetx032": {
       "10": {
-        "n": 904,
-        "complete": false,
-        "summary_n": 900,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.781305114638448
       },
       "20": {
@@ -3174,9 +3179,9 @@
     },
     "regnety032": {
       "10": {
-        "n": 693,
+        "n": 789,
         "complete": false,
-        "summary_n": 675,
+        "summary_n": 775,
         "minimum_retention": 0.8073047858942065
       },
       "20": {
@@ -4103,9 +4108,9 @@
       }
     }
   },
-  "candidate_rows": 76597,
+  "candidate_rows": 76789,
   "inherited_candidate_rows": 75000,
-  "new_candidate_rows": 1597,
+  "new_candidate_rows": 1789,
   "candidate_base_complete": 12,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4326,18 +4331,18 @@
     }
   },
   "gpu": {
-    "0": {
-      "model": "regnetx032",
-      "sigma": 10,
-      "rows": 905,
-      "started": 1797603480.8186963,
-      "task_kind": "compute"
-    },
     "1": {
       "model": "regnety032",
       "sigma": 10,
-      "rows": 694,
+      "rows": 789,
       "started": 1797603523.2307913,
+      "task_kind": "compute"
+    },
+    "0": {
+      "model": "resnext50",
+      "sigma": 10,
+      "rows": 0,
+      "started": 1797604306.5076375,
       "task_kind": "compute"
     }
   },
@@ -4362,17 +4367,17 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 11,
+    "outbox_present": 26,
     "verified_recovery": {
-      "timestamp": 1797603928.0098095,
+      "timestamp": 1797604242.8161206,
       "phase": "verified",
-      "outbox_snapshot": 13,
+      "outbox_snapshot": 11,
       "previously_verified": 0,
-      "verified_present": 13,
+      "verified_present": 11,
       "unverified": 0,
-      "new_verified": 13,
+      "new_verified": 11,
       "outbox_deleted": 0,
-      "last_success_unix": 1797603928.00981
+      "last_success_unix": 1797604242.8161209
     },
     "archive": {
       "timestamp": 1797600276.7081556,
@@ -4382,8 +4387,8 @@
       "returncode": 0
     },
     "rest_health": {
-      "error_type": "RuntimeError",
-      "observed_at": 1797603486.5862086
+      "error_type": "URLError",
+      "observed_at": 1797604276.6343026
     },
     "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
   },
