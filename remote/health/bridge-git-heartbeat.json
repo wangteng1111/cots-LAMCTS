@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797603564.66509
+      "timestamp": 1797603805.8305695
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1797603567.0319405
+    "last_success_unix": 1797603820.0304005
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1047,7 +1047,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "69",
+      "temperature_c": "73",
       "utilization_pct": "99"
     },
     {
@@ -1056,8 +1056,8 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "61",
-      "utilization_pct": "99"
+      "temperature_c": "78",
+      "utilization_pct": "100"
     }
   ],
   "gpu_error": null,
@@ -1104,14 +1104,14 @@
       "gpu": {
         "0": {
           "model": "regnetx032",
-          "rows": 51,
+          "rows": 378,
           "sigma": 10,
           "started": 1797603480.8186963,
           "task_kind": "compute"
         },
         "1": {
           "model": "regnety032",
-          "rows": 0,
+          "rows": 266,
           "sigma": 10,
           "started": 1797603523.2307913,
           "task_kind": "compute"
@@ -3475,7 +3475,7 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1797603577.6318076,
+      "timestamp": 1797603827.3782308,
       "validation": {
         "attempt_history": {
           "albert": {
@@ -3510,18 +3510,18 @@
             "state": "ready"
           },
           "coat": {
-            "error_type": "ConnectionError",
+            "error_type": "RuntimeError",
             "returncode": 1,
-            "shard": 22,
+            "shard": 24,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
           "davit": {
-            "error_type": "ConnectionError",
-            "returncode": 1,
-            "shard": 22,
+            "error_type": null,
+            "returncode": 0,
+            "shard": 24,
             "stage": "prepare",
-            "state": "blocked_prepare"
+            "state": "ready"
           },
           "deberta": {
             "attempts": 2,
@@ -3624,23 +3624,23 @@
             "state": "blocked_prepare"
           },
           "ghostnet": {
-            "error_type": "ConnectionError",
-            "returncode": 1,
-            "shard": 22,
+            "error_type": null,
+            "returncode": 0,
+            "shard": 24,
             "stage": "prepare",
-            "state": "blocked_prepare"
+            "state": "ready"
           },
           "hrnet": {
-            "error_type": "ConnectionError",
-            "returncode": 1,
-            "shard": 22,
+            "error_type": null,
+            "returncode": 0,
+            "shard": 24,
             "stage": "prepare",
-            "state": "blocked_prepare"
+            "state": "ready"
           },
           "levit": {
-            "error_type": "ConnectionError",
+            "error_type": "RuntimeError",
             "returncode": 1,
-            "shard": 22,
+            "shard": 24,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -3683,11 +3683,11 @@
             "state": "blocked_prepare"
           },
           "mobileone": {
-            "error_type": "ConnectionError",
-            "returncode": 1,
-            "shard": 22,
+            "error_type": null,
+            "returncode": 0,
+            "shard": 24,
             "stage": "prepare",
-            "state": "blocked_prepare"
+            "state": "ready"
           },
           "modernbert": {
             "error_type": "ValueError",
@@ -3831,11 +3831,11 @@
             "state": "blocked_prepare"
           },
           "wideresnet50": {
-            "error_type": "ConnectionError",
-            "returncode": 1,
-            "shard": 22,
+            "error_type": null,
+            "returncode": 0,
+            "shard": 24,
             "stage": "prepare",
-            "state": "blocked_prepare"
+            "state": "ready"
           }
         },
         "campaign_shard": 24,
@@ -6076,9 +6076,9 @@
           "regnetx032": {
             "10": {
               "complete": false,
-              "minimum_retention": 0.8122952884857648,
-              "n": 51,
-              "summary_n": 50
+              "minimum_retention": 0.781305114638448,
+              "n": 378,
+              "summary_n": 375
             },
             "100": {
               "complete": false,
@@ -6138,9 +6138,9 @@
           "regnety032": {
             "10": {
               "complete": false,
-              "minimum_retention": null,
-              "n": 0,
-              "summary_n": 0
+              "minimum_retention": 0.8425692695214105,
+              "n": 266,
+              "summary_n": 250
             },
             "100": {
               "complete": false,
@@ -7190,7 +7190,7 @@
             }
           }
         },
-        "candidate_rows": 75051,
+        "candidate_rows": 75644,
         "deferred_detection": [
           "yolov8",
           "yolov10",
@@ -7427,14 +7427,14 @@
         "gpu": {
           "0": {
             "model": "regnetx032",
-            "rows": 51,
+            "rows": 378,
             "sigma": 10,
             "started": 1797603480.8186963,
             "task_kind": "compute"
           },
           "1": {
             "model": "regnety032",
-            "rows": 0,
+            "rows": 266,
             "sigma": 10,
             "started": 1797603523.2307913,
             "task_kind": "compute"
@@ -7450,25 +7450,25 @@
             "github_rest_transport": {
               "reachable": true,
               "read_bytes": 424,
-              "seconds": 0.95,
+              "seconds": 1.66,
               "status": 200
             },
             "hf_api": {
               "reachable": true,
               "read_bytes": 1024,
-              "seconds": 1.39,
+              "seconds": 1.14,
               "status": 200
             },
             "hf_config": {
               "reachable": true,
               "read_bytes": 756,
-              "seconds": 2.13,
+              "seconds": 3.03,
               "status": 200
             },
             "hf_weight_range": {
               "reachable": true,
               "read_bytes": 1024,
-              "seconds": 3.39,
+              "seconds": 2.17,
               "status": 206
             },
             "huggingface.co": {
@@ -7480,10 +7480,10 @@
           "note": "REST transport probe is unauthenticated; it cannot confirm authenticated publisher recovery. Weight probe covers one public checkpoint only.",
           "online_admission": true,
           "parked": [],
-          "timestamp": 1797603456.5287492,
+          "timestamp": 1797603766.7348423,
           "weight_probe_ready": true
         },
-        "new_candidate_rows": 51,
+        "new_candidate_rows": 644,
         "nms_paired_trials": 0,
         "non_detection_pending_adapter": 36,
         "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
@@ -7537,11 +7537,13 @@
             "state": "completed_candidate_base"
           },
           "coat": {
+            "cache_only": false,
             "candidate_checkpoint": "coat_tiny",
             "candidate_rows": 0,
-            "error_type": "ConnectionError",
+            "error_type": "RuntimeError",
+            "online_attempts": 1,
             "returncode": 1,
-            "state": "pending_prepare"
+            "state": "blocked_prepare"
           },
           "convnextv2huge": {
             "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
@@ -7549,11 +7551,13 @@
             "state": "completed_candidate_base"
           },
           "davit": {
-            "candidate_checkpoint": "davit_tiny",
+            "cache_only": false,
+            "candidate_checkpoint": "davit_tiny.msft_in1k",
             "candidate_rows": 0,
-            "error_type": "ConnectionError",
-            "returncode": 1,
-            "state": "pending_prepare"
+            "error_type": null,
+            "online_attempts": 1,
+            "returncode": 0,
+            "state": "ready"
           },
           "deberta": {
             "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
@@ -7639,25 +7643,31 @@
             "state": "held_repair_last"
           },
           "ghostnet": {
-            "candidate_checkpoint": "ghostnet_100",
+            "cache_only": false,
+            "candidate_checkpoint": "ghostnet_100.in1k",
             "candidate_rows": 0,
-            "error_type": "ConnectionError",
-            "returncode": 1,
-            "state": "pending_prepare"
+            "error_type": null,
+            "online_attempts": 1,
+            "returncode": 0,
+            "state": "ready"
           },
           "hrnet": {
-            "candidate_checkpoint": "hrnet_w32",
+            "cache_only": false,
+            "candidate_checkpoint": "hrnet_w32.ms_in1k",
             "candidate_rows": 0,
-            "error_type": "ConnectionError",
-            "returncode": 1,
-            "state": "pending_prepare"
+            "error_type": null,
+            "online_attempts": 1,
+            "returncode": 0,
+            "state": "ready"
           },
           "levit": {
+            "cache_only": false,
             "candidate_checkpoint": "levit_128",
             "candidate_rows": 0,
-            "error_type": "ConnectionError",
+            "error_type": "RuntimeError",
+            "online_attempts": 1,
             "returncode": 1,
-            "state": "pending_prepare"
+            "state": "blocked_prepare"
           },
           "llama31_8b": {
             "candidate_checkpoint": "meta-llama/Llama-3.1-8B",
@@ -7696,11 +7706,13 @@
             "state": "completed_candidate_base"
           },
           "mobileone": {
-            "candidate_checkpoint": "mobileone_s1",
+            "cache_only": false,
+            "candidate_checkpoint": "mobileone_s1.apple_in1k",
             "candidate_rows": 0,
-            "error_type": "ConnectionError",
-            "returncode": 1,
-            "state": "pending_prepare"
+            "error_type": null,
+            "online_attempts": 1,
+            "returncode": 0,
+            "state": "ready"
           },
           "modernbert": {
             "candidate_checkpoint": "AnkitAI/Sensible-ModernBERT-Sentiment-Analysis",
@@ -7719,11 +7731,13 @@
             "state": "completed_candidate_base"
           },
           "pit": {
+            "cache_only": false,
             "candidate_checkpoint": "pit_s_224",
             "candidate_rows": 0,
             "error_type": "ConnectionError",
+            "online_attempts": 1,
             "returncode": 1,
-            "state": "pending_prepare"
+            "state": "preparing"
           },
           "qwen35_4b": {
             "candidate_checkpoint": "Qwen/Qwen3.5-4B-Base",
@@ -7740,7 +7754,7 @@
           "regnetx032": {
             "cache_only": false,
             "candidate_checkpoint": "regnetx_032.pycls_in1k",
-            "candidate_rows": 51,
+            "candidate_rows": 378,
             "error_type": null,
             "gpu": 0,
             "online_attempts": 1,
@@ -7751,7 +7765,7 @@
           "regnety032": {
             "cache_only": false,
             "candidate_checkpoint": "regnety_032.pycls_in1k",
-            "candidate_rows": 0,
+            "candidate_rows": 266,
             "error_type": null,
             "gpu": 1,
             "online_attempts": 1,
@@ -7850,15 +7864,15 @@
           },
           "wideresnet50": {
             "cache_only": false,
-            "candidate_checkpoint": "wide_resnet50_2",
+            "candidate_checkpoint": "wide_resnet50_2.racm_in1k",
             "candidate_rows": 0,
-            "error_type": "ConnectionError",
+            "error_type": null,
             "online_attempts": 1,
-            "returncode": 1,
-            "state": "preparing"
+            "returncode": 0,
+            "state": "ready"
           }
         },
-        "timestamp": 1797603577.6318076,
+        "timestamp": 1797603827.3782308,
         "transport_recovery": {
           "archive": {
             "commit": "9db821ff5cbe3f892efe0527b8797477bd457af3",
@@ -7868,7 +7882,7 @@
             "timestamp": 1797600276.7081556
           },
           "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate.",
-          "outbox_present": 20,
+          "outbox_present": 16,
           "rest_health": {
             "error_type": "RuntimeError",
             "observed_at": 1797603486.5862086
@@ -7877,30 +7891,28 @@
           "stage": "recovery_finished",
           "verified_recovery": {
             "last_success_unix": 1797603489.3382466,
-            "new_verified": 18,
             "outbox_deleted": 0,
-            "outbox_snapshot": 18,
-            "phase": "verified",
+            "outbox_snapshot": 13,
+            "phase": "retry",
             "previously_verified": 0,
-            "timestamp": 1797603489.3382459,
-            "unverified": 0,
-            "verified_present": 18
+            "timestamp": 1797603810.8938506,
+            "unverified": 13
           }
         }
       }
     }
   },
   "loadavg": [
-    6.81591796875,
-    2.6533203125,
-    1.0732421875
+    2.57373046875,
+    2.55126953125,
+    1.408203125
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1797603443.9876735,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797603564.66509,
+  "local_supervisor_updated_at": 1797603805.8305695,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 19,
+  "outbox_count": 16,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -7909,7 +7921,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797603564.66509
+      "timestamp": 1797603805.8305695
     },
     {
       "exit_time": 1797599999.1283035,
@@ -8226,14 +8238,14 @@
     "gpu": {
       "0": {
         "model": "regnetx032",
-        "rows": 51,
+        "rows": 378,
         "sigma": 10,
         "started": 1797603480.8186963,
         "task_kind": "compute"
       },
       "1": {
         "model": "regnety032",
-        "rows": 0,
+        "rows": 266,
         "sigma": 10,
         "started": 1797603523.2307913,
         "task_kind": "compute"
@@ -10597,7 +10609,7 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1797603577.6318076,
+    "timestamp": 1797603827.3782308,
     "validation": {
       "attempt_history": {
         "albert": {
@@ -10632,18 +10644,18 @@
           "state": "ready"
         },
         "coat": {
-          "error_type": "ConnectionError",
+          "error_type": "RuntimeError",
           "returncode": 1,
-          "shard": 22,
+          "shard": 24,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
         "davit": {
-          "error_type": "ConnectionError",
-          "returncode": 1,
-          "shard": 22,
+          "error_type": null,
+          "returncode": 0,
+          "shard": 24,
           "stage": "prepare",
-          "state": "blocked_prepare"
+          "state": "ready"
         },
         "deberta": {
           "attempts": 2,
@@ -10746,23 +10758,23 @@
           "state": "blocked_prepare"
         },
         "ghostnet": {
-          "error_type": "ConnectionError",
-          "returncode": 1,
-          "shard": 22,
+          "error_type": null,
+          "returncode": 0,
+          "shard": 24,
           "stage": "prepare",
-          "state": "blocked_prepare"
+          "state": "ready"
         },
         "hrnet": {
-          "error_type": "ConnectionError",
-          "returncode": 1,
-          "shard": 22,
+          "error_type": null,
+          "returncode": 0,
+          "shard": 24,
           "stage": "prepare",
-          "state": "blocked_prepare"
+          "state": "ready"
         },
         "levit": {
-          "error_type": "ConnectionError",
+          "error_type": "RuntimeError",
           "returncode": 1,
-          "shard": 22,
+          "shard": 24,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -10805,11 +10817,11 @@
           "state": "blocked_prepare"
         },
         "mobileone": {
-          "error_type": "ConnectionError",
-          "returncode": 1,
-          "shard": 22,
+          "error_type": null,
+          "returncode": 0,
+          "shard": 24,
           "stage": "prepare",
-          "state": "blocked_prepare"
+          "state": "ready"
         },
         "modernbert": {
           "error_type": "ValueError",
@@ -10953,11 +10965,11 @@
           "state": "blocked_prepare"
         },
         "wideresnet50": {
-          "error_type": "ConnectionError",
-          "returncode": 1,
-          "shard": 22,
+          "error_type": null,
+          "returncode": 0,
+          "shard": 24,
           "stage": "prepare",
-          "state": "blocked_prepare"
+          "state": "ready"
         }
       },
       "campaign_shard": 24,
@@ -13198,9 +13210,9 @@
         "regnetx032": {
           "10": {
             "complete": false,
-            "minimum_retention": 0.8122952884857648,
-            "n": 51,
-            "summary_n": 50
+            "minimum_retention": 0.781305114638448,
+            "n": 378,
+            "summary_n": 375
           },
           "100": {
             "complete": false,
@@ -13260,9 +13272,9 @@
         "regnety032": {
           "10": {
             "complete": false,
-            "minimum_retention": null,
-            "n": 0,
-            "summary_n": 0
+            "minimum_retention": 0.8425692695214105,
+            "n": 266,
+            "summary_n": 250
           },
           "100": {
             "complete": false,
@@ -14312,7 +14324,7 @@
           }
         }
       },
-      "candidate_rows": 75051,
+      "candidate_rows": 75644,
       "deferred_detection": [
         "yolov8",
         "yolov10",
@@ -14549,14 +14561,14 @@
       "gpu": {
         "0": {
           "model": "regnetx032",
-          "rows": 51,
+          "rows": 378,
           "sigma": 10,
           "started": 1797603480.8186963,
           "task_kind": "compute"
         },
         "1": {
           "model": "regnety032",
-          "rows": 0,
+          "rows": 266,
           "sigma": 10,
           "started": 1797603523.2307913,
           "task_kind": "compute"
@@ -14572,25 +14584,25 @@
           "github_rest_transport": {
             "reachable": true,
             "read_bytes": 424,
-            "seconds": 0.95,
+            "seconds": 1.66,
             "status": 200
           },
           "hf_api": {
             "reachable": true,
             "read_bytes": 1024,
-            "seconds": 1.39,
+            "seconds": 1.14,
             "status": 200
           },
           "hf_config": {
             "reachable": true,
             "read_bytes": 756,
-            "seconds": 2.13,
+            "seconds": 3.03,
             "status": 200
           },
           "hf_weight_range": {
             "reachable": true,
             "read_bytes": 1024,
-            "seconds": 3.39,
+            "seconds": 2.17,
             "status": 206
           },
           "huggingface.co": {
@@ -14602,10 +14614,10 @@
         "note": "REST transport probe is unauthenticated; it cannot confirm authenticated publisher recovery. Weight probe covers one public checkpoint only.",
         "online_admission": true,
         "parked": [],
-        "timestamp": 1797603456.5287492,
+        "timestamp": 1797603766.7348423,
         "weight_probe_ready": true
       },
-      "new_candidate_rows": 51,
+      "new_candidate_rows": 644,
       "nms_paired_trials": 0,
       "non_detection_pending_adapter": 36,
       "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
@@ -14659,11 +14671,13 @@
           "state": "completed_candidate_base"
         },
         "coat": {
+          "cache_only": false,
           "candidate_checkpoint": "coat_tiny",
           "candidate_rows": 0,
-          "error_type": "ConnectionError",
+          "error_type": "RuntimeError",
+          "online_attempts": 1,
           "returncode": 1,
-          "state": "pending_prepare"
+          "state": "blocked_prepare"
         },
         "convnextv2huge": {
           "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
@@ -14671,11 +14685,13 @@
           "state": "completed_candidate_base"
         },
         "davit": {
-          "candidate_checkpoint": "davit_tiny",
+          "cache_only": false,
+          "candidate_checkpoint": "davit_tiny.msft_in1k",
           "candidate_rows": 0,
-          "error_type": "ConnectionError",
-          "returncode": 1,
-          "state": "pending_prepare"
+          "error_type": null,
+          "online_attempts": 1,
+          "returncode": 0,
+          "state": "ready"
         },
         "deberta": {
           "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
@@ -14761,25 +14777,31 @@
           "state": "held_repair_last"
         },
         "ghostnet": {
-          "candidate_checkpoint": "ghostnet_100",
+          "cache_only": false,
+          "candidate_checkpoint": "ghostnet_100.in1k",
           "candidate_rows": 0,
-          "error_type": "ConnectionError",
-          "returncode": 1,
-          "state": "pending_prepare"
+          "error_type": null,
+          "online_attempts": 1,
+          "returncode": 0,
+          "state": "ready"
         },
         "hrnet": {
-          "candidate_checkpoint": "hrnet_w32",
+          "cache_only": false,
+          "candidate_checkpoint": "hrnet_w32.ms_in1k",
           "candidate_rows": 0,
-          "error_type": "ConnectionError",
-          "returncode": 1,
-          "state": "pending_prepare"
+          "error_type": null,
+          "online_attempts": 1,
+          "returncode": 0,
+          "state": "ready"
         },
         "levit": {
+          "cache_only": false,
           "candidate_checkpoint": "levit_128",
           "candidate_rows": 0,
-          "error_type": "ConnectionError",
+          "error_type": "RuntimeError",
+          "online_attempts": 1,
           "returncode": 1,
-          "state": "pending_prepare"
+          "state": "blocked_prepare"
         },
         "llama31_8b": {
           "candidate_checkpoint": "meta-llama/Llama-3.1-8B",
@@ -14818,11 +14840,13 @@
           "state": "completed_candidate_base"
         },
         "mobileone": {
-          "candidate_checkpoint": "mobileone_s1",
+          "cache_only": false,
+          "candidate_checkpoint": "mobileone_s1.apple_in1k",
           "candidate_rows": 0,
-          "error_type": "ConnectionError",
-          "returncode": 1,
-          "state": "pending_prepare"
+          "error_type": null,
+          "online_attempts": 1,
+          "returncode": 0,
+          "state": "ready"
         },
         "modernbert": {
           "candidate_checkpoint": "AnkitAI/Sensible-ModernBERT-Sentiment-Analysis",
@@ -14841,11 +14865,13 @@
           "state": "completed_candidate_base"
         },
         "pit": {
+          "cache_only": false,
           "candidate_checkpoint": "pit_s_224",
           "candidate_rows": 0,
           "error_type": "ConnectionError",
+          "online_attempts": 1,
           "returncode": 1,
-          "state": "pending_prepare"
+          "state": "preparing"
         },
         "qwen35_4b": {
           "candidate_checkpoint": "Qwen/Qwen3.5-4B-Base",
@@ -14862,7 +14888,7 @@
         "regnetx032": {
           "cache_only": false,
           "candidate_checkpoint": "regnetx_032.pycls_in1k",
-          "candidate_rows": 51,
+          "candidate_rows": 378,
           "error_type": null,
           "gpu": 0,
           "online_attempts": 1,
@@ -14873,7 +14899,7 @@
         "regnety032": {
           "cache_only": false,
           "candidate_checkpoint": "regnety_032.pycls_in1k",
-          "candidate_rows": 0,
+          "candidate_rows": 266,
           "error_type": null,
           "gpu": 1,
           "online_attempts": 1,
@@ -14972,15 +14998,15 @@
         },
         "wideresnet50": {
           "cache_only": false,
-          "candidate_checkpoint": "wide_resnet50_2",
+          "candidate_checkpoint": "wide_resnet50_2.racm_in1k",
           "candidate_rows": 0,
-          "error_type": "ConnectionError",
+          "error_type": null,
           "online_attempts": 1,
-          "returncode": 1,
-          "state": "preparing"
+          "returncode": 0,
+          "state": "ready"
         }
       },
-      "timestamp": 1797603577.6318076,
+      "timestamp": 1797603827.3782308,
       "transport_recovery": {
         "archive": {
           "commit": "9db821ff5cbe3f892efe0527b8797477bd457af3",
@@ -14990,7 +15016,7 @@
           "timestamp": 1797600276.7081556
         },
         "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate.",
-        "outbox_present": 20,
+        "outbox_present": 16,
         "rest_health": {
           "error_type": "RuntimeError",
           "observed_at": 1797603486.5862086
@@ -14999,14 +15025,12 @@
         "stage": "recovery_finished",
         "verified_recovery": {
           "last_success_unix": 1797603489.3382466,
-          "new_verified": 18,
           "outbox_deleted": 0,
-          "outbox_snapshot": 18,
-          "phase": "verified",
+          "outbox_snapshot": 13,
+          "phase": "retry",
           "previously_verified": 0,
-          "timestamp": 1797603489.3382459,
-          "unverified": 0,
-          "verified_present": 18
+          "timestamp": 1797603810.8938506,
+          "unverified": 13
         }
       }
     }
@@ -15014,7 +15038,7 @@
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1797603585.1716726,
+  "timestamp": 1797603831.2074566,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
