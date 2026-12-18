@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797612804.7304335,
+  "timestamp": 1797612895.4756055,
   "deadline": 1797774448.3370802,
   "priority_policy": "verified-transport-recovery-cache-first-shard24",
   "states": {
@@ -2361,23 +2361,23 @@
   },
   "formal_rows_published": 293117,
   "gpu": {
-    "1": {
-      "model": "wideresnet50",
-      "sigma": 20,
-      "rows": 999,
-      "started": 1797611286.8315914,
-      "task_kind": "compute"
-    },
     "0": {
       "model": "hrnet",
       "sigma": 20,
-      "rows": 285,
+      "rows": 338,
       "started": 1797612305.7138414,
+      "task_kind": "compute"
+    },
+    "1": {
+      "model": "davit",
+      "sigma": 20,
+      "rows": 82,
+      "started": 1797612807.7599025,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1797612804.7304335,
+    "timestamp": 1797612895.4756055,
     "campaign_shard": 24,
     "phase": "non_detection",
     "priority_policy": "verified-transport-recovery-cache-first-shard24",
@@ -2651,9 +2651,9 @@
         "sigma": 20
       },
       "wideresnet50": {
-        "state": "running",
+        "state": "ready",
         "candidate_checkpoint": "wide_resnet50_2.racm_in1k",
-        "candidate_rows": 1999,
+        "candidate_rows": 2000,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -2686,7 +2686,7 @@
       "hrnet": {
         "state": "running",
         "candidate_checkpoint": "hrnet_w32.ms_in1k",
-        "candidate_rows": 1285,
+        "candidate_rows": 1338,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -2713,15 +2713,15 @@
         "online_attempts": 1
       },
       "davit": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "davit_tiny.msft_in1k",
-        "candidate_rows": 1000,
+        "candidate_rows": 1082,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
         "online_attempts": 1,
-        "gpu": 0,
-        "sigma": 10
+        "gpu": 1,
+        "sigma": 20
       },
       "pit": {
         "state": "ready",
@@ -3037,7 +3037,7 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 10,
+        "sigma": 20,
         "shard": 24
       },
       "ghostnet": {
@@ -5727,9 +5727,9 @@
           "minimum_retention": 0.11105722599418041
         },
         "20": {
-          "n": 999,
-          "complete": false,
-          "summary_n": 975,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.006062075654704171
         },
         "30": {
@@ -5913,9 +5913,9 @@
           "minimum_retention": 0.7964601769911505
         },
         "20": {
-          "n": 285,
+          "n": 338,
           "complete": false,
-          "summary_n": 275,
+          "summary_n": 325,
           "minimum_retention": 0.21972187104930468
         },
         "30": {
@@ -6099,10 +6099,10 @@
           "minimum_retention": 0.9324582338902148
         },
         "20": {
-          "n": 0,
+          "n": 82,
           "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "summary_n": 75,
+          "minimum_retention": 0.3577565632458234
         },
         "30": {
           "n": 0,
@@ -6526,9 +6526,9 @@
         }
       }
     },
-    "candidate_rows": 94284,
+    "candidate_rows": 94420,
     "inherited_candidate_rows": 75000,
-    "new_candidate_rows": 19284,
+    "new_candidate_rows": 19420,
     "candidate_base_complete": 12,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6749,18 +6749,18 @@
       }
     },
     "gpu": {
-      "1": {
-        "model": "wideresnet50",
-        "sigma": 20,
-        "rows": 999,
-        "started": 1797611286.8315914,
-        "task_kind": "compute"
-      },
       "0": {
         "model": "hrnet",
         "sigma": 20,
-        "rows": 285,
+        "rows": 338,
         "started": 1797612305.7138414,
+        "task_kind": "compute"
+      },
+      "1": {
+        "model": "davit",
+        "sigma": 20,
+        "rows": 82,
+        "started": 1797612807.7599025,
         "task_kind": "compute"
       }
     },
@@ -6785,7 +6785,7 @@
     "transport_recovery": {
       "stage": "recovery_finished",
       "returncode": 1,
-      "outbox_present": 8,
+      "outbox_present": 41,
       "verified_recovery": {
         "timestamp": 1797612619.7925699,
         "phase": "verified",
