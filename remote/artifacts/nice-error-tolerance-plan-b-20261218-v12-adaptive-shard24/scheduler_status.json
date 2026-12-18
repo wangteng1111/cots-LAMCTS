@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797631361.4264235,
+  "timestamp": 1797631391.7179399,
   "deadline": 1797774448.3370802,
   "priority_policy": "verified-transport-recovery-cache-first-shard24",
   "states": {
@@ -2361,23 +2361,23 @@
   },
   "formal_rows_published": 293117,
   "gpu": {
-    "1": {
-      "model": "wideresnet50",
-      "sigma": 50,
-      "rows": 987,
-      "started": 1797629864.5031621,
-      "task_kind": "compute"
-    },
     "0": {
       "model": "hrnet",
       "sigma": 50,
-      "rows": 174,
+      "rows": 192,
       "started": 1797631052.072295,
+      "task_kind": "compute"
+    },
+    "1": {
+      "model": "davit",
+      "sigma": 50,
+      "rows": 0,
+      "started": 1797631382.479507,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1797631361.4264235,
+    "timestamp": 1797631391.7179399,
     "campaign_shard": 24,
     "phase": "non_detection",
     "priority_policy": "verified-transport-recovery-cache-first-shard24",
@@ -2651,9 +2651,9 @@
         "sigma": 50
       },
       "wideresnet50": {
-        "state": "running",
+        "state": "completed_candidate_base",
         "candidate_checkpoint": "wide_resnet50_2.racm_in1k",
-        "candidate_rows": 4987,
+        "candidate_rows": 5000,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -2686,7 +2686,7 @@
       "hrnet": {
         "state": "running",
         "candidate_checkpoint": "hrnet_w32.ms_in1k",
-        "candidate_rows": 4174,
+        "candidate_rows": 4192,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -2713,7 +2713,7 @@
         "online_attempts": 1
       },
       "davit": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "davit_tiny.msft_in1k",
         "candidate_rows": 4000,
         "error_type": null,
@@ -2721,7 +2721,7 @@
         "cache_only": false,
         "online_attempts": 1,
         "gpu": 1,
-        "sigma": 40
+        "sigma": 50
       },
       "pit": {
         "state": "ready",
@@ -3037,7 +3037,7 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 40,
+        "sigma": 50,
         "shard": 24
       },
       "ghostnet": {
@@ -5745,9 +5745,9 @@
           "minimum_retention": 0.0
         },
         "50": {
-          "n": 987,
-          "complete": false,
-          "summary_n": 975,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.0
         },
         "60": {
@@ -5931,9 +5931,9 @@
           "minimum_retention": 0.0005056890012642225
         },
         "50": {
-          "n": 174,
+          "n": 192,
           "complete": false,
-          "summary_n": 150,
+          "summary_n": 175,
           "minimum_retention": 0.00025284450063211124
         },
         "60": {
@@ -6526,10 +6526,10 @@
         }
       }
     },
-    "candidate_rows": 133161,
+    "candidate_rows": 133192,
     "inherited_candidate_rows": 75000,
-    "new_candidate_rows": 58161,
-    "candidate_base_complete": 17,
+    "new_candidate_rows": 58192,
+    "candidate_base_complete": 18,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
     "formal_extension_rows": 15000,
@@ -6749,18 +6749,18 @@
       }
     },
     "gpu": {
-      "1": {
-        "model": "wideresnet50",
-        "sigma": 50,
-        "rows": 987,
-        "started": 1797629864.5031621,
-        "task_kind": "compute"
-      },
       "0": {
         "model": "hrnet",
         "sigma": 50,
-        "rows": 174,
+        "rows": 192,
         "started": 1797631052.072295,
+        "task_kind": "compute"
+      },
+      "1": {
+        "model": "davit",
+        "sigma": 50,
+        "rows": 0,
+        "started": 1797631382.479507,
         "task_kind": "compute"
       }
     },
@@ -6785,7 +6785,7 @@
     "transport_recovery": {
       "stage": "recovery_finished",
       "returncode": 1,
-      "outbox_present": 9,
+      "outbox_present": 6,
       "verified_recovery": {
         "timestamp": 1797631090.2985806,
         "phase": "verified",
