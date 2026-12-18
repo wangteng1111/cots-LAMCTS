@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797603577.6318076,
+  "timestamp": 1797603698.3715067,
   "campaign_shard": 24,
   "phase": "non_detection",
   "priority_policy": "verified-transport-recovery-cache-first-shard24",
@@ -230,7 +230,7 @@
     "regnetx032": {
       "state": "running",
       "candidate_checkpoint": "regnetx_032.pycls_in1k",
-      "candidate_rows": 51,
+      "candidate_rows": 210,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -241,7 +241,7 @@
     "regnety032": {
       "state": "running",
       "candidate_checkpoint": "regnety_032.pycls_in1k",
-      "candidate_rows": 0,
+      "candidate_rows": 129,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -259,34 +259,40 @@
       "online_attempts": 1
     },
     "wideresnet50": {
+      "state": "ready",
+      "candidate_checkpoint": "wide_resnet50_2.racm_in1k",
+      "candidate_rows": 0,
+      "error_type": null,
+      "returncode": 0,
+      "cache_only": false,
+      "online_attempts": 1
+    },
+    "ghostnet": {
+      "state": "ready",
+      "candidate_checkpoint": "ghostnet_100.in1k",
+      "candidate_rows": 0,
+      "error_type": null,
+      "returncode": 0,
+      "cache_only": false,
+      "online_attempts": 1
+    },
+    "mobileone": {
+      "state": "ready",
+      "candidate_checkpoint": "mobileone_s1.apple_in1k",
+      "candidate_rows": 0,
+      "error_type": null,
+      "returncode": 0,
+      "cache_only": false,
+      "online_attempts": 1
+    },
+    "hrnet": {
       "state": "preparing",
-      "candidate_checkpoint": "wide_resnet50_2",
+      "candidate_checkpoint": "hrnet_w32",
       "candidate_rows": 0,
       "error_type": "ConnectionError",
       "returncode": 1,
       "cache_only": false,
       "online_attempts": 1
-    },
-    "ghostnet": {
-      "state": "pending_prepare",
-      "candidate_checkpoint": "ghostnet_100",
-      "candidate_rows": 0,
-      "error_type": "ConnectionError",
-      "returncode": 1
-    },
-    "mobileone": {
-      "state": "pending_prepare",
-      "candidate_checkpoint": "mobileone_s1",
-      "candidate_rows": 0,
-      "error_type": "ConnectionError",
-      "returncode": 1
-    },
-    "hrnet": {
-      "state": "pending_prepare",
-      "candidate_checkpoint": "hrnet_w32",
-      "candidate_rows": 0,
-      "error_type": "ConnectionError",
-      "returncode": 1
     },
     "levit": {
       "state": "pending_prepare",
@@ -599,17 +605,17 @@
     },
     "wideresnet50": {
       "stage": "prepare",
-      "state": "blocked_prepare",
-      "error_type": "ConnectionError",
-      "returncode": 1,
-      "shard": 22
+      "state": "ready",
+      "error_type": null,
+      "returncode": 0,
+      "shard": 24
     },
     "ghostnet": {
       "stage": "prepare",
-      "state": "blocked_prepare",
-      "error_type": "ConnectionError",
-      "returncode": 1,
-      "shard": 22
+      "state": "ready",
+      "error_type": null,
+      "returncode": 0,
+      "shard": 24
     },
     "distilbert": {
       "stage": "compute",
@@ -621,10 +627,10 @@
     },
     "mobileone": {
       "stage": "prepare",
-      "state": "blocked_prepare",
-      "error_type": "ConnectionError",
-      "returncode": 1,
-      "shard": 22
+      "state": "ready",
+      "error_type": null,
+      "returncode": 0,
+      "shard": 24
     },
     "hrnet": {
       "stage": "prepare",
@@ -3092,9 +3098,9 @@
     },
     "regnetx032": {
       "10": {
-        "n": 51,
+        "n": 210,
         "complete": false,
-        "summary_n": 50,
+        "summary_n": 200,
         "minimum_retention": 0.8122952884857648
       },
       "20": {
@@ -3154,10 +3160,10 @@
     },
     "regnety032": {
       "10": {
-        "n": 0,
+        "n": 129,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 125,
+        "minimum_retention": 0.8491183879093199
       },
       "20": {
         "n": 0,
@@ -4083,9 +4089,9 @@
       }
     }
   },
-  "candidate_rows": 75051,
+  "candidate_rows": 75339,
   "inherited_candidate_rows": 75000,
-  "new_candidate_rows": 51,
+  "new_candidate_rows": 339,
   "candidate_base_complete": 12,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4309,14 +4315,14 @@
     "0": {
       "model": "regnetx032",
       "sigma": 10,
-      "rows": 51,
+      "rows": 210,
       "started": 1797603480.8186963,
       "task_kind": "compute"
     },
     "1": {
       "model": "regnety032",
       "sigma": 10,
-      "rows": 0,
+      "rows": 129,
       "started": 1797603523.2307913,
       "task_kind": "compute"
     }
@@ -4342,7 +4348,7 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 20,
+    "outbox_present": 17,
     "verified_recovery": {
       "timestamp": 1797603489.3382459,
       "phase": "verified",
