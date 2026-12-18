@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797607937.5554578,
+  "timestamp": 1797608088.664902,
   "deadline": 1797774448.3370802,
   "priority_policy": "verified-transport-recovery-cache-first-shard24",
   "states": {
@@ -2361,23 +2361,23 @@
   },
   "formal_rows_published": 293117,
   "gpu": {
-    "1": {
-      "model": "hrnet",
-      "sigma": 10,
-      "rows": 976,
-      "started": 1797606097.6303618,
-      "task_kind": "compute"
-    },
     "0": {
       "model": "twins",
       "sigma": 10,
-      "rows": 256,
+      "rows": 451,
       "started": 1797607686.6440063,
+      "task_kind": "compute"
+    },
+    "1": {
+      "model": "sam",
+      "sigma": 10,
+      "rows": 32,
+      "started": 1797607985.7620099,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1797607937.5554578,
+    "timestamp": 1797608088.664902,
     "campaign_shard": 24,
     "phase": "non_detection",
     "priority_policy": "verified-transport-recovery-cache-first-shard24",
@@ -2680,9 +2680,9 @@
         "sigma": 10
       },
       "hrnet": {
-        "state": "running",
+        "state": "ready",
         "candidate_checkpoint": "hrnet_w32.ms_in1k",
-        "candidate_rows": 976,
+        "candidate_rows": 1000,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -2733,7 +2733,7 @@
       "twins": {
         "state": "running",
         "candidate_checkpoint": "twins_svt_small.in1k",
-        "candidate_rows": 256,
+        "candidate_rows": 450,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -2751,13 +2751,15 @@
         "online_attempts": 1
       },
       "sam": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "facebook/sam-vit-base",
-        "candidate_rows": 0,
+        "candidate_rows": 32,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
-        "online_attempts": 1
+        "online_attempts": 1,
+        "gpu": 1,
+        "sigma": 10
       },
       "mask2former": {
         "state": "blocked_prepare",
@@ -3057,10 +3059,11 @@
         "shard": 24
       },
       "hrnet": {
-        "stage": "prepare",
+        "stage": "compute",
         "state": "ready",
         "error_type": null,
         "returncode": 0,
+        "sigma": 10,
         "shard": 24
       },
       "levit": {
@@ -5896,9 +5899,9 @@
       },
       "hrnet": {
         "10": {
-          "n": 976,
-          "complete": false,
-          "summary_n": 975,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.7964601769911505
         },
         "20": {
@@ -6206,9 +6209,9 @@
       },
       "twins": {
         "10": {
-          "n": 256,
+          "n": 450,
           "complete": false,
-          "summary_n": 250,
+          "summary_n": 450,
           "minimum_retention": 0.8851628468033776
         },
         "20": {
@@ -6330,10 +6333,10 @@
       },
       "sam": {
         "10": {
-          "n": 0,
+          "n": 32,
           "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "summary_n": 25,
+          "minimum_retention": 0.8329902054540784
         },
         "20": {
           "n": 0,
@@ -6515,9 +6518,9 @@
         }
       }
     },
-    "candidate_rows": 84232,
+    "candidate_rows": 84482,
     "inherited_candidate_rows": 75000,
-    "new_candidate_rows": 9232,
+    "new_candidate_rows": 9482,
     "candidate_base_complete": 12,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6738,18 +6741,18 @@
       }
     },
     "gpu": {
-      "1": {
-        "model": "hrnet",
-        "sigma": 10,
-        "rows": 976,
-        "started": 1797606097.6303618,
-        "task_kind": "compute"
-      },
       "0": {
         "model": "twins",
         "sigma": 10,
-        "rows": 256,
+        "rows": 451,
         "started": 1797607686.6440063,
+        "task_kind": "compute"
+      },
+      "1": {
+        "model": "sam",
+        "sigma": 10,
+        "rows": 32,
+        "started": 1797607985.7620099,
         "task_kind": "compute"
       }
     },
@@ -6774,7 +6777,7 @@
     "transport_recovery": {
       "stage": "recovery_finished",
       "returncode": 1,
-      "outbox_present": 11,
+      "outbox_present": 29,
       "verified_recovery": {
         "timestamp": 1797607827.833778,
         "phase": "verified",
