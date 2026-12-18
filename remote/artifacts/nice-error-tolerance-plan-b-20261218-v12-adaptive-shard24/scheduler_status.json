@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797608511.8567946,
+  "timestamp": 1797608663.0647159,
   "deadline": 1797774448.3370802,
   "priority_policy": "verified-transport-recovery-cache-first-shard24",
   "states": {
@@ -2361,23 +2361,23 @@
   },
   "formal_rows_published": 293117,
   "gpu": {
-    "0": {
-      "model": "twins",
-      "sigma": 10,
-      "rows": 999,
-      "started": 1797607686.6440063,
-      "task_kind": "compute"
-    },
     "1": {
       "model": "sam",
       "sigma": 10,
-      "rows": 217,
+      "rows": 283,
       "started": 1797607985.7620099,
+      "task_kind": "compute"
+    },
+    "0": {
+      "model": "deberta",
+      "sigma": 10,
+      "rows": 580,
+      "started": 1797608514.882927,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1797608511.8567946,
+    "timestamp": 1797608663.0647159,
     "campaign_shard": 24,
     "phase": "non_detection",
     "priority_policy": "verified-transport-recovery-cache-first-shard24",
@@ -2477,14 +2477,16 @@
         "error_type": null
       },
       "deberta": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
         "previous_error": "ReadTimeout",
-        "candidate_rows": 0,
+        "candidate_rows": 580,
         "cache_only": false,
         "online_attempts": 1,
         "error_type": null,
-        "returncode": 0
+        "returncode": 0,
+        "gpu": 0,
+        "sigma": 10
       },
       "mamba2": {
         "state": "held_compute_review",
@@ -2731,9 +2733,9 @@
         "sigma": 10
       },
       "twins": {
-        "state": "running",
+        "state": "ready",
         "candidate_checkpoint": "twins_svt_small.in1k",
-        "candidate_rows": 999,
+        "candidate_rows": 1000,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -2753,7 +2755,7 @@
       "sam": {
         "state": "running",
         "candidate_checkpoint": "facebook/sam-vit-base",
-        "candidate_rows": 217,
+        "candidate_rows": 283,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -3097,10 +3099,11 @@
         "shard": 24
       },
       "twins": {
-        "stage": "prepare",
+        "stage": "compute",
         "state": "ready",
         "error_type": null,
         "returncode": 0,
+        "sigma": 10,
         "shard": 24
       },
       "bert": {
@@ -4163,10 +4166,10 @@
       },
       "deberta": {
         "10": {
-          "n": 0,
+          "n": 580,
           "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "summary_n": 575,
+          "minimum_retention": 0.977299880525687
         },
         "20": {
           "n": 0,
@@ -6209,9 +6212,9 @@
       },
       "twins": {
         "10": {
-          "n": 999,
-          "complete": false,
-          "summary_n": 975,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.8834740651387215
         },
         "20": {
@@ -6333,9 +6336,9 @@
       },
       "sam": {
         "10": {
-          "n": 217,
+          "n": 283,
           "complete": false,
-          "summary_n": 200,
+          "summary_n": 275,
           "minimum_retention": 0.46936791995528765
         },
         "20": {
@@ -6518,9 +6521,9 @@
         }
       }
     },
-    "candidate_rows": 85216,
+    "candidate_rows": 85863,
     "inherited_candidate_rows": 75000,
-    "new_candidate_rows": 10216,
+    "new_candidate_rows": 10863,
     "candidate_base_complete": 12,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6741,18 +6744,18 @@
       }
     },
     "gpu": {
-      "0": {
-        "model": "twins",
-        "sigma": 10,
-        "rows": 999,
-        "started": 1797607686.6440063,
-        "task_kind": "compute"
-      },
       "1": {
         "model": "sam",
         "sigma": 10,
-        "rows": 217,
+        "rows": 283,
         "started": 1797607985.7620099,
+        "task_kind": "compute"
+      },
+      "0": {
+        "model": "deberta",
+        "sigma": 10,
+        "rows": 580,
+        "started": 1797608514.882927,
         "task_kind": "compute"
       }
     },
@@ -6777,7 +6780,7 @@
     "transport_recovery": {
       "stage": "recovery_finished",
       "returncode": 1,
-      "outbox_present": 9,
+      "outbox_present": 34,
       "verified_recovery": {
         "timestamp": 1797608470.388928,
         "phase": "verified",
