@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797630179.702813,
+  "timestamp": 1797630422.049054,
   "campaign_shard": 24,
   "phase": "non_detection",
   "priority_policy": "verified-transport-recovery-cache-first-shard24",
@@ -262,9 +262,9 @@
       "sigma": 50
     },
     "resnext50": {
-      "state": "running",
+      "state": "completed_candidate_base",
       "candidate_checkpoint": "resnext50_32x4d.a1_in1k",
-      "candidate_rows": 4973,
+      "candidate_rows": 5000,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -275,7 +275,7 @@
     "wideresnet50": {
       "state": "running",
       "candidate_checkpoint": "wide_resnet50_2.racm_in1k",
-      "candidate_rows": 4201,
+      "candidate_rows": 4362,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -284,15 +284,15 @@
       "sigma": 50
     },
     "ghostnet": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "ghostnet_100.in1k",
-      "candidate_rows": 4000,
+      "candidate_rows": 4707,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
       "online_attempts": 1,
       "gpu": 0,
-      "sigma": 40
+      "sigma": 50
     },
     "mobileone": {
       "state": "ready",
@@ -651,7 +651,7 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 40,
+      "sigma": 50,
       "shard": 24
     },
     "wideresnet50": {
@@ -3305,9 +3305,9 @@
         "minimum_retention": 0.0
       },
       "50": {
-        "n": 973,
-        "complete": false,
-        "summary_n": 950,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.0
       },
       "60": {
@@ -3367,9 +3367,9 @@
         "minimum_retention": 0.0
       },
       "50": {
-        "n": 201,
+        "n": 362,
         "complete": false,
-        "summary_n": 200,
+        "summary_n": 350,
         "minimum_retention": 0.0
       },
       "60": {
@@ -3429,10 +3429,10 @@
         "minimum_retention": 0.0
       },
       "50": {
-        "n": 0,
+        "n": 707,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 700,
+        "minimum_retention": 0.0
       },
       "60": {
         "n": 0,
@@ -4148,10 +4148,10 @@
       }
     }
   },
-  "candidate_rows": 130174,
+  "candidate_rows": 131069,
   "inherited_candidate_rows": 75000,
-  "new_candidate_rows": 55174,
-  "candidate_base_complete": 14,
+  "new_candidate_rows": 56069,
+  "candidate_base_complete": 15,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
   "formal_extension_rows": 15000,
@@ -4371,18 +4371,18 @@
     }
   },
   "gpu": {
-    "0": {
-      "model": "resnext50",
-      "sigma": 50,
-      "rows": 973,
-      "started": 1797629122.253713,
-      "task_kind": "compute"
-    },
     "1": {
       "model": "wideresnet50",
       "sigma": 50,
-      "rows": 201,
+      "rows": 362,
       "started": 1797629864.5031621,
+      "task_kind": "compute"
+    },
+    "0": {
+      "model": "ghostnet",
+      "sigma": 50,
+      "rows": 707,
+      "started": 1797630209.764381,
       "task_kind": "compute"
     }
   },
@@ -4407,7 +4407,7 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 7,
+    "outbox_present": 21,
     "verified_recovery": {
       "timestamp": 1797630132.5948935,
       "phase": "verified",
