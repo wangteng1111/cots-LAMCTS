@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797603926.394492
+      "timestamp": 1797604197.5265996
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1797603946.8502374
+    "last_success_unix": 1797604200.1557891
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1056,7 +1056,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "79",
+      "temperature_c": "80",
       "utilization_pct": "100"
     }
   ],
@@ -1104,14 +1104,14 @@
       "gpu": {
         "0": {
           "model": "regnetx032",
-          "rows": 536,
+          "rows": 826,
           "sigma": 10,
           "started": 1797603480.8186963,
           "task_kind": "compute"
         },
         "1": {
           "model": "regnety032",
-          "rows": 395,
+          "rows": 630,
           "sigma": 10,
           "started": 1797603523.2307913,
           "task_kind": "compute"
@@ -3475,7 +3475,7 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1797603948.20175,
+      "timestamp": 1797604170.614237,
       "validation": {
         "attempt_history": {
           "albert": {
@@ -3487,9 +3487,9 @@
             "state": "ready"
           },
           "ast": {
-            "error_type": "ChunkedEncodingError",
+            "error_type": "ModuleNotFoundError",
             "returncode": 1,
-            "shard": 23,
+            "shard": 24,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -6077,8 +6077,8 @@
             "10": {
               "complete": false,
               "minimum_retention": 0.781305114638448,
-              "n": 536,
-              "summary_n": 525
+              "n": 826,
+              "summary_n": 825
             },
             "100": {
               "complete": false,
@@ -6138,9 +6138,9 @@
           "regnety032": {
             "10": {
               "complete": false,
-              "minimum_retention": 0.8380352644836272,
-              "n": 394,
-              "summary_n": 375
+              "minimum_retention": 0.8073047858942065,
+              "n": 630,
+              "summary_n": 625
             },
             "100": {
               "complete": false,
@@ -7190,7 +7190,7 @@
             }
           }
         },
-        "candidate_rows": 75930,
+        "candidate_rows": 76456,
         "deferred_detection": [
           "yolov8",
           "yolov10",
@@ -7427,14 +7427,14 @@
         "gpu": {
           "0": {
             "model": "regnetx032",
-            "rows": 536,
+            "rows": 826,
             "sigma": 10,
             "started": 1797603480.8186963,
             "task_kind": "compute"
           },
           "1": {
             "model": "regnety032",
-            "rows": 395,
+            "rows": 630,
             "sigma": 10,
             "started": 1797603523.2307913,
             "task_kind": "compute"
@@ -7450,25 +7450,25 @@
             "github_rest_transport": {
               "reachable": true,
               "read_bytes": 424,
-              "seconds": 1.66,
+              "seconds": 1.31,
               "status": 200
             },
             "hf_api": {
               "reachable": true,
               "read_bytes": 1024,
-              "seconds": 1.14,
+              "seconds": 1.89,
               "status": 200
             },
             "hf_config": {
               "reachable": true,
               "read_bytes": 756,
-              "seconds": 3.03,
+              "seconds": 2.48,
               "status": 200
             },
             "hf_weight_range": {
               "reachable": true,
               "read_bytes": 1024,
-              "seconds": 2.17,
+              "seconds": 5.1,
               "status": 206
             },
             "huggingface.co": {
@@ -7480,10 +7480,10 @@
           "note": "REST transport probe is unauthenticated; it cannot confirm authenticated publisher recovery. Weight probe covers one public checkpoint only.",
           "online_admission": true,
           "parked": [],
-          "timestamp": 1797603766.7348423,
+          "timestamp": 1797604079.7372997,
           "weight_probe_ready": true
         },
-        "new_candidate_rows": 930,
+        "new_candidate_rows": 1456,
         "nms_paired_trials": 0,
         "non_detection_pending_adapter": 36,
         "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
@@ -7523,10 +7523,10 @@
             "cache_only": false,
             "candidate_checkpoint": "MIT/ast-finetuned-speech-commands-v2",
             "candidate_rows": 0,
-            "error_type": "ChunkedEncodingError",
+            "error_type": "ModuleNotFoundError",
             "online_attempts": 1,
             "returncode": 1,
-            "state": "preparing"
+            "state": "blocked_prepare"
           },
           "bart": {
             "candidate_checkpoint": "facebook/bart-large-mnli",
@@ -7756,7 +7756,7 @@
           "regnetx032": {
             "cache_only": false,
             "candidate_checkpoint": "regnetx_032.pycls_in1k",
-            "candidate_rows": 536,
+            "candidate_rows": 826,
             "error_type": null,
             "gpu": 0,
             "online_attempts": 1,
@@ -7767,7 +7767,7 @@
           "regnety032": {
             "cache_only": false,
             "candidate_checkpoint": "regnety_032.pycls_in1k",
-            "candidate_rows": 394,
+            "candidate_rows": 630,
             "error_type": null,
             "gpu": 1,
             "online_attempts": 1,
@@ -7790,11 +7790,13 @@
             "state": "ready"
           },
           "sam": {
+            "cache_only": false,
             "candidate_checkpoint": "facebook/sam-vit-base",
             "candidate_rows": 0,
             "error_type": "ConnectionError",
+            "online_attempts": 1,
             "returncode": 1,
-            "state": "pending_prepare"
+            "state": "preparing"
           },
           "segformerb0": {
             "candidate_checkpoint": "nvidia/segformer-b0-finetuned-ade-512-512",
@@ -7876,7 +7878,7 @@
             "state": "ready"
           }
         },
-        "timestamp": 1797603948.20175,
+        "timestamp": 1797604170.614237,
         "transport_recovery": {
           "archive": {
             "commit": "9db821ff5cbe3f892efe0527b8797477bd457af3",
@@ -7886,7 +7888,7 @@
             "timestamp": 1797600276.7081556
           },
           "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate.",
-          "outbox_present": 11,
+          "outbox_present": 12,
           "rest_health": {
             "error_type": "RuntimeError",
             "observed_at": 1797603486.5862086
@@ -7909,16 +7911,16 @@
     }
   },
   "loadavg": [
-    2.38916015625,
-    2.47314453125,
-    1.52880859375
+    2.11181640625,
+    2.29443359375,
+    1.6904296875
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1797603443.9876735,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797603926.394492,
+  "local_supervisor_updated_at": 1797604197.5265996,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 10,
+  "outbox_count": 11,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -7927,7 +7929,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797603926.394492
+      "timestamp": 1797604197.5265996
     },
     {
       "exit_time": 1797599999.1283035,
@@ -8244,14 +8246,14 @@
     "gpu": {
       "0": {
         "model": "regnetx032",
-        "rows": 536,
+        "rows": 826,
         "sigma": 10,
         "started": 1797603480.8186963,
         "task_kind": "compute"
       },
       "1": {
         "model": "regnety032",
-        "rows": 395,
+        "rows": 630,
         "sigma": 10,
         "started": 1797603523.2307913,
         "task_kind": "compute"
@@ -10615,7 +10617,7 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1797603948.20175,
+    "timestamp": 1797604170.614237,
     "validation": {
       "attempt_history": {
         "albert": {
@@ -10627,9 +10629,9 @@
           "state": "ready"
         },
         "ast": {
-          "error_type": "ChunkedEncodingError",
+          "error_type": "ModuleNotFoundError",
           "returncode": 1,
-          "shard": 23,
+          "shard": 24,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -13217,8 +13219,8 @@
           "10": {
             "complete": false,
             "minimum_retention": 0.781305114638448,
-            "n": 536,
-            "summary_n": 525
+            "n": 826,
+            "summary_n": 825
           },
           "100": {
             "complete": false,
@@ -13278,9 +13280,9 @@
         "regnety032": {
           "10": {
             "complete": false,
-            "minimum_retention": 0.8380352644836272,
-            "n": 394,
-            "summary_n": 375
+            "minimum_retention": 0.8073047858942065,
+            "n": 630,
+            "summary_n": 625
           },
           "100": {
             "complete": false,
@@ -14330,7 +14332,7 @@
           }
         }
       },
-      "candidate_rows": 75930,
+      "candidate_rows": 76456,
       "deferred_detection": [
         "yolov8",
         "yolov10",
@@ -14567,14 +14569,14 @@
       "gpu": {
         "0": {
           "model": "regnetx032",
-          "rows": 536,
+          "rows": 826,
           "sigma": 10,
           "started": 1797603480.8186963,
           "task_kind": "compute"
         },
         "1": {
           "model": "regnety032",
-          "rows": 395,
+          "rows": 630,
           "sigma": 10,
           "started": 1797603523.2307913,
           "task_kind": "compute"
@@ -14590,25 +14592,25 @@
           "github_rest_transport": {
             "reachable": true,
             "read_bytes": 424,
-            "seconds": 1.66,
+            "seconds": 1.31,
             "status": 200
           },
           "hf_api": {
             "reachable": true,
             "read_bytes": 1024,
-            "seconds": 1.14,
+            "seconds": 1.89,
             "status": 200
           },
           "hf_config": {
             "reachable": true,
             "read_bytes": 756,
-            "seconds": 3.03,
+            "seconds": 2.48,
             "status": 200
           },
           "hf_weight_range": {
             "reachable": true,
             "read_bytes": 1024,
-            "seconds": 2.17,
+            "seconds": 5.1,
             "status": 206
           },
           "huggingface.co": {
@@ -14620,10 +14622,10 @@
         "note": "REST transport probe is unauthenticated; it cannot confirm authenticated publisher recovery. Weight probe covers one public checkpoint only.",
         "online_admission": true,
         "parked": [],
-        "timestamp": 1797603766.7348423,
+        "timestamp": 1797604079.7372997,
         "weight_probe_ready": true
       },
-      "new_candidate_rows": 930,
+      "new_candidate_rows": 1456,
       "nms_paired_trials": 0,
       "non_detection_pending_adapter": 36,
       "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
@@ -14663,10 +14665,10 @@
           "cache_only": false,
           "candidate_checkpoint": "MIT/ast-finetuned-speech-commands-v2",
           "candidate_rows": 0,
-          "error_type": "ChunkedEncodingError",
+          "error_type": "ModuleNotFoundError",
           "online_attempts": 1,
           "returncode": 1,
-          "state": "preparing"
+          "state": "blocked_prepare"
         },
         "bart": {
           "candidate_checkpoint": "facebook/bart-large-mnli",
@@ -14896,7 +14898,7 @@
         "regnetx032": {
           "cache_only": false,
           "candidate_checkpoint": "regnetx_032.pycls_in1k",
-          "candidate_rows": 536,
+          "candidate_rows": 826,
           "error_type": null,
           "gpu": 0,
           "online_attempts": 1,
@@ -14907,7 +14909,7 @@
         "regnety032": {
           "cache_only": false,
           "candidate_checkpoint": "regnety_032.pycls_in1k",
-          "candidate_rows": 394,
+          "candidate_rows": 630,
           "error_type": null,
           "gpu": 1,
           "online_attempts": 1,
@@ -14930,11 +14932,13 @@
           "state": "ready"
         },
         "sam": {
+          "cache_only": false,
           "candidate_checkpoint": "facebook/sam-vit-base",
           "candidate_rows": 0,
           "error_type": "ConnectionError",
+          "online_attempts": 1,
           "returncode": 1,
-          "state": "pending_prepare"
+          "state": "preparing"
         },
         "segformerb0": {
           "candidate_checkpoint": "nvidia/segformer-b0-finetuned-ade-512-512",
@@ -15016,7 +15020,7 @@
           "state": "ready"
         }
       },
-      "timestamp": 1797603948.20175,
+      "timestamp": 1797604170.614237,
       "transport_recovery": {
         "archive": {
           "commit": "9db821ff5cbe3f892efe0527b8797477bd457af3",
@@ -15026,7 +15030,7 @@
           "timestamp": 1797600276.7081556
         },
         "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate.",
-        "outbox_present": 11,
+        "outbox_present": 12,
         "rest_health": {
           "error_type": "RuntimeError",
           "observed_at": 1797603486.5862086
@@ -15050,7 +15054,7 @@
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1797603954.2730904,
+  "timestamp": 1797604200.3481095,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
