@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797611685.9909222,
+  "timestamp": 1797611837.0721774,
   "deadline": 1797774448.3370802,
   "priority_policy": "verified-transport-recovery-cache-first-shard24",
   "states": {
@@ -2364,20 +2364,20 @@
     "1": {
       "model": "wideresnet50",
       "sigma": 20,
-      "rows": 256,
+      "rows": 356,
       "started": 1797611286.8315914,
       "task_kind": "compute"
     },
     "0": {
-      "model": "ghostnet",
+      "model": "mobileone",
       "sigma": 20,
-      "rows": 743,
-      "started": 1797611471.1659307,
+      "rows": 128,
+      "started": 1797611758.5040054,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1797611685.9909222,
+    "timestamp": 1797611837.0721774,
     "campaign_shard": 24,
     "phase": "non_detection",
     "priority_policy": "verified-transport-recovery-cache-first-shard24",
@@ -2653,7 +2653,7 @@
       "wideresnet50": {
         "state": "running",
         "candidate_checkpoint": "wide_resnet50_2.racm_in1k",
-        "candidate_rows": 1256,
+        "candidate_rows": 1356,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -2662,9 +2662,9 @@
         "sigma": 20
       },
       "ghostnet": {
-        "state": "running",
+        "state": "ready",
         "candidate_checkpoint": "ghostnet_100.in1k",
-        "candidate_rows": 1743,
+        "candidate_rows": 2000,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -2673,15 +2673,15 @@
         "sigma": 20
       },
       "mobileone": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "mobileone_s1.apple_in1k",
-        "candidate_rows": 1000,
+        "candidate_rows": 1128,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
         "online_attempts": 1,
         "gpu": 0,
-        "sigma": 10
+        "sigma": 20
       },
       "hrnet": {
         "state": "ready",
@@ -3045,7 +3045,7 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 10,
+        "sigma": 20,
         "shard": 24
       },
       "distilbert": {
@@ -5727,10 +5727,10 @@
           "minimum_retention": 0.11105722599418041
         },
         "20": {
-          "n": 256,
+          "n": 356,
           "complete": false,
-          "summary_n": 250,
-          "minimum_retention": 0.00848690591658584
+          "summary_n": 350,
+          "minimum_retention": 0.008001939864209506
         },
         "30": {
           "n": 0,
@@ -5789,9 +5789,9 @@
           "minimum_retention": 0.03598081023454158
         },
         "20": {
-          "n": 743,
-          "complete": false,
-          "summary_n": 725,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.0005330490405117272
         },
         "30": {
@@ -5851,10 +5851,10 @@
           "minimum_retention": 0.0007737941707505803
         },
         "20": {
-          "n": 0,
+          "n": 128,
           "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "summary_n": 125,
+          "minimum_retention": 0.00025793139025019347
         },
         "30": {
           "n": 0,
@@ -6526,9 +6526,9 @@
         }
       }
     },
-    "candidate_rows": 91999,
+    "candidate_rows": 92484,
     "inherited_candidate_rows": 75000,
-    "new_candidate_rows": 16999,
+    "new_candidate_rows": 17484,
     "candidate_base_complete": 12,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6752,15 +6752,15 @@
       "1": {
         "model": "wideresnet50",
         "sigma": 20,
-        "rows": 256,
+        "rows": 356,
         "started": 1797611286.8315914,
         "task_kind": "compute"
       },
       "0": {
-        "model": "ghostnet",
+        "model": "mobileone",
         "sigma": 20,
-        "rows": 743,
-        "started": 1797611471.1659307,
+        "rows": 128,
+        "started": 1797611758.5040054,
         "task_kind": "compute"
       }
     },
@@ -6785,7 +6785,7 @@
     "transport_recovery": {
       "stage": "recovery_finished",
       "returncode": 1,
-      "outbox_present": 24,
+      "outbox_present": 45,
       "verified_recovery": {
         "timestamp": 1797611644.3041928,
         "phase": "verified",
@@ -6805,8 +6805,8 @@
         "returncode": 0
       },
       "rest_health": {
-        "error_type": "RuntimeError",
-        "observed_at": 1797611316.749738
+        "error_type": "URLError",
+        "observed_at": 1797611790.2056074
       },
       "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
     },
