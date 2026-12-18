@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797604321.6721003,
+  "timestamp": 1797604483.8350346,
   "campaign_shard": 24,
   "phase": "non_detection",
   "priority_policy": "verified-transport-recovery-cache-first-shard24",
@@ -241,7 +241,7 @@
     "regnety032": {
       "state": "running",
       "candidate_checkpoint": "regnety_032.pycls_in1k",
-      "candidate_rows": 789,
+      "candidate_rows": 961,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -252,7 +252,7 @@
     "resnext50": {
       "state": "running",
       "candidate_checkpoint": "resnext50_32x4d.a1_in1k",
-      "candidate_rows": 0,
+      "candidate_rows": 112,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -360,20 +360,22 @@
       "online_attempts": 1
     },
     "mask2former": {
-      "state": "preparing",
+      "state": "blocked_prepare",
       "candidate_checkpoint": "facebook/mask2former-swin-base-ade-semantic",
       "candidate_rows": 0,
-      "error_type": "ConnectionError",
+      "error_type": "FileNotFoundError",
       "returncode": 1,
       "cache_only": false,
       "online_attempts": 1
     },
     "depthanything": {
-      "state": "pending_prepare",
+      "state": "preparing",
       "candidate_checkpoint": "depth-anything/Depth-Anything-V2-Small-hf",
       "candidate_rows": 0,
       "error_type": "ConnectionError",
-      "returncode": 1
+      "returncode": 1,
+      "cache_only": false,
+      "online_attempts": 1
     }
   },
   "attempt_history": {
@@ -726,9 +728,9 @@
     "mask2former": {
       "stage": "prepare",
       "state": "blocked_prepare",
-      "error_type": "ConnectionError",
+      "error_type": "FileNotFoundError",
       "returncode": 1,
-      "shard": 23
+      "shard": 24
     },
     "depthanything": {
       "stage": "prepare",
@@ -3179,9 +3181,9 @@
     },
     "regnety032": {
       "10": {
-        "n": 789,
+        "n": 961,
         "complete": false,
-        "summary_n": 775,
+        "summary_n": 950,
         "minimum_retention": 0.8073047858942065
       },
       "20": {
@@ -3241,10 +3243,10 @@
     },
     "resnext50": {
       "10": {
-        "n": 0,
+        "n": 112,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 100,
+        "minimum_retention": 0.045332026464101935
       },
       "20": {
         "n": 0,
@@ -4108,9 +4110,9 @@
       }
     }
   },
-  "candidate_rows": 76789,
+  "candidate_rows": 77073,
   "inherited_candidate_rows": 75000,
-  "new_candidate_rows": 1789,
+  "new_candidate_rows": 2073,
   "candidate_base_complete": 12,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4334,14 +4336,14 @@
     "1": {
       "model": "regnety032",
       "sigma": 10,
-      "rows": 789,
+      "rows": 961,
       "started": 1797603523.2307913,
       "task_kind": "compute"
     },
     "0": {
       "model": "resnext50",
       "sigma": 10,
-      "rows": 0,
+      "rows": 112,
       "started": 1797604306.5076375,
       "task_kind": "compute"
     }
@@ -4367,7 +4369,7 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 26,
+    "outbox_present": 22,
     "verified_recovery": {
       "timestamp": 1797604242.8161206,
       "phase": "verified",
@@ -4393,7 +4395,7 @@
     "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
   },
   "network": {
-    "timestamp": 1797604079.7372997,
+    "timestamp": 1797604392.9535365,
     "checks": {
       "huggingface.co": {
         "dns": true,
@@ -4407,25 +4409,25 @@
         "reachable": true,
         "status": 200,
         "read_bytes": 1024,
-        "seconds": 1.89
+        "seconds": 2.76
       },
       "hf_config": {
         "reachable": true,
         "status": 200,
         "read_bytes": 756,
-        "seconds": 2.48
+        "seconds": 3.43
       },
       "hf_weight_range": {
         "reachable": true,
         "status": 206,
         "read_bytes": 1024,
-        "seconds": 5.1
+        "seconds": 3.87
       },
       "github_rest_transport": {
         "reachable": true,
         "status": 200,
         "read_bytes": 424,
-        "seconds": 1.31
+        "seconds": 0.88
       }
     },
     "hub_api_ready": true,
