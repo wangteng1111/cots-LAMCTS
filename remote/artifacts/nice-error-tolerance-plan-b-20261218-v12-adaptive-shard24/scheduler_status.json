@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797626119.866286,
+  "timestamp": 1797626241.0823038,
   "deadline": 1797774448.3370802,
   "priority_policy": "verified-transport-recovery-cache-first-shard24",
   "states": {
@@ -2364,20 +2364,20 @@
     "0": {
       "model": "hrnet",
       "sigma": 40,
-      "rows": 750,
+      "rows": 821,
       "started": 1797624827.617096,
       "task_kind": "compute"
     },
     "1": {
-      "model": "davit",
+      "model": "pit",
       "sigma": 40,
-      "rows": 944,
-      "started": 1797625218.2000692,
+      "rows": 142,
+      "started": 1797626174.2192433,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1797626119.866286,
+    "timestamp": 1797626241.0823038,
     "campaign_shard": 24,
     "phase": "non_detection",
     "priority_policy": "verified-transport-recovery-cache-first-shard24",
@@ -2686,7 +2686,7 @@
       "hrnet": {
         "state": "running",
         "candidate_checkpoint": "hrnet_w32.ms_in1k",
-        "candidate_rows": 3750,
+        "candidate_rows": 3821,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -2713,9 +2713,9 @@
         "online_attempts": 1
       },
       "davit": {
-        "state": "running",
+        "state": "ready",
         "candidate_checkpoint": "davit_tiny.msft_in1k",
-        "candidate_rows": 3944,
+        "candidate_rows": 4000,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -2724,15 +2724,15 @@
         "sigma": 40
       },
       "pit": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "pit_s_224.in1k",
-        "candidate_rows": 3000,
+        "candidate_rows": 3142,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
         "online_attempts": 1,
         "gpu": 1,
-        "sigma": 30
+        "sigma": 40
       },
       "twins": {
         "state": "ready",
@@ -3091,7 +3091,7 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 30,
+        "sigma": 40,
         "shard": 24
       },
       "pit": {
@@ -5925,9 +5925,9 @@
           "minimum_retention": 0.0025284450063211123
         },
         "40": {
-          "n": 750,
+          "n": 821,
           "complete": false,
-          "summary_n": 750,
+          "summary_n": 800,
           "minimum_retention": 0.0005056890012642225
         },
         "50": {
@@ -6111,9 +6111,9 @@
           "minimum_retention": 0.0004773269689737471
         },
         "40": {
-          "n": 944,
-          "complete": false,
-          "summary_n": 925,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.0
         },
         "50": {
@@ -6173,10 +6173,10 @@
           "minimum_retention": 0.024070021881838075
         },
         "40": {
-          "n": 0,
+          "n": 142,
           "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "summary_n": 125,
+          "minimum_retention": 0.0019450522732798446
         },
         "50": {
           "n": 0,
@@ -6526,9 +6526,9 @@
         }
       }
     },
-    "candidate_rows": 121694,
+    "candidate_rows": 121963,
     "inherited_candidate_rows": 75000,
-    "new_candidate_rows": 46694,
+    "new_candidate_rows": 46963,
     "candidate_base_complete": 12,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6752,15 +6752,15 @@
       "0": {
         "model": "hrnet",
         "sigma": 40,
-        "rows": 750,
+        "rows": 821,
         "started": 1797624827.617096,
         "task_kind": "compute"
       },
       "1": {
-        "model": "davit",
+        "model": "pit",
         "sigma": 40,
-        "rows": 944,
-        "started": 1797625218.2000692,
+        "rows": 142,
+        "started": 1797626174.2192433,
         "task_kind": "compute"
       }
     },
@@ -6785,7 +6785,7 @@
     "transport_recovery": {
       "stage": "recovery_finished",
       "returncode": 1,
-      "outbox_present": 8,
+      "outbox_present": 35,
       "verified_recovery": {
         "timestamp": 1797625969.210969,
         "phase": "verified",
