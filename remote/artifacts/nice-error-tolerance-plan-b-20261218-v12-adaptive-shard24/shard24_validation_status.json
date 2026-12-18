@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797611716.2290676,
+  "timestamp": 1797611927.7875118,
   "campaign_shard": 24,
   "phase": "non_detection",
   "priority_policy": "verified-transport-recovery-cache-first-shard24",
@@ -275,7 +275,7 @@
     "wideresnet50": {
       "state": "running",
       "candidate_checkpoint": "wide_resnet50_2.racm_in1k",
-      "candidate_rows": 1276,
+      "candidate_rows": 1417,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -284,9 +284,9 @@
       "sigma": 20
     },
     "ghostnet": {
-      "state": "running",
+      "state": "ready",
       "candidate_checkpoint": "ghostnet_100.in1k",
-      "candidate_rows": 1854,
+      "candidate_rows": 2000,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -295,15 +295,15 @@
       "sigma": 20
     },
     "mobileone": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "mobileone_s1.apple_in1k",
-      "candidate_rows": 1000,
+      "candidate_rows": 1298,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
       "online_attempts": 1,
       "gpu": 0,
-      "sigma": 10
+      "sigma": 20
     },
     "hrnet": {
       "state": "ready",
@@ -667,7 +667,7 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 10,
+      "sigma": 20,
       "shard": 24
     },
     "distilbert": {
@@ -3349,10 +3349,10 @@
         "minimum_retention": 0.11105722599418041
       },
       "20": {
-        "n": 276,
+        "n": 417,
         "complete": false,
-        "summary_n": 275,
-        "minimum_retention": 0.00848690591658584
+        "summary_n": 400,
+        "minimum_retention": 0.008001939864209506
       },
       "30": {
         "n": 0,
@@ -3411,9 +3411,9 @@
         "minimum_retention": 0.03598081023454158
       },
       "20": {
-        "n": 854,
-        "complete": false,
-        "summary_n": 850,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.0005330490405117272
       },
       "30": {
@@ -3473,10 +3473,10 @@
         "minimum_retention": 0.0007737941707505803
       },
       "20": {
-        "n": 0,
+        "n": 298,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 275,
+        "minimum_retention": 0.00025793139025019347
       },
       "30": {
         "n": 0,
@@ -4148,9 +4148,9 @@
       }
     }
   },
-  "candidate_rows": 92130,
+  "candidate_rows": 92715,
   "inherited_candidate_rows": 75000,
-  "new_candidate_rows": 17130,
+  "new_candidate_rows": 17715,
   "candidate_base_complete": 12,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4374,15 +4374,15 @@
     "1": {
       "model": "wideresnet50",
       "sigma": 20,
-      "rows": 276,
+      "rows": 417,
       "started": 1797611286.8315914,
       "task_kind": "compute"
     },
     "0": {
-      "model": "ghostnet",
+      "model": "mobileone",
       "sigma": 20,
-      "rows": 854,
-      "started": 1797611471.1659307,
+      "rows": 298,
+      "started": 1797611758.5040054,
       "task_kind": "compute"
     }
   },
@@ -4407,7 +4407,7 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 15,
+    "outbox_present": 30,
     "verified_recovery": {
       "timestamp": 1797611644.3041928,
       "phase": "verified",
@@ -4427,8 +4427,8 @@
       "returncode": 0
     },
     "rest_health": {
-      "error_type": "RuntimeError",
-      "observed_at": 1797611316.749738
+      "error_type": "URLError",
+      "observed_at": 1797611790.2056074
     },
     "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
   },
