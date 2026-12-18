@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797604574.4572742,
+  "timestamp": 1797604765.0987377,
   "campaign_shard": 24,
   "phase": "non_detection",
   "priority_policy": "verified-transport-recovery-cache-first-shard24",
@@ -254,7 +254,7 @@
     "resnext50": {
       "state": "running",
       "candidate_checkpoint": "resnext50_32x4d.a1_in1k",
-      "candidate_rows": 196,
+      "candidate_rows": 373,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -265,7 +265,7 @@
     "wideresnet50": {
       "state": "running",
       "candidate_checkpoint": "wide_resnet50_2.racm_in1k",
-      "candidate_rows": 0,
+      "candidate_rows": 121,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -3248,10 +3248,10 @@
     },
     "resnext50": {
       "10": {
-        "n": 196,
+        "n": 373,
         "complete": false,
-        "summary_n": 175,
-        "minimum_retention": 0.045332026464101935
+        "summary_n": 350,
+        "minimum_retention": 0.02523891203136486
       },
       "20": {
         "n": 0,
@@ -3310,10 +3310,10 @@
     },
     "wideresnet50": {
       "10": {
-        "n": 0,
+        "n": 121,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 100,
+        "minimum_retention": 0.3518428709990301
       },
       "20": {
         "n": 0,
@@ -4115,9 +4115,9 @@
       }
     }
   },
-  "candidate_rows": 77196,
+  "candidate_rows": 77494,
   "inherited_candidate_rows": 75000,
-  "new_candidate_rows": 2196,
+  "new_candidate_rows": 2494,
   "candidate_base_complete": 12,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4341,14 +4341,14 @@
     "0": {
       "model": "resnext50",
       "sigma": 10,
-      "rows": 196,
+      "rows": 373,
       "started": 1797604306.5076375,
       "task_kind": "compute"
     },
     "1": {
       "model": "wideresnet50",
       "sigma": 10,
-      "rows": 0,
+      "rows": 121,
       "started": 1797604523.07256,
       "task_kind": "compute"
     }
@@ -4374,7 +4374,7 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 38,
+    "outbox_present": 13,
     "verified_recovery": {
       "timestamp": 1797604559.452942,
       "phase": "verified",
@@ -4394,13 +4394,13 @@
       "returncode": 0
     },
     "rest_health": {
-      "error_type": "RuntimeError",
-      "observed_at": 1797604557.7262447
+      "error_type": "URLError",
+      "observed_at": 1797604757.925207
     },
     "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
   },
   "network": {
-    "timestamp": 1797604392.9535365,
+    "timestamp": 1797604704.435325,
     "checks": {
       "huggingface.co": {
         "dns": true,
@@ -4414,25 +4414,25 @@
         "reachable": true,
         "status": 200,
         "read_bytes": 1024,
-        "seconds": 2.76
+        "seconds": 2.36
       },
       "hf_config": {
         "reachable": true,
         "status": 200,
         "read_bytes": 756,
-        "seconds": 3.43
+        "seconds": 3.55
       },
       "hf_weight_range": {
         "reachable": true,
         "status": 206,
         "read_bytes": 1024,
-        "seconds": 3.87
+        "seconds": 2.38
       },
       "github_rest_transport": {
         "reachable": true,
         "status": 200,
         "read_bytes": 424,
-        "seconds": 0.88
+        "seconds": 0.87
       }
     },
     "hub_api_ready": true,
