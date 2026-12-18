@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797605429.9047258,
+  "timestamp": 1797605490.3114407,
   "campaign_shard": 24,
   "phase": "non_detection",
   "priority_policy": "verified-transport-recovery-cache-first-shard24",
@@ -258,9 +258,9 @@
       "sigma": 10
     },
     "resnext50": {
-      "state": "running",
+      "state": "ready",
       "candidate_checkpoint": "resnext50_32x4d.a1_in1k",
-      "candidate_rows": 991,
+      "candidate_rows": 1000,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -271,7 +271,7 @@
     "wideresnet50": {
       "state": "running",
       "candidate_checkpoint": "wide_resnet50_2.racm_in1k",
-      "candidate_rows": 560,
+      "candidate_rows": 600,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -280,13 +280,15 @@
       "sigma": 10
     },
     "ghostnet": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "ghostnet_100.in1k",
       "candidate_rows": 0,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
-      "online_attempts": 1
+      "online_attempts": 1,
+      "gpu": 0,
+      "sigma": 10
     },
     "mobileone": {
       "state": "ready",
@@ -627,10 +629,11 @@
       "shard": 24
     },
     "resnext50": {
-      "stage": "prepare",
+      "stage": "compute",
       "state": "ready",
       "error_type": null,
       "returncode": 0,
+      "sigma": 10,
       "shard": 24
     },
     "wideresnet50": {
@@ -3252,9 +3255,9 @@
     },
     "resnext50": {
       "10": {
-        "n": 991,
-        "complete": false,
-        "summary_n": 975,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.02523891203136486
       },
       "20": {
@@ -3314,9 +3317,9 @@
     },
     "wideresnet50": {
       "10": {
-        "n": 560,
+        "n": 600,
         "complete": false,
-        "summary_n": 550,
+        "summary_n": 600,
         "minimum_retention": 0.11178467507274492
       },
       "20": {
@@ -4119,9 +4122,9 @@
       }
     }
   },
-  "candidate_rows": 78551,
+  "candidate_rows": 78600,
   "inherited_candidate_rows": 75000,
-  "new_candidate_rows": 3551,
+  "new_candidate_rows": 3600,
   "candidate_base_complete": 12,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4342,18 +4345,18 @@
     }
   },
   "gpu": {
-    "0": {
-      "model": "resnext50",
-      "sigma": 10,
-      "rows": 991,
-      "started": 1797604306.5076375,
-      "task_kind": "compute"
-    },
     "1": {
       "model": "wideresnet50",
       "sigma": 10,
-      "rows": 560,
+      "rows": 600,
       "started": 1797604523.07256,
+      "task_kind": "compute"
+    },
+    "0": {
+      "model": "ghostnet",
+      "sigma": 10,
+      "rows": 0,
+      "started": 1797605441.9243386,
       "task_kind": "compute"
     }
   },
@@ -4378,7 +4381,7 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 7,
+    "outbox_present": 20,
     "verified_recovery": {
       "timestamp": 1797605198.8261266,
       "phase": "verified",
