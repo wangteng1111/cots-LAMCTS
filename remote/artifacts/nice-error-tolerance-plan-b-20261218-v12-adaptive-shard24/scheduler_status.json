@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797603766.9605017,
+  "timestamp": 1797603797.1709917,
   "deadline": 1797774448.3370802,
   "priority_policy": "verified-transport-recovery-cache-first-shard24",
   "states": {
@@ -2364,20 +2364,20 @@
     "0": {
       "model": "regnetx032",
       "sigma": 10,
-      "rows": 299,
+      "rows": 339,
       "started": 1797603480.8186963,
       "task_kind": "compute"
     },
     "1": {
       "model": "regnety032",
       "sigma": 10,
-      "rows": 202,
+      "rows": 234,
       "started": 1797603523.2307913,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1797603766.9605017,
+    "timestamp": 1797603797.1709917,
     "campaign_shard": 24,
     "phase": "non_detection",
     "priority_policy": "verified-transport-recovery-cache-first-shard24",
@@ -2608,7 +2608,7 @@
       "regnetx032": {
         "state": "running",
         "candidate_checkpoint": "regnetx_032.pycls_in1k",
-        "candidate_rows": 299,
+        "candidate_rows": 339,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -2619,7 +2619,7 @@
       "regnety032": {
         "state": "running",
         "candidate_checkpoint": "regnety_032.pycls_in1k",
-        "candidate_rows": 202,
+        "candidate_rows": 234,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -2673,27 +2673,31 @@
         "online_attempts": 1
       },
       "levit": {
-        "state": "preparing",
+        "state": "blocked_prepare",
         "candidate_checkpoint": "levit_128",
         "candidate_rows": 0,
-        "error_type": "ConnectionError",
+        "error_type": "RuntimeError",
         "returncode": 1,
         "cache_only": false,
         "online_attempts": 1
       },
       "coat": {
-        "state": "pending_prepare",
+        "state": "blocked_prepare",
         "candidate_checkpoint": "coat_tiny",
         "candidate_rows": 0,
-        "error_type": "ConnectionError",
-        "returncode": 1
+        "error_type": "RuntimeError",
+        "returncode": 1,
+        "cache_only": false,
+        "online_attempts": 1
       },
       "davit": {
-        "state": "pending_prepare",
+        "state": "preparing",
         "candidate_checkpoint": "davit_tiny",
         "candidate_rows": 0,
         "error_type": "ConnectionError",
-        "returncode": 1
+        "returncode": 1,
+        "cache_only": false,
+        "online_attempts": 1
       },
       "pit": {
         "state": "pending_prepare",
@@ -3022,16 +3026,16 @@
       "levit": {
         "stage": "prepare",
         "state": "blocked_prepare",
-        "error_type": "ConnectionError",
+        "error_type": "RuntimeError",
         "returncode": 1,
-        "shard": 22
+        "shard": 24
       },
       "coat": {
         "stage": "prepare",
         "state": "blocked_prepare",
-        "error_type": "ConnectionError",
+        "error_type": "RuntimeError",
         "returncode": 1,
-        "shard": 22
+        "shard": 24
       },
       "davit": {
         "stage": "prepare",
@@ -5478,10 +5482,10 @@
       },
       "regnetx032": {
         "10": {
-          "n": 299,
+          "n": 339,
           "complete": false,
-          "summary_n": 275,
-          "minimum_retention": 0.8122952884857648
+          "summary_n": 325,
+          "minimum_retention": 0.781305114638448
         },
         "20": {
           "n": 0,
@@ -5540,9 +5544,9 @@
       },
       "regnety032": {
         "10": {
-          "n": 202,
+          "n": 234,
           "complete": false,
-          "summary_n": 200,
+          "summary_n": 225,
           "minimum_retention": 0.8425692695214105
         },
         "20": {
@@ -6469,9 +6473,9 @@
         }
       }
     },
-    "candidate_rows": 75501,
+    "candidate_rows": 75573,
     "inherited_candidate_rows": 75000,
-    "new_candidate_rows": 501,
+    "new_candidate_rows": 573,
     "candidate_base_complete": 12,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6695,14 +6699,14 @@
       "0": {
         "model": "regnetx032",
         "sigma": 10,
-        "rows": 299,
+        "rows": 339,
         "started": 1797603480.8186963,
         "task_kind": "compute"
       },
       "1": {
         "model": "regnety032",
         "sigma": 10,
-        "rows": 202,
+        "rows": 234,
         "started": 1797603523.2307913,
         "task_kind": "compute"
       }
@@ -6728,7 +6732,7 @@
     "transport_recovery": {
       "stage": "recovery_finished",
       "returncode": 1,
-      "outbox_present": 15,
+      "outbox_present": 13,
       "verified_recovery": {
         "timestamp": 1797603489.3382459,
         "phase": "verified",
