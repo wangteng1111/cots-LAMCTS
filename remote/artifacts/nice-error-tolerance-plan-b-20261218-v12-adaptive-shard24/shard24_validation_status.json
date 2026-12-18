@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797608451.4032736,
+  "timestamp": 1797608542.1041229,
   "campaign_shard": 24,
   "phase": "non_detection",
   "priority_policy": "verified-transport-recovery-cache-first-shard24",
@@ -99,14 +99,16 @@
       "error_type": null
     },
     "deberta": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
       "previous_error": "ReadTimeout",
-      "candidate_rows": 0,
+      "candidate_rows": 61,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
-      "returncode": 0
+      "returncode": 0,
+      "gpu": 0,
+      "sigma": 10
     },
     "mamba2": {
       "state": "held_compute_review",
@@ -353,9 +355,9 @@
       "sigma": 10
     },
     "twins": {
-      "state": "running",
+      "state": "ready",
       "candidate_checkpoint": "twins_svt_small.in1k",
-      "candidate_rows": 921,
+      "candidate_rows": 1000,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -375,7 +377,7 @@
     "sam": {
       "state": "running",
       "candidate_checkpoint": "facebook/sam-vit-base",
-      "candidate_rows": 190,
+      "candidate_rows": 230,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -719,10 +721,11 @@
       "shard": 24
     },
     "twins": {
-      "stage": "prepare",
+      "stage": "compute",
       "state": "ready",
       "error_type": null,
       "returncode": 0,
+      "sigma": 10,
       "shard": 24
     },
     "bert": {
@@ -1785,10 +1788,10 @@
     },
     "deberta": {
       "10": {
-        "n": 0,
+        "n": 61,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 50,
+        "minimum_retention": 0.985663082437276
       },
       "20": {
         "n": 0,
@@ -3831,9 +3834,9 @@
     },
     "twins": {
       "10": {
-        "n": 921,
-        "complete": false,
-        "summary_n": 900,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.8834740651387215
       },
       "20": {
@@ -3955,9 +3958,9 @@
     },
     "sam": {
       "10": {
-        "n": 190,
+        "n": 230,
         "complete": false,
-        "summary_n": 175,
+        "summary_n": 225,
         "minimum_retention": 0.46936791995528765
       },
       "20": {
@@ -4140,9 +4143,9 @@
       }
     }
   },
-  "candidate_rows": 85111,
+  "candidate_rows": 85291,
   "inherited_candidate_rows": 75000,
-  "new_candidate_rows": 10111,
+  "new_candidate_rows": 10291,
   "candidate_base_complete": 12,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4363,18 +4366,18 @@
     }
   },
   "gpu": {
-    "0": {
-      "model": "twins",
-      "sigma": 10,
-      "rows": 921,
-      "started": 1797607686.6440063,
-      "task_kind": "compute"
-    },
     "1": {
       "model": "sam",
       "sigma": 10,
-      "rows": 190,
+      "rows": 230,
       "started": 1797607985.7620099,
+      "task_kind": "compute"
+    },
+    "0": {
+      "model": "deberta",
+      "sigma": 10,
+      "rows": 62,
+      "started": 1797608514.882927,
       "task_kind": "compute"
     }
   },
@@ -4399,17 +4402,17 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 8,
+    "outbox_present": 22,
     "verified_recovery": {
-      "timestamp": 1797608147.9820921,
+      "timestamp": 1797608470.388928,
       "phase": "verified",
-      "outbox_snapshot": 21,
+      "outbox_snapshot": 8,
       "previously_verified": 0,
-      "verified_present": 21,
+      "verified_present": 8,
       "unverified": 0,
-      "new_verified": 21,
+      "new_verified": 8,
       "outbox_deleted": 0,
-      "last_success_unix": 1797608147.9820926
+      "last_success_unix": 1797608470.3889287
     },
     "archive": {
       "timestamp": 1797600276.7081556,
@@ -4419,8 +4422,8 @@
       "returncode": 0
     },
     "rest_health": {
-      "error_type": "RuntimeError",
-      "observed_at": 1797608146.0622063
+      "error_type": "RemoteDisconnected",
+      "observed_at": 1797608479.7774694
     },
     "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
   },
