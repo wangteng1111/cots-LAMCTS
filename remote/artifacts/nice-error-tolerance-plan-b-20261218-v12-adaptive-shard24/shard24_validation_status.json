@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797631028.0173523,
+  "timestamp": 1797631300.804565,
   "campaign_shard": 24,
   "phase": "non_detection",
   "priority_policy": "verified-transport-recovery-cache-first-shard24",
@@ -275,7 +275,7 @@
     "wideresnet50": {
       "state": "running",
       "candidate_checkpoint": "wide_resnet50_2.racm_in1k",
-      "candidate_rows": 4765,
+      "candidate_rows": 4946,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -295,9 +295,9 @@
       "sigma": 50
     },
     "mobileone": {
-      "state": "running",
+      "state": "completed_candidate_base",
       "candidate_checkpoint": "mobileone_s1.apple_in1k",
-      "candidate_rows": 4961,
+      "candidate_rows": 5000,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -306,15 +306,15 @@
       "sigma": 50
     },
     "hrnet": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "hrnet_w32.ms_in1k",
-      "candidate_rows": 4000,
+      "candidate_rows": 4138,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
       "online_attempts": 1,
       "gpu": 0,
-      "sigma": 40
+      "sigma": 50
     },
     "levit": {
       "state": "blocked_prepare",
@@ -683,7 +683,7 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 40,
+      "sigma": 50,
       "shard": 24
     },
     "hrnet": {
@@ -3367,9 +3367,9 @@
         "minimum_retention": 0.0
       },
       "50": {
-        "n": 765,
+        "n": 946,
         "complete": false,
-        "summary_n": 750,
+        "summary_n": 925,
         "minimum_retention": 0.0
       },
       "60": {
@@ -3491,9 +3491,9 @@
         "minimum_retention": 0.0
       },
       "50": {
-        "n": 961,
-        "complete": false,
-        "summary_n": 950,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.0
       },
       "60": {
@@ -3553,10 +3553,10 @@
         "minimum_retention": 0.0005056890012642225
       },
       "50": {
-        "n": 0,
+        "n": 138,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 125,
+        "minimum_retention": 0.00025284450063211124
       },
       "60": {
         "n": 0,
@@ -4148,10 +4148,10 @@
       }
     }
   },
-  "candidate_rows": 132726,
+  "candidate_rows": 133084,
   "inherited_candidate_rows": 75000,
-  "new_candidate_rows": 57726,
-  "candidate_base_complete": 16,
+  "new_candidate_rows": 58084,
+  "candidate_base_complete": 17,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
   "formal_extension_rows": 15000,
@@ -4374,15 +4374,15 @@
     "1": {
       "model": "wideresnet50",
       "sigma": 50,
-      "rows": 765,
+      "rows": 946,
       "started": 1797629864.5031621,
       "task_kind": "compute"
     },
     "0": {
-      "model": "mobileone",
+      "model": "hrnet",
       "sigma": 50,
-      "rows": 961,
-      "started": 1797630506.7063127,
+      "rows": 138,
+      "started": 1797631052.072295,
       "task_kind": "compute"
     }
   },
@@ -4407,17 +4407,17 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 5,
+    "outbox_present": 12,
     "verified_recovery": {
-      "timestamp": 1797630777.6746805,
+      "timestamp": 1797631090.2985806,
       "phase": "verified",
-      "outbox_snapshot": 14,
+      "outbox_snapshot": 20,
       "previously_verified": 0,
-      "verified_present": 14,
+      "verified_present": 20,
       "unverified": 0,
-      "new_verified": 14,
+      "new_verified": 20,
       "outbox_deleted": 0,
-      "last_success_unix": 1797630777.6746812
+      "last_success_unix": 1797631090.2985814
     },
     "archive": {
       "timestamp": 1797600276.7081556,
@@ -4428,7 +4428,7 @@
     },
     "rest_health": {
       "error_type": "RuntimeError",
-      "observed_at": 1797630775.2597148
+      "observed_at": 1797631087.6251318
     },
     "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
   },
