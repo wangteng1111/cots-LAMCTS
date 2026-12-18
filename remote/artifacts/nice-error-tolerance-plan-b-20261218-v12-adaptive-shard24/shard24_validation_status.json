@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797632300.4846084,
+  "timestamp": 1797632542.8904161,
   "campaign_shard": 24,
   "phase": "non_detection",
   "priority_policy": "verified-transport-recovery-cache-first-shard24",
@@ -308,7 +308,7 @@
     "hrnet": {
       "state": "running",
       "candidate_checkpoint": "hrnet_w32.ms_in1k",
-      "candidate_rows": 4724,
+      "candidate_rows": 4866,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -335,9 +335,9 @@
       "online_attempts": 1
     },
     "davit": {
-      "state": "running",
+      "state": "completed_candidate_base",
       "candidate_checkpoint": "davit_tiny.msft_in1k",
-      "candidate_rows": 4961,
+      "candidate_rows": 5000,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -346,15 +346,15 @@
       "sigma": 50
     },
     "pit": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "pit_s_224.in1k",
-      "candidate_rows": 4000,
+      "candidate_rows": 4487,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
       "online_attempts": 1,
       "gpu": 1,
-      "sigma": 40
+      "sigma": 50
     },
     "twins": {
       "state": "ready",
@@ -713,7 +713,7 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 40,
+      "sigma": 50,
       "shard": 24
     },
     "pit": {
@@ -3553,9 +3553,9 @@
         "minimum_retention": 0.0005056890012642225
       },
       "50": {
-        "n": 724,
+        "n": 866,
         "complete": false,
-        "summary_n": 700,
+        "summary_n": 850,
         "minimum_retention": 0.0
       },
       "60": {
@@ -3739,9 +3739,9 @@
         "minimum_retention": 0.0
       },
       "50": {
-        "n": 961,
-        "complete": false,
-        "summary_n": 950,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.0
       },
       "60": {
@@ -3801,10 +3801,10 @@
         "minimum_retention": 0.0012156576707999028
       },
       "50": {
-        "n": 0,
+        "n": 487,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 475,
+        "minimum_retention": 0.00024313153415998057
       },
       "60": {
         "n": 0,
@@ -4148,10 +4148,10 @@
       }
     }
   },
-  "candidate_rows": 134685,
+  "candidate_rows": 135353,
   "inherited_candidate_rows": 75000,
-  "new_candidate_rows": 59685,
-  "candidate_base_complete": 18,
+  "new_candidate_rows": 60353,
+  "candidate_base_complete": 19,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
   "formal_extension_rows": 15000,
@@ -4374,15 +4374,15 @@
     "0": {
       "model": "hrnet",
       "sigma": 50,
-      "rows": 724,
+      "rows": 866,
       "started": 1797631052.072295,
       "task_kind": "compute"
     },
     "1": {
-      "model": "davit",
+      "model": "pit",
       "sigma": 50,
-      "rows": 961,
-      "started": 1797631382.479507,
+      "rows": 487,
+      "started": 1797632339.809122,
       "task_kind": "compute"
     }
   },
@@ -4407,17 +4407,17 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 8,
+    "outbox_present": 19,
     "verified_recovery": {
-      "timestamp": 1797632082.1104777,
+      "timestamp": 1797632402.6919208,
       "phase": "verified",
-      "outbox_snapshot": 7,
+      "outbox_snapshot": 28,
       "previously_verified": 0,
-      "verified_present": 7,
+      "verified_present": 28,
       "unverified": 0,
-      "new_verified": 7,
+      "new_verified": 28,
       "outbox_deleted": 0,
-      "last_success_unix": 1797632082.1104784
+      "last_success_unix": 1797632402.691921
     },
     "archive": {
       "timestamp": 1797600276.7081556,
