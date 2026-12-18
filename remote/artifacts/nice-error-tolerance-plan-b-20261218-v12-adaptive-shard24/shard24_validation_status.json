@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797613742.3263838,
+  "timestamp": 1797613863.3825986,
   "campaign_shard": 24,
   "phase": "non_detection",
   "priority_policy": "verified-transport-recovery-cache-first-shard24",
@@ -308,7 +308,7 @@
     "hrnet": {
       "state": "running",
       "candidate_checkpoint": "hrnet_w32.ms_in1k",
-      "candidate_rows": 1832,
+      "candidate_rows": 1903,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -335,9 +335,9 @@
       "online_attempts": 1
     },
     "davit": {
-      "state": "running",
+      "state": "ready",
       "candidate_checkpoint": "davit_tiny.msft_in1k",
-      "candidate_rows": 1979,
+      "candidate_rows": 2000,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -346,15 +346,15 @@
       "sigma": 20
     },
     "pit": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "pit_s_224.in1k",
-      "candidate_rows": 1000,
+      "candidate_rows": 1228,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
       "online_attempts": 1,
-      "gpu": 0,
-      "sigma": 10
+      "gpu": 1,
+      "sigma": 20
     },
     "twins": {
       "state": "ready",
@@ -713,7 +713,7 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 10,
+      "sigma": 20,
       "shard": 24
     },
     "pit": {
@@ -3535,9 +3535,9 @@
         "minimum_retention": 0.7964601769911505
       },
       "20": {
-        "n": 832,
+        "n": 903,
         "complete": false,
-        "summary_n": 825,
+        "summary_n": 900,
         "minimum_retention": 0.09026548672566372
       },
       "30": {
@@ -3721,9 +3721,9 @@
         "minimum_retention": 0.9324582338902148
       },
       "20": {
-        "n": 979,
-        "complete": false,
-        "summary_n": 975,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.2751789976133652
       },
       "30": {
@@ -3783,10 +3783,10 @@
         "minimum_retention": 0.9591539022611233
       },
       "20": {
-        "n": 0,
+        "n": 228,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 225,
+        "minimum_retention": 0.7580841235108194
       },
       "30": {
         "n": 0,
@@ -4148,9 +4148,9 @@
       }
     }
   },
-  "candidate_rows": 95811,
+  "candidate_rows": 96131,
   "inherited_candidate_rows": 75000,
-  "new_candidate_rows": 20811,
+  "new_candidate_rows": 21131,
   "candidate_base_complete": 12,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4374,15 +4374,15 @@
     "0": {
       "model": "hrnet",
       "sigma": 20,
-      "rows": 832,
+      "rows": 903,
       "started": 1797612305.7138414,
       "task_kind": "compute"
     },
     "1": {
-      "model": "davit",
+      "model": "pit",
       "sigma": 20,
-      "rows": 979,
-      "started": 1797612807.7599025,
+      "rows": 228,
+      "started": 1797613763.3627334,
       "task_kind": "compute"
     }
   },
@@ -4407,7 +4407,7 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 10,
+    "outbox_present": 40,
     "verified_recovery": {
       "timestamp": 1797613562.8683825,
       "phase": "verified",
@@ -4428,7 +4428,7 @@
     },
     "rest_health": {
       "error_type": "URLError",
-      "observed_at": 1797613722.9153805
+      "observed_at": 1797613827.7794142
     },
     "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
   },
