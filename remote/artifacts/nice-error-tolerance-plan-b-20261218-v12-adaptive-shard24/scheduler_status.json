@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797605732.0598269,
+  "timestamp": 1797605822.6883569,
   "deadline": 1797774448.3370802,
   "priority_policy": "verified-transport-recovery-cache-first-shard24",
   "states": {
@@ -2364,20 +2364,20 @@
     "1": {
       "model": "wideresnet50",
       "sigma": 10,
-      "rows": 760,
+      "rows": 819,
       "started": 1797604523.07256,
       "task_kind": "compute"
     },
     "0": {
-      "model": "ghostnet",
+      "model": "mobileone",
       "sigma": 10,
-      "rows": 821,
-      "started": 1797605441.9243386,
+      "rows": 0,
+      "started": 1797605786.2995837,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1797605732.0598269,
+    "timestamp": 1797605822.6883569,
     "campaign_shard": 24,
     "phase": "non_detection",
     "priority_policy": "verified-transport-recovery-cache-first-shard24",
@@ -2649,7 +2649,7 @@
       "wideresnet50": {
         "state": "running",
         "candidate_checkpoint": "wide_resnet50_2.racm_in1k",
-        "candidate_rows": 760,
+        "candidate_rows": 819,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -2658,9 +2658,9 @@
         "sigma": 10
       },
       "ghostnet": {
-        "state": "running",
+        "state": "ready",
         "candidate_checkpoint": "ghostnet_100.in1k",
-        "candidate_rows": 821,
+        "candidate_rows": 1000,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -2669,13 +2669,15 @@
         "sigma": 10
       },
       "mobileone": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "mobileone_s1.apple_in1k",
         "candidate_rows": 0,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
-        "online_attempts": 1
+        "online_attempts": 1,
+        "gpu": 0,
+        "sigma": 10
       },
       "hrnet": {
         "state": "ready",
@@ -3022,10 +3024,11 @@
         "shard": 24
       },
       "ghostnet": {
-        "stage": "prepare",
+        "stage": "compute",
         "state": "ready",
         "error_type": null,
         "returncode": 0,
+        "sigma": 10,
         "shard": 24
       },
       "distilbert": {
@@ -5695,10 +5698,10 @@
       },
       "wideresnet50": {
         "10": {
-          "n": 760,
+          "n": 819,
           "complete": false,
-          "summary_n": 750,
-          "minimum_retention": 0.11178467507274492
+          "summary_n": 800,
+          "minimum_retention": 0.11105722599418041
         },
         "20": {
           "n": 0,
@@ -5757,9 +5760,9 @@
       },
       "ghostnet": {
         "10": {
-          "n": 821,
-          "complete": false,
-          "summary_n": 800,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.03598081023454158
         },
         "20": {
@@ -6500,9 +6503,9 @@
         }
       }
     },
-    "candidate_rows": 79581,
+    "candidate_rows": 79819,
     "inherited_candidate_rows": 75000,
-    "new_candidate_rows": 4581,
+    "new_candidate_rows": 4819,
     "candidate_base_complete": 12,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6726,15 +6729,15 @@
       "1": {
         "model": "wideresnet50",
         "sigma": 10,
-        "rows": 760,
+        "rows": 819,
         "started": 1797604523.07256,
         "task_kind": "compute"
       },
       "0": {
-        "model": "ghostnet",
+        "model": "mobileone",
         "sigma": 10,
-        "rows": 821,
-        "started": 1797605441.9243386,
+        "rows": 0,
+        "started": 1797605786.2995837,
         "task_kind": "compute"
       }
     },
@@ -6759,7 +6762,7 @@
     "transport_recovery": {
       "stage": "recovery_finished",
       "returncode": 1,
-      "outbox_present": 9,
+      "outbox_present": 22,
       "verified_recovery": {
         "timestamp": 1797605523.2052662,
         "phase": "verified",
