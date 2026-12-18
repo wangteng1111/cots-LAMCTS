@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797598653.896791
+      "timestamp": 1797598774.653361
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1797598669.5316744
+    "last_success_unix": 1797598793.8530982
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1043,21 +1043,21 @@
   "gpu": [
     {
       "index": 0,
-      "memory_free_mb": 30960,
+      "memory_free_mb": 31386,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "63",
-      "utilization_pct": "37"
+      "temperature_c": "56",
+      "utilization_pct": "28"
     },
     {
       "index": 1,
-      "memory_free_mb": 30872,
+      "memory_free_mb": 31140,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "66",
-      "utilization_pct": "33"
+      "temperature_c": "68",
+      "utilization_pct": "51"
     }
   ],
   "gpu_error": null,
@@ -1103,17 +1103,17 @@
       "formal_rows_published": 293117,
       "gpu": {
         "0": {
-          "model": "bert",
-          "rows": 547,
-          "sigma": 70,
-          "started": 1797598576.2386575,
+          "model": "electra",
+          "rows": 510,
+          "sigma": 80,
+          "started": 1797598724.1769152,
           "task_kind": "compute"
         },
         "1": {
-          "model": "roberta",
-          "rows": 366,
-          "sigma": 70,
-          "started": 1797598597.2587886,
+          "model": "distilbert",
+          "rows": 329,
+          "sigma": 80,
+          "started": 1797598751.352638,
           "task_kind": "compute"
         }
       },
@@ -3475,7 +3475,7 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1797598657.7527122,
+      "timestamp": 1797598778.532065,
       "validation": {
         "attempt_history": {
           "albert": {
@@ -3498,7 +3498,7 @@
             "error_type": null,
             "returncode": 0,
             "shard": 22,
-            "sigma": 60,
+            "sigma": 70,
             "stage": "compute",
             "state": "ready"
           },
@@ -3721,7 +3721,7 @@
             "error_type": null,
             "returncode": 0,
             "shard": 22,
-            "sigma": 60,
+            "sigma": 70,
             "stage": "compute",
             "state": "ready"
           },
@@ -4732,9 +4732,9 @@
             },
             "80": {
               "complete": false,
-              "minimum_retention": null,
-              "n": 0,
-              "summary_n": 0
+              "minimum_retention": 0.4925,
+              "n": 509,
+              "summary_n": 500
             },
             "90": {
               "complete": false,
@@ -7162,7 +7162,7 @@
             }
           }
         },
-        "candidate_rows": 72000,
+        "candidate_rows": 72509,
         "deferred_detection": [
           "yolov8",
           "yolov10",
@@ -7223,10 +7223,10 @@
               "summary_n": 1000
             },
             "70": {
-              "complete": false,
-              "minimum_retention": 0.5124069478908189,
-              "n": 547,
-              "summary_n": 525
+              "complete": true,
+              "minimum_retention": 0.5062034739454094,
+              "n": 1000,
+              "summary_n": 1000
             },
             "80": {
               "complete": false,
@@ -7292,9 +7292,9 @@
             },
             "80": {
               "complete": false,
-              "minimum_retention": null,
-              "n": 0,
-              "summary_n": 0
+              "minimum_retention": 0.4949622166246851,
+              "n": 328,
+              "summary_n": 325
             },
             "90": {
               "complete": false,
@@ -7347,10 +7347,10 @@
               "summary_n": 1000
             },
             "70": {
-              "complete": false,
+              "complete": true,
               "minimum_retention": 0.4585365853658537,
-              "n": 366,
-              "summary_n": 350
+              "n": 1000,
+              "summary_n": 1000
             },
             "80": {
               "complete": false,
@@ -7366,18 +7366,10 @@
             }
           }
         },
-        "formal_extension_rows": 4913,
-        "formal_extension_rows_added": 4913,
+        "formal_extension_rows": 6328,
+        "formal_extension_rows_added": 6328,
         "formal_extension_tasks": {
           "bert": {
-            "error_type": null,
-            "extension_rows": 1547,
-            "gpu": 0,
-            "returncode": 0,
-            "sigma": 70,
-            "state": "running"
-          },
-          "distilbert": {
             "error_type": null,
             "extension_rows": 2000,
             "gpu": 0,
@@ -7385,35 +7377,43 @@
             "sigma": 70,
             "state": "ready"
           },
+          "distilbert": {
+            "error_type": null,
+            "extension_rows": 2328,
+            "gpu": 1,
+            "returncode": 0,
+            "sigma": 80,
+            "state": "running"
+          },
           "roberta": {
             "error_type": null,
-            "extension_rows": 1366,
+            "extension_rows": 2000,
             "gpu": 1,
             "returncode": 0,
             "sigma": 70,
-            "state": "running"
+            "state": "ready"
           }
         },
         "formal_rows_added": 0,
         "formal_rows_preserved": 293117,
         "gpu": {
           "0": {
-            "model": "bert",
-            "rows": 547,
-            "sigma": 70,
-            "started": 1797598576.2386575,
+            "model": "electra",
+            "rows": 510,
+            "sigma": 80,
+            "started": 1797598724.1769152,
             "task_kind": "compute"
           },
           "1": {
-            "model": "roberta",
-            "rows": 366,
-            "sigma": 70,
-            "started": 1797598597.2587886,
+            "model": "distilbert",
+            "rows": 329,
+            "sigma": 80,
+            "started": 1797598751.352638,
             "task_kind": "compute"
           }
         },
         "inherited_candidate_rows": 70000,
-        "new_candidate_rows": 2000,
+        "new_candidate_rows": 2509,
         "nms_paired_trials": 0,
         "non_detection_pending_adapter": 36,
         "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
@@ -7521,12 +7521,12 @@
           },
           "electra": {
             "candidate_checkpoint": "Hazqeel/electra-small-finetuned-sst2",
-            "candidate_rows": 7000,
+            "candidate_rows": 7509,
             "error_type": null,
-            "gpu": 1,
+            "gpu": 0,
             "returncode": 0,
-            "sigma": 70,
-            "state": "ready"
+            "sigma": 80,
+            "state": "running"
           },
           "gemma2_2b": {
             "candidate_checkpoint": "google/gemma-2-2b",
@@ -7762,21 +7762,21 @@
             "state": "blocked_prepare"
           }
         },
-        "timestamp": 1797598657.7527122
+        "timestamp": 1797598778.532065
       }
     }
   },
   "loadavg": [
-    2.013671875,
-    1.62060546875,
-    0.83837890625
+    2.21337890625,
+    1.8125,
+    1.005859375
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1797598261.6044967,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797598653.896791,
+  "local_supervisor_updated_at": 1797598774.653361,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 177,
+  "outbox_count": 182,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -7785,7 +7785,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797598653.896791
+      "timestamp": 1797598774.653361
     },
     {
       "exit_time": 1797536526.9217508,
@@ -8063,7 +8063,7 @@
   },
   "rest_publisher_health": {
     "error_type": "URLError",
-    "observed_at": 1797598657.6973093
+    "observed_at": 1797598787.4929705
   },
   "resume_audit": {
     "deferred_detection": [
@@ -8101,17 +8101,17 @@
     "formal_rows_published": 293117,
     "gpu": {
       "0": {
-        "model": "bert",
-        "rows": 547,
-        "sigma": 70,
-        "started": 1797598576.2386575,
+        "model": "electra",
+        "rows": 510,
+        "sigma": 80,
+        "started": 1797598724.1769152,
         "task_kind": "compute"
       },
       "1": {
-        "model": "roberta",
-        "rows": 366,
-        "sigma": 70,
-        "started": 1797598597.2587886,
+        "model": "distilbert",
+        "rows": 329,
+        "sigma": 80,
+        "started": 1797598751.352638,
         "task_kind": "compute"
       }
     },
@@ -10473,7 +10473,7 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1797598657.7527122,
+    "timestamp": 1797598778.532065,
     "validation": {
       "attempt_history": {
         "albert": {
@@ -10496,7 +10496,7 @@
           "error_type": null,
           "returncode": 0,
           "shard": 22,
-          "sigma": 60,
+          "sigma": 70,
           "stage": "compute",
           "state": "ready"
         },
@@ -10719,7 +10719,7 @@
           "error_type": null,
           "returncode": 0,
           "shard": 22,
-          "sigma": 60,
+          "sigma": 70,
           "stage": "compute",
           "state": "ready"
         },
@@ -11730,9 +11730,9 @@
           },
           "80": {
             "complete": false,
-            "minimum_retention": null,
-            "n": 0,
-            "summary_n": 0
+            "minimum_retention": 0.4925,
+            "n": 509,
+            "summary_n": 500
           },
           "90": {
             "complete": false,
@@ -14160,7 +14160,7 @@
           }
         }
       },
-      "candidate_rows": 72000,
+      "candidate_rows": 72509,
       "deferred_detection": [
         "yolov8",
         "yolov10",
@@ -14221,10 +14221,10 @@
             "summary_n": 1000
           },
           "70": {
-            "complete": false,
-            "minimum_retention": 0.5124069478908189,
-            "n": 547,
-            "summary_n": 525
+            "complete": true,
+            "minimum_retention": 0.5062034739454094,
+            "n": 1000,
+            "summary_n": 1000
           },
           "80": {
             "complete": false,
@@ -14290,9 +14290,9 @@
           },
           "80": {
             "complete": false,
-            "minimum_retention": null,
-            "n": 0,
-            "summary_n": 0
+            "minimum_retention": 0.4949622166246851,
+            "n": 328,
+            "summary_n": 325
           },
           "90": {
             "complete": false,
@@ -14345,10 +14345,10 @@
             "summary_n": 1000
           },
           "70": {
-            "complete": false,
+            "complete": true,
             "minimum_retention": 0.4585365853658537,
-            "n": 366,
-            "summary_n": 350
+            "n": 1000,
+            "summary_n": 1000
           },
           "80": {
             "complete": false,
@@ -14364,18 +14364,10 @@
           }
         }
       },
-      "formal_extension_rows": 4913,
-      "formal_extension_rows_added": 4913,
+      "formal_extension_rows": 6328,
+      "formal_extension_rows_added": 6328,
       "formal_extension_tasks": {
         "bert": {
-          "error_type": null,
-          "extension_rows": 1547,
-          "gpu": 0,
-          "returncode": 0,
-          "sigma": 70,
-          "state": "running"
-        },
-        "distilbert": {
           "error_type": null,
           "extension_rows": 2000,
           "gpu": 0,
@@ -14383,35 +14375,43 @@
           "sigma": 70,
           "state": "ready"
         },
+        "distilbert": {
+          "error_type": null,
+          "extension_rows": 2328,
+          "gpu": 1,
+          "returncode": 0,
+          "sigma": 80,
+          "state": "running"
+        },
         "roberta": {
           "error_type": null,
-          "extension_rows": 1366,
+          "extension_rows": 2000,
           "gpu": 1,
           "returncode": 0,
           "sigma": 70,
-          "state": "running"
+          "state": "ready"
         }
       },
       "formal_rows_added": 0,
       "formal_rows_preserved": 293117,
       "gpu": {
         "0": {
-          "model": "bert",
-          "rows": 547,
-          "sigma": 70,
-          "started": 1797598576.2386575,
+          "model": "electra",
+          "rows": 510,
+          "sigma": 80,
+          "started": 1797598724.1769152,
           "task_kind": "compute"
         },
         "1": {
-          "model": "roberta",
-          "rows": 366,
-          "sigma": 70,
-          "started": 1797598597.2587886,
+          "model": "distilbert",
+          "rows": 329,
+          "sigma": 80,
+          "started": 1797598751.352638,
           "task_kind": "compute"
         }
       },
       "inherited_candidate_rows": 70000,
-      "new_candidate_rows": 2000,
+      "new_candidate_rows": 2509,
       "nms_paired_trials": 0,
       "non_detection_pending_adapter": 36,
       "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
@@ -14519,12 +14519,12 @@
         },
         "electra": {
           "candidate_checkpoint": "Hazqeel/electra-small-finetuned-sst2",
-          "candidate_rows": 7000,
+          "candidate_rows": 7509,
           "error_type": null,
-          "gpu": 1,
+          "gpu": 0,
           "returncode": 0,
-          "sigma": 70,
-          "state": "ready"
+          "sigma": 80,
+          "state": "running"
         },
         "gemma2_2b": {
           "candidate_checkpoint": "google/gemma-2-2b",
@@ -14760,13 +14760,13 @@
           "state": "blocked_prepare"
         }
       },
-      "timestamp": 1797598657.7527122
+      "timestamp": 1797598778.532065
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1797598672.8813965,
+  "timestamp": 1797598795.6679125,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
