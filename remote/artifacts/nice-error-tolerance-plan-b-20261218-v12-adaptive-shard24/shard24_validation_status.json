@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797605218.382423,
+  "timestamp": 1797605309.0407922,
   "campaign_shard": 24,
   "phase": "non_detection",
   "priority_policy": "verified-transport-recovery-cache-first-shard24",
@@ -207,11 +207,13 @@
       "candidate_rows": 0
     },
     "bart": {
-      "state": "preparing",
+      "state": "ready",
       "candidate_checkpoint": "facebook/bart-large-mnli",
       "candidate_rows": 0,
       "cache_only": false,
-      "online_attempts": 1
+      "online_attempts": 1,
+      "error_type": null,
+      "returncode": 0
     },
     "t5": {
       "state": "held_not_scheduled",
@@ -258,7 +260,7 @@
     "resnext50": {
       "state": "running",
       "candidate_checkpoint": "resnext50_32x4d.a1_in1k",
-      "candidate_rows": 795,
+      "candidate_rows": 879,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -269,7 +271,7 @@
     "wideresnet50": {
       "state": "running",
       "candidate_checkpoint": "wide_resnet50_2.racm_in1k",
-      "candidate_rows": 420,
+      "candidate_rows": 480,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -574,11 +576,10 @@
     },
     "bart": {
       "stage": "prepare",
-      "state": "blocked_prepare",
-      "error_type": "ReadTimeout",
-      "shard": 20,
-      "returncode": 1,
-      "attempts": 2
+      "state": "ready",
+      "error_type": null,
+      "returncode": 0,
+      "shard": 24
     },
     "t5": {
       "stage": "prepare",
@@ -3251,9 +3252,9 @@
     },
     "resnext50": {
       "10": {
-        "n": 795,
+        "n": 879,
         "complete": false,
-        "summary_n": 775,
+        "summary_n": 875,
         "minimum_retention": 0.02523891203136486
       },
       "20": {
@@ -3313,10 +3314,10 @@
     },
     "wideresnet50": {
       "10": {
-        "n": 420,
+        "n": 480,
         "complete": false,
-        "summary_n": 400,
-        "minimum_retention": 0.20950533462657617
+        "summary_n": 475,
+        "minimum_retention": 0.1629485935984481
       },
       "20": {
         "n": 0,
@@ -4118,9 +4119,9 @@
       }
     }
   },
-  "candidate_rows": 78215,
+  "candidate_rows": 78359,
   "inherited_candidate_rows": 75000,
-  "new_candidate_rows": 3215,
+  "new_candidate_rows": 3359,
   "candidate_base_complete": 12,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4344,14 +4345,14 @@
     "0": {
       "model": "resnext50",
       "sigma": 10,
-      "rows": 795,
+      "rows": 879,
       "started": 1797604306.5076375,
       "task_kind": "compute"
     },
     "1": {
       "model": "wideresnet50",
       "sigma": 10,
-      "rows": 420,
+      "rows": 480,
       "started": 1797604523.07256,
       "task_kind": "compute"
     }
