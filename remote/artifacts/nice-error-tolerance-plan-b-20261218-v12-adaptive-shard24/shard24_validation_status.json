@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797621306.8371558,
+  "timestamp": 1797621579.3425786,
   "campaign_shard": 24,
   "phase": "non_detection",
   "priority_policy": "verified-transport-recovery-cache-first-shard24",
@@ -99,10 +99,10 @@
       "error_type": null
     },
     "deberta": {
-      "state": "running",
+      "state": "ready",
       "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
       "previous_error": "ReadTimeout",
-      "candidate_rows": 2827,
+      "candidate_rows": 3000,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
@@ -209,15 +209,15 @@
       "candidate_rows": 0
     },
     "bart": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "facebook/bart-large-mnli",
-      "candidate_rows": 2000,
+      "candidate_rows": 2279,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
       "returncode": 0,
       "gpu": 0,
-      "sigma": 20
+      "sigma": 30
     },
     "t5": {
       "state": "held_not_scheduled",
@@ -379,7 +379,7 @@
     "sam": {
       "state": "running",
       "candidate_checkpoint": "facebook/sam-vit-base",
-      "candidate_rows": 2391,
+      "candidate_rows": 2506,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -474,7 +474,7 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 20,
+      "sigma": 30,
       "shard": 24
     },
     "mamba2": {
@@ -1805,9 +1805,9 @@
         "minimum_retention": 0.9115890083632019
       },
       "30": {
-        "n": 827,
-        "complete": false,
-        "summary_n": 825,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.5304659498207884
       },
       "40": {
@@ -2859,10 +2859,10 @@
         "minimum_retention": 0.8317880794701986
       },
       "30": {
-        "n": 0,
+        "n": 279,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 275,
+        "minimum_retention": 0.662251655629139
       },
       "40": {
         "n": 0,
@@ -3975,10 +3975,10 @@
         "minimum_retention": 0.139641073507899
       },
       "30": {
-        "n": 391,
+        "n": 506,
         "complete": false,
-        "summary_n": 375,
-        "minimum_retention": 0.06695625266088681
+        "summary_n": 500,
+        "minimum_retention": 0.054678958207418714
       },
       "40": {
         "n": 0,
@@ -4148,9 +4148,9 @@
       }
     }
   },
-  "candidate_rows": 112218,
+  "candidate_rows": 112785,
   "inherited_candidate_rows": 75000,
-  "new_candidate_rows": 37218,
+  "new_candidate_rows": 37785,
   "candidate_base_complete": 12,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4374,15 +4374,15 @@
     "1": {
       "model": "sam",
       "sigma": 30,
-      "rows": 391,
+      "rows": 506,
       "started": 1797620374.6559787,
       "task_kind": "compute"
     },
     "0": {
-      "model": "deberta",
+      "model": "bart",
       "sigma": 30,
-      "rows": 827,
-      "started": 1797621112.9499557,
+      "rows": 279,
+      "started": 1797621346.1648726,
       "task_kind": "compute"
     }
   },
@@ -4407,17 +4407,17 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 32,
+    "outbox_present": 13,
     "verified_recovery": {
-      "timestamp": 1797621029.4581628,
+      "timestamp": 1797621358.0338345,
       "phase": "verified",
-      "outbox_snapshot": 10,
+      "outbox_snapshot": 23,
       "previously_verified": 0,
-      "verified_present": 10,
+      "verified_present": 23,
       "unverified": 0,
-      "new_verified": 10,
+      "new_verified": 23,
       "outbox_deleted": 0,
-      "last_success_unix": 1797621029.4581633
+      "last_success_unix": 1797621358.0338347
     },
     "archive": {
       "timestamp": 1797600276.7081556,
