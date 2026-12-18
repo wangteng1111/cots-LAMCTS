@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797606094.6113753,
+  "timestamp": 1797606124.8305624,
   "deadline": 1797774448.3370802,
   "priority_policy": "verified-transport-recovery-cache-first-shard24",
   "states": {
@@ -2361,23 +2361,23 @@
   },
   "formal_rows_published": 293117,
   "gpu": {
-    "1": {
-      "model": "wideresnet50",
-      "sigma": 10,
-      "rows": 1000,
-      "started": 1797604523.07256,
-      "task_kind": "compute"
-    },
     "0": {
       "model": "mobileone",
       "sigma": 10,
-      "rows": 487,
+      "rows": 543,
       "started": 1797605786.2995837,
+      "task_kind": "compute"
+    },
+    "1": {
+      "model": "hrnet",
+      "sigma": 10,
+      "rows": 0,
+      "started": 1797606097.6303618,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1797606094.6113753,
+    "timestamp": 1797606124.8305624,
     "campaign_shard": 24,
     "phase": "non_detection",
     "priority_policy": "verified-transport-recovery-cache-first-shard24",
@@ -2647,7 +2647,7 @@
         "sigma": 10
       },
       "wideresnet50": {
-        "state": "running",
+        "state": "ready",
         "candidate_checkpoint": "wide_resnet50_2.racm_in1k",
         "candidate_rows": 1000,
         "error_type": null,
@@ -2671,7 +2671,7 @@
       "mobileone": {
         "state": "running",
         "candidate_checkpoint": "mobileone_s1.apple_in1k",
-        "candidate_rows": 487,
+        "candidate_rows": 543,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -2680,13 +2680,15 @@
         "sigma": 10
       },
       "hrnet": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "hrnet_w32.ms_in1k",
         "candidate_rows": 0,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
-        "online_attempts": 1
+        "online_attempts": 1,
+        "gpu": 1,
+        "sigma": 10
       },
       "levit": {
         "state": "blocked_prepare",
@@ -3017,10 +3019,11 @@
         "shard": 24
       },
       "wideresnet50": {
-        "stage": "prepare",
+        "stage": "compute",
         "state": "ready",
         "error_type": null,
         "returncode": 0,
+        "sigma": 10,
         "shard": 24
       },
       "ghostnet": {
@@ -5822,9 +5825,9 @@
       },
       "mobileone": {
         "10": {
-          "n": 487,
+          "n": 543,
           "complete": false,
-          "summary_n": 475,
+          "summary_n": 525,
           "minimum_retention": 0.0010317255610007739
         },
         "20": {
@@ -6503,9 +6506,9 @@
         }
       }
     },
-    "candidate_rows": 80487,
+    "candidate_rows": 80543,
     "inherited_candidate_rows": 75000,
-    "new_candidate_rows": 5487,
+    "new_candidate_rows": 5543,
     "candidate_base_complete": 12,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6726,18 +6729,18 @@
       }
     },
     "gpu": {
-      "1": {
-        "model": "wideresnet50",
-        "sigma": 10,
-        "rows": 1000,
-        "started": 1797604523.07256,
-        "task_kind": "compute"
-      },
       "0": {
         "model": "mobileone",
         "sigma": 10,
-        "rows": 487,
+        "rows": 543,
         "started": 1797605786.2995837,
+        "task_kind": "compute"
+      },
+      "1": {
+        "model": "hrnet",
+        "sigma": 10,
+        "rows": 0,
+        "started": 1797606097.6303618,
         "task_kind": "compute"
       }
     },
@@ -6762,7 +6765,7 @@
     "transport_recovery": {
       "stage": "recovery_finished",
       "returncode": 1,
-      "outbox_present": 6,
+      "outbox_present": 7,
       "verified_recovery": {
         "timestamp": 1797605842.9782646,
         "phase": "verified",
