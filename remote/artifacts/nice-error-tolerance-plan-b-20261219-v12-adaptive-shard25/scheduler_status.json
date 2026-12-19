@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797665879.2147326,
+  "timestamp": 1797665939.850476,
   "deadline": 1797815809.9483216,
   "priority_policy": "isolated-dependencies-and-task-cohorts-shard25",
   "states": {
@@ -2361,23 +2361,23 @@
   },
   "formal_rows_published": 293117,
   "gpu": {
-    "0": {
-      "model": "segformerb0",
-      "sigma": 20,
-      "rows": 927,
-      "started": 1797665266.5936413,
-      "task_kind": "compute"
-    },
     "1": {
       "model": "whispermedium",
       "sigma": 20,
-      "rows": 20,
+      "rows": 23,
       "started": 1797665348.500985,
+      "task_kind": "compute"
+    },
+    "0": {
+      "model": "upernet",
+      "sigma": 20,
+      "rows": 0,
+      "started": 1797665930.5829093,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1797665879.2147326,
+    "timestamp": 1797665939.850476,
     "campaign_shard": 25,
     "phase": "non_detection",
     "priority_policy": "isolated-dependencies-and-task-cohorts-shard25",
@@ -2594,7 +2594,7 @@
         "state": "running",
         "candidate_checkpoint": "openai/whisper-medium",
         "previous_error": "ModuleNotFoundError",
-        "candidate_rows": 1020,
+        "candidate_rows": 1023,
         "cache_only": false,
         "online_attempts": 1,
         "error_type": null,
@@ -2645,9 +2645,9 @@
         "returncode": 1
       },
       "segformerb0": {
-        "state": "running",
+        "state": "ready",
         "candidate_checkpoint": "nvidia/segformer-b0-finetuned-ade-512-512",
-        "candidate_rows": 1927,
+        "candidate_rows": 2000,
         "cache_only": false,
         "online_attempts": 1,
         "error_type": null,
@@ -2665,7 +2665,7 @@
         "returncode": 1
       },
       "upernet": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "openmmlab/upernet-swin-base",
         "candidate_rows": 1000,
         "cache_only": false,
@@ -2673,7 +2673,7 @@
         "error_type": null,
         "returncode": 0,
         "gpu": 0,
-        "sigma": 10
+        "sigma": 20
       },
       "regnetx032": {
         "state": "completed_candidate_base",
@@ -3034,7 +3034,7 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 10,
+        "sigma": 20,
         "shard": 25
       },
       "bart": {
@@ -5113,7 +5113,7 @@
           "minimum_retention": 0.8792569659442724
         },
         "20": {
-          "n": 20,
+          "n": 23,
           "complete": false,
           "summary_n": 1,
           "minimum_retention": 0.9919504643962849
@@ -5423,10 +5423,10 @@
           "minimum_retention": 0.749453430225091
         },
         "20": {
-          "n": 927,
-          "complete": false,
-          "summary_n": 925,
-          "minimum_retention": 0.07820367880713762
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
+          "minimum_retention": 0.06331223536369625
         },
         "30": {
           "n": 0,
@@ -6594,9 +6594,9 @@
         }
       }
     },
-    "candidate_rows": 149024,
+    "candidate_rows": 149100,
     "inherited_candidate_rows": 140000,
-    "new_candidate_rows": 9024,
+    "new_candidate_rows": 9100,
     "candidate_base_complete": 25,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6817,18 +6817,18 @@
       }
     },
     "gpu": {
-      "0": {
-        "model": "segformerb0",
-        "sigma": 20,
-        "rows": 927,
-        "started": 1797665266.5936413,
-        "task_kind": "compute"
-      },
       "1": {
         "model": "whispermedium",
         "sigma": 20,
-        "rows": 20,
+        "rows": 23,
         "started": 1797665348.500985,
+        "task_kind": "compute"
+      },
+      "0": {
+        "model": "upernet",
+        "sigma": 20,
+        "rows": 0,
+        "started": 1797665930.5829093,
         "task_kind": "compute"
       }
     },
@@ -6874,7 +6874,7 @@
     "transport_recovery": {
       "stage": "recovery_finished",
       "returncode": 1,
-      "outbox_present": 3,
+      "outbox_present": 5,
       "verified_recovery": {
         "timestamp": 1797665762.004702,
         "phase": "verified",
