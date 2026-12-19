@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797645624.5389788,
+  "timestamp": 1797645745.737115,
   "campaign_shard": 25,
   "phase": "non_detection",
   "priority_policy": "isolated-dependencies-and-task-cohorts-shard25",
@@ -201,43 +201,43 @@
       "returncode": 1
     },
     "whispertiny": {
-      "state": "pending_prepare",
+      "state": "ready",
       "candidate_checkpoint": "openai/whisper-tiny",
       "previous_error": "ModuleNotFoundError",
       "candidate_rows": 0,
-      "cache_only": true,
-      "online_attempts": 0,
-      "error_type": "NetworkUnavailable",
-      "returncode": 1
+      "cache_only": false,
+      "online_attempts": 1,
+      "error_type": null,
+      "returncode": 0
     },
     "whispermedium": {
-      "state": "pending_prepare",
+      "state": "ready",
       "candidate_checkpoint": "openai/whisper-medium",
       "previous_error": "ModuleNotFoundError",
       "candidate_rows": 0,
-      "cache_only": true,
-      "online_attempts": 0,
-      "error_type": "NetworkUnavailable",
-      "returncode": 1
+      "cache_only": false,
+      "online_attempts": 1,
+      "error_type": null,
+      "returncode": 0
     },
     "whisperlarge": {
-      "state": "pending_prepare",
+      "state": "ready",
       "candidate_checkpoint": "openai/whisper-large-v3-turbo",
       "previous_error": "ModuleNotFoundError",
       "candidate_rows": 0,
-      "cache_only": true,
-      "online_attempts": 0,
-      "error_type": "NetworkUnavailable",
-      "returncode": 1
+      "cache_only": false,
+      "online_attempts": 1,
+      "error_type": null,
+      "returncode": 0
     },
     "wav2vec2": {
-      "state": "preparing",
+      "state": "blocked_prepare",
       "candidate_checkpoint": "facebook/wav2vec2-base-960h",
       "previous_error": "ModuleNotFoundError",
       "candidate_rows": 0,
       "cache_only": false,
       "online_attempts": 1,
-      "error_type": "NetworkUnavailable",
+      "error_type": "RuntimeError",
       "returncode": 1
     },
     "bart": {
@@ -263,7 +263,7 @@
     "segformerb0": {
       "state": "running",
       "candidate_checkpoint": "nvidia/segformer-b0-finetuned-ade-512-512",
-      "candidate_rows": 173,
+      "candidate_rows": 362,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
@@ -378,7 +378,7 @@
     "coat": {
       "state": "running",
       "candidate_checkpoint": "coat_tiny.in1k",
-      "candidate_rows": 211,
+      "candidate_rows": 280,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -449,13 +449,13 @@
       "online_attempts": 1
     },
     "depthanything": {
-      "state": "retry_wait",
+      "state": "preparing",
       "candidate_checkpoint": "depth-anything/Depth-Anything-V2-Small-hf",
       "candidate_rows": 0,
       "error_type": "ChunkedEncodingError",
       "returncode": 1,
       "cache_only": false,
-      "online_attempts": 1
+      "online_attempts": 2
     }
   },
   "attempt_history": {
@@ -583,30 +583,30 @@
     },
     "whispertiny": {
       "stage": "prepare",
-      "state": "blocked_prepare",
-      "error_type": "NetworkUnavailable",
-      "returncode": 1,
+      "state": "ready",
+      "error_type": null,
+      "returncode": 0,
       "shard": 25
     },
     "wav2vec2": {
       "stage": "prepare",
       "state": "blocked_prepare",
-      "error_type": "NetworkUnavailable",
+      "error_type": "RuntimeError",
       "returncode": 1,
       "shard": 25
     },
     "whispermedium": {
       "stage": "prepare",
-      "state": "blocked_prepare",
-      "error_type": "NetworkUnavailable",
-      "returncode": 1,
+      "state": "ready",
+      "error_type": null,
+      "returncode": 0,
       "shard": 25
     },
     "whisperlarge": {
       "stage": "prepare",
-      "state": "blocked_prepare",
-      "error_type": "NetworkUnavailable",
-      "returncode": 1,
+      "state": "ready",
+      "error_type": null,
+      "returncode": 0,
       "shard": 25
     },
     "gemma3_12b": {
@@ -3022,9 +3022,9 @@
     },
     "segformerb0": {
       "10": {
-        "n": 173,
+        "n": 362,
         "complete": false,
-        "summary_n": 150,
+        "summary_n": 350,
         "minimum_retention": 0.7495023180275843
       },
       "20": {
@@ -3704,10 +3704,10 @@
     },
     "coat": {
       "10": {
-        "n": 211,
+        "n": 280,
         "complete": false,
-        "summary_n": 200,
-        "minimum_retention": 0.916855061542326
+        "summary_n": 275,
+        "minimum_retention": 0.8995227329816629
       },
       "20": {
         "n": 0,
@@ -4199,9 +4199,9 @@
       }
     }
   },
-  "candidate_rows": 140384,
+  "candidate_rows": 140642,
   "inherited_candidate_rows": 140000,
-  "new_candidate_rows": 384,
+  "new_candidate_rows": 642,
   "candidate_base_complete": 25,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4425,14 +4425,14 @@
     "0": {
       "model": "coat",
       "sigma": 10,
-      "rows": 211,
+      "rows": 280,
       "started": 1797645197.3207505,
       "task_kind": "compute"
     },
     "1": {
       "model": "segformerb0",
       "sigma": 10,
-      "rows": 173,
+      "rows": 362,
       "started": 1797645500.1036198,
       "task_kind": "compute"
     }
@@ -4479,7 +4479,7 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 14,
+    "outbox_present": 30,
     "verified_recovery": {
       "timestamp": 1797645519.3363924,
       "phase": "verified",
@@ -4499,8 +4499,8 @@
       "returncode": 0
     },
     "rest_health": {
-      "error_type": "RuntimeError",
-      "observed_at": 1797645516.0797756
+      "error_type": "URLError",
+      "observed_at": 1797645708.7109122
     },
     "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
   },
