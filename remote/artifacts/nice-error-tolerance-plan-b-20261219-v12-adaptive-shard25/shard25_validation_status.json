@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797653476.203322,
+  "timestamp": 1797653506.5383968,
   "campaign_shard": 25,
   "phase": "non_detection",
   "priority_policy": "isolated-dependencies-and-task-cohorts-shard25",
@@ -216,7 +216,7 @@
       "state": "running",
       "candidate_checkpoint": "openai/whisper-medium",
       "previous_error": "ModuleNotFoundError",
-      "candidate_rows": 351,
+      "candidate_rows": 353,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
@@ -225,10 +225,10 @@
       "sigma": 10
     },
     "whisperlarge": {
-      "state": "running",
+      "state": "ready",
       "candidate_checkpoint": "openai/whisper-large-v3-turbo",
       "previous_error": "ModuleNotFoundError",
-      "candidate_rows": 999,
+      "candidate_rows": 1000,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
@@ -287,13 +287,15 @@
       "returncode": 1
     },
     "upernet": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "openmmlab/upernet-swin-base",
       "candidate_rows": 0,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
-      "returncode": 0
+      "returncode": 0,
+      "gpu": 0,
+      "sigma": 10
     },
     "regnetx032": {
       "state": "completed_candidate_base",
@@ -610,10 +612,11 @@
       "shard": 25
     },
     "whisperlarge": {
-      "stage": "prepare",
+      "stage": "compute",
       "state": "ready",
       "error_type": null,
       "returncode": 0,
+      "sigma": 10,
       "shard": 25
     },
     "gemma3_12b": {
@@ -2721,7 +2724,7 @@
     },
     "whispermedium": {
       "10": {
-        "n": 351,
+        "n": 353,
         "complete": false,
         "summary_n": 350,
         "minimum_retention": 0.8959752321981426
@@ -2783,9 +2786,9 @@
     },
     "whisperlarge": {
       "10": {
-        "n": 999,
-        "complete": false,
-        "summary_n": 975,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.8906633906633906
       },
       "20": {
@@ -4208,9 +4211,9 @@
       }
     }
   },
-  "candidate_rows": 143427,
+  "candidate_rows": 143430,
   "inherited_candidate_rows": 140000,
-  "new_candidate_rows": 3427,
+  "new_candidate_rows": 3430,
   "candidate_base_complete": 25,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4434,15 +4437,15 @@
     "1": {
       "model": "whispermedium",
       "sigma": 10,
-      "rows": 351,
+      "rows": 353,
       "started": 1797646936.85847,
       "task_kind": "compute"
     },
     "0": {
-      "model": "whisperlarge",
+      "model": "upernet",
       "sigma": 10,
-      "rows": 999,
-      "started": 1797647003.378799,
+      "rows": 0,
+      "started": 1797653485.2244287,
       "task_kind": "compute"
     }
   },
@@ -4488,7 +4491,7 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 3,
+    "outbox_present": 7,
     "verified_recovery": {
       "timestamp": 1797653217.2098246,
       "phase": "verified",
