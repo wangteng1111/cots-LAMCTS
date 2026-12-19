@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797645191.3072166,
+  "timestamp": 1797645221.6247716,
   "deadline": 1797815809.9483216,
   "priority_policy": "isolated-dependencies-and-task-cohorts-shard25",
   "states": {
@@ -2360,9 +2360,17 @@
     "sd35": {}
   },
   "formal_rows_published": 293117,
-  "gpu": {},
+  "gpu": {
+    "0": {
+      "model": "coat",
+      "sigma": 10,
+      "rows": 0,
+      "started": 1797645197.3207505,
+      "task_kind": "compute"
+    }
+  },
   "validation": {
-    "timestamp": 1797645191.3072166,
+    "timestamp": 1797645221.6247716,
     "campaign_shard": 25,
     "phase": "non_detection",
     "priority_policy": "isolated-dependencies-and-task-cohorts-shard25",
@@ -2737,13 +2745,15 @@
         "online_attempts": 0
       },
       "coat": {
-        "state": "preparing",
-        "candidate_checkpoint": "coat_tiny",
+        "state": "running",
+        "candidate_checkpoint": "coat_tiny.in1k",
         "candidate_rows": 0,
-        "error_type": "NetworkUnavailable",
-        "returncode": 1,
+        "error_type": null,
+        "returncode": 0,
         "cache_only": false,
-        "online_attempts": 1
+        "online_attempts": 1,
+        "gpu": 0,
+        "sigma": 10
       },
       "davit": {
         "state": "completed_candidate_base",
@@ -2808,13 +2818,13 @@
         "online_attempts": 0
       },
       "depthanything": {
-        "state": "pending_prepare",
+        "state": "preparing",
         "candidate_checkpoint": "depth-anything/Depth-Anything-V2-Small-hf",
         "candidate_rows": 0,
         "error_type": "NetworkUnavailable",
         "returncode": 1,
-        "cache_only": true,
-        "online_attempts": 0
+        "cache_only": false,
+        "online_attempts": 1
       }
     },
     "attempt_history": {
@@ -3114,9 +3124,9 @@
       },
       "coat": {
         "stage": "prepare",
-        "state": "blocked_prepare",
-        "error_type": "NetworkUnavailable",
-        "returncode": 1,
+        "state": "ready",
+        "error_type": null,
+        "returncode": 0,
         "shard": 25
       },
       "davit": {
@@ -6780,7 +6790,15 @@
         "error_type": null
       }
     },
-    "gpu": {},
+    "gpu": {
+      "0": {
+        "model": "coat",
+        "sigma": 10,
+        "rows": 0,
+        "started": 1797645197.3207505,
+        "task_kind": "compute"
+      }
+    },
     "deferred_detection": [
       "yolov8",
       "yolov10",
@@ -6823,17 +6841,17 @@
     "transport_recovery": {
       "stage": "recovery_finished",
       "returncode": 1,
-      "outbox_present": 3,
+      "outbox_present": 9,
       "verified_recovery": {
-        "timestamp": 1797644886.7476313,
+        "timestamp": 1797645209.7460365,
         "phase": "verified",
-        "outbox_snapshot": 32,
+        "outbox_snapshot": 8,
         "previously_verified": 0,
-        "verified_present": 32,
+        "verified_present": 8,
         "unverified": 0,
-        "new_verified": 32,
+        "new_verified": 8,
         "outbox_deleted": 0,
-        "last_success_unix": 1797644886.7476318
+        "last_success_unix": 1797645209.746037
       },
       "archive": {
         "timestamp": 1797635331.835935,
@@ -6844,7 +6862,7 @@
       },
       "rest_health": {
         "error_type": "RuntimeError",
-        "observed_at": 1797644883.713574
+        "observed_at": 1797645209.0947533
       },
       "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
     },
