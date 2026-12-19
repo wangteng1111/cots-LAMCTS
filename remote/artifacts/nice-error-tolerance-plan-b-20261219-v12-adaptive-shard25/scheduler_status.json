@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797646897.5152516,
+  "timestamp": 1797647109.5226753,
   "deadline": 1797815809.9483216,
   "priority_policy": "isolated-dependencies-and-task-cohorts-shard25",
   "states": {
@@ -2361,23 +2361,23 @@
   },
   "formal_rows_published": 293117,
   "gpu": {
-    "0": {
-      "model": "coat",
+    "1": {
+      "model": "whispermedium",
       "sigma": 10,
-      "rows": 940,
-      "started": 1797645197.3207505,
+      "rows": 1,
+      "started": 1797646936.85847,
       "task_kind": "compute"
     },
-    "1": {
-      "model": "whispertiny",
+    "0": {
+      "model": "whisperlarge",
       "sigma": 10,
-      "rows": 71,
-      "started": 1797646154.6695838,
+      "rows": 5,
+      "started": 1797647003.378799,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1797646897.5152516,
+    "timestamp": 1797647109.5226753,
     "campaign_shard": 25,
     "phase": "non_detection",
     "priority_policy": "isolated-dependencies-and-task-cohorts-shard25",
@@ -2579,10 +2579,22 @@
         "returncode": 1
       },
       "whispertiny": {
-        "state": "running",
+        "state": "blocked_compute",
         "candidate_checkpoint": "openai/whisper-tiny",
         "previous_error": "ModuleNotFoundError",
-        "candidate_rows": 71,
+        "candidate_rows": 77,
+        "cache_only": false,
+        "online_attempts": 1,
+        "error_type": "RuntimeError",
+        "returncode": 1,
+        "gpu": 1,
+        "sigma": 10
+      },
+      "whispermedium": {
+        "state": "running",
+        "candidate_checkpoint": "openai/whisper-medium",
+        "previous_error": "ModuleNotFoundError",
+        "candidate_rows": 1,
         "cache_only": false,
         "online_attempts": 1,
         "error_type": null,
@@ -2590,25 +2602,17 @@
         "gpu": 1,
         "sigma": 10
       },
-      "whispermedium": {
-        "state": "ready",
-        "candidate_checkpoint": "openai/whisper-medium",
-        "previous_error": "ModuleNotFoundError",
-        "candidate_rows": 0,
-        "cache_only": false,
-        "online_attempts": 1,
-        "error_type": null,
-        "returncode": 0
-      },
       "whisperlarge": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "openai/whisper-large-v3-turbo",
         "previous_error": "ModuleNotFoundError",
-        "candidate_rows": 0,
+        "candidate_rows": 4,
         "cache_only": false,
         "online_attempts": 1,
         "error_type": null,
-        "returncode": 0
+        "returncode": 0,
+        "gpu": 0,
+        "sigma": 10
       },
       "wav2vec2": {
         "state": "blocked_prepare",
@@ -2756,9 +2760,9 @@
         "online_attempts": 1
       },
       "coat": {
-        "state": "running",
+        "state": "ready",
         "candidate_checkpoint": "coat_tiny.in1k",
-        "candidate_rows": 940,
+        "candidate_rows": 1000,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -2962,10 +2966,11 @@
         "shard": 25
       },
       "whispertiny": {
-        "stage": "prepare",
-        "state": "ready",
-        "error_type": null,
-        "returncode": 0,
+        "stage": "compute",
+        "state": "blocked_compute",
+        "error_type": "RuntimeError",
+        "returncode": 1,
+        "sigma": 10,
         "shard": 25
       },
       "wav2vec2": {
@@ -3135,10 +3140,11 @@
         "shard": 25
       },
       "coat": {
-        "stage": "prepare",
+        "stage": "compute",
         "state": "ready",
         "error_type": null,
         "returncode": 0,
+        "sigma": 10,
         "shard": 25
       },
       "davit": {
@@ -5031,9 +5037,9 @@
       },
       "whispertiny": {
         "10": {
-          "n": 71,
+          "n": 77,
           "complete": false,
-          "summary_n": 50,
+          "summary_n": 75,
           "minimum_retention": 0.0
         },
         "20": {
@@ -5093,10 +5099,10 @@
       },
       "whispermedium": {
         "10": {
-          "n": 0,
+          "n": 1,
           "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "summary_n": 1,
+          "minimum_retention": 0.9975232198142415
         },
         "20": {
           "n": 0,
@@ -5155,10 +5161,10 @@
       },
       "whisperlarge": {
         "10": {
-          "n": 0,
+          "n": 4,
           "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "summary_n": 1,
+          "minimum_retention": 1.0
         },
         "20": {
           "n": 0,
@@ -6085,9 +6091,9 @@
       },
       "coat": {
         "10": {
-          "n": 940,
-          "complete": false,
-          "summary_n": 925,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.8995227329816629
         },
         "20": {
@@ -6580,9 +6586,9 @@
         }
       }
     },
-    "candidate_rows": 142011,
+    "candidate_rows": 142082,
     "inherited_candidate_rows": 140000,
-    "new_candidate_rows": 2011,
+    "new_candidate_rows": 2082,
     "candidate_base_complete": 25,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6803,18 +6809,18 @@
       }
     },
     "gpu": {
-      "0": {
-        "model": "coat",
+      "1": {
+        "model": "whispermedium",
         "sigma": 10,
-        "rows": 940,
-        "started": 1797645197.3207505,
+        "rows": 1,
+        "started": 1797646936.85847,
         "task_kind": "compute"
       },
-      "1": {
-        "model": "whispertiny",
+      "0": {
+        "model": "whisperlarge",
         "sigma": 10,
-        "rows": 71,
-        "started": 1797646154.6695838,
+        "rows": 5,
+        "started": 1797647003.378799,
         "task_kind": "compute"
       }
     },
@@ -6860,7 +6866,7 @@
     "transport_recovery": {
       "stage": "recovery_finished",
       "returncode": 1,
-      "outbox_present": 8,
+      "outbox_present": 53,
       "verified_recovery": {
         "timestamp": 1797646841.1917408,
         "phase": "verified",
@@ -6880,8 +6886,8 @@
         "returncode": 0
       },
       "rest_health": {
-        "error_type": "RuntimeError",
-        "observed_at": 1797646838.9205
+        "error_type": "URLError",
+        "observed_at": 1797647048.8894196
       },
       "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
     },
