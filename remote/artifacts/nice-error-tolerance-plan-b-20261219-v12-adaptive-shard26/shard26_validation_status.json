@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797685731.703258,
+  "timestamp": 1797686217.7310257,
   "campaign_shard": 26,
   "phase": "non_detection",
   "priority_policy": "verified-continuation-and-robust-nlp-extension-shard26",
@@ -247,9 +247,9 @@
       "returncode": 1
     },
     "bart": {
-      "state": "running",
+      "state": "completed_extension",
       "candidate_checkpoint": "facebook/bart-large-mnli",
-      "candidate_rows": 9985,
+      "candidate_rows": 10000,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
@@ -280,13 +280,13 @@
     "segformerb5": {
       "state": "running",
       "candidate_checkpoint": "nvidia/segformer-b5-finetuned-ade-640-640",
-      "candidate_rows": 940,
+      "candidate_rows": 1091,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
       "returncode": 0,
-      "gpu": 1,
-      "sigma": 10
+      "gpu": 0,
+      "sigma": 20
     },
     "upernet": {
       "state": "completed_candidate_base",
@@ -666,7 +666,7 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 90,
+      "sigma": 100,
       "shard": 26
     },
     "t5": {
@@ -677,10 +677,11 @@
       "shard": 26
     },
     "segformerb5": {
-      "stage": "prepare",
+      "stage": "compute",
       "state": "ready",
       "error_type": null,
       "returncode": 0,
+      "sigma": 10,
       "shard": 26
     },
     "upernet": {
@@ -2972,9 +2973,9 @@
         "minimum_retention": 0.519205298013245
       },
       "100": {
-        "n": 985,
-        "complete": false,
-        "summary_n": 975,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.4887417218543046
       }
     },
@@ -3104,16 +3105,16 @@
     },
     "segformerb5": {
       "10": {
-        "n": 940,
-        "complete": false,
-        "summary_n": 925,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.8838170872444221
       },
       "20": {
-        "n": 0,
+        "n": 91,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 75,
+        "minimum_retention": 0.6656291685496405
       },
       "30": {
         "n": 0,
@@ -4219,9 +4220,9 @@
       }
     }
   },
-  "candidate_rows": 174714,
+  "candidate_rows": 174880,
   "inherited_candidate_rows": 163789,
-  "new_candidate_rows": 10925,
+  "new_candidate_rows": 11091,
   "candidate_base_complete": 29,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4442,18 +4443,11 @@
     }
   },
   "gpu": {
-    "1": {
-      "model": "segformerb5",
-      "sigma": 10,
-      "rows": 940,
-      "started": 1797682890.652397,
-      "task_kind": "compute"
-    },
     "0": {
-      "model": "bart",
-      "sigma": 100,
-      "rows": 985,
-      "started": 1797684890.9317894,
+      "model": "segformerb5",
+      "sigma": 20,
+      "rows": 91,
+      "started": 1797685913.6138918,
       "task_kind": "compute"
     }
   },
@@ -4499,17 +4493,17 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 8,
+    "outbox_present": 13,
     "verified_recovery": {
-      "timestamp": 1797685710.430083,
+      "timestamp": 1797686025.3613605,
       "phase": "verified",
-      "outbox_snapshot": 7,
+      "outbox_snapshot": 72,
       "previously_verified": 0,
-      "verified_present": 7,
+      "verified_present": 72,
       "unverified": 0,
-      "new_verified": 7,
+      "new_verified": 72,
       "outbox_deleted": 0,
-      "last_success_unix": 1797685710.4300833
+      "last_success_unix": 1797686025.3613608
     },
     "archive": {
       "timestamp": 1797681641.705652,
@@ -4519,8 +4513,8 @@
       "returncode": 0
     },
     "rest_health": {
-      "error_type": "URLError",
-      "observed_at": 1797685445.7258785
+      "error_type": "RuntimeError",
+      "observed_at": 1797685864.2317555
     },
     "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
   },
