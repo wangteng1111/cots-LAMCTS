@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797665303.2069879,
+  "timestamp": 1797665394.085021,
   "campaign_shard": 25,
   "phase": "non_detection",
   "priority_policy": "isolated-dependencies-and-task-cohorts-shard25",
@@ -216,13 +216,13 @@
       "state": "running",
       "candidate_checkpoint": "openai/whisper-medium",
       "previous_error": "ModuleNotFoundError",
-      "candidate_rows": 997,
+      "candidate_rows": 1000,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
       "returncode": 0,
       "gpu": 1,
-      "sigma": 10
+      "sigma": 20
     },
     "whisperlarge": {
       "state": "ready",
@@ -269,7 +269,7 @@
     "segformerb0": {
       "state": "running",
       "candidate_checkpoint": "nvidia/segformer-b0-finetuned-ade-512-512",
-      "candidate_rows": 1044,
+      "candidate_rows": 1180,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
@@ -607,10 +607,11 @@
       "shard": 25
     },
     "whispermedium": {
-      "stage": "prepare",
+      "stage": "compute",
       "state": "ready",
       "error_type": null,
       "returncode": 0,
+      "sigma": 10,
       "shard": 25
     },
     "whisperlarge": {
@@ -2728,9 +2729,9 @@
     },
     "whispermedium": {
       "10": {
-        "n": 997,
-        "complete": false,
-        "summary_n": 975,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.8792569659442724
       },
       "20": {
@@ -3044,9 +3045,9 @@
         "minimum_retention": 0.749453430225091
       },
       "20": {
-        "n": 44,
+        "n": 180,
         "complete": false,
-        "summary_n": 25,
+        "summary_n": 175,
         "minimum_retention": 0.09239008789446863
       },
       "30": {
@@ -4215,9 +4216,9 @@
       }
     }
   },
-  "candidate_rows": 148118,
+  "candidate_rows": 148257,
   "inherited_candidate_rows": 140000,
-  "new_candidate_rows": 8118,
+  "new_candidate_rows": 8257,
   "candidate_base_complete": 25,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4438,18 +4439,18 @@
     }
   },
   "gpu": {
-    "1": {
-      "model": "whispermedium",
-      "sigma": 10,
-      "rows": 997,
-      "started": 1797646936.85847,
-      "task_kind": "compute"
-    },
     "0": {
       "model": "segformerb0",
       "sigma": 20,
-      "rows": 44,
+      "rows": 180,
       "started": 1797665266.5936413,
+      "task_kind": "compute"
+    },
+    "1": {
+      "model": "whispermedium",
+      "sigma": 20,
+      "rows": 0,
+      "started": 1797665348.500985,
       "task_kind": "compute"
     }
   },
@@ -4495,15 +4496,13 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 17,
+    "outbox_present": 33,
     "verified_recovery": {
-      "timestamp": 1797665071.455279,
-      "phase": "verified",
-      "outbox_snapshot": 2,
+      "timestamp": 1797665391.1111956,
+      "phase": "retry",
+      "outbox_snapshot": 34,
       "previously_verified": 0,
-      "verified_present": 2,
-      "unverified": 0,
-      "new_verified": 2,
+      "unverified": 34,
       "outbox_deleted": 0,
       "last_success_unix": 1797665071.4552796
     },
