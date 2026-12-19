@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797681489.0674376
+      "timestamp": 1797681609.9529371
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1797681499.2763286
+    "last_success_unix": 1797681623.979617
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1043,21 +1043,21 @@
   "gpu": [
     {
       "index": 0,
-      "memory_free_mb": 31490,
+      "memory_free_mb": 29990,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "37",
-      "utilization_pct": "0"
+      "temperature_c": "69",
+      "utilization_pct": "87"
     },
     {
       "index": 1,
-      "memory_free_mb": 31470,
+      "memory_free_mb": 30822,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "48",
-      "utilization_pct": "1"
+      "temperature_c": "68",
+      "utilization_pct": "66"
     }
   ],
   "gpu_error": null,
@@ -1104,14 +1104,14 @@
       "gpu": {
         "0": {
           "model": "bart",
-          "rows": 0,
+          "rows": 121,
           "sigma": 60,
           "started": 1797681498.3477833,
           "task_kind": "compute"
         },
         "1": {
           "model": "deberta",
-          "rows": 0,
+          "rows": 482,
           "sigma": 60,
           "started": 1797681498.3489075,
           "task_kind": "compute"
@@ -3475,7 +3475,7 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1797681498.621265,
+      "timestamp": 1797681619.9856904,
       "validation": {
         "attempt_history": {
           "albert": {
@@ -3489,7 +3489,7 @@
           "ast": {
             "error_type": "RuntimeError",
             "returncode": 1,
-            "shard": 25,
+            "shard": 26,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -3645,7 +3645,7 @@
           "levit": {
             "error_type": "RuntimeError",
             "returncode": 1,
-            "shard": 25,
+            "shard": 26,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -3683,7 +3683,7 @@
           "mask2former": {
             "error_type": "RuntimeError",
             "returncode": 1,
-            "shard": 25,
+            "shard": 26,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -3698,7 +3698,7 @@
           "modernbert": {
             "error_type": "ValueError",
             "returncode": 1,
-            "shard": 25,
+            "shard": 26,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -3711,9 +3711,9 @@
             "state": "ready"
           },
           "qwen35_4b": {
-            "error_type": "TypeError",
+            "error_type": "NetworkUnavailable",
             "returncode": 1,
-            "shard": 25,
+            "shard": 26,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -3773,23 +3773,23 @@
             "state": "ready"
           },
           "segformerb5": {
-            "error_type": "RuntimeError",
+            "error_type": "NetworkUnavailable",
             "returncode": 1,
-            "shard": 25,
+            "shard": 26,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
           "siglip2": {
             "error_type": "RuntimeError",
             "returncode": 1,
-            "shard": 25,
+            "shard": 26,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
           "t5": {
             "error_type": "ValueError",
             "returncode": 1,
-            "shard": 25,
+            "shard": 26,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -3819,7 +3819,7 @@
           "wav2vec2": {
             "error_type": "RuntimeError",
             "returncode": 1,
-            "shard": 25,
+            "shard": 26,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -4022,9 +4022,9 @@
             },
             "60": {
               "complete": false,
-              "minimum_retention": null,
-              "n": 0,
-              "summary_n": 0
+              "minimum_retention": 0.5364238410596026,
+              "n": 121,
+              "summary_n": 100
             },
             "70": {
               "complete": false,
@@ -4332,9 +4332,9 @@
             },
             "60": {
               "complete": false,
-              "minimum_retention": null,
-              "n": 0,
-              "summary_n": 0
+              "minimum_retention": 0.43130227001194743,
+              "n": 481,
+              "summary_n": 475
             },
             "70": {
               "complete": false,
@@ -7208,7 +7208,7 @@
             }
           }
         },
-        "candidate_rows": 163789,
+        "candidate_rows": 164391,
         "deferred_detection": [
           "yolov8",
           "yolov10",
@@ -7466,14 +7466,14 @@
         "gpu": {
           "0": {
             "model": "bart",
-            "rows": 0,
+            "rows": 121,
             "sigma": 60,
             "started": 1797681498.3477833,
             "task_kind": "compute"
           },
           "1": {
             "model": "deberta",
-            "rows": 0,
+            "rows": 482,
             "sigma": 60,
             "started": 1797681498.3489075,
             "task_kind": "compute"
@@ -7519,11 +7519,14 @@
           "hub_api_ready": false,
           "note": "REST transport probe is unauthenticated; it cannot confirm authenticated publisher recovery. Weight probe covers one public checkpoint only.",
           "online_admission": false,
-          "parked": [],
+          "parked": [
+            "qwen35_4b",
+            "segformerb5"
+          ],
           "timestamp": 1797681498.3179626,
           "weight_probe_ready": false
         },
-        "new_candidate_rows": 0,
+        "new_candidate_rows": 602,
         "nms_paired_trials": 0,
         "non_detection_pending_adapter": 36,
         "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
@@ -7555,18 +7558,18 @@
             "state": "completed_candidate_base"
           },
           "ast": {
-            "cache_only": false,
+            "cache_only": true,
             "candidate_checkpoint": "MIT/ast-finetuned-speech-commands-v2",
             "candidate_rows": 0,
             "error_type": "RuntimeError",
-            "online_attempts": 1,
+            "online_attempts": 0,
             "returncode": 1,
-            "state": "pending_prepare"
+            "state": "blocked_prepare"
           },
           "bart": {
             "cache_only": false,
             "candidate_checkpoint": "facebook/bart-large-mnli",
-            "candidate_rows": 5000,
+            "candidate_rows": 5121,
             "error_type": null,
             "gpu": 0,
             "online_attempts": 1,
@@ -7609,7 +7612,7 @@
           "deberta": {
             "cache_only": false,
             "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
-            "candidate_rows": 5000,
+            "candidate_rows": 5481,
             "error_type": null,
             "gpu": 1,
             "online_attempts": 1,
@@ -7728,7 +7731,7 @@
             "error_type": "RuntimeError",
             "online_attempts": 0,
             "returncode": 1,
-            "state": "preparing"
+            "state": "blocked_prepare"
           },
           "llama31_8b": {
             "candidate_checkpoint": "meta-llama/Llama-3.1-8B",
@@ -7755,13 +7758,13 @@
             "state": "held_compute_review"
           },
           "mask2former": {
-            "cache_only": false,
+            "cache_only": true,
             "candidate_checkpoint": "facebook/mask2former-swin-base-ade-semantic",
             "candidate_rows": 0,
             "error_type": "RuntimeError",
-            "online_attempts": 1,
+            "online_attempts": 0,
             "returncode": 1,
-            "state": "pending_prepare"
+            "state": "blocked_prepare"
           },
           "mistral7b": {
             "candidate_checkpoint": "mistralai/Mistral-7B-v0.3",
@@ -7780,14 +7783,14 @@
             "state": "completed_candidate_base"
           },
           "modernbert": {
-            "cache_only": false,
+            "cache_only": true,
             "candidate_checkpoint": "AnkitAI/Sensible-ModernBERT-Sentiment-Analysis",
             "candidate_rows": 0,
             "error_type": "ValueError",
-            "online_attempts": 1,
+            "online_attempts": 0,
             "previous_error": "ValueError",
             "returncode": 1,
-            "state": "pending_prepare"
+            "state": "blocked_prepare"
           },
           "nfnet": {
             "candidate_checkpoint": "dm_nfnet_f0",
@@ -7811,14 +7814,14 @@
             "state": "completed_candidate_base"
           },
           "qwen35_4b": {
-            "cache_only": false,
+            "cache_only": true,
             "candidate_checkpoint": "Qwen/Qwen3.5-4B-Base",
             "candidate_rows": 0,
-            "error_type": "TypeError",
-            "online_attempts": 1,
+            "error_type": "NetworkUnavailable",
+            "online_attempts": 0,
             "previous_error": "ValueError",
             "returncode": 1,
-            "state": "pending_prepare"
+            "state": "waiting_network"
           },
           "qwen35_9b": {
             "cache_only": false,
@@ -7891,23 +7894,23 @@
             "state": "completed_candidate_base"
           },
           "segformerb5": {
-            "cache_only": false,
+            "cache_only": true,
             "candidate_checkpoint": "nvidia/segformer-b5-finetuned-ade-640-640",
             "candidate_rows": 0,
-            "error_type": "RuntimeError",
-            "online_attempts": 1,
+            "error_type": "NetworkUnavailable",
+            "online_attempts": 0,
             "returncode": 1,
-            "state": "pending_prepare"
+            "state": "waiting_network"
           },
           "siglip2": {
-            "cache_only": false,
+            "cache_only": true,
             "candidate_checkpoint": "google/siglip2-base-patch16-224",
             "candidate_rows": 0,
             "error_type": "RuntimeError",
-            "online_attempts": 1,
+            "online_attempts": 0,
             "previous_error": "RuntimeError",
             "returncode": 1,
-            "state": "pending_prepare"
+            "state": "blocked_prepare"
           },
           "swinv2base": {
             "candidate_checkpoint": "swinv2_base_window12to16_192to256.ms_in22k_ft_in1k",
@@ -7915,13 +7918,13 @@
             "state": "completed_candidate_base"
           },
           "t5": {
-            "cache_only": false,
+            "cache_only": true,
             "candidate_checkpoint": "tanganke/flan-t5-base_glue-sst2",
             "candidate_rows": 0,
             "error_type": "ValueError",
-            "online_attempts": 1,
+            "online_attempts": 0,
             "returncode": 1,
-            "state": "pending_prepare"
+            "state": "blocked_prepare"
           },
           "twins": {
             "cache_only": false,
@@ -7952,14 +7955,14 @@
             "state": "held_repair_last"
           },
           "wav2vec2": {
-            "cache_only": false,
+            "cache_only": true,
             "candidate_checkpoint": "facebook/wav2vec2-base-960h",
             "candidate_rows": 0,
             "error_type": "RuntimeError",
-            "online_attempts": 1,
+            "online_attempts": 0,
             "previous_error": "ModuleNotFoundError",
             "returncode": 1,
-            "state": "pending_prepare"
+            "state": "blocked_prepare"
           },
           "whisperlarge": {
             "cache_only": false,
@@ -8009,7 +8012,7 @@
             "state": "completed_candidate_base"
           }
         },
-        "timestamp": 1797681498.621265,
+        "timestamp": 1797681619.9856904,
         "transport_recovery": {
           "archive": {
             "phase": "running",
@@ -8017,10 +8020,10 @@
             "timestamp": 1797681490.0636172
           },
           "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate.",
-          "outbox_present": 315,
+          "outbox_present": 366,
           "rest_health": {
             "error_type": "URLError",
-            "observed_at": 1797681489.294595
+            "observed_at": 1797681619.637865
           },
           "returncode": 1,
           "stage": "recovery_finished",
@@ -8040,16 +8043,16 @@
     }
   },
   "loadavg": [
-    1.79833984375,
-    1.9990234375,
-    2.6376953125
+    2.81396484375,
+    2.4296875,
+    2.7216796875
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1797681458.9630187,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797681489.0674376,
+  "local_supervisor_updated_at": 1797681609.9529371,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 315,
+  "outbox_count": 366,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -8058,7 +8061,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797681489.0674376
+      "timestamp": 1797681609.9529371
     },
     {
       "exit_time": 1797681456.6888144,
@@ -8336,7 +8339,7 @@
   },
   "rest_publisher_health": {
     "error_type": "URLError",
-    "observed_at": 1797681489.294595
+    "observed_at": 1797681619.637865
   },
   "resume_audit": {
     "deferred_detection": [
@@ -8375,14 +8378,14 @@
     "gpu": {
       "0": {
         "model": "bart",
-        "rows": 0,
+        "rows": 121,
         "sigma": 60,
         "started": 1797681498.3477833,
         "task_kind": "compute"
       },
       "1": {
         "model": "deberta",
-        "rows": 0,
+        "rows": 482,
         "sigma": 60,
         "started": 1797681498.3489075,
         "task_kind": "compute"
@@ -10746,7 +10749,7 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1797681498.621265,
+    "timestamp": 1797681619.9856904,
     "validation": {
       "attempt_history": {
         "albert": {
@@ -10760,7 +10763,7 @@
         "ast": {
           "error_type": "RuntimeError",
           "returncode": 1,
-          "shard": 25,
+          "shard": 26,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -10916,7 +10919,7 @@
         "levit": {
           "error_type": "RuntimeError",
           "returncode": 1,
-          "shard": 25,
+          "shard": 26,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -10954,7 +10957,7 @@
         "mask2former": {
           "error_type": "RuntimeError",
           "returncode": 1,
-          "shard": 25,
+          "shard": 26,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -10969,7 +10972,7 @@
         "modernbert": {
           "error_type": "ValueError",
           "returncode": 1,
-          "shard": 25,
+          "shard": 26,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -10982,9 +10985,9 @@
           "state": "ready"
         },
         "qwen35_4b": {
-          "error_type": "TypeError",
+          "error_type": "NetworkUnavailable",
           "returncode": 1,
-          "shard": 25,
+          "shard": 26,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -11044,23 +11047,23 @@
           "state": "ready"
         },
         "segformerb5": {
-          "error_type": "RuntimeError",
+          "error_type": "NetworkUnavailable",
           "returncode": 1,
-          "shard": 25,
+          "shard": 26,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
         "siglip2": {
           "error_type": "RuntimeError",
           "returncode": 1,
-          "shard": 25,
+          "shard": 26,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
         "t5": {
           "error_type": "ValueError",
           "returncode": 1,
-          "shard": 25,
+          "shard": 26,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -11090,7 +11093,7 @@
         "wav2vec2": {
           "error_type": "RuntimeError",
           "returncode": 1,
-          "shard": 25,
+          "shard": 26,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -11293,9 +11296,9 @@
           },
           "60": {
             "complete": false,
-            "minimum_retention": null,
-            "n": 0,
-            "summary_n": 0
+            "minimum_retention": 0.5364238410596026,
+            "n": 121,
+            "summary_n": 100
           },
           "70": {
             "complete": false,
@@ -11603,9 +11606,9 @@
           },
           "60": {
             "complete": false,
-            "minimum_retention": null,
-            "n": 0,
-            "summary_n": 0
+            "minimum_retention": 0.43130227001194743,
+            "n": 481,
+            "summary_n": 475
           },
           "70": {
             "complete": false,
@@ -14479,7 +14482,7 @@
           }
         }
       },
-      "candidate_rows": 163789,
+      "candidate_rows": 164391,
       "deferred_detection": [
         "yolov8",
         "yolov10",
@@ -14737,14 +14740,14 @@
       "gpu": {
         "0": {
           "model": "bart",
-          "rows": 0,
+          "rows": 121,
           "sigma": 60,
           "started": 1797681498.3477833,
           "task_kind": "compute"
         },
         "1": {
           "model": "deberta",
-          "rows": 0,
+          "rows": 482,
           "sigma": 60,
           "started": 1797681498.3489075,
           "task_kind": "compute"
@@ -14790,11 +14793,14 @@
         "hub_api_ready": false,
         "note": "REST transport probe is unauthenticated; it cannot confirm authenticated publisher recovery. Weight probe covers one public checkpoint only.",
         "online_admission": false,
-        "parked": [],
+        "parked": [
+          "qwen35_4b",
+          "segformerb5"
+        ],
         "timestamp": 1797681498.3179626,
         "weight_probe_ready": false
       },
-      "new_candidate_rows": 0,
+      "new_candidate_rows": 602,
       "nms_paired_trials": 0,
       "non_detection_pending_adapter": 36,
       "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
@@ -14826,18 +14832,18 @@
           "state": "completed_candidate_base"
         },
         "ast": {
-          "cache_only": false,
+          "cache_only": true,
           "candidate_checkpoint": "MIT/ast-finetuned-speech-commands-v2",
           "candidate_rows": 0,
           "error_type": "RuntimeError",
-          "online_attempts": 1,
+          "online_attempts": 0,
           "returncode": 1,
-          "state": "pending_prepare"
+          "state": "blocked_prepare"
         },
         "bart": {
           "cache_only": false,
           "candidate_checkpoint": "facebook/bart-large-mnli",
-          "candidate_rows": 5000,
+          "candidate_rows": 5121,
           "error_type": null,
           "gpu": 0,
           "online_attempts": 1,
@@ -14880,7 +14886,7 @@
         "deberta": {
           "cache_only": false,
           "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
-          "candidate_rows": 5000,
+          "candidate_rows": 5481,
           "error_type": null,
           "gpu": 1,
           "online_attempts": 1,
@@ -14999,7 +15005,7 @@
           "error_type": "RuntimeError",
           "online_attempts": 0,
           "returncode": 1,
-          "state": "preparing"
+          "state": "blocked_prepare"
         },
         "llama31_8b": {
           "candidate_checkpoint": "meta-llama/Llama-3.1-8B",
@@ -15026,13 +15032,13 @@
           "state": "held_compute_review"
         },
         "mask2former": {
-          "cache_only": false,
+          "cache_only": true,
           "candidate_checkpoint": "facebook/mask2former-swin-base-ade-semantic",
           "candidate_rows": 0,
           "error_type": "RuntimeError",
-          "online_attempts": 1,
+          "online_attempts": 0,
           "returncode": 1,
-          "state": "pending_prepare"
+          "state": "blocked_prepare"
         },
         "mistral7b": {
           "candidate_checkpoint": "mistralai/Mistral-7B-v0.3",
@@ -15051,14 +15057,14 @@
           "state": "completed_candidate_base"
         },
         "modernbert": {
-          "cache_only": false,
+          "cache_only": true,
           "candidate_checkpoint": "AnkitAI/Sensible-ModernBERT-Sentiment-Analysis",
           "candidate_rows": 0,
           "error_type": "ValueError",
-          "online_attempts": 1,
+          "online_attempts": 0,
           "previous_error": "ValueError",
           "returncode": 1,
-          "state": "pending_prepare"
+          "state": "blocked_prepare"
         },
         "nfnet": {
           "candidate_checkpoint": "dm_nfnet_f0",
@@ -15082,14 +15088,14 @@
           "state": "completed_candidate_base"
         },
         "qwen35_4b": {
-          "cache_only": false,
+          "cache_only": true,
           "candidate_checkpoint": "Qwen/Qwen3.5-4B-Base",
           "candidate_rows": 0,
-          "error_type": "TypeError",
-          "online_attempts": 1,
+          "error_type": "NetworkUnavailable",
+          "online_attempts": 0,
           "previous_error": "ValueError",
           "returncode": 1,
-          "state": "pending_prepare"
+          "state": "waiting_network"
         },
         "qwen35_9b": {
           "cache_only": false,
@@ -15162,23 +15168,23 @@
           "state": "completed_candidate_base"
         },
         "segformerb5": {
-          "cache_only": false,
+          "cache_only": true,
           "candidate_checkpoint": "nvidia/segformer-b5-finetuned-ade-640-640",
           "candidate_rows": 0,
-          "error_type": "RuntimeError",
-          "online_attempts": 1,
+          "error_type": "NetworkUnavailable",
+          "online_attempts": 0,
           "returncode": 1,
-          "state": "pending_prepare"
+          "state": "waiting_network"
         },
         "siglip2": {
-          "cache_only": false,
+          "cache_only": true,
           "candidate_checkpoint": "google/siglip2-base-patch16-224",
           "candidate_rows": 0,
           "error_type": "RuntimeError",
-          "online_attempts": 1,
+          "online_attempts": 0,
           "previous_error": "RuntimeError",
           "returncode": 1,
-          "state": "pending_prepare"
+          "state": "blocked_prepare"
         },
         "swinv2base": {
           "candidate_checkpoint": "swinv2_base_window12to16_192to256.ms_in22k_ft_in1k",
@@ -15186,13 +15192,13 @@
           "state": "completed_candidate_base"
         },
         "t5": {
-          "cache_only": false,
+          "cache_only": true,
           "candidate_checkpoint": "tanganke/flan-t5-base_glue-sst2",
           "candidate_rows": 0,
           "error_type": "ValueError",
-          "online_attempts": 1,
+          "online_attempts": 0,
           "returncode": 1,
-          "state": "pending_prepare"
+          "state": "blocked_prepare"
         },
         "twins": {
           "cache_only": false,
@@ -15223,14 +15229,14 @@
           "state": "held_repair_last"
         },
         "wav2vec2": {
-          "cache_only": false,
+          "cache_only": true,
           "candidate_checkpoint": "facebook/wav2vec2-base-960h",
           "candidate_rows": 0,
           "error_type": "RuntimeError",
-          "online_attempts": 1,
+          "online_attempts": 0,
           "previous_error": "ModuleNotFoundError",
           "returncode": 1,
-          "state": "pending_prepare"
+          "state": "blocked_prepare"
         },
         "whisperlarge": {
           "cache_only": false,
@@ -15280,7 +15286,7 @@
           "state": "completed_candidate_base"
         }
       },
-      "timestamp": 1797681498.621265,
+      "timestamp": 1797681619.9856904,
       "transport_recovery": {
         "archive": {
           "phase": "running",
@@ -15288,10 +15294,10 @@
           "timestamp": 1797681490.0636172
         },
         "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate.",
-        "outbox_present": 315,
+        "outbox_present": 366,
         "rest_health": {
           "error_type": "URLError",
-          "observed_at": 1797681489.294595
+          "observed_at": 1797681619.637865
         },
         "returncode": 1,
         "stage": "recovery_finished",
@@ -15312,7 +15318,7 @@
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1797681501.4712899,
+  "timestamp": 1797681624.1125803,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
