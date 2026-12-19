@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797656578.4711788
+      "timestamp": 1797656699.1268005
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1797656582.1036708
+    "last_success_unix": 1797656708.4864223
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1043,12 +1043,12 @@
   "gpu": [
     {
       "index": 0,
-      "memory_free_mb": 31220,
+      "memory_free_mb": 27964,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "61",
-      "utilization_pct": "42"
+      "temperature_c": "74",
+      "utilization_pct": "100"
     },
     {
       "index": 1,
@@ -1056,8 +1056,8 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "60",
-      "utilization_pct": "56"
+      "temperature_c": "59",
+      "utilization_pct": "24"
     }
   ],
   "gpu_error": null,
@@ -1103,15 +1103,15 @@
       "formal_rows_published": 293117,
       "gpu": {
         "0": {
-          "model": "depthanything",
-          "rows": 967,
-          "sigma": 10,
-          "started": 1797655874.8202827,
+          "model": "coat",
+          "rows": 47,
+          "sigma": 20,
+          "started": 1797656596.2517848,
           "task_kind": "compute"
         },
         "1": {
           "model": "whispermedium",
-          "rows": 524,
+          "rows": 530,
           "sigma": 10,
           "started": 1797646936.85847,
           "task_kind": "compute"
@@ -3475,7 +3475,7 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1797656569.2281961,
+      "timestamp": 1797656690.4520233,
       "validation": {
         "attempt_history": {
           "albert": {
@@ -3560,7 +3560,8 @@
             "error_type": null,
             "returncode": 0,
             "shard": 25,
-            "stage": "prepare",
+            "sigma": 10,
+            "stage": "compute",
             "state": "ready"
           },
           "dinov3": {
@@ -4120,9 +4121,9 @@
             },
             "20": {
               "complete": false,
-              "minimum_retention": null,
-              "n": 0,
-              "summary_n": 0
+              "minimum_retention": 0.33057020849032903,
+              "n": 47,
+              "summary_n": 25
             },
             "30": {
               "complete": false,
@@ -4541,10 +4542,10 @@
           },
           "depthanything": {
             "10": {
-              "complete": false,
+              "complete": true,
               "minimum_retention": 0.774738120217066,
-              "n": 967,
-              "summary_n": 950
+              "n": 1000,
+              "summary_n": 1000
             },
             "100": {
               "complete": false,
@@ -7023,8 +7024,8 @@
             "10": {
               "complete": false,
               "minimum_retention": 0.8959752321981426,
-              "n": 524,
-              "summary_n": 500
+              "n": 530,
+              "summary_n": 525
             },
             "100": {
               "complete": false,
@@ -7206,7 +7207,7 @@
             }
           }
         },
-        "candidate_rows": 145568,
+        "candidate_rows": 145654,
         "deferred_detection": [
           "yolov8",
           "yolov10",
@@ -7463,15 +7464,15 @@
         "formal_rows_preserved": 293117,
         "gpu": {
           "0": {
-            "model": "depthanything",
-            "rows": 967,
-            "sigma": 10,
-            "started": 1797655874.8202827,
+            "model": "coat",
+            "rows": 47,
+            "sigma": 20,
+            "started": 1797656596.2517848,
             "task_kind": "compute"
           },
           "1": {
             "model": "whispermedium",
-            "rows": 524,
+            "rows": 530,
             "sigma": 10,
             "started": 1797646936.85847,
             "task_kind": "compute"
@@ -7520,7 +7521,7 @@
           "timestamp": 1797645442.5273376,
           "weight_probe_ready": true
         },
-        "new_candidate_rows": 5568,
+        "new_candidate_rows": 5654,
         "nms_paired_trials": 0,
         "non_detection_pending_adapter": 36,
         "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
@@ -7583,13 +7584,13 @@
           "coat": {
             "cache_only": false,
             "candidate_checkpoint": "coat_tiny.in1k",
-            "candidate_rows": 1000,
+            "candidate_rows": 1047,
             "error_type": null,
             "gpu": 0,
             "online_attempts": 1,
             "returncode": 0,
-            "sigma": 10,
-            "state": "ready"
+            "sigma": 20,
+            "state": "running"
           },
           "convnextv2huge": {
             "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
@@ -7642,13 +7643,13 @@
           "depthanything": {
             "cache_only": false,
             "candidate_checkpoint": "depth-anything/Depth-Anything-V2-Small-hf",
-            "candidate_rows": 967,
+            "candidate_rows": 1000,
             "error_type": null,
             "gpu": 0,
             "online_attempts": 2,
             "returncode": 0,
             "sigma": 10,
-            "state": "running"
+            "state": "ready"
           },
           "dinov3": {
             "candidate_checkpoint": "vit_base_patch16_dinov3.lvd1689m",
@@ -7977,7 +7978,7 @@
           "whispermedium": {
             "cache_only": false,
             "candidate_checkpoint": "openai/whisper-medium",
-            "candidate_rows": 524,
+            "candidate_rows": 530,
             "error_type": null,
             "gpu": 1,
             "online_attempts": 1,
@@ -8010,7 +8011,7 @@
             "state": "completed_candidate_base"
           }
         },
-        "timestamp": 1797656569.2281961,
+        "timestamp": 1797656690.4520233,
         "transport_recovery": {
           "archive": {
             "commit": "277316202de12b3620e69a6f032b33d0397e53b4",
@@ -8020,7 +8021,7 @@
             "timestamp": 1797635331.835935
           },
           "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate.",
-          "outbox_present": 7,
+          "outbox_present": 20,
           "rest_health": {
             "error_type": "URLError",
             "observed_at": 1797656508.6206048
@@ -8043,16 +8044,16 @@
     }
   },
   "loadavg": [
-    5.70654296875,
-    5.21533203125,
-    4.49072265625
+    3.18359375,
+    4.45166015625,
+    4.3037109375
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1797644803.5567088,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797656578.4711788,
+  "local_supervisor_updated_at": 1797656699.1268005,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 7,
+  "outbox_count": 16,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -8061,7 +8062,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797656578.4711788
+      "timestamp": 1797656699.1268005
     },
     {
       "exit_time": 1797635106.106195,
@@ -8377,15 +8378,15 @@
     "formal_rows_published": 293117,
     "gpu": {
       "0": {
-        "model": "depthanything",
-        "rows": 967,
-        "sigma": 10,
-        "started": 1797655874.8202827,
+        "model": "coat",
+        "rows": 47,
+        "sigma": 20,
+        "started": 1797656596.2517848,
         "task_kind": "compute"
       },
       "1": {
         "model": "whispermedium",
-        "rows": 524,
+        "rows": 530,
         "sigma": 10,
         "started": 1797646936.85847,
         "task_kind": "compute"
@@ -10749,7 +10750,7 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1797656569.2281961,
+    "timestamp": 1797656690.4520233,
     "validation": {
       "attempt_history": {
         "albert": {
@@ -10834,7 +10835,8 @@
           "error_type": null,
           "returncode": 0,
           "shard": 25,
-          "stage": "prepare",
+          "sigma": 10,
+          "stage": "compute",
           "state": "ready"
         },
         "dinov3": {
@@ -11394,9 +11396,9 @@
           },
           "20": {
             "complete": false,
-            "minimum_retention": null,
-            "n": 0,
-            "summary_n": 0
+            "minimum_retention": 0.33057020849032903,
+            "n": 47,
+            "summary_n": 25
           },
           "30": {
             "complete": false,
@@ -11815,10 +11817,10 @@
         },
         "depthanything": {
           "10": {
-            "complete": false,
+            "complete": true,
             "minimum_retention": 0.774738120217066,
-            "n": 967,
-            "summary_n": 950
+            "n": 1000,
+            "summary_n": 1000
           },
           "100": {
             "complete": false,
@@ -14297,8 +14299,8 @@
           "10": {
             "complete": false,
             "minimum_retention": 0.8959752321981426,
-            "n": 524,
-            "summary_n": 500
+            "n": 530,
+            "summary_n": 525
           },
           "100": {
             "complete": false,
@@ -14480,7 +14482,7 @@
           }
         }
       },
-      "candidate_rows": 145568,
+      "candidate_rows": 145654,
       "deferred_detection": [
         "yolov8",
         "yolov10",
@@ -14737,15 +14739,15 @@
       "formal_rows_preserved": 293117,
       "gpu": {
         "0": {
-          "model": "depthanything",
-          "rows": 967,
-          "sigma": 10,
-          "started": 1797655874.8202827,
+          "model": "coat",
+          "rows": 47,
+          "sigma": 20,
+          "started": 1797656596.2517848,
           "task_kind": "compute"
         },
         "1": {
           "model": "whispermedium",
-          "rows": 524,
+          "rows": 530,
           "sigma": 10,
           "started": 1797646936.85847,
           "task_kind": "compute"
@@ -14794,7 +14796,7 @@
         "timestamp": 1797645442.5273376,
         "weight_probe_ready": true
       },
-      "new_candidate_rows": 5568,
+      "new_candidate_rows": 5654,
       "nms_paired_trials": 0,
       "non_detection_pending_adapter": 36,
       "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
@@ -14857,13 +14859,13 @@
         "coat": {
           "cache_only": false,
           "candidate_checkpoint": "coat_tiny.in1k",
-          "candidate_rows": 1000,
+          "candidate_rows": 1047,
           "error_type": null,
           "gpu": 0,
           "online_attempts": 1,
           "returncode": 0,
-          "sigma": 10,
-          "state": "ready"
+          "sigma": 20,
+          "state": "running"
         },
         "convnextv2huge": {
           "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
@@ -14916,13 +14918,13 @@
         "depthanything": {
           "cache_only": false,
           "candidate_checkpoint": "depth-anything/Depth-Anything-V2-Small-hf",
-          "candidate_rows": 967,
+          "candidate_rows": 1000,
           "error_type": null,
           "gpu": 0,
           "online_attempts": 2,
           "returncode": 0,
           "sigma": 10,
-          "state": "running"
+          "state": "ready"
         },
         "dinov3": {
           "candidate_checkpoint": "vit_base_patch16_dinov3.lvd1689m",
@@ -15251,7 +15253,7 @@
         "whispermedium": {
           "cache_only": false,
           "candidate_checkpoint": "openai/whisper-medium",
-          "candidate_rows": 524,
+          "candidate_rows": 530,
           "error_type": null,
           "gpu": 1,
           "online_attempts": 1,
@@ -15284,7 +15286,7 @@
           "state": "completed_candidate_base"
         }
       },
-      "timestamp": 1797656569.2281961,
+      "timestamp": 1797656690.4520233,
       "transport_recovery": {
         "archive": {
           "commit": "277316202de12b3620e69a6f032b33d0397e53b4",
@@ -15294,7 +15296,7 @@
           "timestamp": 1797635331.835935
         },
         "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate.",
-        "outbox_present": 7,
+        "outbox_present": 20,
         "rest_health": {
           "error_type": "URLError",
           "observed_at": 1797656508.6206048
@@ -15318,7 +15320,7 @@
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1797656587.1633027,
+  "timestamp": 1797656710.039332,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
