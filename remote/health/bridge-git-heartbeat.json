@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797645195.9223669
+      "timestamp": 1797645437.1727514
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1797645204.3987932
+    "last_success_unix": 1797645456.392388
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1047,8 +1047,8 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "50",
-      "utilization_pct": "99"
+      "temperature_c": "72",
+      "utilization_pct": "100"
     },
     {
       "index": 1,
@@ -1056,7 +1056,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "36",
+      "temperature_c": "40",
       "utilization_pct": "0"
     }
   ],
@@ -1101,7 +1101,15 @@
       "deadline": 1797815809.9483216,
       "formal_ledger_read_only": true,
       "formal_rows_published": 293117,
-      "gpu": {},
+      "gpu": {
+        "0": {
+          "model": "coat",
+          "rows": 106,
+          "sigma": 10,
+          "started": 1797645197.3207505,
+          "task_kind": "compute"
+        }
+      },
       "levels": {
         "albert": {},
         "alexnet": {
@@ -3460,7 +3468,7 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1797645191.3072166,
+      "timestamp": 1797645442.8309157,
       "validation": {
         "attempt_history": {
           "albert": {
@@ -3495,11 +3503,11 @@
             "state": "ready"
           },
           "coat": {
-            "error_type": "NetworkUnavailable",
-            "returncode": 1,
+            "error_type": null,
+            "returncode": 0,
             "shard": 25,
             "stage": "prepare",
-            "state": "blocked_prepare"
+            "state": "ready"
           },
           "davit": {
             "error_type": null,
@@ -3541,7 +3549,7 @@
             "state": "policy_review"
           },
           "depthanything": {
-            "error_type": "NetworkUnavailable",
+            "error_type": "ChunkedEncodingError",
             "returncode": 1,
             "shard": 25,
             "stage": "prepare",
@@ -3626,7 +3634,7 @@
             "state": "ready"
           },
           "levit": {
-            "error_type": "NetworkUnavailable",
+            "error_type": "RuntimeError",
             "returncode": 1,
             "shard": 25,
             "stage": "prepare",
@@ -4088,9 +4096,9 @@
           "coat": {
             "10": {
               "complete": false,
-              "minimum_retention": null,
-              "n": 0,
-              "summary_n": 0
+              "minimum_retention": 0.9211253453906054,
+              "n": 106,
+              "summary_n": 100
             },
             "100": {
               "complete": false,
@@ -7186,7 +7194,7 @@
             }
           }
         },
-        "candidate_rows": 140000,
+        "candidate_rows": 140106,
         "deferred_detection": [
           "yolov8",
           "yolov10",
@@ -7441,7 +7449,15 @@
         },
         "formal_rows_added": 0,
         "formal_rows_preserved": 293117,
-        "gpu": {},
+        "gpu": {
+          "0": {
+            "model": "coat",
+            "rows": 106,
+            "sigma": 10,
+            "started": 1797645197.3207505,
+            "task_kind": "compute"
+          }
+        },
         "inherited_candidate_rows": 140000,
         "network": {
           "checks": {
@@ -7452,25 +7468,25 @@
             "github_rest_transport": {
               "reachable": true,
               "read_bytes": 424,
-              "seconds": 0.9,
+              "seconds": 1.08,
               "status": 200
             },
             "hf_api": {
               "reachable": true,
               "read_bytes": 1024,
-              "seconds": 1.18,
+              "seconds": 2.04,
               "status": 200
             },
             "hf_config": {
               "reachable": true,
               "read_bytes": 756,
-              "seconds": 2.25,
+              "seconds": 2.86,
               "status": 200
             },
             "hf_weight_range": {
               "reachable": true,
               "read_bytes": 1024,
-              "seconds": 2.51,
+              "seconds": 5.97,
               "status": 206
             },
             "huggingface.co": {
@@ -7482,10 +7498,10 @@
           "note": "REST transport probe is unauthenticated; it cannot confirm authenticated publisher recovery. Weight probe covers one public checkpoint only.",
           "online_admission": true,
           "parked": [],
-          "timestamp": 1797645130.2939334,
+          "timestamp": 1797645442.5273376,
           "weight_probe_ready": true
         },
-        "new_candidate_rows": 0,
+        "new_candidate_rows": 106,
         "nms_paired_trials": 0,
         "non_detection_pending_adapter": 36,
         "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
@@ -7547,12 +7563,14 @@
           },
           "coat": {
             "cache_only": false,
-            "candidate_checkpoint": "coat_tiny",
-            "candidate_rows": 0,
-            "error_type": "NetworkUnavailable",
+            "candidate_checkpoint": "coat_tiny.in1k",
+            "candidate_rows": 106,
+            "error_type": null,
+            "gpu": 0,
             "online_attempts": 1,
-            "returncode": 1,
-            "state": "preparing"
+            "returncode": 0,
+            "sigma": 10,
+            "state": "running"
           },
           "convnextv2huge": {
             "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
@@ -7603,13 +7621,13 @@
             "state": "held_repair_last"
           },
           "depthanything": {
-            "cache_only": true,
+            "cache_only": false,
             "candidate_checkpoint": "depth-anything/Depth-Anything-V2-Small-hf",
             "candidate_rows": 0,
-            "error_type": "NetworkUnavailable",
-            "online_attempts": 0,
+            "error_type": "ChunkedEncodingError",
+            "online_attempts": 1,
             "returncode": 1,
-            "state": "pending_prepare"
+            "state": "retry_wait"
           },
           "dinov3": {
             "candidate_checkpoint": "vit_base_patch16_dinov3.lvd1689m",
@@ -7684,13 +7702,13 @@
             "state": "completed_candidate_base"
           },
           "levit": {
-            "cache_only": true,
+            "cache_only": false,
             "candidate_checkpoint": "levit_128",
             "candidate_rows": 0,
-            "error_type": "NetworkUnavailable",
-            "online_attempts": 0,
+            "error_type": "RuntimeError",
+            "online_attempts": 1,
             "returncode": 1,
-            "state": "pending_prepare"
+            "state": "blocked_prepare"
           },
           "llama31_8b": {
             "candidate_checkpoint": "meta-llama/Llama-3.1-8B",
@@ -7717,13 +7735,13 @@
             "state": "held_compute_review"
           },
           "mask2former": {
-            "cache_only": true,
+            "cache_only": false,
             "candidate_checkpoint": "facebook/mask2former-swin-base-ade-semantic",
             "candidate_rows": 0,
             "error_type": "NetworkUnavailable",
-            "online_attempts": 0,
+            "online_attempts": 1,
             "returncode": 1,
-            "state": "pending_prepare"
+            "state": "preparing"
           },
           "mistral7b": {
             "candidate_checkpoint": "mistralai/Mistral-7B-v0.3",
@@ -7961,7 +7979,7 @@
             "state": "completed_candidate_base"
           }
         },
-        "timestamp": 1797645191.3072166,
+        "timestamp": 1797645442.8309157,
         "transport_recovery": {
           "archive": {
             "commit": "277316202de12b3620e69a6f032b33d0397e53b4",
@@ -7971,39 +7989,39 @@
             "timestamp": 1797635331.835935
           },
           "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate.",
-          "outbox_present": 3,
+          "outbox_present": 10,
           "rest_health": {
             "error_type": "RuntimeError",
-            "observed_at": 1797644883.713574
+            "observed_at": 1797645209.0947533
           },
           "returncode": 1,
           "stage": "recovery_finished",
           "verified_recovery": {
-            "last_success_unix": 1797644886.7476318,
-            "new_verified": 32,
+            "last_success_unix": 1797645209.746037,
+            "new_verified": 8,
             "outbox_deleted": 0,
-            "outbox_snapshot": 32,
+            "outbox_snapshot": 8,
             "phase": "verified",
             "previously_verified": 0,
-            "timestamp": 1797644886.7476313,
+            "timestamp": 1797645209.7460365,
             "unverified": 0,
-            "verified_present": 32
+            "verified_present": 8
           }
         }
       }
     }
   },
   "loadavg": [
-    1.90869140625,
-    0.6611328125,
-    0.31689453125
+    1.33642578125,
+    1.3798828125,
+    0.75927734375
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1797644803.5567088,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1797645195.9223669,
+  "local_supervisor_updated_at": 1797645437.1727514,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 10,
+  "outbox_count": 9,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -8012,7 +8030,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1797645195.9223669
+      "timestamp": 1797645437.1727514
     },
     {
       "exit_time": 1797635106.106195,
@@ -8326,7 +8344,15 @@
     "deadline": 1797815809.9483216,
     "formal_ledger_read_only": true,
     "formal_rows_published": 293117,
-    "gpu": {},
+    "gpu": {
+      "0": {
+        "model": "coat",
+        "rows": 106,
+        "sigma": 10,
+        "started": 1797645197.3207505,
+        "task_kind": "compute"
+      }
+    },
     "levels": {
       "albert": {},
       "alexnet": {
@@ -10685,7 +10711,7 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1797645191.3072166,
+    "timestamp": 1797645442.8309157,
     "validation": {
       "attempt_history": {
         "albert": {
@@ -10720,11 +10746,11 @@
           "state": "ready"
         },
         "coat": {
-          "error_type": "NetworkUnavailable",
-          "returncode": 1,
+          "error_type": null,
+          "returncode": 0,
           "shard": 25,
           "stage": "prepare",
-          "state": "blocked_prepare"
+          "state": "ready"
         },
         "davit": {
           "error_type": null,
@@ -10766,7 +10792,7 @@
           "state": "policy_review"
         },
         "depthanything": {
-          "error_type": "NetworkUnavailable",
+          "error_type": "ChunkedEncodingError",
           "returncode": 1,
           "shard": 25,
           "stage": "prepare",
@@ -10851,7 +10877,7 @@
           "state": "ready"
         },
         "levit": {
-          "error_type": "NetworkUnavailable",
+          "error_type": "RuntimeError",
           "returncode": 1,
           "shard": 25,
           "stage": "prepare",
@@ -11313,9 +11339,9 @@
         "coat": {
           "10": {
             "complete": false,
-            "minimum_retention": null,
-            "n": 0,
-            "summary_n": 0
+            "minimum_retention": 0.9211253453906054,
+            "n": 106,
+            "summary_n": 100
           },
           "100": {
             "complete": false,
@@ -14411,7 +14437,7 @@
           }
         }
       },
-      "candidate_rows": 140000,
+      "candidate_rows": 140106,
       "deferred_detection": [
         "yolov8",
         "yolov10",
@@ -14666,7 +14692,15 @@
       },
       "formal_rows_added": 0,
       "formal_rows_preserved": 293117,
-      "gpu": {},
+      "gpu": {
+        "0": {
+          "model": "coat",
+          "rows": 106,
+          "sigma": 10,
+          "started": 1797645197.3207505,
+          "task_kind": "compute"
+        }
+      },
       "inherited_candidate_rows": 140000,
       "network": {
         "checks": {
@@ -14677,25 +14711,25 @@
           "github_rest_transport": {
             "reachable": true,
             "read_bytes": 424,
-            "seconds": 0.9,
+            "seconds": 1.08,
             "status": 200
           },
           "hf_api": {
             "reachable": true,
             "read_bytes": 1024,
-            "seconds": 1.18,
+            "seconds": 2.04,
             "status": 200
           },
           "hf_config": {
             "reachable": true,
             "read_bytes": 756,
-            "seconds": 2.25,
+            "seconds": 2.86,
             "status": 200
           },
           "hf_weight_range": {
             "reachable": true,
             "read_bytes": 1024,
-            "seconds": 2.51,
+            "seconds": 5.97,
             "status": 206
           },
           "huggingface.co": {
@@ -14707,10 +14741,10 @@
         "note": "REST transport probe is unauthenticated; it cannot confirm authenticated publisher recovery. Weight probe covers one public checkpoint only.",
         "online_admission": true,
         "parked": [],
-        "timestamp": 1797645130.2939334,
+        "timestamp": 1797645442.5273376,
         "weight_probe_ready": true
       },
-      "new_candidate_rows": 0,
+      "new_candidate_rows": 106,
       "nms_paired_trials": 0,
       "non_detection_pending_adapter": 36,
       "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
@@ -14772,12 +14806,14 @@
         },
         "coat": {
           "cache_only": false,
-          "candidate_checkpoint": "coat_tiny",
-          "candidate_rows": 0,
-          "error_type": "NetworkUnavailable",
+          "candidate_checkpoint": "coat_tiny.in1k",
+          "candidate_rows": 106,
+          "error_type": null,
+          "gpu": 0,
           "online_attempts": 1,
-          "returncode": 1,
-          "state": "preparing"
+          "returncode": 0,
+          "sigma": 10,
+          "state": "running"
         },
         "convnextv2huge": {
           "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
@@ -14828,13 +14864,13 @@
           "state": "held_repair_last"
         },
         "depthanything": {
-          "cache_only": true,
+          "cache_only": false,
           "candidate_checkpoint": "depth-anything/Depth-Anything-V2-Small-hf",
           "candidate_rows": 0,
-          "error_type": "NetworkUnavailable",
-          "online_attempts": 0,
+          "error_type": "ChunkedEncodingError",
+          "online_attempts": 1,
           "returncode": 1,
-          "state": "pending_prepare"
+          "state": "retry_wait"
         },
         "dinov3": {
           "candidate_checkpoint": "vit_base_patch16_dinov3.lvd1689m",
@@ -14909,13 +14945,13 @@
           "state": "completed_candidate_base"
         },
         "levit": {
-          "cache_only": true,
+          "cache_only": false,
           "candidate_checkpoint": "levit_128",
           "candidate_rows": 0,
-          "error_type": "NetworkUnavailable",
-          "online_attempts": 0,
+          "error_type": "RuntimeError",
+          "online_attempts": 1,
           "returncode": 1,
-          "state": "pending_prepare"
+          "state": "blocked_prepare"
         },
         "llama31_8b": {
           "candidate_checkpoint": "meta-llama/Llama-3.1-8B",
@@ -14942,13 +14978,13 @@
           "state": "held_compute_review"
         },
         "mask2former": {
-          "cache_only": true,
+          "cache_only": false,
           "candidate_checkpoint": "facebook/mask2former-swin-base-ade-semantic",
           "candidate_rows": 0,
           "error_type": "NetworkUnavailable",
-          "online_attempts": 0,
+          "online_attempts": 1,
           "returncode": 1,
-          "state": "pending_prepare"
+          "state": "preparing"
         },
         "mistral7b": {
           "candidate_checkpoint": "mistralai/Mistral-7B-v0.3",
@@ -15186,7 +15222,7 @@
           "state": "completed_candidate_base"
         }
       },
-      "timestamp": 1797645191.3072166,
+      "timestamp": 1797645442.8309157,
       "transport_recovery": {
         "archive": {
           "commit": "277316202de12b3620e69a6f032b33d0397e53b4",
@@ -15196,23 +15232,23 @@
           "timestamp": 1797635331.835935
         },
         "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate.",
-        "outbox_present": 3,
+        "outbox_present": 10,
         "rest_health": {
           "error_type": "RuntimeError",
-          "observed_at": 1797644883.713574
+          "observed_at": 1797645209.0947533
         },
         "returncode": 1,
         "stage": "recovery_finished",
         "verified_recovery": {
-          "last_success_unix": 1797644886.7476318,
-          "new_verified": 32,
+          "last_success_unix": 1797645209.746037,
+          "new_verified": 8,
           "outbox_deleted": 0,
-          "outbox_snapshot": 32,
+          "outbox_snapshot": 8,
           "phase": "verified",
           "previously_verified": 0,
-          "timestamp": 1797644886.7476313,
+          "timestamp": 1797645209.7460365,
           "unverified": 0,
-          "verified_present": 32
+          "verified_present": 8
         }
       }
     }
@@ -15220,7 +15256,7 @@
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1797645214.5270662,
+  "timestamp": 1797645460.1679335,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
