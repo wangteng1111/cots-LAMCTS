@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797682163.8586264,
+  "timestamp": 1797683060.731151,
   "campaign_shard": 26,
   "phase": "non_detection",
   "priority_policy": "verified-continuation-and-robust-nlp-extension-shard26",
@@ -99,16 +99,16 @@
       "error_type": null
     },
     "deberta": {
-      "state": "running",
+      "state": "completed_extension",
       "candidate_checkpoint": "vroomhf/deberta-v3-base-finetuned-sst2",
       "previous_error": "ReadTimeout",
-      "candidate_rows": 7807,
+      "candidate_rows": 10000,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
       "returncode": 0,
       "gpu": 1,
-      "sigma": 80
+      "sigma": 100
     },
     "mamba2": {
       "state": "held_compute_review",
@@ -147,13 +147,13 @@
       "extension_complete": true
     },
     "qwen35_4b": {
-      "state": "waiting_network",
+      "state": "blocked_prepare",
       "candidate_checkpoint": "Qwen/Qwen3.5-4B-Base",
       "previous_error": "ValueError",
       "candidate_rows": 0,
-      "cache_only": true,
-      "online_attempts": 0,
-      "error_type": "NetworkUnavailable",
+      "cache_only": false,
+      "online_attempts": 1,
+      "error_type": "TypeError",
       "returncode": 1
     },
     "qwen35_9b": {
@@ -249,13 +249,13 @@
     "bart": {
       "state": "running",
       "candidate_checkpoint": "facebook/bart-large-mnli",
-      "candidate_rows": 5791,
+      "candidate_rows": 6870,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
       "returncode": 0,
       "gpu": 0,
-      "sigma": 60
+      "sigma": 70
     },
     "t5": {
       "state": "blocked_prepare",
@@ -278,13 +278,15 @@
       "sigma": 50
     },
     "segformerb5": {
-      "state": "waiting_network",
+      "state": "running",
       "candidate_checkpoint": "nvidia/segformer-b5-finetuned-ade-640-640",
-      "candidate_rows": 0,
-      "cache_only": true,
-      "online_attempts": 0,
-      "error_type": "NetworkUnavailable",
-      "returncode": 1
+      "candidate_rows": 46,
+      "cache_only": false,
+      "online_attempts": 1,
+      "error_type": null,
+      "returncode": 0,
+      "gpu": 1,
+      "sigma": 10
     },
     "upernet": {
       "state": "completed_candidate_base",
@@ -536,7 +538,7 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 70,
+      "sigma": 100,
       "shard": 26
     },
     "mamba2": {
@@ -572,7 +574,7 @@
     "qwen35_4b": {
       "stage": "prepare",
       "state": "blocked_prepare",
-      "error_type": "NetworkUnavailable",
+      "error_type": "TypeError",
       "returncode": 1,
       "shard": 26
     },
@@ -664,8 +666,8 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 50,
-      "shard": 24
+      "sigma": 60,
+      "shard": 26
     },
     "t5": {
       "stage": "prepare",
@@ -676,9 +678,9 @@
     },
     "segformerb5": {
       "stage": "prepare",
-      "state": "blocked_prepare",
-      "error_type": "NetworkUnavailable",
-      "returncode": 1,
+      "state": "ready",
+      "error_type": null,
+      "returncode": 0,
       "shard": 26
     },
     "upernet": {
@@ -1904,22 +1906,22 @@
         "minimum_retention": 0.4647550776583035
       },
       "80": {
-        "n": 807,
-        "complete": false,
-        "summary_n": 800,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.4635603345280765
       },
       "90": {
-        "n": 0,
-        "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
+        "minimum_retention": 0.45758661887694146
       },
       "100": {
-        "n": 0,
-        "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
+        "minimum_retention": 0.44922341696535245
       }
     },
     "mamba2": {
@@ -2946,16 +2948,16 @@
         "minimum_retention": 0.49403973509933774
       },
       "60": {
-        "n": 791,
-        "complete": false,
-        "summary_n": 775,
-        "minimum_retention": 0.5218543046357615
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
+        "minimum_retention": 0.5178807947019868
       },
       "70": {
-        "n": 0,
+        "n": 870,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 850,
+        "minimum_retention": 0.5218543046357615
       },
       "80": {
         "n": 0,
@@ -3102,10 +3104,10 @@
     },
     "segformerb5": {
       "10": {
-        "n": 0,
+        "n": 46,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 25,
+        "minimum_retention": 0.9219028783469008
       },
       "20": {
         "n": 0,
@@ -4217,9 +4219,9 @@
       }
     }
   },
-  "candidate_rows": 167387,
+  "candidate_rows": 170705,
   "inherited_candidate_rows": 163789,
-  "new_candidate_rows": 3598,
+  "new_candidate_rows": 6916,
   "candidate_base_complete": 29,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4442,16 +4444,16 @@
   "gpu": {
     "0": {
       "model": "bart",
-      "sigma": 60,
-      "rows": 791,
-      "started": 1797681498.3477833,
+      "sigma": 70,
+      "rows": 870,
+      "started": 1797682333.5733438,
       "task_kind": "compute"
     },
     "1": {
-      "model": "deberta",
-      "sigma": 80,
-      "rows": 808,
-      "started": 1797681973.6925485,
+      "model": "segformerb5",
+      "sigma": 10,
+      "rows": 47,
+      "started": 1797682890.652397,
       "task_kind": "compute"
     }
   },
@@ -4497,17 +4499,17 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 484,
+    "outbox_present": 166,
     "verified_recovery": {
-      "timestamp": 1797682119.9965065,
+      "timestamp": 1797682786.691166,
       "phase": "verified",
-      "outbox_snapshot": 471,
-      "previously_verified": 387,
-      "verified_present": 471,
+      "outbox_snapshot": 291,
+      "previously_verified": 250,
+      "verified_present": 291,
       "unverified": 0,
-      "new_verified": 84,
+      "new_verified": 41,
       "outbox_deleted": 0,
-      "last_success_unix": 1797682119.996507
+      "last_success_unix": 1797682786.6911664
     },
     "archive": {
       "timestamp": 1797681641.705652,
@@ -4518,12 +4520,12 @@
     },
     "rest_health": {
       "error_type": "URLError",
-      "observed_at": 1797682160.6792717
+      "observed_at": 1797682706.9655182
     },
     "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
   },
   "network": {
-    "timestamp": 1797682163.4877765,
+    "timestamp": 1797682787.1179857,
     "checks": {
       "huggingface.co": {
         "dns": true,
@@ -4534,33 +4536,34 @@
         "address_count": 1
       },
       "hf_api": {
-        "reachable": false,
-        "error_type": "URLError",
-        "seconds": 8.03
+        "reachable": true,
+        "status": 200,
+        "read_bytes": 1024,
+        "seconds": 1.46
       },
       "hf_config": {
-        "reachable": false,
-        "error_type": "URLError",
-        "seconds": 8.01
+        "reachable": true,
+        "status": 200,
+        "read_bytes": 756,
+        "seconds": 3.88
       },
       "hf_weight_range": {
-        "reachable": false,
-        "error_type": "URLError",
-        "seconds": 8.01
+        "reachable": true,
+        "status": 206,
+        "read_bytes": 1024,
+        "seconds": 2.09
       },
       "github_rest_transport": {
-        "reachable": false,
-        "error_type": "URLError",
-        "seconds": 8.01
+        "reachable": true,
+        "status": 200,
+        "read_bytes": 424,
+        "seconds": 0.9
       }
     },
-    "hub_api_ready": false,
-    "weight_probe_ready": false,
+    "hub_api_ready": true,
+    "weight_probe_ready": true,
     "note": "REST transport probe is unauthenticated; it cannot confirm authenticated publisher recovery. Weight probe covers one public checkpoint only.",
-    "online_admission": false,
-    "parked": [
-      "qwen35_4b",
-      "segformerb5"
-    ]
+    "online_admission": true,
+    "parked": []
   }
 }
