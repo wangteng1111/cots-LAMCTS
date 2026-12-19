@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797683060.731151,
+  "timestamp": 1797683303.593969,
   "deadline": 1797852465.8737936,
   "priority_policy": "verified-continuation-and-robust-nlp-extension-shard26",
   "states": {
@@ -2361,23 +2361,23 @@
   },
   "formal_rows_published": 293117,
   "gpu": {
-    "0": {
-      "model": "bart",
-      "sigma": 70,
-      "rows": 870,
-      "started": 1797682333.5733438,
-      "task_kind": "compute"
-    },
     "1": {
       "model": "segformerb5",
       "sigma": 10,
-      "rows": 47,
+      "rows": 129,
       "started": 1797682890.652397,
+      "task_kind": "compute"
+    },
+    "0": {
+      "model": "bart",
+      "sigma": 80,
+      "rows": 146,
+      "started": 1797683166.8727014,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1797683060.731151,
+    "timestamp": 1797683303.593969,
     "campaign_shard": 26,
     "phase": "non_detection",
     "priority_policy": "verified-continuation-and-robust-nlp-extension-shard26",
@@ -2627,13 +2627,13 @@
       "bart": {
         "state": "running",
         "candidate_checkpoint": "facebook/bart-large-mnli",
-        "candidate_rows": 6870,
+        "candidate_rows": 7146,
         "cache_only": false,
         "online_attempts": 1,
         "error_type": null,
         "returncode": 0,
         "gpu": 0,
-        "sigma": 70
+        "sigma": 80
       },
       "t5": {
         "state": "blocked_prepare",
@@ -2658,7 +2658,7 @@
       "segformerb5": {
         "state": "running",
         "candidate_checkpoint": "nvidia/segformer-b5-finetuned-ade-640-640",
-        "candidate_rows": 46,
+        "candidate_rows": 129,
         "cache_only": false,
         "online_attempts": 1,
         "error_type": null,
@@ -3044,7 +3044,7 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 60,
+        "sigma": 70,
         "shard": 26
       },
       "t5": {
@@ -5332,16 +5332,16 @@
           "minimum_retention": 0.5178807947019868
         },
         "70": {
-          "n": 870,
-          "complete": false,
-          "summary_n": 850,
-          "minimum_retention": 0.5218543046357615
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
+          "minimum_retention": 0.5178807947019868
         },
         "80": {
-          "n": 0,
+          "n": 146,
           "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "summary_n": 125,
+          "minimum_retention": 0.5311258278145695
         },
         "90": {
           "n": 0,
@@ -5482,10 +5482,10 @@
       },
       "segformerb5": {
         "10": {
-          "n": 46,
+          "n": 129,
           "complete": false,
-          "summary_n": 25,
-          "minimum_retention": 0.9219028783469008
+          "summary_n": 125,
+          "minimum_retention": 0.9186130800944822
         },
         "20": {
           "n": 0,
@@ -6597,9 +6597,9 @@
         }
       }
     },
-    "candidate_rows": 170705,
+    "candidate_rows": 171064,
     "inherited_candidate_rows": 163789,
-    "new_candidate_rows": 6916,
+    "new_candidate_rows": 7275,
     "candidate_base_complete": 29,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6820,18 +6820,18 @@
       }
     },
     "gpu": {
-      "0": {
-        "model": "bart",
-        "sigma": 70,
-        "rows": 870,
-        "started": 1797682333.5733438,
-        "task_kind": "compute"
-      },
       "1": {
         "model": "segformerb5",
         "sigma": 10,
-        "rows": 47,
+        "rows": 129,
         "started": 1797682890.652397,
+        "task_kind": "compute"
+      },
+      "0": {
+        "model": "bart",
+        "sigma": 80,
+        "rows": 146,
+        "started": 1797683166.8727014,
         "task_kind": "compute"
       }
     },
@@ -6877,17 +6877,17 @@
     "transport_recovery": {
       "stage": "recovery_finished",
       "returncode": 1,
-      "outbox_present": 166,
+      "outbox_present": 122,
       "verified_recovery": {
-        "timestamp": 1797682786.691166,
+        "timestamp": 1797683125.7092092,
         "phase": "verified",
-        "outbox_snapshot": 291,
-        "previously_verified": 250,
-        "verified_present": 291,
+        "outbox_snapshot": 149,
+        "previously_verified": 94,
+        "verified_present": 149,
         "unverified": 0,
-        "new_verified": 41,
+        "new_verified": 55,
         "outbox_deleted": 0,
-        "last_success_unix": 1797682786.6911664
+        "last_success_unix": 1797683125.70921
       },
       "archive": {
         "timestamp": 1797681641.705652,
