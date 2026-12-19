@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797646139.6511307,
+  "timestamp": 1797646169.9796894,
   "deadline": 1797815809.9483216,
   "priority_policy": "isolated-dependencies-and-task-cohorts-shard25",
   "states": {
@@ -2364,20 +2364,20 @@
     "0": {
       "model": "coat",
       "sigma": 10,
-      "rows": 506,
+      "rows": 523,
       "started": 1797645197.3207505,
       "task_kind": "compute"
     },
     "1": {
-      "model": "segformerb0",
+      "model": "whispertiny",
       "sigma": 10,
-      "rows": 978,
-      "started": 1797645500.1036198,
+      "rows": 0,
+      "started": 1797646154.6695838,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1797646139.6511307,
+    "timestamp": 1797646169.9796894,
     "campaign_shard": 25,
     "phase": "non_detection",
     "priority_policy": "isolated-dependencies-and-task-cohorts-shard25",
@@ -2579,14 +2579,16 @@
         "returncode": 1
       },
       "whispertiny": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "openai/whisper-tiny",
         "previous_error": "ModuleNotFoundError",
         "candidate_rows": 0,
         "cache_only": false,
         "online_attempts": 1,
         "error_type": null,
-        "returncode": 0
+        "returncode": 0,
+        "gpu": 1,
+        "sigma": 10
       },
       "whispermedium": {
         "state": "ready",
@@ -2639,9 +2641,9 @@
         "returncode": 1
       },
       "segformerb0": {
-        "state": "running",
+        "state": "ready",
         "candidate_checkpoint": "nvidia/segformer-b0-finetuned-ade-512-512",
-        "candidate_rows": 977,
+        "candidate_rows": 1000,
         "cache_only": false,
         "online_attempts": 1,
         "error_type": null,
@@ -2756,7 +2758,7 @@
       "coat": {
         "state": "running",
         "candidate_checkpoint": "coat_tiny.in1k",
-        "candidate_rows": 506,
+        "candidate_rows": 523,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -3017,10 +3019,11 @@
         "returncode": 0
       },
       "segformerb0": {
-        "stage": "prepare",
+        "stage": "compute",
         "state": "ready",
         "error_type": null,
         "returncode": 0,
+        "sigma": 10,
         "shard": 25
       },
       "bart": {
@@ -5400,9 +5403,9 @@
       },
       "segformerb0": {
         "10": {
-          "n": 977,
-          "complete": false,
-          "summary_n": 975,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.749453430225091
         },
         "20": {
@@ -6082,7 +6085,7 @@
       },
       "coat": {
         "10": {
-          "n": 506,
+          "n": 523,
           "complete": false,
           "summary_n": 500,
           "minimum_retention": 0.8995227329816629
@@ -6577,9 +6580,9 @@
         }
       }
     },
-    "candidate_rows": 141483,
+    "candidate_rows": 141523,
     "inherited_candidate_rows": 140000,
-    "new_candidate_rows": 1483,
+    "new_candidate_rows": 1523,
     "candidate_base_complete": 25,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6803,15 +6806,15 @@
       "0": {
         "model": "coat",
         "sigma": 10,
-        "rows": 506,
+        "rows": 523,
         "started": 1797645197.3207505,
         "task_kind": "compute"
       },
       "1": {
-        "model": "segformerb0",
+        "model": "whispertiny",
         "sigma": 10,
-        "rows": 978,
-        "started": 1797645500.1036198,
+        "rows": 0,
+        "started": 1797646154.6695838,
         "task_kind": "compute"
       }
     },
@@ -6857,15 +6860,13 @@
     "transport_recovery": {
       "stage": "recovery_finished",
       "returncode": 1,
-      "outbox_present": 7,
+      "outbox_present": 21,
       "verified_recovery": {
-        "timestamp": 1797645860.8690808,
-        "phase": "verified",
-        "outbox_snapshot": 26,
+        "timestamp": 1797646169.0701923,
+        "phase": "captured",
+        "outbox_snapshot": 22,
         "previously_verified": 0,
-        "verified_present": 26,
-        "unverified": 0,
-        "new_verified": 26,
+        "unverified": 22,
         "outbox_deleted": 0,
         "last_success_unix": 1797645860.8690813
       },
