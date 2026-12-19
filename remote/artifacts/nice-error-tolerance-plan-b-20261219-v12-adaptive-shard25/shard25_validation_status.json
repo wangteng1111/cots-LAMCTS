@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797645403.4415152,
+  "timestamp": 1797645473.0869956,
   "campaign_shard": 25,
   "phase": "non_detection",
   "priority_policy": "isolated-dependencies-and-task-cohorts-shard25",
@@ -128,13 +128,13 @@
       "candidate_rows": 5000
     },
     "modernbert": {
-      "state": "pending_prepare",
+      "state": "blocked_prepare",
       "candidate_checkpoint": "AnkitAI/Sensible-ModernBERT-Sentiment-Analysis",
       "previous_error": "ValueError",
       "candidate_rows": 0,
-      "cache_only": true,
-      "online_attempts": 0,
-      "error_type": "NetworkUnavailable",
+      "cache_only": false,
+      "online_attempts": 1,
+      "error_type": "ValueError",
       "returncode": 1
     },
     "debertal": {
@@ -147,12 +147,12 @@
       "extension_complete": true
     },
     "qwen35_4b": {
-      "state": "pending_prepare",
+      "state": "preparing",
       "candidate_checkpoint": "Qwen/Qwen3.5-4B-Base",
       "previous_error": "ValueError",
       "candidate_rows": 0,
-      "cache_only": true,
-      "online_attempts": 0,
+      "cache_only": false,
+      "online_attempts": 1,
       "error_type": "NetworkUnavailable",
       "returncode": 1
     },
@@ -365,18 +365,18 @@
       "sigma": 50
     },
     "levit": {
-      "state": "pending_prepare",
+      "state": "blocked_prepare",
       "candidate_checkpoint": "levit_128",
       "candidate_rows": 0,
-      "error_type": "NetworkUnavailable",
+      "error_type": "RuntimeError",
       "returncode": 1,
-      "cache_only": true,
-      "online_attempts": 0
+      "cache_only": false,
+      "online_attempts": 1
     },
     "coat": {
       "state": "running",
       "candidate_checkpoint": "coat_tiny.in1k",
-      "candidate_rows": 84,
+      "candidate_rows": 124,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -438,19 +438,19 @@
       "sigma": 50
     },
     "mask2former": {
-      "state": "pending_prepare",
+      "state": "blocked_prepare",
       "candidate_checkpoint": "facebook/mask2former-swin-base-ade-semantic",
       "candidate_rows": 0,
-      "error_type": "NetworkUnavailable",
+      "error_type": "RuntimeError",
       "returncode": 1,
-      "cache_only": true,
-      "online_attempts": 0
+      "cache_only": false,
+      "online_attempts": 1
     },
     "depthanything": {
-      "state": "preparing",
+      "state": "retry_wait",
       "candidate_checkpoint": "depth-anything/Depth-Anything-V2-Small-hf",
       "candidate_rows": 0,
-      "error_type": "NetworkUnavailable",
+      "error_type": "ChunkedEncodingError",
       "returncode": 1,
       "cache_only": false,
       "online_attempts": 1
@@ -538,7 +538,7 @@
     "modernbert": {
       "stage": "prepare",
       "state": "blocked_prepare",
-      "error_type": "NetworkUnavailable",
+      "error_type": "ValueError",
       "returncode": 1,
       "shard": 25
     },
@@ -747,7 +747,7 @@
     "levit": {
       "stage": "prepare",
       "state": "blocked_prepare",
-      "error_type": "NetworkUnavailable",
+      "error_type": "RuntimeError",
       "returncode": 1,
       "shard": 25
     },
@@ -816,14 +816,14 @@
     "mask2former": {
       "stage": "prepare",
       "state": "blocked_prepare",
-      "error_type": "NetworkUnavailable",
+      "error_type": "RuntimeError",
       "returncode": 1,
       "shard": 25
     },
     "depthanything": {
       "stage": "prepare",
       "state": "blocked_prepare",
-      "error_type": "NetworkUnavailable",
+      "error_type": "ChunkedEncodingError",
       "returncode": 1,
       "shard": 25
     }
@@ -3702,9 +3702,9 @@
     },
     "coat": {
       "10": {
-        "n": 84,
+        "n": 124,
         "complete": false,
-        "summary_n": 75,
+        "summary_n": 100,
         "minimum_retention": 0.9211253453906054
       },
       "20": {
@@ -4197,9 +4197,9 @@
       }
     }
   },
-  "candidate_rows": 140084,
+  "candidate_rows": 140124,
   "inherited_candidate_rows": 140000,
-  "new_candidate_rows": 84,
+  "new_candidate_rows": 124,
   "candidate_base_complete": 25,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4423,7 +4423,7 @@
     "0": {
       "model": "coat",
       "sigma": 10,
-      "rows": 84,
+      "rows": 124,
       "started": 1797645197.3207505,
       "task_kind": "compute"
     }
@@ -4470,7 +4470,7 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 4,
+    "outbox_present": 17,
     "verified_recovery": {
       "timestamp": 1797645209.7460365,
       "phase": "verified",
@@ -4491,12 +4491,12 @@
     },
     "rest_health": {
       "error_type": "RuntimeError",
-      "observed_at": 1797645209.0947533
+      "observed_at": 1797645463.3766336
     },
     "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
   },
   "network": {
-    "timestamp": 1797645130.2939334,
+    "timestamp": 1797645442.5273376,
     "checks": {
       "huggingface.co": {
         "dns": true,
@@ -4510,25 +4510,25 @@
         "reachable": true,
         "status": 200,
         "read_bytes": 1024,
-        "seconds": 1.18
+        "seconds": 2.04
       },
       "hf_config": {
         "reachable": true,
         "status": 200,
         "read_bytes": 756,
-        "seconds": 2.25
+        "seconds": 2.86
       },
       "hf_weight_range": {
         "reachable": true,
         "status": 206,
         "read_bytes": 1024,
-        "seconds": 2.51
+        "seconds": 5.97
       },
       "github_rest_transport": {
         "reachable": true,
         "status": 200,
         "read_bytes": 424,
-        "seconds": 0.9
+        "seconds": 1.08
       }
     },
     "hub_api_ready": true,
