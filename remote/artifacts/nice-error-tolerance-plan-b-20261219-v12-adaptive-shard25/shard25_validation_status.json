@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797645473.0869956,
+  "timestamp": 1797645503.3466074,
   "campaign_shard": 25,
   "phase": "non_detection",
   "priority_policy": "isolated-dependencies-and-task-cohorts-shard25",
@@ -147,24 +147,24 @@
       "extension_complete": true
     },
     "qwen35_4b": {
-      "state": "preparing",
+      "state": "blocked_prepare",
       "candidate_checkpoint": "Qwen/Qwen3.5-4B-Base",
       "previous_error": "ValueError",
       "candidate_rows": 0,
       "cache_only": false,
       "online_attempts": 1,
-      "error_type": "NetworkUnavailable",
+      "error_type": "TypeError",
       "returncode": 1
     },
     "qwen35_9b": {
-      "state": "pending_prepare",
+      "state": "policy_review",
       "candidate_checkpoint": "Qwen/Qwen3.5-9B-Base",
       "previous_error": "ValueError",
       "candidate_rows": 0,
-      "cache_only": true,
-      "online_attempts": 0,
-      "error_type": "NetworkUnavailable",
-      "returncode": 1
+      "cache_only": false,
+      "online_attempts": 1,
+      "error_type": null,
+      "returncode": 0
     },
     "gemma3_4b": {
       "state": "held_repair_last",
@@ -261,20 +261,22 @@
       "returncode": 1
     },
     "segformerb0": {
-      "state": "pending_prepare",
+      "state": "running",
       "candidate_checkpoint": "nvidia/segformer-b0-finetuned-ade-512-512",
       "candidate_rows": 0,
-      "cache_only": true,
-      "online_attempts": 0,
-      "error_type": "OfflineModeIsEnabled",
-      "returncode": 1
+      "cache_only": false,
+      "online_attempts": 1,
+      "error_type": null,
+      "returncode": 0,
+      "gpu": 1,
+      "sigma": 10
     },
     "segformerb5": {
-      "state": "pending_prepare",
+      "state": "preparing",
       "candidate_checkpoint": "nvidia/segformer-b5-finetuned-ade-640-640",
       "candidate_rows": 0,
-      "cache_only": true,
-      "online_attempts": 0,
+      "cache_only": false,
+      "online_attempts": 1,
       "error_type": "OfflineModeIsEnabled",
       "returncode": 1
     },
@@ -376,7 +378,7 @@
     "coat": {
       "state": "running",
       "candidate_checkpoint": "coat_tiny.in1k",
-      "candidate_rows": 124,
+      "candidate_rows": 141,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -560,7 +562,7 @@
     "qwen35_4b": {
       "stage": "prepare",
       "state": "blocked_prepare",
-      "error_type": "NetworkUnavailable",
+      "error_type": "TypeError",
       "returncode": 1,
       "shard": 25
     },
@@ -574,9 +576,9 @@
     },
     "qwen35_9b": {
       "stage": "prepare",
-      "state": "blocked_prepare",
-      "error_type": "NetworkUnavailable",
-      "returncode": 1,
+      "state": "policy_review",
+      "error_type": null,
+      "returncode": 0,
       "shard": 25
     },
     "whispertiny": {
@@ -638,9 +640,9 @@
     },
     "segformerb0": {
       "stage": "prepare",
-      "state": "blocked_prepare",
-      "error_type": "OfflineModeIsEnabled",
-      "returncode": 1,
+      "state": "ready",
+      "error_type": null,
+      "returncode": 0,
       "shard": 25
     },
     "bart": {
@@ -3702,10 +3704,10 @@
     },
     "coat": {
       "10": {
-        "n": 124,
+        "n": 141,
         "complete": false,
-        "summary_n": 100,
-        "minimum_retention": 0.9211253453906054
+        "summary_n": 125,
+        "minimum_retention": 0.9206229590555136
       },
       "20": {
         "n": 0,
@@ -4197,9 +4199,9 @@
       }
     }
   },
-  "candidate_rows": 140124,
+  "candidate_rows": 140141,
   "inherited_candidate_rows": 140000,
-  "new_candidate_rows": 124,
+  "new_candidate_rows": 141,
   "candidate_base_complete": 25,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4423,8 +4425,15 @@
     "0": {
       "model": "coat",
       "sigma": 10,
-      "rows": 124,
+      "rows": 141,
       "started": 1797645197.3207505,
+      "task_kind": "compute"
+    },
+    "1": {
+      "model": "segformerb0",
+      "sigma": 10,
+      "rows": 0,
+      "started": 1797645500.1036198,
       "task_kind": "compute"
     }
   },
@@ -4470,7 +4479,7 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 17,
+    "outbox_present": 20,
     "verified_recovery": {
       "timestamp": 1797645209.7460365,
       "phase": "verified",
