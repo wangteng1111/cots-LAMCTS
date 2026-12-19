@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797679193.791244,
+  "timestamp": 1797679466.9140208,
   "campaign_shard": 25,
   "phase": "non_detection",
   "priority_policy": "isolated-dependencies-and-task-cohorts-shard25",
@@ -269,7 +269,7 @@
     "segformerb0": {
       "state": "running",
       "candidate_checkpoint": "nvidia/segformer-b0-finetuned-ade-512-512",
-      "candidate_rows": 4537,
+      "candidate_rows": 4963,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
@@ -287,15 +287,15 @@
       "returncode": 1
     },
     "upernet": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "openmmlab/upernet-swin-base",
-      "candidate_rows": 4000,
+      "candidate_rows": 4104,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
       "returncode": 0,
-      "gpu": 0,
-      "sigma": 40
+      "gpu": 1,
+      "sigma": 50
     },
     "regnetx032": {
       "state": "completed_candidate_base",
@@ -384,9 +384,9 @@
       "online_attempts": 1
     },
     "coat": {
-      "state": "running",
+      "state": "completed_candidate_base",
       "candidate_checkpoint": "coat_tiny.in1k",
-      "candidate_rows": 4985,
+      "candidate_rows": 5000,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -773,7 +773,7 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 40,
+      "sigma": 50,
       "shard": 25
     },
     "davit": {
@@ -3063,10 +3063,10 @@
         "minimum_retention": 0.000161784786585354
       },
       "50": {
-        "n": 537,
+        "n": 963,
         "complete": false,
-        "summary_n": 525,
-        "minimum_retention": 0.0004056144185128631
+        "summary_n": 950,
+        "minimum_retention": 0.00020560320096479613
       },
       "60": {
         "n": 0,
@@ -3187,10 +3187,10 @@
         "minimum_retention": 0.056182656477106956
       },
       "50": {
-        "n": 0,
+        "n": 104,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 100,
+        "minimum_retention": 0.006004769731410192
       },
       "60": {
         "n": 0,
@@ -3745,9 +3745,9 @@
         "minimum_retention": 0.0
       },
       "50": {
-        "n": 985,
-        "complete": false,
-        "summary_n": 975,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.0
       },
       "60": {
@@ -4216,10 +4216,10 @@
       }
     }
   },
-  "candidate_rows": 161311,
+  "candidate_rows": 161856,
   "inherited_candidate_rows": 140000,
-  "new_candidate_rows": 21311,
-  "candidate_base_complete": 25,
+  "new_candidate_rows": 21856,
+  "candidate_base_complete": 26,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
   "formal_extension_rows": 15000,
@@ -4439,18 +4439,18 @@
     }
   },
   "gpu": {
-    "1": {
-      "model": "coat",
-      "sigma": 50,
-      "rows": 985,
-      "started": 1797677288.291585,
-      "task_kind": "compute"
-    },
     "0": {
       "model": "segformerb0",
       "sigma": 50,
-      "rows": 538,
+      "rows": 964,
       "started": 1797678853.7395391,
+      "task_kind": "compute"
+    },
+    "1": {
+      "model": "upernet",
+      "sigma": 50,
+      "rows": 104,
+      "started": 1797679223.8289127,
       "task_kind": "compute"
     }
   },
@@ -4496,17 +4496,17 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 72,
+    "outbox_present": 140,
     "verified_recovery": {
-      "timestamp": 1797678946.964422,
+      "timestamp": 1797679262.1942372,
       "phase": "verified",
-      "outbox_snapshot": 50,
-      "previously_verified": 1,
-      "verified_present": 50,
+      "outbox_snapshot": 89,
+      "previously_verified": 39,
+      "verified_present": 89,
       "unverified": 0,
-      "new_verified": 49,
+      "new_verified": 50,
       "outbox_deleted": 0,
-      "last_success_unix": 1797678946.9644225
+      "last_success_unix": 1797679262.1942377
     },
     "archive": {
       "timestamp": 1797635331.835935,
@@ -4517,7 +4517,7 @@
     },
     "rest_health": {
       "error_type": "URLError",
-      "observed_at": 1797679188.8416934
+      "observed_at": 1797679451.0101655
     },
     "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
   },
