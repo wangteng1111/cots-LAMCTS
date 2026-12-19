@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797645503.3466074,
+  "timestamp": 1797645624.5389788,
   "campaign_shard": 25,
   "phase": "non_detection",
   "priority_policy": "isolated-dependencies-and-task-cohorts-shard25",
@@ -191,13 +191,13 @@
       "candidate_rows": 0
     },
     "siglip2": {
-      "state": "pending_prepare",
+      "state": "blocked_prepare",
       "candidate_checkpoint": "google/siglip2-base-patch16-224",
       "previous_error": "RuntimeError",
       "candidate_rows": 0,
-      "cache_only": true,
-      "online_attempts": 0,
-      "error_type": "NetworkUnavailable",
+      "cache_only": false,
+      "online_attempts": 1,
+      "error_type": "RuntimeError",
       "returncode": 1
     },
     "whispertiny": {
@@ -231,12 +231,12 @@
       "returncode": 1
     },
     "wav2vec2": {
-      "state": "pending_prepare",
+      "state": "preparing",
       "candidate_checkpoint": "facebook/wav2vec2-base-960h",
       "previous_error": "ModuleNotFoundError",
       "candidate_rows": 0,
-      "cache_only": true,
-      "online_attempts": 0,
+      "cache_only": false,
+      "online_attempts": 1,
       "error_type": "NetworkUnavailable",
       "returncode": 1
     },
@@ -252,18 +252,18 @@
       "sigma": 50
     },
     "t5": {
-      "state": "pending_prepare",
+      "state": "blocked_prepare",
       "candidate_checkpoint": "tanganke/flan-t5-base_glue-sst2",
       "candidate_rows": 0,
-      "cache_only": true,
-      "online_attempts": 0,
-      "error_type": "NetworkUnavailable",
+      "cache_only": false,
+      "online_attempts": 1,
+      "error_type": "ValueError",
       "returncode": 1
     },
     "segformerb0": {
       "state": "running",
       "candidate_checkpoint": "nvidia/segformer-b0-finetuned-ade-512-512",
-      "candidate_rows": 0,
+      "candidate_rows": 173,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
@@ -272,22 +272,22 @@
       "sigma": 10
     },
     "segformerb5": {
-      "state": "preparing",
+      "state": "blocked_prepare",
       "candidate_checkpoint": "nvidia/segformer-b5-finetuned-ade-640-640",
       "candidate_rows": 0,
       "cache_only": false,
       "online_attempts": 1,
-      "error_type": "OfflineModeIsEnabled",
+      "error_type": "RuntimeError",
       "returncode": 1
     },
     "upernet": {
-      "state": "pending_prepare",
+      "state": "ready",
       "candidate_checkpoint": "openmmlab/upernet-swin-base",
       "candidate_rows": 0,
-      "cache_only": true,
-      "online_attempts": 0,
-      "error_type": "OfflineModeIsEnabled",
-      "returncode": 1
+      "cache_only": false,
+      "online_attempts": 1,
+      "error_type": null,
+      "returncode": 0
     },
     "regnetx032": {
       "state": "completed_candidate_base",
@@ -378,7 +378,7 @@
     "coat": {
       "state": "running",
       "candidate_checkpoint": "coat_tiny.in1k",
-      "candidate_rows": 141,
+      "candidate_rows": 211,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -555,7 +555,7 @@
     "siglip2": {
       "stage": "prepare",
       "state": "blocked_prepare",
-      "error_type": "NetworkUnavailable",
+      "error_type": "RuntimeError",
       "returncode": 1,
       "shard": 25
     },
@@ -656,22 +656,22 @@
     "t5": {
       "stage": "prepare",
       "state": "blocked_prepare",
-      "error_type": "NetworkUnavailable",
+      "error_type": "ValueError",
       "returncode": 1,
       "shard": 25
     },
     "segformerb5": {
       "stage": "prepare",
       "state": "blocked_prepare",
-      "error_type": "OfflineModeIsEnabled",
+      "error_type": "RuntimeError",
       "returncode": 1,
       "shard": 25
     },
     "upernet": {
       "stage": "prepare",
-      "state": "blocked_prepare",
-      "error_type": "OfflineModeIsEnabled",
-      "returncode": 1,
+      "state": "ready",
+      "error_type": null,
+      "returncode": 0,
       "shard": 25
     },
     "albert": {
@@ -3022,10 +3022,10 @@
     },
     "segformerb0": {
       "10": {
-        "n": 0,
+        "n": 173,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 150,
+        "minimum_retention": 0.7495023180275843
       },
       "20": {
         "n": 0,
@@ -3704,10 +3704,10 @@
     },
     "coat": {
       "10": {
-        "n": 141,
+        "n": 211,
         "complete": false,
-        "summary_n": 125,
-        "minimum_retention": 0.9206229590555136
+        "summary_n": 200,
+        "minimum_retention": 0.916855061542326
       },
       "20": {
         "n": 0,
@@ -4199,9 +4199,9 @@
       }
     }
   },
-  "candidate_rows": 140141,
+  "candidate_rows": 140384,
   "inherited_candidate_rows": 140000,
-  "new_candidate_rows": 141,
+  "new_candidate_rows": 384,
   "candidate_base_complete": 25,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4425,14 +4425,14 @@
     "0": {
       "model": "coat",
       "sigma": 10,
-      "rows": 141,
+      "rows": 211,
       "started": 1797645197.3207505,
       "task_kind": "compute"
     },
     "1": {
       "model": "segformerb0",
       "sigma": 10,
-      "rows": 0,
+      "rows": 173,
       "started": 1797645500.1036198,
       "task_kind": "compute"
     }
@@ -4479,17 +4479,17 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 20,
+    "outbox_present": 14,
     "verified_recovery": {
-      "timestamp": 1797645209.7460365,
+      "timestamp": 1797645519.3363924,
       "phase": "verified",
-      "outbox_snapshot": 8,
+      "outbox_snapshot": 18,
       "previously_verified": 0,
-      "verified_present": 8,
+      "verified_present": 18,
       "unverified": 0,
-      "new_verified": 8,
+      "new_verified": 18,
       "outbox_deleted": 0,
-      "last_success_unix": 1797645209.746037
+      "last_success_unix": 1797645519.3363929
     },
     "archive": {
       "timestamp": 1797635331.835935,
@@ -4500,7 +4500,7 @@
     },
     "rest_health": {
       "error_type": "RuntimeError",
-      "observed_at": 1797645463.3766336
+      "observed_at": 1797645516.0797756
     },
     "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
   },
