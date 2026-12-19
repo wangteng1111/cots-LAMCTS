@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797656569.2281961,
+  "timestamp": 1797656751.102749,
   "campaign_shard": 25,
   "phase": "non_detection",
   "priority_policy": "isolated-dependencies-and-task-cohorts-shard25",
@@ -216,7 +216,7 @@
       "state": "running",
       "candidate_checkpoint": "openai/whisper-medium",
       "previous_error": "ModuleNotFoundError",
-      "candidate_rows": 524,
+      "candidate_rows": 533,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
@@ -384,15 +384,15 @@
       "online_attempts": 1
     },
     "coat": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "coat_tiny.in1k",
-      "candidate_rows": 1000,
+      "candidate_rows": 1082,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
       "online_attempts": 1,
       "gpu": 0,
-      "sigma": 10
+      "sigma": 20
     },
     "davit": {
       "state": "completed_candidate_base",
@@ -457,9 +457,9 @@
       "online_attempts": 1
     },
     "depthanything": {
-      "state": "running",
+      "state": "ready",
       "candidate_checkpoint": "depth-anything/Depth-Anything-V2-Small-hf",
-      "candidate_rows": 967,
+      "candidate_rows": 1000,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -838,10 +838,11 @@
       "shard": 25
     },
     "depthanything": {
-      "stage": "prepare",
+      "stage": "compute",
       "state": "ready",
       "error_type": null,
       "returncode": 0,
+      "sigma": 10,
       "shard": 25
     }
   },
@@ -2727,9 +2728,9 @@
     },
     "whispermedium": {
       "10": {
-        "n": 524,
+        "n": 533,
         "complete": false,
-        "summary_n": 500,
+        "summary_n": 525,
         "minimum_retention": 0.8959752321981426
       },
       "20": {
@@ -3725,10 +3726,10 @@
         "minimum_retention": 0.8995227329816629
       },
       "20": {
-        "n": 0,
+        "n": 82,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 75,
+        "minimum_retention": 0.2820899271539814
       },
       "30": {
         "n": 0,
@@ -4153,9 +4154,9 @@
     },
     "depthanything": {
       "10": {
-        "n": 967,
-        "complete": false,
-        "summary_n": 950,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.774738120217066
       },
       "20": {
@@ -4214,9 +4215,9 @@
       }
     }
   },
-  "candidate_rows": 145568,
+  "candidate_rows": 145692,
   "inherited_candidate_rows": 140000,
-  "new_candidate_rows": 5568,
+  "new_candidate_rows": 5692,
   "candidate_base_complete": 25,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4440,15 +4441,15 @@
     "1": {
       "model": "whispermedium",
       "sigma": 10,
-      "rows": 524,
+      "rows": 533,
       "started": 1797646936.85847,
       "task_kind": "compute"
     },
     "0": {
-      "model": "depthanything",
-      "sigma": 10,
-      "rows": 967,
-      "started": 1797655874.8202827,
+      "model": "coat",
+      "sigma": 20,
+      "rows": 82,
+      "started": 1797656596.2517848,
       "task_kind": "compute"
     }
   },
@@ -4494,7 +4495,7 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 7,
+    "outbox_present": 12,
     "verified_recovery": {
       "timestamp": 1797656480.8923237,
       "phase": "verified",
