@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797655871.8006098,
+  "timestamp": 1797655902.0822425,
   "campaign_shard": 25,
   "phase": "non_detection",
   "priority_policy": "isolated-dependencies-and-task-cohorts-shard25",
@@ -216,7 +216,7 @@
       "state": "running",
       "candidate_checkpoint": "openai/whisper-medium",
       "previous_error": "ModuleNotFoundError",
-      "candidate_rows": 486,
+      "candidate_rows": 488,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
@@ -287,9 +287,9 @@
       "returncode": 1
     },
     "upernet": {
-      "state": "running",
+      "state": "ready",
       "candidate_checkpoint": "openmmlab/upernet-swin-base",
-      "candidate_rows": 999,
+      "candidate_rows": 1000,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
@@ -457,13 +457,15 @@
       "online_attempts": 1
     },
     "depthanything": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "depth-anything/Depth-Anything-V2-Small-hf",
-      "candidate_rows": 0,
+      "candidate_rows": 17,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
-      "online_attempts": 2
+      "online_attempts": 2,
+      "gpu": 0,
+      "sigma": 10
     }
   },
   "attempt_history": {
@@ -679,10 +681,11 @@
       "shard": 25
     },
     "upernet": {
-      "stage": "prepare",
+      "stage": "compute",
       "state": "ready",
       "error_type": null,
       "returncode": 0,
+      "sigma": 10,
       "shard": 25
     },
     "albert": {
@@ -2724,7 +2727,7 @@
     },
     "whispermedium": {
       "10": {
-        "n": 486,
+        "n": 488,
         "complete": false,
         "summary_n": 475,
         "minimum_retention": 0.8959752321981426
@@ -3158,9 +3161,9 @@
     },
     "upernet": {
       "10": {
-        "n": 999,
-        "complete": false,
-        "summary_n": 975,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.9253550620669021
       },
       "20": {
@@ -4150,10 +4153,10 @@
     },
     "depthanything": {
       "10": {
-        "n": 0,
+        "n": 17,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 1,
+        "minimum_retention": 0.9719347949961923
       },
       "20": {
         "n": 0,
@@ -4211,9 +4214,9 @@
       }
     }
   },
-  "candidate_rows": 144562,
+  "candidate_rows": 144582,
   "inherited_candidate_rows": 140000,
-  "new_candidate_rows": 4562,
+  "new_candidate_rows": 4582,
   "candidate_base_complete": 25,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4437,15 +4440,15 @@
     "1": {
       "model": "whispermedium",
       "sigma": 10,
-      "rows": 486,
+      "rows": 488,
       "started": 1797646936.85847,
       "task_kind": "compute"
     },
     "0": {
-      "model": "upernet",
+      "model": "depthanything",
       "sigma": 10,
-      "rows": 999,
-      "started": 1797653485.2244287,
+      "rows": 17,
+      "started": 1797655874.8202827,
       "task_kind": "compute"
     }
   },
@@ -4491,7 +4494,7 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 7,
+    "outbox_present": 20,
     "verified_recovery": {
       "timestamp": 1797655826.390165,
       "phase": "verified",
@@ -4511,8 +4514,8 @@
       "returncode": 0
     },
     "rest_health": {
-      "error_type": "RuntimeError",
-      "observed_at": 1797655853.8342922
+      "error_type": "URLError",
+      "observed_at": 1797655896.8997273
     },
     "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
   },
