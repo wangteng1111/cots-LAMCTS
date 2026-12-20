@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797765624.1229706,
+  "timestamp": 1797765958.230932,
   "campaign_shard": 27,
   "phase": "non_detection",
   "priority_policy": "audited-whisper-retry-and-vision-extension-shard27",
@@ -204,7 +204,7 @@
       "state": "running",
       "candidate_checkpoint": "openai/whisper-tiny",
       "previous_error": "RuntimeError",
-      "candidate_rows": 1946,
+      "candidate_rows": 1970,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
@@ -267,15 +267,15 @@
       "returncode": 1
     },
     "segformerb0": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "nvidia/segformer-b0-finetuned-ade-512-512",
-      "candidate_rows": 8000,
+      "candidate_rows": 8435,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
       "returncode": 0,
       "gpu": 0,
-      "sigma": 80
+      "sigma": 90
     },
     "segformerb5": {
       "state": "ready",
@@ -459,9 +459,9 @@
       "online_attempts": 0
     },
     "depthanything": {
-      "state": "running",
+      "state": "ready",
       "candidate_checkpoint": "depth-anything/Depth-Anything-V2-Small-hf",
-      "candidate_rows": 8936,
+      "candidate_rows": 9000,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -846,7 +846,7 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 80,
+      "sigma": 90,
       "shard": 27
     }
   },
@@ -2691,9 +2691,9 @@
         "minimum_retention": 0.0
       },
       "20": {
-        "n": 946,
+        "n": 970,
         "complete": false,
-        "summary_n": 925,
+        "summary_n": 950,
         "minimum_retention": 0.0
       },
       "30": {
@@ -3105,10 +3105,10 @@
         "minimum_retention": 0.0
       },
       "90": {
-        "n": 0,
+        "n": 435,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 425,
+        "minimum_retention": 1.691309627333839e-05
       },
       "100": {
         "n": 0,
@@ -4221,9 +4221,9 @@
         "minimum_retention": 0.4267775073624565
       },
       "90": {
-        "n": 936,
-        "complete": false,
-        "summary_n": 925,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.4454832061434574
       },
       "100": {
@@ -4234,9 +4234,9 @@
       }
     }
   },
-  "candidate_rows": 194882,
+  "candidate_rows": 195405,
   "inherited_candidate_rows": 178789,
-  "new_candidate_rows": 16093,
+  "new_candidate_rows": 16616,
   "candidate_base_complete": 30,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4460,15 +4460,15 @@
     "1": {
       "model": "whispertiny",
       "sigma": 20,
-      "rows": 946,
+      "rows": 970,
       "started": 1797747562.0007472,
       "task_kind": "compute"
     },
     "0": {
-      "model": "depthanything",
+      "model": "segformerb0",
       "sigma": 90,
-      "rows": 936,
-      "started": 1797764949.3831398,
+      "rows": 436,
+      "started": 1797765672.497517,
       "task_kind": "compute"
     }
   },
@@ -4493,17 +4493,17 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 378,
+    "outbox_present": 467,
     "verified_recovery": {
-      "timestamp": 1797765333.0108325,
+      "timestamp": 1797765648.916416,
       "phase": "verified",
-      "outbox_snapshot": 374,
-      "previously_verified": 347,
-      "verified_present": 374,
+      "outbox_snapshot": 379,
+      "previously_verified": 366,
+      "verified_present": 379,
       "unverified": 0,
-      "new_verified": 27,
+      "new_verified": 13,
       "outbox_deleted": 0,
-      "last_success_unix": 1797765333.0108328
+      "last_success_unix": 1797765648.9164164
     },
     "archive": {
       "timestamp": 1797698566.6410499,
@@ -4514,7 +4514,7 @@
     },
     "rest_health": {
       "error_type": "URLError",
-      "observed_at": 1797765603.3861349
+      "observed_at": 1797765884.0571218
     },
     "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
   },
