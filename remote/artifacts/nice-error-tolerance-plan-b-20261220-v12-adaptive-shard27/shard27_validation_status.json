@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797768146.1107965,
+  "timestamp": 1797768480.3820872,
   "campaign_shard": 27,
   "phase": "non_detection",
   "priority_policy": "audited-whisper-retry-and-vision-extension-shard27",
@@ -204,13 +204,13 @@
       "state": "running",
       "candidate_checkpoint": "openai/whisper-tiny",
       "previous_error": "RuntimeError",
-      "candidate_rows": 1998,
+      "candidate_rows": 2013,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
       "returncode": 0,
       "gpu": 1,
-      "sigma": 20
+      "sigma": 30
     },
     "whispermedium": {
       "state": "ready",
@@ -280,7 +280,7 @@
     "segformerb5": {
       "state": "running",
       "candidate_checkpoint": "nvidia/segformer-b5-finetuned-ade-640-640",
-      "candidate_rows": 8577,
+      "candidate_rows": 8683,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
@@ -598,7 +598,7 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 10,
+      "sigma": 20,
       "shard": 27
     },
     "wav2vec2": {
@@ -2691,16 +2691,16 @@
         "minimum_retention": 0.0
       },
       "20": {
-        "n": 998,
-        "complete": false,
-        "summary_n": 975,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.0
       },
       "30": {
-        "n": 0,
+        "n": 13,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 1,
+        "minimum_retention": 0.0
       },
       "40": {
         "n": 0,
@@ -3167,9 +3167,9 @@
         "minimum_retention": 5.527136938214258e-05
       },
       "90": {
-        "n": 577,
+        "n": 683,
         "complete": false,
-        "summary_n": 575,
+        "summary_n": 675,
         "minimum_retention": 9.676007757309732e-05
       },
       "100": {
@@ -4234,9 +4234,9 @@
       }
     }
   },
-  "candidate_rows": 196575,
+  "candidate_rows": 196696,
   "inherited_candidate_rows": 178789,
-  "new_candidate_rows": 17786,
+  "new_candidate_rows": 17907,
   "candidate_base_complete": 30,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4457,18 +4457,18 @@
     }
   },
   "gpu": {
-    "1": {
-      "model": "whispertiny",
-      "sigma": 20,
-      "rows": 998,
-      "started": 1797747562.0007472,
-      "task_kind": "compute"
-    },
     "0": {
       "model": "segformerb5",
       "sigma": 90,
-      "rows": 577,
+      "rows": 684,
       "started": 1797766325.9855568,
+      "task_kind": "compute"
+    },
+    "1": {
+      "model": "whispertiny",
+      "sigma": 30,
+      "rows": 13,
+      "started": 1797768173.1428533,
       "task_kind": "compute"
     }
   },
@@ -4493,17 +4493,17 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 435,
+    "outbox_present": 465,
     "verified_recovery": {
-      "timestamp": 1797767882.3416827,
+      "timestamp": 1797768192.5196147,
       "phase": "verified",
-      "outbox_snapshot": 436,
-      "previously_verified": 427,
-      "verified_present": 436,
+      "outbox_snapshot": 435,
+      "previously_verified": 426,
+      "verified_present": 435,
       "unverified": 0,
       "new_verified": 9,
       "outbox_deleted": 0,
-      "last_success_unix": 1797767882.341683
+      "last_success_unix": 1797768192.519615
     },
     "archive": {
       "timestamp": 1797698566.6410499,
@@ -4514,7 +4514,7 @@
     },
     "rest_health": {
       "error_type": "URLError",
-      "observed_at": 1797768128.4606533
+      "observed_at": 1797768413.5502043
     },
     "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
   },
