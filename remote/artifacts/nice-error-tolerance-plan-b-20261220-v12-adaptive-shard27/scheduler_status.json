@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797766262.1271093,
+  "timestamp": 1797766535.8347054,
   "deadline": 1797900943.7558842,
   "priority_policy": "audited-whisper-retry-and-vision-extension-shard27",
   "states": {
@@ -2369,15 +2369,15 @@
       "task_kind": "compute"
     },
     "0": {
-      "model": "segformerb0",
+      "model": "segformerb5",
       "sigma": 90,
-      "rows": 905,
-      "started": 1797765672.497517,
+      "rows": 63,
+      "started": 1797766325.9855568,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1797766262.1271093,
+    "timestamp": 1797766535.8347054,
     "campaign_shard": 27,
     "phase": "non_detection",
     "priority_policy": "audited-whisper-retry-and-vision-extension-shard27",
@@ -2645,9 +2645,9 @@
         "returncode": 1
       },
       "segformerb0": {
-        "state": "running",
+        "state": "ready",
         "candidate_checkpoint": "nvidia/segformer-b0-finetuned-ade-512-512",
-        "candidate_rows": 8905,
+        "candidate_rows": 9000,
         "cache_only": false,
         "online_attempts": 1,
         "error_type": null,
@@ -2656,15 +2656,15 @@
         "sigma": 90
       },
       "segformerb5": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "nvidia/segformer-b5-finetuned-ade-640-640",
-        "candidate_rows": 8000,
+        "candidate_rows": 8063,
         "cache_only": false,
         "online_attempts": 1,
         "error_type": null,
         "returncode": 0,
         "gpu": 0,
-        "sigma": 80
+        "sigma": 90
       },
       "upernet": {
         "state": "ready",
@@ -3036,7 +3036,7 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 80,
+        "sigma": 90,
         "shard": 27
       },
       "bart": {
@@ -5483,9 +5483,9 @@
           "minimum_retention": 0.0
         },
         "90": {
-          "n": 905,
-          "complete": false,
-          "summary_n": 900,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 1.981373181818456e-06
         },
         "100": {
@@ -5545,10 +5545,10 @@
           "minimum_retention": 5.527136938214258e-05
         },
         "90": {
-          "n": 0,
+          "n": 63,
           "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "summary_n": 50,
+          "minimum_retention": 0.0002525840022269799
         },
         "100": {
           "n": 0,
@@ -6612,9 +6612,9 @@
         }
       }
     },
-    "candidate_rows": 195879,
+    "candidate_rows": 196037,
     "inherited_candidate_rows": 178789,
-    "new_candidate_rows": 17090,
+    "new_candidate_rows": 17248,
     "candidate_base_complete": 30,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6843,10 +6843,10 @@
         "task_kind": "compute"
       },
       "0": {
-        "model": "segformerb0",
+        "model": "segformerb5",
         "sigma": 90,
-        "rows": 905,
-        "started": 1797765672.497517,
+        "rows": 63,
+        "started": 1797766325.9855568,
         "task_kind": "compute"
       }
     },
@@ -6871,17 +6871,17 @@
     "transport_recovery": {
       "stage": "recovery_finished",
       "returncode": 1,
-      "outbox_present": 465,
+      "outbox_present": 481,
       "verified_recovery": {
-        "timestamp": 1797765969.6958716,
+        "timestamp": 1797766282.7098682,
         "phase": "verified",
-        "outbox_snapshot": 468,
-        "previously_verified": 368,
-        "verified_present": 468,
+        "outbox_snapshot": 465,
+        "previously_verified": 453,
+        "verified_present": 465,
         "unverified": 0,
-        "new_verified": 100,
+        "new_verified": 12,
         "outbox_deleted": 0,
-        "last_success_unix": 1797765969.6958718
+        "last_success_unix": 1797766282.7098684
       },
       "archive": {
         "timestamp": 1797698566.6410499,
@@ -6892,7 +6892,7 @@
       },
       "rest_health": {
         "error_type": "URLError",
-        "observed_at": 1797766213.9948924
+        "observed_at": 1797766503.5363474
       },
       "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
     },
