@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797752926.8938587,
+  "timestamp": 1797753230.600813,
   "campaign_shard": 27,
   "phase": "non_detection",
   "priority_policy": "audited-whisper-retry-and-vision-extension-shard27",
@@ -204,7 +204,7 @@
       "state": "running",
       "candidate_checkpoint": "openai/whisper-tiny",
       "previous_error": "RuntimeError",
-      "candidate_rows": 1236,
+      "candidate_rows": 1248,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
@@ -267,9 +267,9 @@
       "returncode": 1
     },
     "segformerb0": {
-      "state": "running",
+      "state": "ready",
       "candidate_checkpoint": "nvidia/segformer-b0-finetuned-ade-512-512",
-      "candidate_rows": 6976,
+      "candidate_rows": 7000,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
@@ -278,15 +278,15 @@
       "sigma": 70
     },
     "segformerb5": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "nvidia/segformer-b5-finetuned-ade-640-640",
-      "candidate_rows": 6000,
+      "candidate_rows": 6087,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
       "returncode": 0,
       "gpu": 0,
-      "sigma": 60
+      "sigma": 70
     },
     "upernet": {
       "state": "ready",
@@ -658,7 +658,7 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 60,
+      "sigma": 70,
       "shard": 27
     },
     "bart": {
@@ -2691,7 +2691,7 @@
         "minimum_retention": 0.0
       },
       "20": {
-        "n": 236,
+        "n": 248,
         "complete": false,
         "summary_n": 225,
         "minimum_retention": 0.0
@@ -3093,9 +3093,9 @@
         "minimum_retention": 4.163759394977193e-05
       },
       "70": {
-        "n": 976,
-        "complete": false,
-        "summary_n": 975,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 5.1945003348332196e-05
       },
       "80": {
@@ -3155,10 +3155,10 @@
         "minimum_retention": 0.0006058761237282091
       },
       "70": {
-        "n": 0,
+        "n": 87,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 75,
+        "minimum_retention": 0.0013603543823824385
       },
       "80": {
         "n": 0,
@@ -4234,9 +4234,9 @@
       }
     }
   },
-  "candidate_rows": 187212,
+  "candidate_rows": 187335,
   "inherited_candidate_rows": 178789,
-  "new_candidate_rows": 8423,
+  "new_candidate_rows": 8546,
   "candidate_base_complete": 30,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4460,15 +4460,15 @@
     "1": {
       "model": "whispertiny",
       "sigma": 20,
-      "rows": 236,
+      "rows": 248,
       "started": 1797747562.0007472,
       "task_kind": "compute"
     },
     "0": {
-      "model": "segformerb0",
+      "model": "segformerb5",
       "sigma": 70,
-      "rows": 976,
-      "started": 1797752265.0112436,
+      "rows": 87,
+      "started": 1797752944.9300325,
       "task_kind": "compute"
     }
   },
@@ -4493,17 +4493,17 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 267,
+    "outbox_present": 349,
     "verified_recovery": {
-      "timestamp": 1797752626.2376137,
+      "timestamp": 1797752945.6443536,
       "phase": "verified",
-      "outbox_snapshot": 281,
-      "previously_verified": 201,
-      "verified_present": 281,
+      "outbox_snapshot": 267,
+      "previously_verified": 253,
+      "verified_present": 267,
       "unverified": 0,
-      "new_verified": 80,
+      "new_verified": 14,
       "outbox_deleted": 0,
-      "last_success_unix": 1797752626.2376142
+      "last_success_unix": 1797752945.644354
     },
     "archive": {
       "timestamp": 1797698566.6410499,
@@ -4514,7 +4514,7 @@
     },
     "rest_health": {
       "error_type": "URLError",
-      "observed_at": 1797752914.8472304
+      "observed_at": 1797753213.2482884
     },
     "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
   },
