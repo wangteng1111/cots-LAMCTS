@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797771641.3707871,
+  "timestamp": 1797771702.2390969,
   "deadline": 1797900943.7558842,
   "priority_policy": "audited-whisper-retry-and-vision-extension-shard27",
   "states": {
@@ -2364,20 +2364,20 @@
     "1": {
       "model": "whispertiny",
       "sigma": 30,
-      "rows": 124,
+      "rows": 128,
       "started": 1797768173.1428533,
       "task_kind": "compute"
     },
     "0": {
-      "model": "upernet",
-      "sigma": 90,
-      "rows": 980,
-      "started": 1797769477.2709446,
+      "model": "depthanything",
+      "sigma": 100,
+      "rows": 7,
+      "started": 1797771686.8361933,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1797771641.3707871,
+    "timestamp": 1797771702.2390969,
     "campaign_shard": 27,
     "phase": "non_detection",
     "priority_policy": "audited-whisper-retry-and-vision-extension-shard27",
@@ -2582,7 +2582,7 @@
         "state": "running",
         "candidate_checkpoint": "openai/whisper-tiny",
         "previous_error": "RuntimeError",
-        "candidate_rows": 2124,
+        "candidate_rows": 2128,
         "cache_only": false,
         "online_attempts": 1,
         "error_type": null,
@@ -2667,9 +2667,9 @@
         "sigma": 90
       },
       "upernet": {
-        "state": "running",
+        "state": "ready",
         "candidate_checkpoint": "openmmlab/upernet-swin-base",
-        "candidate_rows": 8980,
+        "candidate_rows": 9000,
         "cache_only": false,
         "online_attempts": 1,
         "error_type": null,
@@ -2837,15 +2837,15 @@
         "online_attempts": 0
       },
       "depthanything": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "depth-anything/Depth-Anything-V2-Small-hf",
-        "candidate_rows": 9000,
+        "candidate_rows": 9007,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
         "online_attempts": 2,
         "gpu": 0,
-        "sigma": 90
+        "sigma": 100
       }
     },
     "attempt_history": {
@@ -3067,7 +3067,7 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 80,
+        "sigma": 90,
         "shard": 27
       },
       "albert": {
@@ -5075,9 +5075,9 @@
           "minimum_retention": 0.0
         },
         "30": {
-          "n": 124,
+          "n": 128,
           "complete": false,
-          "summary_n": 100,
+          "summary_n": 125,
           "minimum_retention": 0.0
         },
         "40": {
@@ -5607,9 +5607,9 @@
           "minimum_retention": 0.00032077904092840995
         },
         "90": {
-          "n": 980,
-          "complete": false,
-          "summary_n": 975,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.0003011786749900464
         },
         "100": {
@@ -6605,16 +6605,16 @@
           "minimum_retention": 0.4454832061434574
         },
         "100": {
-          "n": 0,
+          "n": 7,
           "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "summary_n": 1,
+          "minimum_retention": 0.503267173295984
         }
       }
     },
-    "candidate_rows": 198104,
+    "candidate_rows": 198135,
     "inherited_candidate_rows": 178789,
-    "new_candidate_rows": 19315,
+    "new_candidate_rows": 19346,
     "candidate_base_complete": 30,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6838,15 +6838,15 @@
       "1": {
         "model": "whispertiny",
         "sigma": 30,
-        "rows": 124,
+        "rows": 128,
         "started": 1797768173.1428533,
         "task_kind": "compute"
       },
       "0": {
-        "model": "upernet",
-        "sigma": 90,
-        "rows": 980,
-        "started": 1797769477.2709446,
+        "model": "depthanything",
+        "sigma": 100,
+        "rows": 7,
+        "started": 1797771686.8361933,
         "task_kind": "compute"
       }
     },
@@ -6871,15 +6871,13 @@
     "transport_recovery": {
       "stage": "recovery_finished",
       "returncode": 1,
-      "outbox_present": 8,
+      "outbox_present": 18,
       "verified_recovery": {
-        "timestamp": 1797771371.1778882,
-        "phase": "verified",
-        "outbox_snapshot": 9,
+        "timestamp": 1797771696.3102689,
+        "phase": "retry",
+        "outbox_snapshot": 4,
         "previously_verified": 0,
-        "verified_present": 9,
-        "unverified": 0,
-        "new_verified": 9,
+        "unverified": 4,
         "outbox_deleted": 0,
         "last_success_unix": 1797771371.1778889
       },
