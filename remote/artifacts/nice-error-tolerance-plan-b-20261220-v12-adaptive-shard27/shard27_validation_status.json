@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797747522.5914454,
+  "timestamp": 1797747826.399923,
   "campaign_shard": 27,
   "phase": "non_detection",
   "priority_policy": "audited-whisper-retry-and-vision-extension-shard27",
@@ -201,26 +201,26 @@
       "returncode": 1
     },
     "whispertiny": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "openai/whisper-tiny",
       "previous_error": "RuntimeError",
-      "candidate_rows": 1000,
+      "candidate_rows": 1015,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
       "returncode": 0,
-      "gpu": 0,
-      "sigma": 10
+      "gpu": 1,
+      "sigma": 20
     },
     "whispermedium": {
-      "state": "running",
+      "state": "ready",
       "candidate_checkpoint": "openai/whisper-medium",
       "previous_error": "RuntimeError",
-      "candidate_rows": 1998,
+      "candidate_rows": 2000,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
-      "returncode": null,
+      "returncode": 0,
       "gpu": 1,
       "sigma": 20
     },
@@ -280,7 +280,7 @@
     "segformerb5": {
       "state": "running",
       "candidate_checkpoint": "nvidia/segformer-b5-finetuned-ade-640-640",
-      "candidate_rows": 5471,
+      "candidate_rows": 5565,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
@@ -610,11 +610,11 @@
     },
     "whispermedium": {
       "stage": "compute",
-      "state": "blocked_compute",
-      "error_type": "RuntimeError",
-      "returncode": 1,
+      "state": "ready",
+      "error_type": null,
+      "returncode": 0,
       "sigma": 20,
-      "shard": 25
+      "shard": 27
     },
     "whisperlarge": {
       "stage": "compute",
@@ -2691,10 +2691,10 @@
         "minimum_retention": 0.0
       },
       "20": {
-        "n": 0,
+        "n": 15,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 1,
+        "minimum_retention": 0.0
       },
       "30": {
         "n": 0,
@@ -2753,9 +2753,9 @@
         "minimum_retention": 0.8792569659442724
       },
       "20": {
-        "n": 998,
-        "complete": false,
-        "summary_n": 975,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.0
       },
       "30": {
@@ -3149,9 +3149,9 @@
         "minimum_retention": 0.0021016207970900626
       },
       "60": {
-        "n": 471,
+        "n": 565,
         "complete": false,
-        "summary_n": 450,
+        "summary_n": 550,
         "minimum_retention": 0.0006058761237282091
       },
       "70": {
@@ -4234,9 +4234,9 @@
       }
     }
   },
-  "candidate_rows": 183469,
+  "candidate_rows": 183580,
   "inherited_candidate_rows": 178789,
-  "new_candidate_rows": 4680,
+  "new_candidate_rows": 4791,
   "candidate_base_complete": 30,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4457,18 +4457,18 @@
     }
   },
   "gpu": {
-    "1": {
-      "model": "whispermedium",
-      "sigma": 20,
-      "rows": 998,
-      "started": 1797729943.9190464,
-      "task_kind": "compute"
-    },
     "0": {
       "model": "segformerb5",
       "sigma": 60,
-      "rows": 471,
+      "rows": 565,
       "started": 1797746027.9911053,
+      "task_kind": "compute"
+    },
+    "1": {
+      "model": "whispertiny",
+      "sigma": 20,
+      "rows": 15,
+      "started": 1797747562.0007472,
       "task_kind": "compute"
     }
   },
@@ -4493,17 +4493,17 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 182,
+    "outbox_present": 213,
     "verified_recovery": {
-      "timestamp": 1797747246.148173,
+      "timestamp": 1797747563.2564147,
       "phase": "verified",
-      "outbox_snapshot": 182,
-      "previously_verified": 171,
-      "verified_present": 182,
+      "outbox_snapshot": 178,
+      "previously_verified": 169,
+      "verified_present": 178,
       "unverified": 0,
-      "new_verified": 11,
+      "new_verified": 9,
       "outbox_deleted": 0,
-      "last_success_unix": 1797747246.1481733
+      "last_success_unix": 1797747563.256415
     },
     "archive": {
       "timestamp": 1797698566.6410499,
@@ -4513,8 +4513,8 @@
       "returncode": 0
     },
     "rest_health": {
-      "error_type": "RemoteDisconnected",
-      "observed_at": 1797747513.2796707
+      "error_type": "URLError",
+      "observed_at": 1797747812.3715403
     },
     "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
   },
