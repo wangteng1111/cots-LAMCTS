@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797776137.9778645,
+  "timestamp": 1797776441.8030531,
   "campaign_shard": 27,
   "phase": "non_detection",
   "priority_policy": "audited-whisper-retry-and-vision-extension-shard27",
@@ -204,7 +204,7 @@
       "state": "running",
       "candidate_checkpoint": "openai/whisper-tiny",
       "previous_error": "RuntimeError",
-      "candidate_rows": 2321,
+      "candidate_rows": 2331,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
@@ -278,9 +278,9 @@
       "sigma": 100
     },
     "segformerb5": {
-      "state": "running",
+      "state": "completed_extension",
       "candidate_checkpoint": "nvidia/segformer-b5-finetuned-ade-640-640",
-      "candidate_rows": 9996,
+      "candidate_rows": 10000,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
@@ -289,15 +289,15 @@
       "sigma": 100
     },
     "upernet": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "openmmlab/upernet-swin-base",
-      "candidate_rows": 9000,
+      "candidate_rows": 9129,
       "cache_only": false,
       "online_attempts": 1,
       "error_type": null,
       "returncode": 0,
       "gpu": 0,
-      "sigma": 90
+      "sigma": 100
     },
     "regnetx032": {
       "state": "completed_candidate_base",
@@ -681,7 +681,7 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 90,
+      "sigma": 100,
       "shard": 27
     },
     "upernet": {
@@ -2697,9 +2697,9 @@
         "minimum_retention": 0.0
       },
       "30": {
-        "n": 321,
+        "n": 331,
         "complete": false,
-        "summary_n": 300,
+        "summary_n": 325,
         "minimum_retention": 0.0
       },
       "40": {
@@ -3173,9 +3173,9 @@
         "minimum_retention": 9.676007757309732e-05
       },
       "100": {
-        "n": 996,
-        "complete": false,
-        "summary_n": 975,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 6.436828157252971e-06
       }
     },
@@ -3235,10 +3235,10 @@
         "minimum_retention": 0.0003011786749900464
       },
       "100": {
-        "n": 0,
+        "n": 129,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 125,
+        "minimum_retention": 0.0004152951396211995
       }
     },
     "regnetx032": {
@@ -4234,9 +4234,9 @@
       }
     }
   },
-  "candidate_rows": 201317,
+  "candidate_rows": 201460,
   "inherited_candidate_rows": 178789,
-  "new_candidate_rows": 22528,
+  "new_candidate_rows": 22671,
   "candidate_base_complete": 30,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4460,15 +4460,15 @@
     "1": {
       "model": "whispertiny",
       "sigma": 30,
-      "rows": 321,
+      "rows": 331,
       "started": 1797768173.1428533,
       "task_kind": "compute"
     },
     "0": {
-      "model": "segformerb5",
+      "model": "upernet",
       "sigma": 100,
-      "rows": 996,
-      "started": 1797773033.262781,
+      "rows": 129,
+      "started": 1797776150.021669,
       "task_kind": "compute"
     }
   },
@@ -4493,17 +4493,17 @@
   "transport_recovery": {
     "stage": "recovery_finished",
     "returncode": 1,
-    "outbox_present": 277,
+    "outbox_present": 389,
     "verified_recovery": {
-      "timestamp": 1797775840.4175549,
+      "timestamp": 1797776159.721343,
       "phase": "verified",
-      "outbox_snapshot": 276,
-      "previously_verified": 265,
-      "verified_present": 276,
+      "outbox_snapshot": 277,
+      "previously_verified": 268,
+      "verified_present": 277,
       "unverified": 0,
-      "new_verified": 11,
+      "new_verified": 9,
       "outbox_deleted": 0,
-      "last_success_unix": 1797775840.417555
+      "last_success_unix": 1797776159.7213433
     },
     "archive": {
       "timestamp": 1797698566.6410499,
@@ -4514,7 +4514,7 @@
     },
     "rest_health": {
       "error_type": "URLError",
-      "observed_at": 1797776128.244617
+      "observed_at": 1797776426.5374374
     },
     "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
   },
