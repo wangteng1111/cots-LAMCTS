@@ -11,6 +11,26 @@ VERSION="0.2"
 RESULTS="workstation-results"
 STATE="bridge-git-policy-v02"
 PREFIX=recovery.PREFIX
+START_PATH="remote/health/bridge-v06-start.json"
+
+def valid_start(d):
+    return (isinstance(d,dict) and set(d)=={"pid","hostname","timestamp","bridge_version","preserve_existing_workers"}
+            and type(d["pid"]) is int and d["pid"]>1
+            and type(d["timestamp"]) in (int,float) and 0<d["timestamp"]<float("inf")
+            and isinstance(d["hostname"],str) and bool(d["hostname"].strip())
+            and isinstance(d["bridge_version"],str) and bool(d["bridge_version"].strip())
+            and d["preserve_existing_workers"] is True)
+
+def needs_replay(r,receipts):
+    key=receipt_key(r)
+    if key not in receipts:return True
+    v=receipts[key]
+    # A historical object is not an acknowledgement of the live startup path.
+    # Retry this one stale policy decision, even if its payload hash is unchanged.
+    return (r["path"]==START_PATH and v.get("path")==START_PATH and v.get("sha256")==r["sha256"]
+            and v.get("canonical_exact") is False and v.get("decision")=="live_status_preserved"
+            and not v.get("start_rechecked"))
+
 def read(p,default=None):
     try:return batch.strict_json(p.read_bytes())
     except (OSError,ValueError,UnicodeError):return default
@@ -33,6 +53,10 @@ def decision(path,data,existing):
     if n<=o:
         return "remote_newer" if n<o else act
     if o[0] or (od.get("job_id") and od.get("job_id")!=nd.get("job_id")):return act
+    if path==START_PATH:
+        if (valid_start(od) and valid_start(nd) and od["hostname"]==nd["hostname"]
+                and nd["timestamp"]>od["timestamp"]):return "newer_live_status"
+        return act
     if path.startswith("remote/artifacts/"):
         # Distinct model/experiment identities never silently replace each other.
         if any(od.get(k)!=nd.get(k) for k in ("model","experiment","protocol","checkpoint","manifest_sha256","mask_sha256") if k in od or k in nd):return act
@@ -91,6 +115,7 @@ class Replay(recovery.Recovery):
             receipts[receipt_key(r)]={"path":r["path"],"sha256":r["sha256"],"freshness":r.get("freshness"),
                 "manifest_path":manifest,"manifest_sha256":h,"verified_commit":final,
                 "canonical_exact":exact,"decision":m["decision"],"verified_at":time.time()}
+            if r["path"]==START_PATH:receipts[receipt_key(r)]["start_rechecked"]=True
         return {**latest,"commit":final,"canonical_exact":sum(v["canonical_exact"] for v in receipts.values()),
             "batches":commits},receipts
 def replay(root,state):
@@ -103,7 +128,7 @@ def replay(root,state):
         # A queue file can disappear during capture because REST acknowledged it.
         # Keep issues visible, but do not treat them as lost data.
         receipts=read(state/"verified_receipts.json",{}) or {}
-        pending=[r for r in records if receipt_key(r) not in receipts]
+        pending=[r for r in records if needs_replay(r,receipts)]
         active_keys={receipt_key(r) for r in records}
         # Keep only receipts for still-present payloads; new versions receive new hashes.
         receipts={k:v for k,v in receipts.items() if k in active_keys}
@@ -171,6 +196,17 @@ def self_test():
         put(p,{"job_id":p.parent.name,"finished_at":1,"returncode":0})
         h1,jobs=terminal_fingerprint(root)
         assert h0!=h1 and len(jobs)==1
+    start={"bridge_version":"0.6.2-git-primary","hostname":"station","pid":22,"timestamp":2,"preserve_existing_workers":True}
+    old_start=batch.encode({**start,"bridge_version":"0.6.1","timestamp":1})
+    payload=batch.encode(start)
+    assert decision(START_PATH,payload,old_start)=="newer_live_status"
+    assert decision(START_PATH,old_start,payload)=="remote_newer"
+    for changes in ({"hostname":"other"},{"pid":False},{"preserve_existing_workers":False},{"timestamp":1},{"extra":True}):
+        assert decision(START_PATH,batch.encode({**start,**changes}),old_start)=="live_status_preserved"
+    assert decision("remote/health/other.json",payload,old_start)=="live_status_preserved"
+    row={"path":START_PATH,"data":payload,"sha256":batch.sha(payload),"queued_at":2,"freshness":[0,2]}
+    stale={receipt_key(row):{"path":START_PATH,"sha256":row["sha256"],"canonical_exact":False,"decision":"live_status_preserved"}}
+    assert needs_replay(row,stale)
     # End-to-end verification against an isolated local bare repository.
     with tempfile.TemporaryDirectory() as td:
         root=Path(td);bare=root/"remote.git";mirror=root/"mirror";stage=root/"stage";stage.mkdir()
@@ -181,7 +217,7 @@ def self_test():
         pub=Replay(mirror,stage)
         original=b'{"model":"toy","timestamp":1}'
         target="remote/artifacts/j/toy_summary.json"
-        initial={"remote/finals/j.json":pub.blob(b"terminal"),target:pub.blob(original)}
+        initial={"remote/finals/j.json":pub.blob(b"terminal"),target:pub.blob(original),START_PATH:pub.blob(old_start)}
         pub.commit(None,initial,"fixture")
         samples=[(target,b'{"model":"toy","timestamp":2}'),("remote/finals/j.json",b"other-terminal"),("remote/artifacts/j/raw.jsonl",b"one\n")]
         records=[{"path":p,"data":d,"sha256":batch.sha(d),"queued_at":1,"freshness":[0,1]} for p,d in samples]
@@ -191,14 +227,82 @@ def self_test():
         assert not receipts[receipt_key(records[1])]["canonical_exact"]
         tree=pub.tree(pub.parent());assert pub.raw(tree["remote/finals/j.json"])==b"terminal"
         assert pub.raw(tree[target])==samples[0][1]
+        _,fresh=pub.recover([row],[],time.time())
+        assert fresh[receipt_key(row)]["canonical_exact"] and not needs_replay(row,fresh)
+        assert pub.raw(pub.tree(pub.parent())[START_PATH])==payload
+        _,again=pub.recover([row],[],time.time())
+        assert again[receipt_key(row)]["decision"]=="already_exact"
+        import base64
+        state=root/"state"/STATE
+        (root/"state/rest-outbox-git-recovery-v01").mkdir(parents=True)
+        (root/"repo").symlink_to(mirror,target_is_directory=True)
+        q=root/"state/outbox_v06"/(batch.sha(START_PATH.encode())+".json")
+        put(q,{"path":START_PATH,"data_b64":base64.b64encode(payload).decode(),"sha256":row["sha256"]})
+        before=q.read_bytes()
+        path=state/"verified_receipts.json"
+        put(path,{**stale,**receipts})
+        ref="refs/remotes/origin/"+RESULTS
+        def point(oid):subprocess.run(["git","-C",str(mirror),"update-ref",ref,oid],check=True)
+        head=pub.parent();point(head)
+        protected=read(path)
+        point(subprocess.check_output(["git","-C",str(mirror),"rev-list","--max-parents=0",head]).decode().strip())
+        try:recheck_start(root,state)
+        except ValueError as e:assert "mismatch" in str(e)
+        else:raise AssertionError("stale remote accepted")
+        assert read(path)==protected and q.read_bytes()==before
+        point(head)
+        assert recheck_start(root,state)==0 and read(path)==receipts
+        assert recheck_start(root,state)==0 and q.read_bytes()==before
+        assert replay(root,state)==0
+        assert read(path)[receipt_key(row)]["canonical_exact"] and q.read_bytes()==before
     print("POLICY_SELF_TEST_PASS: immutable files, monotonic updates, receipt identity, terminal trigger, isolated Git replay",flush=True)
+def recheck_start(root,state):
+    """Expire only an obsolete, non-exact startup receipt after local Git readback.
+    Caller holds recovery.lock. The running publisher alone acknowledges queue files.
+    """
+    with (root/"state/rest-outbox-git-recovery-v01/lock").open("a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        q=root/"state/outbox_v06"/(batch.sha(START_PATH.encode())+".json")
+        if not q.exists():
+            print("Startup record already absent from queue")
+            return 0
+        if q.is_symlink():raise ValueError("symlink")
+        import base64
+        raw=q.read_bytes();r=batch.strict_json(raw)
+        data=base64.b64decode(r["data_b64"],validate=True)
+        if r["path"]!=START_PATH or batch.sha(data)!=r["sha256"] or not valid_start(batch.strict_json(data)):
+            raise ValueError("invalid startup record")
+        path=state/"verified_receipts.json"
+        if path.is_symlink():raise ValueError("symlink")
+        receipts=batch.strict_json(path.read_bytes())
+        key=receipt_key(r)
+        if key not in receipts or not needs_replay(r,receipts):
+            print("No stale live_status_preserved receipt for this startup")
+            return 0
+        remote=subprocess.check_output(["/usr/bin/git","--no-replace-objects","-C",str(root/"repo"),
+                    "cat-file","blob","refs/remotes/origin/"+RESULTS+":"+START_PATH],timeout=30)
+        if remote!=data or q.read_bytes()!=raw:raise ValueError("startup byte mismatch or concurrent change")
+        backup=state/("startup-receipt-"+r["sha256"]+".json")
+        if not backup.exists():put(backup,receipts[key])
+        if read(backup)!=receipts[key]:raise ValueError("different receipt backup")
+        receipts.pop(key)
+        put(path,receipts)
+        print("Startup receipt queued for normal revalidation. No outbox files changed.")
+        return 0
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--root",type=Path,default=Path("/var/lib/cots-lamcts"))
     ap.add_argument("--mode",choices=("recovery","archive"),default="recovery")
+    ap.add_argument("--recheck-start",action="store_true",help="Request fresh verification of a stale startup receipt without changing the outbox")
     ap.add_argument("--force",action="store_true");ap.add_argument("--self-test",action="store_true");a=ap.parse_args()
     if a.self_test:self_test();return 0
+    if a.recheck_start and (a.mode!="recovery" or os.geteuid()==0):
+        ap.error("Use the non-root Bridge account in recovery mode")
     state=a.root/"state"/STATE;state.mkdir(parents=True,exist_ok=True)
     with (state/(a.mode+".lock")).open("a") as lock:
+        if a.recheck_start:
+            fcntl.flock(lock,fcntl.LOCK_EX)
+            return recheck_start(a.root,state)
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         try:return replay(a.root,state) if a.mode=="recovery" else archive(a.root,state,a.force)
         except Exception as e:
