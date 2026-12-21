@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/var/lib/cots-lamcts/jobs/bridge-v062-start-recheck-20261221/src/scripts/bridge_reconcile_start.py", line 55, in <module>
+    raise SystemExit(reconcile(Path("/var/lib/cots-lamcts")))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/bridge-v062-start-recheck-20261221/src/scripts/bridge_reconcile_start.py", line 34, in reconcile
+    result = policy.replay(root, state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/bridge-v062-start-recheck-20261221/src/infra/cots_bridge_git_policy_v02.py", line 149, in replay
+    summary,new=pub.recover(pending,issues,started)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/bridge-v062-start-recheck-20261221/src/infra/cots_bridge_git_policy_v02.py", line 98, in recover
+    flush()
+  File "/var/lib/cots-lamcts/jobs/bridge-v062-start-recheck-20261221/src/infra/cots_bridge_git_policy_v02.py", line 80, in flush
+    parent=self.commit(parent,changes,"Bridge policy verified Git replay")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/bridge-v062-start-recheck-20261221/src/infra/cots_et_git_batch_v01.py", line 307, in commit
+    self.git(["push","origin",commit+":refs/heads/"+BRANCH],timeout=240)
+  File "/var/lib/cots-lamcts/jobs/bridge-v062-start-recheck-20261221/src/infra/cots_et_git_batch_v01.py", line 278, in git
+    raise GitError(args[0]+": "+("authentication_or_access" if auth else "certificate" if tls else "local_git")+" (exit "+str(p.returncode)+")")
+cots_et_git_batch_v01.GitError: push: authentication_or_access (exit 128)
