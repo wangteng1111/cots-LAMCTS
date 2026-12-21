@@ -10,7 +10,7 @@ ROOT=Path('/var/lib/cots-lamcts')
 STATE=ROOT/'state'
 JID="nice-error-tolerance-plan-b-20261220-v12-adaptive-shard27"
 JOB=ROOT/'jobs'/JID
-COMMIT="4ce4a2adc5da85cb03cc0e9d8871d865a653f191"
+COMMIT="0f665439700ebbc1a7934cf1ec64833a74abee14"
 HASHES={
     "infra/cots_workstation_bridge.py": "1fc31017da875727ffa9af9a74c6eaabcc38848d27a53474bf1453d3d42a8931",
     "infra/cots_workstation_bridge_v04.py": "3d53e368e3ac59e104b966497d7ee1af9a6a1fc9881f0cf8b037f8ff5289cdbf",
@@ -18,7 +18,7 @@ HASHES={
     "infra/cots_workstation_bridge_v06.py": "0bd1e7a462a6592234c44606eac7bfc740b2c7b0105db416b06e70dfdccd0ef5",
     "infra/cots_workstation_bridge_v06_git_primary.py": "44b744ca3dec63a30d7b232cce14d3dd5903fbecab8d09cfa3ceaf96a4e50023",
     "infra/cots_bridge_worker.py": "3356d46db69a2cf31b164c60986c0c0887733b03bd59c91c7df6eee621df123b",
-    "infra/cots_bridge_git_policy_v02.py": "de302c3471851ac2433d0758deb6092770c289bb89310720ef811e80e3382697",
+    "infra/cots_bridge_git_policy_v02.py": "670ad1294fbbccb79a65805f58f7701bb1f6b223c8eb7c35acae83e72cb8bcca",
     "infra/cots_rest_outbox_git_recovery_v01.py": "e879a89f6a3118833c7ff422cbe97deeeb86dffc09c8ab46f4ce17a72c0dd236",
     "infra/cots_et_git_batch_v01.py": "322445374823e8c248454123cb2cf1305719c4fe01ade18ddb0e99b9519ef03e",
     "infra/qfilm_convergence_status.py": "83ebc632f1b4e7dc4a9112b59da974be12b0183698e1dd274227492469b0d302",
@@ -130,7 +130,7 @@ def main():
     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     d=props();old=identity(d)
     if old['version']==VERSION:
-        print('Already active; no restart.',read(STATE/'publisher_health_v06.json'));return
+        print('Already active; no installation changes or restart.',read(STATE/'publisher_health_v06.json'));return
     require(old['version']=='0.6.1' and 'cots_workstation_bridge_v06.py' in d['ExecStart'],'unexpected existing deployment')
     safe(d);before=worker();check_other()
     require(not before or int(d['MainPID'])!=before[0],'supervisor and wrapper must be separate')
