@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797818860.9101453,
+  "timestamp": 1797821131.0296566,
   "deadline": 1797900943.7558842,
   "priority_policy": "audited-whisper-retry-and-vision-extension-shard27",
   "states": {
@@ -2364,20 +2364,13 @@
     "1": {
       "model": "whispertiny",
       "sigma": 40,
-      "rows": 913,
+      "rows": 935,
       "started": 1797794712.5970035,
-      "task_kind": "compute"
-    },
-    "0": {
-      "model": "whisperlarge",
-      "sigma": 40,
-      "rows": 145,
-      "started": 1797812810.9083388,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1797818860.9101453,
+    "timestamp": 1797821131.0296566,
     "campaign_shard": 27,
     "phase": "non_detection",
     "priority_policy": "audited-whisper-retry-and-vision-extension-shard27",
@@ -2582,7 +2575,7 @@
         "state": "running",
         "candidate_checkpoint": "openai/whisper-tiny",
         "previous_error": "RuntimeError",
-        "candidate_rows": 3913,
+        "candidate_rows": 3935,
         "cache_only": false,
         "online_attempts": 1,
         "error_type": null,
@@ -2603,14 +2596,14 @@
         "sigma": 30
       },
       "whisperlarge": {
-        "state": "running",
+        "state": "interrupted_or_budget",
         "candidate_checkpoint": "openai/whisper-large-v3-turbo",
         "previous_error": "RuntimeError",
         "candidate_rows": 3145,
         "cache_only": false,
         "online_attempts": 1,
-        "error_type": null,
-        "returncode": 0,
+        "error_type": "TimeoutError",
+        "returncode": -9,
         "gpu": 0,
         "sigma": 40
       },
@@ -2996,10 +2989,10 @@
       },
       "whisperlarge": {
         "stage": "compute",
-        "state": "ready",
-        "error_type": null,
-        "returncode": 0,
-        "sigma": 30,
+        "state": "interrupted_or_budget",
+        "error_type": "TimeoutError",
+        "returncode": -9,
+        "sigma": 40,
         "shard": 27
       },
       "gemma3_12b": {
@@ -5081,9 +5074,9 @@
           "minimum_retention": 0.0
         },
         "40": {
-          "n": 913,
+          "n": 935,
           "complete": false,
-          "summary_n": 900,
+          "summary_n": 925,
           "minimum_retention": 0.0
         },
         "50": {
@@ -6612,9 +6605,9 @@
         }
       }
     },
-    "candidate_rows": 204536,
+    "candidate_rows": 204558,
     "inherited_candidate_rows": 178789,
-    "new_candidate_rows": 25747,
+    "new_candidate_rows": 25769,
     "candidate_base_complete": 30,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6838,15 +6831,8 @@
       "1": {
         "model": "whispertiny",
         "sigma": 40,
-        "rows": 913,
+        "rows": 935,
         "started": 1797794712.5970035,
-        "task_kind": "compute"
-      },
-      "0": {
-        "model": "whisperlarge",
-        "sigma": 40,
-        "rows": 145,
-        "started": 1797812810.9083388,
         "task_kind": "compute"
       }
     },
@@ -6871,15 +6857,17 @@
     "transport_recovery": {
       "stage": "recovery_finished",
       "returncode": 1,
-      "outbox_present": 7,
+      "outbox_present": 156,
       "verified_recovery": {
-        "timestamp": 1797818815.7500985,
-        "phase": "failed",
-        "outbox_snapshot": 7,
-        "previously_verified": 1,
-        "unverified": 6,
+        "timestamp": 1797820828.4754038,
+        "phase": "verified",
+        "outbox_snapshot": 199,
+        "previously_verified": 0,
+        "verified_present": 199,
+        "unverified": 0,
+        "new_verified": 199,
         "outbox_deleted": 0,
-        "last_success_unix": 1797817898.6724129
+        "last_success_unix": 1797820828.4754043
       },
       "archive": {
         "timestamp": 1797698566.6410499,
@@ -6890,7 +6878,7 @@
       },
       "rest_health": {
         "error_type": null,
-        "observed_at": 1797818850.633892
+        "observed_at": 1797821119.832916
       },
       "note": "Only existing REST publisher may acknowledge its queue; verified Git replay is separate."
     },
