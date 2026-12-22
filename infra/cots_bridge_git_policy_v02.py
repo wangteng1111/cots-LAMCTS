@@ -25,6 +25,13 @@ def needs_replay(r,receipts):
     key=receipt_key(r)
     if key not in receipts:return True
     v=receipts[key]
+    # Re-evaluate archived non-exact receipts under the new policy. A receipt
+    # for the original digest cannot authorize overwriting a different payload.
+    if v.get("path")==r["path"] and v.get("sha256")==r["sha256"] and v.get("canonical_exact") is False:
+        if r["path"].endswith("/transport_recovery_status.json") and not v.get("transport_rechecked"):
+            return True
+        if r["path"].startswith("remote/artifacts/") or r["path"]==START_PATH:
+            if time.time()-v.get("verified_at",time.time())>=900:return True
     # A historical object is not an acknowledgement of the live startup path.
     # Retry this one stale policy decision, even if its payload hash is unchanged.
     return (r["path"]==START_PATH and v.get("path")==START_PATH and v.get("sha256")==r["sha256"]
@@ -37,12 +44,29 @@ def read(p,default=None):
 def put(p,d):batch.atomic(p,batch.encode(d))
 def receipt_key(r):
     return batch.digest([r["path"],r["sha256"]])
+def transport_times(data):
+    # This specific live report stores observation times in nested objects.
+    try:
+        d=batch.strict_json(data)
+        times=(d["verified_recovery"]["timestamp"],d["rest_health"]["observed_at"])
+        if (not isinstance(d.get("stage"),str) or any(k in d for k in ("job_id","state","status"))
+            or not all(type(v) in (int,float) and 0<v<float("inf") for v in times)):
+            return None
+        return times
+    except (ValueError,TypeError,KeyError):
+        return None
+
 def decision(path,data,existing):
     # Never modify the independent Git heartbeat, even if a REST record exists.
     if path=="remote/health/bridge-git-heartbeat.json":
         return "independent_heartbeat_preserved"
     act=recovery.decision(path,data,existing)
     if act not in ("different_version_preserved","live_status_preserved"):return act
+    if path.startswith("remote/artifacts/") and path.endswith("/transport_recovery_status.json"):
+        old,new=transport_times(existing),transport_times(data)
+        if old and new and new!=old and all(a>=b for a,b in zip(new,old)):
+            return "newer_artifact_status"
+        return act
     # Non-truncated logs are append-only. A divergent log must remain visible.
     if path.startswith("remote/artifacts/") and path.endswith("/job.log") and data.startswith(existing):
         return "append"
@@ -118,6 +142,7 @@ class Replay(recovery.Recovery):
             receipts[receipt_key(r)]={"path":r["path"],"sha256":r["sha256"],"freshness":r.get("freshness"),
                 "manifest_path":manifest,"manifest_sha256":h,"verified_commit":final,
                 "canonical_exact":exact,"decision":m["decision"],"verified_at":time.time()}
+            if r["path"].endswith("/transport_recovery_status.json"):receipts[receipt_key(r)]["transport_rechecked"]=True
             if r["path"]==START_PATH:receipts[receipt_key(r)]["start_rechecked"]=True
         return {**latest,"commit":final,"canonical_exact":sum(v["canonical_exact"] for v in receipts.values()),
             "batches":commits},receipts
@@ -191,6 +216,12 @@ def self_test():
     assert decision("remote/artifacts/j/model_summary.json",b'{"model":"a","timestamp":2}',b'{"model":"a","timestamp":1}')=="newer_artifact_status"
     assert decision("remote/artifacts/j/model_summary.json",b'{"model":"a","timestamp":2}',b'{"model":"b","timestamp":1}')=="different_version_preserved"
     assert decision("remote/agent_status.json",b'{"timestamp":2}',b'{"timestamp":1}')=="newer_live_status"
+    transport="remote/artifacts/job/transport_recovery_status.json"
+    def observed(a,b):
+        return batch.encode(dict(stage="recovery_finished",verified_recovery=dict(timestamp=a),rest_health=dict(observed_at=b)))
+    assert decision(transport,observed(2,2),observed(1,1))=="newer_artifact_status"
+    assert decision(transport,observed(2,1),observed(1,2))=="different_version_preserved"
+    assert decision(transport,observed(1,1),observed(2,2))=="different_version_preserved"
     assert decision("remote/finals/j.json",b"2",b"1")=="immutable_conflict"
     assert receipt_key({"path":"a","sha256":"1"})!=receipt_key({"path":"a","sha256":"2"})
     with tempfile.TemporaryDirectory() as td:
