@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "infra"))
 import cots_bridge_git_policy_v02 as policy
 
 
-def reconcile(root, wait=120):
+def reconcile(root, wait=465):
     state = root / "state" / policy.STATE
     key = hashlib.sha256(policy.START_PATH.encode()).hexdigest()
     target = root / "state/outbox_v06" / (key + ".json")
@@ -30,20 +30,16 @@ def reconcile(root, wait=120):
         record = policy.batch.strict_json(target.read_bytes())
         if record.get("path") != policy.START_PATH:
             raise ValueError("unexpected destination")
-        # The corrected policy regenerates the receipt only after Git readback.
-        result = policy.replay(root, state)
-        if result:
-            return result
-        receipts = policy.read(state / "verified_receipts.json", {})
-        receipt = receipts.get(policy.receipt_key(record), {})
-        if target.exists() and receipt.get("canonical_exact") is not True:
-            print("Startup not confirmed at canonical path. Queue retained.")
-            return 1
+        # Only recheck a stale receipt when the synchronized canonical bytes match.
+        # All pushes and acknowledgements belong to the running service.
+        policy.recheck_start(root,state)
+    if os.environ.get("COTS_BRIDGE_PUBLICATION")=="service-v063":
+        policy.request_publication(root,"recovery")
     deadline = time.monotonic() + wait
     while target.exists() and time.monotonic() < deadline:
         time.sleep(2)
     if target.exists():
-        print("Startup verified, publisher acknowledgement still pending.")
+        print("Startup still pending. No acknowledgement inferred.")
         return 2
     print("Startup acknowledged by the live publisher.")
     return 0
