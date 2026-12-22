@@ -10,7 +10,7 @@ ROOT=Path('/var/lib/cots-lamcts')
 STATE=ROOT/'state'
 JID="nice-error-tolerance-plan-b-20261220-v12-adaptive-shard27"
 JOB=ROOT/'jobs'/JID
-COMMIT='971f01846cbd0be4d1110e62f4ae1bcaf563f43d'
+COMMIT='d326cf93deb258f0a322e5d35f09513bd2b67521'
 HASHES={
     "infra/cots_workstation_bridge.py": "1fc31017da875727ffa9af9a74c6eaabcc38848d27a53474bf1453d3d42a8931",
     "infra/cots_workstation_bridge_v04.py": "3d53e368e3ac59e104b966497d7ee1af9a6a1fc9881f0cf8b037f8ff5289cdbf",
@@ -18,7 +18,7 @@ HASHES={
     "infra/cots_workstation_bridge_v06.py": "0bd1e7a462a6592234c44606eac7bfc740b2c7b0105db416b06e70dfdccd0ef5",
     "infra/cots_workstation_bridge_v06_git_primary.py": "44b744ca3dec63a30d7b232cce14d3dd5903fbecab8d09cfa3ceaf96a4e50023",
     "infra/cots_bridge_worker.py": "3356d46db69a2cf31b164c60986c0c0887733b03bd59c91c7df6eee621df123b",
-    "infra/cots_bridge_git_policy_v02.py": "159cf4528494453baebdad12cfed049a3cd631e637eacaad35f38a960ab7fd68",
+    "infra/cots_bridge_git_policy_v02.py": "3c37cc46a651ff2bf376413ff7dcbb6e885c71bd4b60b18c6a5cb9ddcfe124b6",
     "infra/cots_rest_outbox_git_recovery_v01.py": "e879a89f6a3118833c7ff422cbe97deeeb86dffc09c8ab46f4ce17a72c0dd236",
     "infra/cots_et_git_batch_v01.py": "322445374823e8c248454123cb2cf1305719c4fe01ade18ddb0e99b9519ef03e",
     "infra/qfilm_convergence_status.py": "83ebc632f1b4e7dc4a9112b59da974be12b0183698e1dd274227492469b0d302",
