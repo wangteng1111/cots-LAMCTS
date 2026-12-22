@@ -43,6 +43,9 @@ def decision(path,data,existing):
         return "independent_heartbeat_preserved"
     act=recovery.decision(path,data,existing)
     if act not in ("different_version_preserved","live_status_preserved"):return act
+    # Non-truncated logs are append-only. A divergent log must remain visible.
+    if path.startswith("remote/artifacts/") and path.endswith("/job.log") and data.startswith(existing):
+        return "append"
     # Permit monotonic JSON observations for the same canonical artifact or known
     # status producer. No arbitrary text replacement, terminal replacement, or
     # inferred freshness based solely on local queue time.
@@ -88,7 +91,7 @@ class Replay(recovery.Recovery):
                 parts.append({"path":key,"sha256":ph,"bytes":len(part)})
             oid=self.blob(data);old=remote.get(path)
             if old==oid:act="already_exact"
-            elif len(data)>recovery.MAX_CANONICAL:act="large_payload_archived"
+            elif len(data)>20*1024*1024:act="large_payload_archived"
             else:
                 act=decision(path,data,self.raw(old) if old else None)
                 if act in ("missing","append","newer_job_status","newer_artifact_status","newer_live_status"):queue(path,oid,len(data))
@@ -290,12 +293,28 @@ def recheck_start(root,state):
         print("Startup receipt queued for normal revalidation. No outbox files changed.")
         return 0
 
+def request_publication(root,mode):
+    # A worker requests a normal daemon cycle. It never needs Git write credentials.
+    if mode not in ("archive","recovery"):
+        raise ValueError("unexpected publication mode")
+    path=root/"state"/STATE/"requests"/(mode+".json")
+    path.parent.mkdir(exist_ok=True,parents=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent,delete=False) as f:
+        f.write(batch.encode({"requested_ns":time.time_ns(),"mode":mode}))
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(f.name,path)
+    print("REQUEST_ACCEPTED",mode,"verification pending",flush=True)
+    return 0
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--root",type=Path,default=Path("/var/lib/cots-lamcts"))
     ap.add_argument("--mode",choices=("recovery","archive"),default="recovery")
     ap.add_argument("--recheck-start",action="store_true",help="Request fresh verification of a stale startup receipt without changing the outbox")
     ap.add_argument("--force",action="store_true");ap.add_argument("--self-test",action="store_true");a=ap.parse_args()
     if a.self_test:self_test();return 0
+    if not a.recheck_start and os.environ.get("COTS_JOB_ID") and os.environ.get("COTS_BRIDGE_PUBLICATION")=="service-v063":
+        return request_publication(a.root,a.mode)
     if a.recheck_start and (a.mode!="recovery" or os.geteuid()==0):
         ap.error("Use the non-root Bridge account in recovery mode")
     state=a.root/"state"/STATE;state.mkdir(parents=True,exist_ok=True)
@@ -307,6 +326,12 @@ def main():
         try:return replay(a.root,state) if a.mode=="recovery" else archive(a.root,state,a.force)
         except Exception as e:
             file=state/(a.mode+"_status.json");status=read(file,{}) or {}
-            status.update(phase="failed",timestamp=time.time(),error_type=type(e).__name__)
+            kind=type(e).__name__
+            if isinstance(e,batch.GitError):
+                for cause in ("authentication_or_access","certificate","non-fast-forward","transport_or_remote","timeout"):
+                    if cause in str(e):
+                        kind=cause
+                        break
+            status.update(phase="failed",timestamp=time.time(),error_type=kind)
             put(file,status);print("POLICY_FAILED",a.mode,type(e).__name__,flush=True);return 1
 if __name__=="__main__":raise SystemExit(main())
