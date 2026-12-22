@@ -4,7 +4,7 @@
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1797961370.9068148
+    "last_success_unix": 1797961480.3183262
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1052,7 +1052,7 @@
   ],
   "gpu_error": null,
   "hostname": "aipss-Rack-Server",
-  "job_id": "bridge-v063-transport-check-20261223",
+  "job_id": "bridge-v063-service-transport-20261223",
   "job_kind": "other",
   "latest_formal": {
     "completion": {
@@ -10179,17 +10179,26 @@
     }
   },
   "loadavg": [
-    0.25341796875,
-    0.22314453125,
-    1.71923828125
+    0.26318359375,
+    0.25048828125,
+    1.53759765625
   ],
   "local_receipt_present": true,
-  "local_supervisor_started_at": 1797961320.2819157,
+  "local_supervisor_started_at": 1797961450.908743,
   "local_supervisor_state": "finished",
-  "local_supervisor_updated_at": 1797961320.2869577,
+  "local_supervisor_updated_at": 1797961450.913911,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 7,
+  "outbox_count": 3,
   "recent_jobs": [
+    {
+      "exit_time": 1797961451.458359,
+      "job_id": "bridge-v063-service-transport-20261223",
+      "kind": "other",
+      "live": false,
+      "returncode": 0,
+      "state": "exited",
+      "timestamp": 1797961451.458359
+    },
     {
       "exit_time": 1797961320.833189,
       "job_id": "bridge-v063-transport-check-20261223",
@@ -10252,15 +10261,6 @@
       "returncode": 0,
       "state": "exited",
       "timestamp": 1797698242.8902652
-    },
-    {
-      "exit_time": 1797681456.6888144,
-      "job_id": "nice-error-tolerance-plan-b-20261219-v12-adaptive-shard25",
-      "kind": "formal_shard",
-      "live": false,
-      "returncode": 0,
-      "state": "exited",
-      "timestamp": 1797681456.6888144
     }
   ],
   "repair": {
@@ -10476,23 +10476,23 @@
   "rest_publisher_health": {
     "acknowledged": 0,
     "archive_error": null,
-    "audit_checked_at": 1797961340.693111,
+    "audit_checked_at": 1797961476.0480652,
     "audit_error": null,
     "audit_pending": {
-      "bridge-v063-transport-check-20261223": 2
+      "bridge-v063-service-transport-20261223": 1
     },
-    "error_type": "authentication_or_access",
-    "git_ack_total": 94,
+    "error_type": "exit_1",
+    "git_ack_total": 103,
     "initial_paths_remaining": 0,
     "live_pending": 3,
-    "non_live_pending": 5,
-    "observed_at": 1797961365.4888222,
-    "oldest_non_live_sec": 39.2,
-    "outbox_count": 7,
-    "rest_ack_total": 460,
+    "non_live_pending": 0,
+    "observed_at": 1797961495.2006433,
+    "oldest_non_live_sec": 0,
+    "outbox_count": 3,
+    "rest_ack_total": 464,
     "startup_pending": false,
-    "transport": "rest_fallback",
-    "verified_jobs": 5,
+    "transport": "git_ack",
+    "verified_jobs": 6,
     "version": "0.6.3-git-primary"
   },
   "resume_audit": null,
@@ -10501,10 +10501,10 @@
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1797961373.055778,
+  "timestamp": 1797961495.7649837,
   "transport": "git",
   "worker_exit": {
-    "finished_at": 1797961320.833189,
+    "finished_at": 1797961451.458359,
     "returncode": 0,
     "stopped": false,
     "timed_out": false
