@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798007839.0719347,
+  "timestamp": 1798008123.943124,
   "campaign_shard": 28,
   "phase": "non_detection",
   "priority_policy": "whisper-block-resume-and-imagenet-extension-shard28",
@@ -225,14 +225,14 @@
       "sigma": 30
     },
     "whisperlarge": {
-      "state": "running",
+      "state": "blocked_compute",
       "candidate_checkpoint": "openai/whisper-large-v3-turbo",
       "previous_error": "TimeoutError",
       "candidate_rows": 3145,
       "cache_only": false,
       "online_attempts": 1,
-      "error_type": null,
-      "returncode": null,
+      "error_type": "SIGKILL",
+      "returncode": -9,
       "gpu": 1,
       "sigma": 40
     },
@@ -300,15 +300,15 @@
       "sigma": 100
     },
     "regnetx032": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "regnetx_032.pycls_in1k",
       "candidate_rows": 5000,
       "error_type": null,
       "returncode": null,
       "cache_only": false,
       "online_attempts": 1,
-      "gpu": 0,
-      "sigma": 50
+      "gpu": 1,
+      "sigma": 60
     },
     "regnety032": {
       "state": "ready",
@@ -618,11 +618,11 @@
     },
     "whisperlarge": {
       "stage": "compute",
-      "state": "interrupted_or_budget",
-      "error_type": "TimeoutError",
+      "state": "blocked_compute",
+      "error_type": "SIGKILL",
       "returncode": -9,
       "sigma": 40,
-      "shard": 27
+      "shard": 28
     },
     "gemma3_12b": {
       "stage": "prepare",
@@ -4471,10 +4471,10 @@
       "task_kind": "compute"
     },
     "1": {
-      "model": "whisperlarge",
-      "sigma": 40,
-      "rows": 145,
-      "started": 1798007143.7079437,
+      "model": "regnetx032",
+      "sigma": 60,
+      "rows": 0,
+      "started": 1798008035.8710456,
       "task_kind": "compute"
     }
   },
@@ -4524,9 +4524,9 @@
     "rest_health": {
       "version": "0.6.3-git-primary",
       "error_type": null,
-      "non_live_pending": 3,
+      "non_live_pending": 17,
       "live_pending": 3,
-      "observed_at": 1798007833.8419907,
+      "observed_at": 1798008119.8759136,
       "transport": "git_ack"
     }
   },
