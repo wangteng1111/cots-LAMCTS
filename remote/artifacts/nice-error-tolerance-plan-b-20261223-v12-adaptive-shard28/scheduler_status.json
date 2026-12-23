@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798039357.8144224,
+  "timestamp": 1798039383.088372,
   "deadline": 1798163211.2099264,
   "priority_policy": "whisper-block-resume-and-imagenet-extension-shard28",
   "states": {
@@ -2360,26 +2360,11 @@
     "sd35": {}
   },
   "formal_rows_published": 293117,
-  "gpu": {
-    "1": {
-      "model": "regnetx032",
-      "sigma": 60,
-      "rows": 0,
-      "started": 1798008035.8710456,
-      "task_kind": "compute"
-    },
-    "0": {
-      "model": "regnety032",
-      "sigma": 60,
-      "rows": 0,
-      "started": 1798014970.585325,
-      "task_kind": "compute"
-    }
-  },
+  "gpu": {},
   "validation": {
-    "timestamp": 1798039357.8144224,
+    "timestamp": 1798039383.088372,
     "campaign_shard": 28,
-    "phase": "non_detection",
+    "phase": "finished",
     "priority_policy": "whisper-block-resume-and-imagenet-extension-shard28",
     "tasks": {
       "repvit": {
@@ -2678,7 +2663,7 @@
         "sigma": 100
       },
       "regnetx032": {
-        "state": "running",
+        "state": "interrupted_or_budget",
         "candidate_checkpoint": "regnetx_032.pycls_in1k",
         "candidate_rows": 5000,
         "error_type": null,
@@ -2689,7 +2674,7 @@
         "sigma": 60
       },
       "regnety032": {
-        "state": "running",
+        "state": "interrupted_or_budget",
         "candidate_checkpoint": "regnety_032.pycls_in1k",
         "candidate_rows": 5000,
         "error_type": null,
@@ -2700,7 +2685,7 @@
         "sigma": 60
       },
       "resnext50": {
-        "state": "ready",
+        "state": "not_run_budget",
         "candidate_checkpoint": "resnext50_32x4d.a1_in1k",
         "candidate_rows": 5000,
         "error_type": null,
@@ -2711,7 +2696,7 @@
         "sigma": 50
       },
       "wideresnet50": {
-        "state": "ready",
+        "state": "not_run_budget",
         "candidate_checkpoint": "wide_resnet50_2.racm_in1k",
         "candidate_rows": 5000,
         "error_type": null,
@@ -2722,7 +2707,7 @@
         "sigma": 50
       },
       "ghostnet": {
-        "state": "ready",
+        "state": "not_run_budget",
         "candidate_checkpoint": "ghostnet_100.in1k",
         "candidate_rows": 5000,
         "error_type": null,
@@ -2733,7 +2718,7 @@
         "sigma": 50
       },
       "mobileone": {
-        "state": "ready",
+        "state": "not_run_budget",
         "candidate_checkpoint": "mobileone_s1.apple_in1k",
         "candidate_rows": 5000,
         "error_type": null,
@@ -2744,7 +2729,7 @@
         "sigma": 50
       },
       "hrnet": {
-        "state": "ready",
+        "state": "not_run_budget",
         "candidate_checkpoint": "hrnet_w32.ms_in1k",
         "candidate_rows": 5000,
         "error_type": null,
@@ -2764,7 +2749,7 @@
         "online_attempts": 0
       },
       "coat": {
-        "state": "ready",
+        "state": "not_run_budget",
         "candidate_checkpoint": "coat_tiny.in1k",
         "candidate_rows": 5000,
         "error_type": null,
@@ -2775,7 +2760,7 @@
         "sigma": 50
       },
       "davit": {
-        "state": "ready",
+        "state": "not_run_budget",
         "candidate_checkpoint": "davit_tiny.msft_in1k",
         "candidate_rows": 5000,
         "error_type": null,
@@ -2786,7 +2771,7 @@
         "sigma": 50
       },
       "pit": {
-        "state": "ready",
+        "state": "not_run_budget",
         "candidate_checkpoint": "pit_s_224.in1k",
         "candidate_rows": 5000,
         "error_type": null,
@@ -2797,7 +2782,7 @@
         "sigma": 50
       },
       "twins": {
-        "state": "ready",
+        "state": "not_run_budget",
         "candidate_checkpoint": "twins_svt_small.in1k",
         "candidate_rows": 5000,
         "error_type": null,
@@ -3080,19 +3065,15 @@
       },
       "regnetx032": {
         "stage": "compute",
-        "state": "ready",
-        "error_type": null,
-        "returncode": 0,
-        "sigma": 50,
-        "shard": 24
+        "state": "interrupted_or_budget",
+        "error_type": "TimeoutError",
+        "shard": 28
       },
       "regnety032": {
         "stage": "compute",
-        "state": "ready",
-        "error_type": null,
-        "returncode": 0,
-        "sigma": 50,
-        "shard": 24
+        "state": "interrupted_or_budget",
+        "error_type": "TimeoutError",
+        "shard": 28
       },
       "resnext50": {
         "stage": "compute",
@@ -6840,22 +6821,7 @@
         "error_type": null
       }
     },
-    "gpu": {
-      "1": {
-        "model": "regnetx032",
-        "sigma": 60,
-        "rows": 0,
-        "started": 1798008035.8710456,
-        "task_kind": "compute"
-      },
-      "0": {
-        "model": "regnety032",
-        "sigma": 60,
-        "rows": 0,
-        "started": 1798014970.585325,
-        "task_kind": "compute"
-      }
-    },
+    "gpu": {},
     "deferred_detection": [
       "yolov8",
       "yolov10",
@@ -6910,8 +6876,8 @@
         "version": "0.6.3-git-primary",
         "error_type": null,
         "non_live_pending": 3,
-        "live_pending": 3,
-        "observed_at": 1798039353.877404,
+        "live_pending": 1,
+        "observed_at": 1798039374.1422637,
         "transport": "git_ack"
       }
     },
