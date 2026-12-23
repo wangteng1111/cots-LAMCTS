@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798013924.388025,
+  "timestamp": 1798015058.6458125,
   "campaign_shard": 28,
   "phase": "non_detection",
   "priority_policy": "whisper-block-resume-and-imagenet-extension-shard28",
@@ -213,14 +213,14 @@
       "sigma": 50
     },
     "whispermedium": {
-      "state": "running",
+      "state": "blocked_compute",
       "candidate_checkpoint": "openai/whisper-medium",
       "previous_error": "TimeoutError",
       "candidate_rows": 2478,
       "cache_only": false,
       "online_attempts": 1,
-      "error_type": null,
-      "returncode": null,
+      "error_type": "SIGKILL",
+      "returncode": -9,
       "gpu": 0,
       "sigma": 30
     },
@@ -311,15 +311,15 @@
       "sigma": 60
     },
     "regnety032": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "regnety_032.pycls_in1k",
       "candidate_rows": 5000,
       "error_type": null,
       "returncode": null,
       "cache_only": false,
       "online_attempts": 1,
-      "gpu": 1,
-      "sigma": 50
+      "gpu": 0,
+      "sigma": 60
     },
     "resnext50": {
       "state": "ready",
@@ -610,11 +610,11 @@
     },
     "whispermedium": {
       "stage": "compute",
-      "state": "interrupted_or_budget",
-      "error_type": "TimeoutError",
+      "state": "blocked_compute",
+      "error_type": "SIGKILL",
       "returncode": -9,
       "sigma": 30,
-      "shard": 27
+      "shard": 28
     },
     "whisperlarge": {
       "stage": "compute",
@@ -4471,10 +4471,10 @@
       "task_kind": "compute"
     },
     "0": {
-      "model": "whispermedium",
-      "sigma": 30,
-      "rows": 478,
-      "started": 1798011225.9667978,
+      "model": "regnety032",
+      "sigma": 60,
+      "rows": 0,
+      "started": 1798014970.585325,
       "task_kind": "compute"
     }
   },
@@ -4530,10 +4530,10 @@
     "stage": "delegated_to_bridge_service",
     "rest_health": {
       "version": "0.6.3-git-primary",
-      "error_type": null,
-      "non_live_pending": 3,
+      "error_type": "exit_1",
+      "non_live_pending": 50,
       "live_pending": 3,
-      "observed_at": 1798013922.412195,
+      "observed_at": 1798015050.7416098,
       "transport": "git_ack"
     }
   },
