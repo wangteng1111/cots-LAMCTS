@@ -1,0 +1,46 @@
+{
+  "model": "electra",
+  "original_checkpoint": "google/electra-small-discriminator",
+  "candidate_checkpoint": "Hazqeel/electra-small-finetuned-sst2",
+  "original_identity": {
+    "spec_hash": "4b29d2da109a009533a7d338f801c411ce9face0df02d5e5e2d71bbc0a17edbf",
+    "registry_hash": "1e6f8fb105a798738a8c96c445992bf8be32c6bab4108b93a09df031183722d0",
+    "engine_sha256": "1fc8e5ccdceeb936fe69e7588ccafa8da753abffad9a94d3579554fecb18346f",
+    "registry_source_sha256": "744830ac7686eeab44c7ba7e2c91c2a0c06004bac0b4d8714c698895629ace9c"
+  },
+  "candidate_registry_hash": "de8909fe04fcd2b2c21fc297bbccf5e7b0d6c71d88f672888306fc6eddbaee32",
+  "spec": {
+    "version": "B1.2",
+    "relative": "sigma*abs(theta)*N(0,1)",
+    "floor": "independent U(-0.1*LSB,+0.1*LSB)",
+    "reference_bits": 10,
+    "reference_levels": 1024,
+    "lsb": "2*max_abs_reference/(2**BITS-1); no actual quantization",
+    "weight_scale": "tensor max abs",
+    "bias_scale": "associated weight max abs; norm beta uses paired gamma max abs; MHA uses in_proj_weight or max across QKV",
+    "norm_scale_excluded": true,
+    "static": true,
+    "trials": 1000,
+    "levels": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100
+    ],
+    "block": 100,
+    "precision": "FP16 inference; FP32 noise arithmetic; native pristine CPU",
+    "seed_version": "B-v1.2-20261203",
+    "score": "higher is better; inverse PPL for LLM"
+  },
+  "source_ready_sha256": "db58e772b0650fe61e02f7a6c63aa775d0199416576e049a42f2b2c8a1588620",
+  "parameter_policy": "pinned SST-2 classifier; strict head and frozen labels; candidate only",
+  "protocol": "B1.2 noise; candidate checkpoint/adapter; manual review required",
+  "worker_sha256": "778abe7cc4633d45053500669434b17fd86d1cc231e6e5b751abaa240dee9a4c",
+  "promotion": "none"
+}
