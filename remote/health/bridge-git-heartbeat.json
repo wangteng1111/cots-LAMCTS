@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798013939.3596168
+      "timestamp": 1798015064.4458761
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798013945.489839
+    "last_success_unix": 1798015077.9688747
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1043,7 +1043,7 @@
   "gpu": [
     {
       "index": 0,
-      "memory_free_mb": 28452,
+      "memory_free_mb": 31380,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
@@ -1056,7 +1056,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "36",
+      "temperature_c": "37",
       "utilization_pct": "0"
     }
   ],
@@ -1103,10 +1103,10 @@
       "formal_rows_published": 293117,
       "gpu": {
         "0": {
-          "model": "whispermedium",
-          "rows": 478,
-          "sigma": 30,
-          "started": 1798011225.9667978,
+          "model": "regnety032",
+          "rows": 0,
+          "sigma": 60,
+          "started": 1798014970.585325,
           "task_kind": "compute"
         },
         "1": {
@@ -3475,7 +3475,7 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1798013957.9322746,
+      "timestamp": 1798015058.6458125,
       "validation": {
         "asr_events": [
           {
@@ -3863,12 +3863,12 @@
             "state": "blocked_compute"
           },
           "whispermedium": {
-            "error_type": "TimeoutError",
+            "error_type": "SIGKILL",
             "returncode": -9,
-            "shard": 27,
+            "shard": 28,
             "sigma": 30,
             "stage": "compute",
-            "state": "interrupted_or_budget"
+            "state": "blocked_compute"
           },
           "whispertiny": {
             "error_type": null,
@@ -7475,10 +7475,10 @@
         "formal_rows_preserved": 293117,
         "gpu": {
           "0": {
-            "model": "whispermedium",
-            "rows": 478,
-            "sigma": 30,
-            "started": 1798011225.9667978,
+            "model": "regnety032",
+            "rows": 0,
+            "sigma": 60,
+            "started": 1798014970.585325,
             "task_kind": "compute"
           },
           "1": {
@@ -7842,11 +7842,11 @@
             "candidate_checkpoint": "regnety_032.pycls_in1k",
             "candidate_rows": 5000,
             "error_type": null,
-            "gpu": 1,
+            "gpu": 0,
             "online_attempts": 1,
             "returncode": null,
-            "sigma": 50,
-            "state": "ready"
+            "sigma": 60,
+            "state": "running"
           },
           "repvit": {
             "candidate_checkpoint": "repvit_m1_5.dist_450e_in1k",
@@ -7975,13 +7975,13 @@
             "cache_only": false,
             "candidate_checkpoint": "openai/whisper-medium",
             "candidate_rows": 2478,
-            "error_type": null,
+            "error_type": "SIGKILL",
             "gpu": 0,
             "online_attempts": 1,
             "previous_error": "TimeoutError",
-            "returncode": null,
+            "returncode": -9,
             "sigma": 30,
-            "state": "running"
+            "state": "blocked_compute"
           },
           "whispertiny": {
             "cache_only": false,
@@ -8007,13 +8007,13 @@
             "state": "ready"
           }
         },
-        "timestamp": 1798013957.9322746,
+        "timestamp": 1798015058.6458125,
         "transport_recovery": {
           "rest_health": {
-            "error_type": null,
+            "error_type": "exit_1",
             "live_pending": 3,
-            "non_live_pending": 3,
-            "observed_at": 1798013957.2306466,
+            "non_live_pending": 50,
+            "observed_at": 1798015050.7416098,
             "transport": "git_ack",
             "version": "0.6.3-git-primary"
           },
@@ -8023,16 +8023,16 @@
     }
   },
   "loadavg": [
-    254.62060546875,
-    219.0244140625,
-    140.23828125
+    31.89892578125,
+    144.322265625,
+    122.64892578125
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1797992210.966106,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1798013939.3596168,
+  "local_supervisor_updated_at": 1798015064.4458761,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 6,
+  "outbox_count": 67,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -8041,7 +8041,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798013939.3596168
+      "timestamp": 1798015064.4458761
     },
     {
       "exit_time": 1797961711.9077675,
@@ -8320,19 +8320,19 @@
   "rest_publisher_health": {
     "acknowledged": 0,
     "archive_error": null,
-    "audit_checked_at": 1798013928.996712,
+    "audit_checked_at": 1798015065.9152446,
     "audit_error": null,
     "audit_pending": {},
-    "error_type": null,
-    "git_ack_total": 230,
-    "initial_paths_remaining": 0,
+    "error_type": "exit_1",
+    "git_ack_total": 0,
+    "initial_paths_remaining": 7,
     "live_pending": 3,
-    "non_live_pending": 3,
-    "observed_at": 1798013957.2306466,
-    "oldest_non_live_sec": 16.3,
-    "outbox_count": 6,
+    "non_live_pending": 64,
+    "observed_at": 1798015079.5909543,
+    "oldest_non_live_sec": 105.9,
+    "outbox_count": 67,
     "rest_ack_total": 0,
-    "startup_pending": false,
+    "startup_pending": true,
     "transport": "git_ack",
     "verified_jobs": 8,
     "version": "0.6.3-git-primary"
@@ -8373,10 +8373,10 @@
     "formal_rows_published": 293117,
     "gpu": {
       "0": {
-        "model": "whispermedium",
-        "rows": 478,
-        "sigma": 30,
-        "started": 1798011225.9667978,
+        "model": "regnety032",
+        "rows": 0,
+        "sigma": 60,
+        "started": 1798014970.585325,
         "task_kind": "compute"
       },
       "1": {
@@ -10745,7 +10745,7 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1798013957.9322746,
+    "timestamp": 1798015058.6458125,
     "validation": {
       "asr_events": [
         {
@@ -11133,12 +11133,12 @@
           "state": "blocked_compute"
         },
         "whispermedium": {
-          "error_type": "TimeoutError",
+          "error_type": "SIGKILL",
           "returncode": -9,
-          "shard": 27,
+          "shard": 28,
           "sigma": 30,
           "stage": "compute",
-          "state": "interrupted_or_budget"
+          "state": "blocked_compute"
         },
         "whispertiny": {
           "error_type": null,
@@ -14745,10 +14745,10 @@
       "formal_rows_preserved": 293117,
       "gpu": {
         "0": {
-          "model": "whispermedium",
-          "rows": 478,
-          "sigma": 30,
-          "started": 1798011225.9667978,
+          "model": "regnety032",
+          "rows": 0,
+          "sigma": 60,
+          "started": 1798014970.585325,
           "task_kind": "compute"
         },
         "1": {
@@ -15112,11 +15112,11 @@
           "candidate_checkpoint": "regnety_032.pycls_in1k",
           "candidate_rows": 5000,
           "error_type": null,
-          "gpu": 1,
+          "gpu": 0,
           "online_attempts": 1,
           "returncode": null,
-          "sigma": 50,
-          "state": "ready"
+          "sigma": 60,
+          "state": "running"
         },
         "repvit": {
           "candidate_checkpoint": "repvit_m1_5.dist_450e_in1k",
@@ -15245,13 +15245,13 @@
           "cache_only": false,
           "candidate_checkpoint": "openai/whisper-medium",
           "candidate_rows": 2478,
-          "error_type": null,
+          "error_type": "SIGKILL",
           "gpu": 0,
           "online_attempts": 1,
           "previous_error": "TimeoutError",
-          "returncode": null,
+          "returncode": -9,
           "sigma": 30,
-          "state": "running"
+          "state": "blocked_compute"
         },
         "whispertiny": {
           "cache_only": false,
@@ -15277,13 +15277,13 @@
           "state": "ready"
         }
       },
-      "timestamp": 1798013957.9322746,
+      "timestamp": 1798015058.6458125,
       "transport_recovery": {
         "rest_health": {
-          "error_type": null,
+          "error_type": "exit_1",
           "live_pending": 3,
-          "non_live_pending": 3,
-          "observed_at": 1798013957.2306466,
+          "non_live_pending": 50,
+          "observed_at": 1798015050.7416098,
           "transport": "git_ack",
           "version": "0.6.3-git-primary"
         },
@@ -15294,7 +15294,7 @@
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798014963.5581768,
+  "timestamp": 1798015087.3375626,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
