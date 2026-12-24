@@ -163,6 +163,18 @@ def probe(n):
                  reference_words=second[0]["reference_words"],replay_verified=True)
     save(n,"repair_verified")
 
+def verify_trace(n,t):
+    a,k,gpu=TARGETS[n]
+    if (t.get("model")!=n or t.get("state")!="repair_verified"
+        or (t["sigma"],t["trial_id"],t["gpu"])!=(a,k,gpu)
+        or t.get("active_trial")!=k or t.get("phase")!="independent_replay"
+        or not all(t.get(f) is True for f in ("baseline_verified","control_verified","replay_verified","diagnostic_only"))
+        or t["ledger_rows_written"]!=0 or t["verified_utterances"]!=100 or t["reference_words"]!=1694
+        or not any(e["reason"]=="zero_or_negative_seek" for e in t["recoveries"])
+        or not t["decoded_hashes"] or b.digest(t["decoded_hashes"])!=t["decoded_digest"]):
+        raise RuntimeError("incomplete regression evidence: "+n)
+    return t["decoded_digest"]
+
 def main():
     if len(sys.argv)>1:
         n=sys.argv[1]
@@ -193,8 +205,9 @@ def main():
             try:results[n]=fut.result()
             except Exception as err:results[n]={"outcome":type(err).__name__,"trace":{}}
             b.atom(b.ART/"isolated_diagnostics.json",results)
-            print(n,rc,results[n]["trace"].get("state"),flush=True)
+            print(n,results[n]["outcome"],results[n]["trace"].get("state"),flush=True)
     if any(v["outcome"]!=0 or v["trace"].get("state")!="repair_verified" for v in results.values()):
         raise RuntimeError("see isolated diagnostics")
+    for n in TARGETS:verify_trace(n,results[n]["trace"])
     b.atom(b.ART/"verified_repair.json",results)
 if __name__=="__main__":main()
