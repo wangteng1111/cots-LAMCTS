@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798089509.1649773,
+  "timestamp": 1798089539.5877676,
   "deadline": 1798251242.3165185,
   "priority_policy": "imagenet-vision-only-shard28r2",
   "states": {
@@ -2361,23 +2361,23 @@
   },
   "formal_rows_published": 293117,
   "gpu": {
-    "0": {
-      "model": "twins",
-      "sigma": 70,
-      "rows": 975,
-      "started": 1798088719.9701312,
-      "task_kind": "compute"
-    },
     "1": {
       "model": "regnetx032",
       "sigma": 80,
-      "rows": 903,
+      "rows": 941,
       "started": 1798088756.3789852,
+      "task_kind": "compute"
+    },
+    "0": {
+      "model": "regnety032",
+      "sigma": 80,
+      "rows": 0,
+      "started": 1798089530.2333293,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1798089509.1649773,
+    "timestamp": 1798089539.5877676,
     "campaign_shard": 28,
     "phase": "non_detection",
     "priority_policy": "imagenet-vision-only-shard28r2",
@@ -2680,7 +2680,7 @@
       "regnetx032": {
         "state": "running",
         "candidate_checkpoint": "regnetx_032.pycls_in1k",
-        "candidate_rows": 7903,
+        "candidate_rows": 7941,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -2689,7 +2689,7 @@
         "sigma": 80
       },
       "regnety032": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "regnety_032.pycls_in1k",
         "candidate_rows": 7000,
         "error_type": null,
@@ -2697,7 +2697,7 @@
         "cache_only": false,
         "online_attempts": 1,
         "gpu": 0,
-        "sigma": 70
+        "sigma": 80
       },
       "resnext50": {
         "state": "ready",
@@ -2797,9 +2797,9 @@
         "sigma": 70
       },
       "twins": {
-        "state": "running",
+        "state": "ready",
         "candidate_checkpoint": "twins_svt_small.in1k",
-        "candidate_rows": 6975,
+        "candidate_rows": 7000,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -3178,7 +3178,7 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 60,
+        "sigma": 70,
         "shard": 28
       },
       "bert": {
@@ -5668,9 +5668,9 @@
           "minimum_retention": 0.0
         },
         "80": {
-          "n": 903,
+          "n": 941,
           "complete": false,
-          "summary_n": 900,
+          "summary_n": 925,
           "minimum_retention": 0.0
         },
         "90": {
@@ -6344,9 +6344,9 @@
           "minimum_retention": 0.0
         },
         "70": {
-          "n": 975,
-          "complete": false,
-          "summary_n": 975,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.0
         },
         "80": {
@@ -6617,9 +6617,9 @@
         }
       }
     },
-    "candidate_rows": 226501,
+    "candidate_rows": 226564,
     "inherited_candidate_rows": 205623,
-    "new_candidate_rows": 20878,
+    "new_candidate_rows": 20941,
     "candidate_base_complete": 31,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6840,18 +6840,18 @@
       }
     },
     "gpu": {
-      "0": {
-        "model": "twins",
-        "sigma": 70,
-        "rows": 975,
-        "started": 1798088719.9701312,
-        "task_kind": "compute"
-      },
       "1": {
         "model": "regnetx032",
         "sigma": 80,
-        "rows": 903,
+        "rows": 941,
         "started": 1798088756.3789852,
+        "task_kind": "compute"
+      },
+      "0": {
+        "model": "regnety032",
+        "sigma": 80,
+        "rows": 0,
+        "started": 1798089530.2333293,
         "task_kind": "compute"
       }
     },
@@ -6880,9 +6880,9 @@
       "rest_health": {
         "version": "0.6.3-git-primary",
         "error_type": null,
-        "non_live_pending": 7,
+        "non_live_pending": 19,
         "live_pending": 3,
-        "observed_at": 1798089508.4628627,
+        "observed_at": 1798089538.8535633,
         "transport": "git_ack"
       }
     },
