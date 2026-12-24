@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798147939.357686,
+  "timestamp": 1798148183.7724943,
   "campaign_shard": 29,
   "phase": "non_detection",
   "priority_policy": "coat-first-visual-extensions-independent-asr",
@@ -21,7 +21,7 @@
     "swinv2base": {
       "state": "running",
       "candidate_checkpoint": "swinv2_base_window12to16_192to256.ms_in22k_ft_in1k",
-      "candidate_rows": 9240,
+      "candidate_rows": 9287,
       "error_type": null,
       "returncode": 0,
       "gpu": 1,
@@ -143,13 +143,13 @@
       "candidate_rows": 0
     },
     "clipl": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "openai/clip-vit-large-patch14",
-      "candidate_rows": 9000,
+      "candidate_rows": 9026,
       "error_type": null,
       "returncode": 0,
-      "gpu": 1,
-      "sigma": 90
+      "gpu": 0,
+      "sigma": 100
     },
     "modernbert": {
       "state": "blocked_prepare",
@@ -464,9 +464,9 @@
       "online_attempts": 0
     },
     "sam": {
-      "state": "running",
+      "state": "completed_extension",
       "candidate_checkpoint": "facebook/sam-vit-base",
-      "candidate_rows": 9980,
+      "candidate_rows": 10000,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -856,7 +856,7 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 90,
+      "sigma": 100,
       "shard": 29
     },
     "mask2former": {
@@ -1132,9 +1132,9 @@
         "minimum_retention": 0.0002285714285714286
       },
       "100": {
-        "n": 240,
+        "n": 287,
         "complete": false,
-        "summary_n": 225,
+        "summary_n": 275,
         "minimum_retention": 0.0002285714285714286
       }
     },
@@ -2186,10 +2186,10 @@
         "minimum_retention": 0.0
       },
       "100": {
-        "n": 0,
+        "n": 26,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 25,
+        "minimum_retention": 0.0005583472920156337
       }
     },
     "modernbert": {
@@ -4170,9 +4170,9 @@
         "minimum_retention": 0.0
       },
       "100": {
-        "n": 980,
-        "complete": false,
-        "summary_n": 975,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.0
       }
     },
@@ -4301,9 +4301,9 @@
       }
     }
   },
-  "candidate_rows": 293843,
+  "candidate_rows": 293936,
   "inherited_candidate_rows": 255623,
-  "new_candidate_rows": 38220,
+  "new_candidate_rows": 38313,
   "candidate_base_complete": 31,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4524,18 +4524,18 @@
     }
   },
   "gpu": {
-    "0": {
-      "model": "sam",
-      "sigma": 100,
-      "rows": 980,
-      "started": 1798145696.3009624,
-      "task_kind": "compute"
-    },
     "1": {
       "model": "swinv2base",
       "sigma": 100,
-      "rows": 240,
+      "rows": 287,
       "started": 1798146631.738004,
+      "task_kind": "compute"
+    },
+    "0": {
+      "model": "clipl",
+      "sigma": 100,
+      "rows": 26,
+      "started": 1798147988.0042036,
       "task_kind": "compute"
     }
   },
@@ -4564,9 +4564,9 @@
     "rest_health": {
       "version": "0.6.3-git-primary",
       "error_type": null,
-      "non_live_pending": 0,
-      "live_pending": 0,
-      "observed_at": 1798147930.0018387,
+      "non_live_pending": 17,
+      "live_pending": 3,
+      "observed_at": 1798148174.2441766,
       "transport": "git_ack"
     }
   },
