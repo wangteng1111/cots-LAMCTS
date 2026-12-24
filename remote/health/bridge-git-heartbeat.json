@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798083024.8251815
+      "timestamp": 1798083146.0474613
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798083029.166311
+    "last_success_unix": 1798083153.684607
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1043,12 +1043,12 @@
   "gpu": [
     {
       "index": 0,
-      "memory_free_mb": 31356,
+      "memory_free_mb": 28534,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "58",
-      "utilization_pct": "0"
+      "temperature_c": "75",
+      "utilization_pct": "99"
     },
     {
       "index": 1,
@@ -1056,7 +1056,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "91",
+      "temperature_c": "89",
       "utilization_pct": "100"
     }
   ],
@@ -1103,15 +1103,15 @@
       "formal_rows_published": 293117,
       "gpu": {
         "0": {
-          "model": "mobileone",
-          "rows": 993,
+          "model": "davit",
+          "rows": 88,
           "sigma": 60,
-          "started": 1798082467.2918735,
+          "started": 1798083036.5476823,
           "task_kind": "compute"
         },
         "1": {
           "model": "hrnet",
-          "rows": 164,
+          "rows": 234,
           "sigma": 60,
           "started": 1798082707.7354045,
           "task_kind": "compute"
@@ -3475,7 +3475,7 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1798083024.4949048,
+      "timestamp": 1798083146.1052198,
       "validation": {
         "attempt_history": {
           "albert": {
@@ -3510,12 +3510,12 @@
             "state": "ready"
           },
           "coat": {
-            "error_type": null,
-            "returncode": 0,
-            "shard": 25,
-            "sigma": 50,
+            "error_type": "RuntimeError",
+            "returncode": 1,
+            "shard": 28,
+            "sigma": 60,
             "stage": "compute",
-            "state": "ready"
+            "state": "blocked_compute"
           },
           "davit": {
             "error_type": null,
@@ -3690,8 +3690,8 @@
           "mobileone": {
             "error_type": null,
             "returncode": 0,
-            "shard": 24,
-            "sigma": 50,
+            "shard": 28,
+            "sigma": 60,
             "stage": "compute",
             "state": "ready"
           },
@@ -4271,9 +4271,9 @@
             },
             "60": {
               "complete": false,
-              "minimum_retention": null,
-              "n": 0,
-              "summary_n": 0
+              "minimum_retention": 0.00023866348448687354,
+              "n": 88,
+              "summary_n": 75
             },
             "70": {
               "complete": false,
@@ -5202,8 +5202,8 @@
             "60": {
               "complete": false,
               "minimum_retention": 0.00025284450063211124,
-              "n": 164,
-              "summary_n": 150
+              "n": 234,
+              "summary_n": 225
             },
             "70": {
               "complete": false,
@@ -5696,10 +5696,10 @@
               "summary_n": 1000
             },
             "60": {
-              "complete": false,
+              "complete": true,
               "minimum_retention": 0.0,
-              "n": 993,
-              "summary_n": 975
+              "n": 1000,
+              "summary_n": 1000
             },
             "70": {
               "complete": false,
@@ -7209,7 +7209,7 @@
             }
           }
         },
-        "candidate_rows": 211780,
+        "candidate_rows": 211945,
         "deferred_detection": [
           "yolov8",
           "yolov10",
@@ -7445,15 +7445,15 @@
         "formal_rows_preserved": 293117,
         "gpu": {
           "0": {
-            "model": "mobileone",
-            "rows": 993,
+            "model": "davit",
+            "rows": 88,
             "sigma": 60,
-            "started": 1798082467.2918735,
+            "started": 1798083036.5476823,
             "task_kind": "compute"
           },
           "1": {
             "model": "hrnet",
-            "rows": 164,
+            "rows": 234,
             "sigma": 60,
             "started": 1798082707.7354045,
             "task_kind": "compute"
@@ -7489,7 +7489,7 @@
           "mode": "offline",
           "online_admission": false
         },
-        "new_candidate_rows": 6157,
+        "new_candidate_rows": 6322,
         "nms_paired_trials": 0,
         "non_detection_pending_adapter": 36,
         "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
@@ -7549,12 +7549,12 @@
             "cache_only": false,
             "candidate_checkpoint": "coat_tiny.in1k",
             "candidate_rows": 5000,
-            "error_type": null,
-            "gpu": 1,
+            "error_type": "RuntimeError",
+            "gpu": 0,
             "online_attempts": 1,
-            "returncode": null,
-            "sigma": 50,
-            "state": "ready"
+            "returncode": 1,
+            "sigma": 60,
+            "state": "blocked_compute"
           },
           "convnextv2huge": {
             "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
@@ -7564,13 +7564,13 @@
           "davit": {
             "cache_only": false,
             "candidate_checkpoint": "davit_tiny.msft_in1k",
-            "candidate_rows": 5000,
+            "candidate_rows": 5088,
             "error_type": null,
-            "gpu": 1,
+            "gpu": 0,
             "online_attempts": 1,
             "returncode": null,
-            "sigma": 50,
-            "state": "ready"
+            "sigma": 60,
+            "state": "running"
           },
           "deberta": {
             "cache_only": false,
@@ -7679,7 +7679,7 @@
           "hrnet": {
             "cache_only": false,
             "candidate_checkpoint": "hrnet_w32.ms_in1k",
-            "candidate_rows": 5164,
+            "candidate_rows": 5234,
             "error_type": null,
             "gpu": 1,
             "online_attempts": 1,
@@ -7737,13 +7737,13 @@
           "mobileone": {
             "cache_only": false,
             "candidate_checkpoint": "mobileone_s1.apple_in1k",
-            "candidate_rows": 5993,
+            "candidate_rows": 6000,
             "error_type": null,
             "gpu": 0,
             "online_attempts": 1,
-            "returncode": null,
+            "returncode": 0,
             "sigma": 60,
-            "state": "running"
+            "state": "ready"
           },
           "modernbert": {
             "cache_only": true,
@@ -7977,13 +7977,13 @@
             "state": "ready"
           }
         },
-        "timestamp": 1798083024.4949048,
+        "timestamp": 1798083146.1052198,
         "transport_recovery": {
           "rest_health": {
             "error_type": null,
-            "live_pending": 0,
-            "non_live_pending": 0,
-            "observed_at": 1798083019.3307445,
+            "live_pending": 3,
+            "non_live_pending": 17,
+            "observed_at": 1798083145.9460037,
             "transport": "git_ack",
             "version": "0.6.3-git-primary"
           },
@@ -7994,16 +7994,16 @@
     }
   },
   "loadavg": [
-    2.27783203125,
-    2.35546875,
-    2.26953125
+    2.37255859375,
+    2.48193359375,
+    2.33837890625
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1798080242.0742133,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1798083024.8251815,
+  "local_supervisor_updated_at": 1798083146.0474613,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 10,
+  "outbox_count": 18,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -8012,7 +8012,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798083024.8251815
+      "timestamp": 1798083146.0474613
     },
     {
       "exit_time": 1798039508.740877,
@@ -8289,21 +8289,21 @@
     }
   },
   "rest_publisher_health": {
-    "acknowledged": 0,
+    "acknowledged": 18,
     "archive_error": null,
-    "audit_checked_at": 1798083002.8326006,
+    "audit_checked_at": 1798083137.8901207,
     "audit_error": null,
     "audit_pending": {
       "nice-et-whisper-diagnostic-20261223-28": 1
     },
     "error_type": null,
-    "git_ack_total": 8925,
+    "git_ack_total": 8981,
     "initial_paths_remaining": 0,
-    "live_pending": 3,
-    "non_live_pending": 7,
-    "observed_at": 1798083039.5760493,
-    "oldest_non_live_sec": 14.6,
-    "outbox_count": 10,
+    "live_pending": 1,
+    "non_live_pending": 17,
+    "observed_at": 1798083156.1816363,
+    "oldest_non_live_sec": 9.9,
+    "outbox_count": 18,
     "rest_ack_total": 68,
     "startup_pending": false,
     "transport": "git_ack",
@@ -8346,15 +8346,15 @@
     "formal_rows_published": 293117,
     "gpu": {
       "0": {
-        "model": "mobileone",
-        "rows": 993,
+        "model": "davit",
+        "rows": 88,
         "sigma": 60,
-        "started": 1798082467.2918735,
+        "started": 1798083036.5476823,
         "task_kind": "compute"
       },
       "1": {
         "model": "hrnet",
-        "rows": 164,
+        "rows": 234,
         "sigma": 60,
         "started": 1798082707.7354045,
         "task_kind": "compute"
@@ -10718,7 +10718,7 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1798083024.4949048,
+    "timestamp": 1798083146.1052198,
     "validation": {
       "attempt_history": {
         "albert": {
@@ -10753,12 +10753,12 @@
           "state": "ready"
         },
         "coat": {
-          "error_type": null,
-          "returncode": 0,
-          "shard": 25,
-          "sigma": 50,
+          "error_type": "RuntimeError",
+          "returncode": 1,
+          "shard": 28,
+          "sigma": 60,
           "stage": "compute",
-          "state": "ready"
+          "state": "blocked_compute"
         },
         "davit": {
           "error_type": null,
@@ -10933,8 +10933,8 @@
         "mobileone": {
           "error_type": null,
           "returncode": 0,
-          "shard": 24,
-          "sigma": 50,
+          "shard": 28,
+          "sigma": 60,
           "stage": "compute",
           "state": "ready"
         },
@@ -11514,9 +11514,9 @@
           },
           "60": {
             "complete": false,
-            "minimum_retention": null,
-            "n": 0,
-            "summary_n": 0
+            "minimum_retention": 0.00023866348448687354,
+            "n": 88,
+            "summary_n": 75
           },
           "70": {
             "complete": false,
@@ -12445,8 +12445,8 @@
           "60": {
             "complete": false,
             "minimum_retention": 0.00025284450063211124,
-            "n": 164,
-            "summary_n": 150
+            "n": 234,
+            "summary_n": 225
           },
           "70": {
             "complete": false,
@@ -12939,10 +12939,10 @@
             "summary_n": 1000
           },
           "60": {
-            "complete": false,
+            "complete": true,
             "minimum_retention": 0.0,
-            "n": 993,
-            "summary_n": 975
+            "n": 1000,
+            "summary_n": 1000
           },
           "70": {
             "complete": false,
@@ -14452,7 +14452,7 @@
           }
         }
       },
-      "candidate_rows": 211780,
+      "candidate_rows": 211945,
       "deferred_detection": [
         "yolov8",
         "yolov10",
@@ -14688,15 +14688,15 @@
       "formal_rows_preserved": 293117,
       "gpu": {
         "0": {
-          "model": "mobileone",
-          "rows": 993,
+          "model": "davit",
+          "rows": 88,
           "sigma": 60,
-          "started": 1798082467.2918735,
+          "started": 1798083036.5476823,
           "task_kind": "compute"
         },
         "1": {
           "model": "hrnet",
-          "rows": 164,
+          "rows": 234,
           "sigma": 60,
           "started": 1798082707.7354045,
           "task_kind": "compute"
@@ -14732,7 +14732,7 @@
         "mode": "offline",
         "online_admission": false
       },
-      "new_candidate_rows": 6157,
+      "new_candidate_rows": 6322,
       "nms_paired_trials": 0,
       "non_detection_pending_adapter": 36,
       "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
@@ -14792,12 +14792,12 @@
           "cache_only": false,
           "candidate_checkpoint": "coat_tiny.in1k",
           "candidate_rows": 5000,
-          "error_type": null,
-          "gpu": 1,
+          "error_type": "RuntimeError",
+          "gpu": 0,
           "online_attempts": 1,
-          "returncode": null,
-          "sigma": 50,
-          "state": "ready"
+          "returncode": 1,
+          "sigma": 60,
+          "state": "blocked_compute"
         },
         "convnextv2huge": {
           "candidate_checkpoint": "convnextv2_huge.fcmae_ft_in22k_in1k_384",
@@ -14807,13 +14807,13 @@
         "davit": {
           "cache_only": false,
           "candidate_checkpoint": "davit_tiny.msft_in1k",
-          "candidate_rows": 5000,
+          "candidate_rows": 5088,
           "error_type": null,
-          "gpu": 1,
+          "gpu": 0,
           "online_attempts": 1,
           "returncode": null,
-          "sigma": 50,
-          "state": "ready"
+          "sigma": 60,
+          "state": "running"
         },
         "deberta": {
           "cache_only": false,
@@ -14922,7 +14922,7 @@
         "hrnet": {
           "cache_only": false,
           "candidate_checkpoint": "hrnet_w32.ms_in1k",
-          "candidate_rows": 5164,
+          "candidate_rows": 5234,
           "error_type": null,
           "gpu": 1,
           "online_attempts": 1,
@@ -14980,13 +14980,13 @@
         "mobileone": {
           "cache_only": false,
           "candidate_checkpoint": "mobileone_s1.apple_in1k",
-          "candidate_rows": 5993,
+          "candidate_rows": 6000,
           "error_type": null,
           "gpu": 0,
           "online_attempts": 1,
-          "returncode": null,
+          "returncode": 0,
           "sigma": 60,
-          "state": "running"
+          "state": "ready"
         },
         "modernbert": {
           "cache_only": true,
@@ -15220,13 +15220,13 @@
           "state": "ready"
         }
       },
-      "timestamp": 1798083024.4949048,
+      "timestamp": 1798083146.1052198,
       "transport_recovery": {
         "rest_health": {
           "error_type": null,
-          "live_pending": 0,
-          "non_live_pending": 0,
-          "observed_at": 1798083019.3307445,
+          "live_pending": 3,
+          "non_live_pending": 17,
+          "observed_at": 1798083145.9460037,
           "transport": "git_ack",
           "version": "0.6.3-git-primary"
         },
@@ -15238,7 +15238,7 @@
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798083041.7841685,
+  "timestamp": 1798083164.5418355,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
