@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798135017.1690242,
+  "timestamp": 1798135047.7725208,
   "deadline": 1798279688.2853868,
   "priority_policy": "coat-first-visual-extensions-independent-asr",
   "states": {
@@ -2361,23 +2361,23 @@
   },
   "formal_rows_published": 293117,
   "gpu": {
-    "0": {
-      "model": "swinv2base",
-      "sigma": 80,
-      "rows": 994,
-      "started": 1798130388.174043,
-      "task_kind": "compute"
-    },
     "1": {
       "model": "clipl",
       "sigma": 80,
-      "rows": 434,
+      "rows": 439,
       "started": 1798131765.391917,
+      "task_kind": "compute"
+    },
+    "0": {
+      "model": "efficientformerv2",
+      "sigma": 90,
+      "rows": 0,
+      "started": 1798135044.2363122,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1798135017.1690242,
+    "timestamp": 1798135047.7725208,
     "campaign_shard": 29,
     "phase": "non_detection",
     "priority_policy": "coat-first-visual-extensions-independent-asr",
@@ -2397,9 +2397,9 @@
         "candidate_rows": 5000
       },
       "swinv2base": {
-        "state": "running",
+        "state": "ready",
         "candidate_checkpoint": "swinv2_base_window12to16_192to256.ms_in22k_ft_in1k",
-        "candidate_rows": 7994,
+        "candidate_rows": 8000,
         "error_type": null,
         "returncode": 0,
         "gpu": 0,
@@ -2415,13 +2415,13 @@
         "sigma": 80
       },
       "efficientformerv2": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "efficientformerv2_s2.snap_dist_in1k",
         "candidate_rows": 8000,
         "error_type": null,
         "returncode": 0,
-        "gpu": 1,
-        "sigma": 80
+        "gpu": 0,
+        "sigma": 90
       },
       "deeplab": {
         "state": "ready",
@@ -2523,7 +2523,7 @@
       "clipl": {
         "state": "running",
         "candidate_checkpoint": "openai/clip-vit-large-patch14",
-        "candidate_rows": 7434,
+        "candidate_rows": 7439,
         "error_type": null,
         "returncode": 0,
         "gpu": 1,
@@ -3281,7 +3281,7 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 70,
+        "sigma": 80,
         "shard": 29
       },
       "clipl": {
@@ -3498,9 +3498,9 @@
           "minimum_retention": 0.0
         },
         "80": {
-          "n": 994,
-          "complete": false,
-          "summary_n": 975,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.0002285714285714286
         },
         "90": {
@@ -4552,7 +4552,7 @@
           "minimum_retention": 0.0
         },
         "80": {
-          "n": 434,
+          "n": 439,
           "complete": false,
           "summary_n": 425,
           "minimum_retention": 0.0
@@ -6679,9 +6679,9 @@
         }
       }
     },
-    "candidate_rows": 281051,
+    "candidate_rows": 281062,
     "inherited_candidate_rows": 255623,
-    "new_candidate_rows": 25428,
+    "new_candidate_rows": 25439,
     "candidate_base_complete": 31,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6902,18 +6902,18 @@
       }
     },
     "gpu": {
-      "0": {
-        "model": "swinv2base",
-        "sigma": 80,
-        "rows": 994,
-        "started": 1798130388.174043,
-        "task_kind": "compute"
-      },
       "1": {
         "model": "clipl",
         "sigma": 80,
-        "rows": 434,
+        "rows": 439,
         "started": 1798131765.391917,
+        "task_kind": "compute"
+      },
+      "0": {
+        "model": "efficientformerv2",
+        "sigma": 90,
+        "rows": 0,
+        "started": 1798135044.2363122,
         "task_kind": "compute"
       }
     },
@@ -6943,8 +6943,8 @@
         "version": "0.6.3-git-primary",
         "error_type": null,
         "non_live_pending": 0,
-        "live_pending": 2,
-        "observed_at": 1798135013.750968,
+        "live_pending": 0,
+        "observed_at": 1798135044.3219142,
         "transport": "git_ack"
       }
     },
