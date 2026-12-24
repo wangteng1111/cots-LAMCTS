@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798083024.4949048,
+  "timestamp": 1798083328.5447717,
   "campaign_shard": 28,
   "phase": "non_detection",
   "priority_policy": "imagenet-vision-only-shard28r2",
@@ -355,11 +355,11 @@
       "sigma": 60
     },
     "mobileone": {
-      "state": "running",
+      "state": "ready",
       "candidate_checkpoint": "mobileone_s1.apple_in1k",
-      "candidate_rows": 5993,
+      "candidate_rows": 6000,
       "error_type": null,
-      "returncode": null,
+      "returncode": 0,
       "cache_only": false,
       "online_attempts": 1,
       "gpu": 0,
@@ -368,7 +368,7 @@
     "hrnet": {
       "state": "running",
       "candidate_checkpoint": "hrnet_w32.ms_in1k",
-      "candidate_rows": 5164,
+      "candidate_rows": 5338,
       "error_type": null,
       "returncode": null,
       "cache_only": false,
@@ -386,26 +386,26 @@
       "online_attempts": 0
     },
     "coat": {
-      "state": "ready",
+      "state": "blocked_compute",
       "candidate_checkpoint": "coat_tiny.in1k",
       "candidate_rows": 5000,
-      "error_type": null,
-      "returncode": null,
+      "error_type": "RuntimeError",
+      "returncode": 1,
       "cache_only": false,
       "online_attempts": 1,
-      "gpu": 1,
-      "sigma": 50
+      "gpu": 0,
+      "sigma": 60
     },
     "davit": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "davit_tiny.msft_in1k",
-      "candidate_rows": 5000,
+      "candidate_rows": 5304,
       "error_type": null,
       "returncode": null,
       "cache_only": false,
       "online_attempts": 1,
-      "gpu": 1,
-      "sigma": 50
+      "gpu": 0,
+      "sigma": 60
     },
     "pit": {
       "state": "ready",
@@ -753,8 +753,8 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 50,
-      "shard": 24
+      "sigma": 60,
+      "shard": 28
     },
     "hrnet": {
       "stage": "compute",
@@ -773,11 +773,11 @@
     },
     "coat": {
       "stage": "compute",
-      "state": "ready",
-      "error_type": null,
-      "returncode": 0,
-      "sigma": 50,
-      "shard": 25
+      "state": "blocked_compute",
+      "error_type": "RuntimeError",
+      "returncode": 1,
+      "sigma": 60,
+      "shard": 28
     },
     "davit": {
       "stage": "compute",
@@ -3588,9 +3588,9 @@
         "minimum_retention": 0.0
       },
       "60": {
-        "n": 993,
-        "complete": false,
-        "summary_n": 975,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.0
       },
       "70": {
@@ -3650,9 +3650,9 @@
         "minimum_retention": 0.0
       },
       "60": {
-        "n": 164,
+        "n": 338,
         "complete": false,
-        "summary_n": 150,
+        "summary_n": 325,
         "minimum_retention": 0.00025284450063211124
       },
       "70": {
@@ -3836,10 +3836,10 @@
         "minimum_retention": 0.0
       },
       "60": {
-        "n": 0,
+        "n": 304,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 300,
+        "minimum_retention": 0.00023866348448687354
       },
       "70": {
         "n": 0,
@@ -4239,9 +4239,9 @@
       }
     }
   },
-  "candidate_rows": 211780,
+  "candidate_rows": 212265,
   "inherited_candidate_rows": 205623,
-  "new_candidate_rows": 6157,
+  "new_candidate_rows": 6642,
   "candidate_base_complete": 31,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4462,18 +4462,18 @@
     }
   },
   "gpu": {
-    "0": {
-      "model": "mobileone",
-      "sigma": 60,
-      "rows": 993,
-      "started": 1798082467.2918735,
-      "task_kind": "compute"
-    },
     "1": {
       "model": "hrnet",
       "sigma": 60,
-      "rows": 164,
+      "rows": 338,
       "started": 1798082707.7354045,
+      "task_kind": "compute"
+    },
+    "0": {
+      "model": "davit",
+      "sigma": 60,
+      "rows": 304,
+      "started": 1798083036.5476823,
       "task_kind": "compute"
     }
   },
@@ -4502,9 +4502,9 @@
     "rest_health": {
       "version": "0.6.3-git-primary",
       "error_type": null,
-      "non_live_pending": 0,
-      "live_pending": 0,
-      "observed_at": 1798083019.3307445,
+      "non_live_pending": 17,
+      "live_pending": 3,
+      "observed_at": 1798083318.8179893,
       "transport": "git_ack"
     }
   },
