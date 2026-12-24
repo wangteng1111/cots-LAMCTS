@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798081198.1973886,
+  "timestamp": 1798081350.3244476,
   "deadline": 1798251242.3165185,
   "priority_policy": "imagenet-vision-only-shard28r2",
   "states": {
@@ -2361,23 +2361,23 @@
   },
   "formal_rows_published": 293117,
   "gpu": {
-    "1": {
-      "model": "regnety032",
-      "sigma": 60,
-      "rows": 980,
-      "started": 1798080254.3796196,
-      "task_kind": "compute"
-    },
     "0": {
       "model": "resnext50",
       "sigma": 60,
-      "rows": 88,
+      "rows": 229,
       "started": 1798081069.989968,
+      "task_kind": "compute"
+    },
+    "1": {
+      "model": "wideresnet50",
+      "sigma": 60,
+      "rows": 66,
+      "started": 1798081219.245258,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1798081198.1973886,
+    "timestamp": 1798081350.3244476,
     "campaign_shard": 28,
     "phase": "non_detection",
     "priority_policy": "imagenet-vision-only-shard28r2",
@@ -2689,11 +2689,11 @@
         "sigma": 60
       },
       "regnety032": {
-        "state": "running",
+        "state": "ready",
         "candidate_checkpoint": "regnety_032.pycls_in1k",
-        "candidate_rows": 5980,
+        "candidate_rows": 6000,
         "error_type": null,
-        "returncode": null,
+        "returncode": 0,
         "cache_only": false,
         "online_attempts": 1,
         "gpu": 1,
@@ -2702,7 +2702,7 @@
       "resnext50": {
         "state": "running",
         "candidate_checkpoint": "resnext50_32x4d.a1_in1k",
-        "candidate_rows": 5087,
+        "candidate_rows": 5229,
         "error_type": null,
         "returncode": null,
         "cache_only": false,
@@ -2711,15 +2711,15 @@
         "sigma": 60
       },
       "wideresnet50": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "wide_resnet50_2.racm_in1k",
-        "candidate_rows": 5000,
+        "candidate_rows": 5066,
         "error_type": null,
         "returncode": null,
         "cache_only": false,
         "online_attempts": 1,
         "gpu": 1,
-        "sigma": 50
+        "sigma": 60
       },
       "ghostnet": {
         "state": "ready",
@@ -3091,8 +3091,8 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 50,
-        "shard": 24
+        "sigma": 60,
+        "shard": 28
       },
       "resnext50": {
         "stage": "compute",
@@ -5718,9 +5718,9 @@
           "minimum_retention": 0.00025188916876574307
         },
         "60": {
-          "n": 980,
-          "complete": false,
-          "summary_n": 975,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.0
         },
         "70": {
@@ -5780,10 +5780,10 @@
           "minimum_retention": 0.0
         },
         "60": {
-          "n": 87,
+          "n": 229,
           "complete": false,
-          "summary_n": 75,
-          "minimum_retention": 0.0002450379808870375
+          "summary_n": 225,
+          "minimum_retention": 0.0
         },
         "70": {
           "n": 0,
@@ -5842,10 +5842,10 @@
           "minimum_retention": 0.0
         },
         "60": {
-          "n": 0,
+          "n": 66,
           "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "summary_n": 50,
+          "minimum_retention": 0.0007274490785645004
         },
         "70": {
           "n": 0,
@@ -6617,9 +6617,9 @@
         }
       }
     },
-    "candidate_rows": 207690,
+    "candidate_rows": 207918,
     "inherited_candidate_rows": 205623,
-    "new_candidate_rows": 2067,
+    "new_candidate_rows": 2295,
     "candidate_base_complete": 31,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6840,18 +6840,18 @@
       }
     },
     "gpu": {
-      "1": {
-        "model": "regnety032",
-        "sigma": 60,
-        "rows": 980,
-        "started": 1798080254.3796196,
-        "task_kind": "compute"
-      },
       "0": {
         "model": "resnext50",
         "sigma": 60,
-        "rows": 88,
+        "rows": 229,
         "started": 1798081069.989968,
+        "task_kind": "compute"
+      },
+      "1": {
+        "model": "wideresnet50",
+        "sigma": 60,
+        "rows": 66,
+        "started": 1798081219.245258,
         "task_kind": "compute"
       }
     },
@@ -6880,9 +6880,9 @@
       "rest_health": {
         "version": "0.6.3-git-primary",
         "error_type": null,
-        "non_live_pending": 17,
-        "live_pending": 3,
-        "observed_at": 1798081192.8216052,
+        "non_live_pending": 0,
+        "live_pending": 2,
+        "observed_at": 1798081345.1953661,
         "transport": "git_ack"
       }
     },
