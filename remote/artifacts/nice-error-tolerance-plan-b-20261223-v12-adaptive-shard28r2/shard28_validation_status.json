@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798082172.3283362,
+  "timestamp": 1798082354.9510548,
   "campaign_shard": 28,
   "phase": "non_detection",
   "priority_policy": "imagenet-vision-only-shard28r2",
@@ -322,11 +322,11 @@
       "sigma": 60
     },
     "resnext50": {
-      "state": "running",
+      "state": "ready",
       "candidate_checkpoint": "resnext50_32x4d.a1_in1k",
-      "candidate_rows": 5993,
+      "candidate_rows": 6000,
       "error_type": null,
-      "returncode": null,
+      "returncode": 0,
       "cache_only": false,
       "online_attempts": 1,
       "gpu": 0,
@@ -335,7 +335,7 @@
     "wideresnet50": {
       "state": "running",
       "candidate_checkpoint": "wide_resnet50_2.racm_in1k",
-      "candidate_rows": 5629,
+      "candidate_rows": 5756,
       "error_type": null,
       "returncode": null,
       "cache_only": false,
@@ -344,15 +344,15 @@
       "sigma": 60
     },
     "ghostnet": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "ghostnet_100.in1k",
-      "candidate_rows": 5000,
+      "candidate_rows": 5549,
       "error_type": null,
       "returncode": null,
       "cache_only": false,
       "online_attempts": 1,
       "gpu": 0,
-      "sigma": 50
+      "sigma": 60
     },
     "mobileone": {
       "state": "ready",
@@ -721,8 +721,8 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 50,
-      "shard": 24
+      "sigma": 60,
+      "shard": 28
     },
     "wideresnet50": {
       "stage": "compute",
@@ -3402,9 +3402,9 @@
         "minimum_retention": 0.0
       },
       "60": {
-        "n": 993,
-        "complete": false,
-        "summary_n": 975,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.0
       },
       "70": {
@@ -3464,10 +3464,10 @@
         "minimum_retention": 0.0
       },
       "60": {
-        "n": 629,
+        "n": 756,
         "complete": false,
-        "summary_n": 625,
-        "minimum_retention": 0.00024248302618816686
+        "summary_n": 750,
+        "minimum_retention": 0.0
       },
       "70": {
         "n": 0,
@@ -3526,10 +3526,10 @@
         "minimum_retention": 0.0
       },
       "60": {
-        "n": 0,
+        "n": 549,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 525,
+        "minimum_retention": 0.0
       },
       "70": {
         "n": 0,
@@ -4239,9 +4239,9 @@
       }
     }
   },
-  "candidate_rows": 209245,
+  "candidate_rows": 209928,
   "inherited_candidate_rows": 205623,
-  "new_candidate_rows": 3622,
+  "new_candidate_rows": 4305,
   "candidate_base_complete": 31,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4462,18 +4462,18 @@
     }
   },
   "gpu": {
-    "0": {
-      "model": "resnext50",
-      "sigma": 60,
-      "rows": 993,
-      "started": 1798081069.989968,
-      "task_kind": "compute"
-    },
     "1": {
       "model": "wideresnet50",
       "sigma": 60,
-      "rows": 630,
+      "rows": 756,
       "started": 1798081219.245258,
+      "task_kind": "compute"
+    },
+    "0": {
+      "model": "ghostnet",
+      "sigma": 60,
+      "rows": 550,
+      "started": 1798082181.358412,
       "task_kind": "compute"
     }
   },
@@ -4502,9 +4502,9 @@
     "rest_health": {
       "version": "0.6.3-git-primary",
       "error_type": null,
-      "non_live_pending": 6,
-      "live_pending": 3,
-      "observed_at": 1798082166.7985513,
+      "non_live_pending": 0,
+      "live_pending": 2,
+      "observed_at": 1798082349.5319676,
       "transport": "git_ack"
     }
   },
