@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798088320.764703,
+  "timestamp": 1798088534.0748506,
   "deadline": 1798251242.3165185,
   "priority_policy": "imagenet-vision-only-shard28r2",
   "states": {
@@ -2364,20 +2364,20 @@
     "1": {
       "model": "hrnet",
       "sigma": 70,
-      "rows": 753,
+      "rows": 875,
       "started": 1798086968.5274642,
       "task_kind": "compute"
     },
     "0": {
-      "model": "davit",
+      "model": "pit",
       "sigma": 70,
-      "rows": 991,
-      "started": 1798087446.5995612,
+      "rows": 484,
+      "started": 1798088329.8074594,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1798088320.764703,
+    "timestamp": 1798088534.0748506,
     "campaign_shard": 28,
     "phase": "non_detection",
     "priority_policy": "imagenet-vision-only-shard28r2",
@@ -2746,7 +2746,7 @@
       "hrnet": {
         "state": "running",
         "candidate_checkpoint": "hrnet_w32.ms_in1k",
-        "candidate_rows": 6753,
+        "candidate_rows": 6875,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -2775,9 +2775,9 @@
         "sigma": 60
       },
       "davit": {
-        "state": "running",
+        "state": "ready",
         "candidate_checkpoint": "davit_tiny.msft_in1k",
-        "candidate_rows": 6991,
+        "candidate_rows": 7000,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -2786,15 +2786,15 @@
         "sigma": 70
       },
       "pit": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "pit_s_224.in1k",
-        "candidate_rows": 6000,
+        "candidate_rows": 6484,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
         "online_attempts": 1,
         "gpu": 0,
-        "sigma": 60
+        "sigma": 70
       },
       "twins": {
         "state": "ready",
@@ -3162,7 +3162,7 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 60,
+        "sigma": 70,
         "shard": 28
       },
       "pit": {
@@ -6034,9 +6034,9 @@
           "minimum_retention": 0.00025284450063211124
         },
         "70": {
-          "n": 753,
+          "n": 875,
           "complete": false,
-          "summary_n": 750,
+          "summary_n": 875,
           "minimum_retention": 0.00025284450063211124
         },
         "80": {
@@ -6220,9 +6220,9 @@
           "minimum_retention": 0.0
         },
         "70": {
-          "n": 991,
-          "complete": false,
-          "summary_n": 975,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.0
         },
         "80": {
@@ -6282,10 +6282,10 @@
           "minimum_retention": 0.0
         },
         "70": {
-          "n": 0,
+          "n": 484,
           "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "summary_n": 475,
+          "minimum_retention": 0.0
         },
         "80": {
           "n": 0,
@@ -6617,9 +6617,9 @@
         }
       }
     },
-    "candidate_rows": 223367,
+    "candidate_rows": 223982,
     "inherited_candidate_rows": 205623,
-    "new_candidate_rows": 17744,
+    "new_candidate_rows": 18359,
     "candidate_base_complete": 31,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6843,15 +6843,15 @@
       "1": {
         "model": "hrnet",
         "sigma": 70,
-        "rows": 753,
+        "rows": 875,
         "started": 1798086968.5274642,
         "task_kind": "compute"
       },
       "0": {
-        "model": "davit",
+        "model": "pit",
         "sigma": 70,
-        "rows": 991,
-        "started": 1798087446.5995612,
+        "rows": 484,
+        "started": 1798088329.8074594,
         "task_kind": "compute"
       }
     },
@@ -6880,9 +6880,9 @@
       "rest_health": {
         "version": "0.6.3-git-primary",
         "error_type": null,
-        "non_live_pending": 7,
+        "non_live_pending": 14,
         "live_pending": 3,
-        "observed_at": 1798088315.7287884,
+        "observed_at": 1798088529.0514963,
         "transport": "git_ack"
       }
     },
