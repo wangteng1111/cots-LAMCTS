@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798112882.6429467,
+  "timestamp": 1798113035.207683,
   "campaign_shard": 29,
   "phase": "non_detection",
   "priority_policy": "coat-first-visual-extensions-independent-asr",
@@ -19,11 +19,13 @@
       "candidate_rows": 5000
     },
     "swinv2base": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "swinv2_base_window12to16_192to256.ms_in22k_ft_in1k",
-      "candidate_rows": 5000,
+      "candidate_rows": 5013,
       "error_type": null,
-      "returncode": null
+      "returncode": null,
+      "gpu": 1,
+      "sigma": 60
     },
     "nfnet": {
       "state": "ready",
@@ -408,7 +410,7 @@
     "coat": {
       "state": "running",
       "candidate_checkpoint": "coat_tiny.in1k",
-      "candidate_rows": 7297,
+      "candidate_rows": 7384,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -460,11 +462,11 @@
       "online_attempts": 0
     },
     "sam": {
-      "state": "running",
+      "state": "ready",
       "candidate_checkpoint": "facebook/sam-vit-base",
-      "candidate_rows": 5983,
+      "candidate_rows": 6000,
       "error_type": null,
-      "returncode": null,
+      "returncode": 0,
       "cache_only": false,
       "online_attempts": 1,
       "gpu": 1,
@@ -852,8 +854,8 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 50,
-      "shard": 24
+      "sigma": 60,
+      "shard": 29
     },
     "mask2former": {
       "stage": "prepare",
@@ -1088,10 +1090,10 @@
         "minimum_retention": 0.0002285714285714286
       },
       "60": {
-        "n": 0,
+        "n": 13,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 1,
+        "minimum_retention": 0.001142857142857143
       },
       "70": {
         "n": 0,
@@ -3828,9 +3830,9 @@
         "minimum_retention": 0.0
       },
       "80": {
-        "n": 297,
+        "n": 384,
         "complete": false,
-        "summary_n": 275,
+        "summary_n": 375,
         "minimum_retention": 0.00025119316754584274
       },
       "90": {
@@ -4126,10 +4128,10 @@
         "minimum_retention": 1.1196441268431464e-05
       },
       "60": {
-        "n": 983,
-        "complete": false,
-        "summary_n": 975,
-        "minimum_retention": 1.291763884946225e-05
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
+        "minimum_retention": 2.9791231889633024e-06
       },
       "70": {
         "n": 0,
@@ -4281,9 +4283,9 @@
       }
     }
   },
-  "candidate_rows": 262903,
+  "candidate_rows": 263020,
   "inherited_candidate_rows": 255623,
-  "new_candidate_rows": 7280,
+  "new_candidate_rows": 7397,
   "candidate_base_complete": 31,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4504,18 +4506,18 @@
     }
   },
   "gpu": {
-    "1": {
-      "model": "sam",
-      "sigma": 60,
-      "rows": 983,
-      "started": 1798110568.6832387,
-      "task_kind": "compute"
-    },
     "0": {
       "model": "coat",
       "sigma": 80,
-      "rows": 297,
+      "rows": 384,
       "started": 1798112329.5928288,
+      "task_kind": "compute"
+    },
+    "1": {
+      "model": "swinv2base",
+      "sigma": 60,
+      "rows": 13,
+      "started": 1798112922.2286077,
       "task_kind": "compute"
     }
   },
@@ -4544,9 +4546,9 @@
     "rest_health": {
       "version": "0.6.3-git-primary",
       "error_type": null,
-      "non_live_pending": 7,
-      "live_pending": 3,
-      "observed_at": 1798112880.8015099,
+      "non_live_pending": 0,
+      "live_pending": 0,
+      "observed_at": 1798113033.558989,
       "transport": "git_ack"
     }
   },
