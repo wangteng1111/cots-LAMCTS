@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798093864.5016937,
+  "timestamp": 1798094108.0446205,
   "campaign_shard": 28,
   "phase": "non_detection",
   "priority_policy": "imagenet-vision-only-shard28r2",
@@ -300,9 +300,9 @@
       "sigma": 100
     },
     "regnetx032": {
-      "state": "running",
+      "state": "ready",
       "candidate_checkpoint": "regnetx_032.pycls_in1k",
-      "candidate_rows": 8989,
+      "candidate_rows": 9000,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -313,7 +313,7 @@
     "regnety032": {
       "state": "running",
       "candidate_checkpoint": "regnety_032.pycls_in1k",
-      "candidate_rows": 8353,
+      "candidate_rows": 8655,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
@@ -322,15 +322,15 @@
       "sigma": 90
     },
     "resnext50": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "resnext50_32x4d.a1_in1k",
-      "candidate_rows": 8000,
+      "candidate_rows": 8330,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
       "online_attempts": 1,
       "gpu": 1,
-      "sigma": 80
+      "sigma": 90
     },
     "wideresnet50": {
       "state": "ready",
@@ -705,7 +705,7 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 80,
+      "sigma": 90,
       "shard": 28
     },
     "regnety032": {
@@ -3296,9 +3296,9 @@
         "minimum_retention": 0.0
       },
       "90": {
-        "n": 989,
-        "complete": false,
-        "summary_n": 975,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.0
       },
       "100": {
@@ -3358,9 +3358,9 @@
         "minimum_retention": 0.0
       },
       "90": {
-        "n": 353,
+        "n": 655,
         "complete": false,
-        "summary_n": 350,
+        "summary_n": 650,
         "minimum_retention": 0.0
       },
       "100": {
@@ -3420,10 +3420,10 @@
         "minimum_retention": 0.0
       },
       "90": {
-        "n": 0,
+        "n": 330,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 325,
+        "minimum_retention": 0.0
       },
       "100": {
         "n": 0,
@@ -4239,9 +4239,9 @@
       }
     }
   },
-  "candidate_rows": 236965,
+  "candidate_rows": 237608,
   "inherited_candidate_rows": 205623,
-  "new_candidate_rows": 31342,
+  "new_candidate_rows": 31985,
   "candidate_base_complete": 31,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4462,18 +4462,18 @@
     }
   },
   "gpu": {
-    "1": {
-      "model": "regnetx032",
-      "sigma": 90,
-      "rows": 989,
-      "started": 1798093044.5367167,
-      "task_kind": "compute"
-    },
     "0": {
       "model": "regnety032",
       "sigma": 90,
-      "rows": 353,
+      "rows": 655,
       "started": 1798093553.204303,
+      "task_kind": "compute"
+    },
+    "1": {
+      "model": "resnext50",
+      "sigma": 90,
+      "rows": 331,
+      "started": 1798093873.5669014,
       "task_kind": "compute"
     }
   },
@@ -4503,8 +4503,8 @@
       "version": "0.6.3-git-primary",
       "error_type": null,
       "non_live_pending": 0,
-      "live_pending": 0,
-      "observed_at": 1798093863.7941916,
+      "live_pending": 2,
+      "observed_at": 1798094107.429299,
       "transport": "git_ack"
     }
   },
