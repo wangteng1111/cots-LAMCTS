@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798144028.5453928,
+  "timestamp": 1798144517.4115202,
   "deadline": 1798279688.2853868,
   "priority_policy": "coat-first-visual-extensions-independent-asr",
   "states": {
@@ -2364,32 +2364,32 @@
     "1": {
       "model": "clipl",
       "sigma": 90,
-      "rows": 648,
+      "rows": 714,
       "started": 1798139184.487837,
       "task_kind": "compute"
     },
     "0": {
-      "model": "efficientformerv2",
+      "model": "nfnet",
       "sigma": 100,
-      "rows": 1000,
-      "started": 1798143841.6188827,
+      "rows": 230,
+      "started": 1798144144.1395922,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1798144028.5453928,
+    "timestamp": 1798144517.4115202,
     "campaign_shard": 29,
     "phase": "non_detection",
     "priority_policy": "coat-first-visual-extensions-independent-asr",
     "tasks": {
       "repvit": {
-        "state": "ready",
+        "state": "completed_extension",
         "candidate_checkpoint": "repvit_m1_5.dist_450e_in1k",
-        "candidate_rows": 9000,
+        "candidate_rows": 10000,
         "error_type": null,
         "returncode": 0,
         "gpu": 0,
-        "sigma": 90
+        "sigma": 100
       },
       "convnextv2huge": {
         "state": "completed_candidate_base",
@@ -2406,18 +2406,18 @@
         "sigma": 90
       },
       "nfnet": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "dm_nfnet_f0",
-        "candidate_rows": 9000,
+        "candidate_rows": 9229,
         "error_type": null,
         "returncode": 0,
         "gpu": 0,
-        "sigma": 90
+        "sigma": 100
       },
       "efficientformerv2": {
-        "state": "running",
+        "state": "completed_extension",
         "candidate_checkpoint": "efficientformerv2_s2.snap_dist_in1k",
-        "candidate_rows": 9996,
+        "candidate_rows": 10000,
         "error_type": null,
         "returncode": 0,
         "gpu": 0,
@@ -2523,7 +2523,7 @@
       "clipl": {
         "state": "running",
         "candidate_checkpoint": "openai/clip-vit-large-patch14",
-        "candidate_rows": 8648,
+        "candidate_rows": 8714,
         "error_type": null,
         "returncode": 0,
         "gpu": 1,
@@ -3257,7 +3257,7 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 90,
+        "sigma": 100,
         "shard": 29
       },
       "repvit": {
@@ -3265,7 +3265,7 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 90,
+        "sigma": 100,
         "shard": 29
       },
       "nfnet": {
@@ -3386,10 +3386,10 @@
           "minimum_retention": 0.0
         },
         "100": {
-          "n": 0,
-          "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
+          "minimum_retention": 0.0
         }
       },
       "convnextv2huge": {
@@ -3572,10 +3572,10 @@
           "minimum_retention": 0.0
         },
         "100": {
-          "n": 0,
+          "n": 229,
           "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "summary_n": 225,
+          "minimum_retention": 0.0002436647173489279
         }
       },
       "efficientformerv2": {
@@ -3634,9 +3634,9 @@
           "minimum_retention": 0.0
         },
         "100": {
-          "n": 996,
-          "complete": false,
-          "summary_n": 975,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.0
         }
       },
@@ -4558,9 +4558,9 @@
           "minimum_retention": 0.0
         },
         "90": {
-          "n": 648,
+          "n": 714,
           "complete": false,
-          "summary_n": 625,
+          "summary_n": 700,
           "minimum_retention": 0.0
         },
         "100": {
@@ -6679,9 +6679,9 @@
         }
       }
     },
-    "candidate_rows": 289267,
+    "candidate_rows": 290566,
     "inherited_candidate_rows": 255623,
-    "new_candidate_rows": 33644,
+    "new_candidate_rows": 34943,
     "candidate_base_complete": 31,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6905,15 +6905,15 @@
       "1": {
         "model": "clipl",
         "sigma": 90,
-        "rows": 648,
+        "rows": 714,
         "started": 1798139184.487837,
         "task_kind": "compute"
       },
       "0": {
-        "model": "efficientformerv2",
+        "model": "nfnet",
         "sigma": 100,
-        "rows": 1000,
-        "started": 1798143841.6188827,
+        "rows": 230,
+        "started": 1798144144.1395922,
         "task_kind": "compute"
       }
     },
@@ -6941,10 +6941,10 @@
       "stage": "delegated_to_bridge_service",
       "rest_health": {
         "version": "0.6.3-git-primary",
-        "error_type": "exit_1",
-        "non_live_pending": 52,
-        "live_pending": 3,
-        "observed_at": 1798144028.4581158,
+        "error_type": null,
+        "non_live_pending": 0,
+        "live_pending": 2,
+        "observed_at": 1798144507.332991,
         "transport": "git_ack"
       }
     },
