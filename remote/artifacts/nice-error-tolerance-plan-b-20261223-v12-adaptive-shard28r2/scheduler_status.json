@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798085277.2555528,
+  "timestamp": 1798085459.5272315,
   "deadline": 1798251242.3165185,
   "priority_policy": "imagenet-vision-only-shard28r2",
   "states": {
@@ -2361,23 +2361,23 @@
   },
   "formal_rows_published": 293117,
   "gpu": {
-    "1": {
-      "model": "regnetx032",
-      "sigma": 70,
-      "rows": 952,
-      "started": 1798084488.7099316,
-      "task_kind": "compute"
-    },
     "0": {
       "model": "regnety032",
       "sigma": 70,
-      "rows": 147,
+      "rows": 361,
       "started": 1798085118.5303376,
+      "task_kind": "compute"
+    },
+    "1": {
+      "model": "resnext50",
+      "sigma": 70,
+      "rows": 100,
+      "started": 1798085316.663187,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1798085277.2555528,
+    "timestamp": 1798085459.5272315,
     "campaign_shard": 28,
     "phase": "non_detection",
     "priority_policy": "imagenet-vision-only-shard28r2",
@@ -2678,9 +2678,9 @@
         "sigma": 100
       },
       "regnetx032": {
-        "state": "running",
+        "state": "ready",
         "candidate_checkpoint": "regnetx_032.pycls_in1k",
-        "candidate_rows": 6952,
+        "candidate_rows": 7000,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -2691,7 +2691,7 @@
       "regnety032": {
         "state": "running",
         "candidate_checkpoint": "regnety_032.pycls_in1k",
-        "candidate_rows": 6146,
+        "candidate_rows": 6361,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -2700,15 +2700,15 @@
         "sigma": 70
       },
       "resnext50": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "resnext50_32x4d.a1_in1k",
-        "candidate_rows": 6000,
+        "candidate_rows": 6100,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
         "online_attempts": 1,
-        "gpu": 0,
-        "sigma": 60
+        "gpu": 1,
+        "sigma": 70
       },
       "wideresnet50": {
         "state": "ready",
@@ -3083,7 +3083,7 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 60,
+        "sigma": 70,
         "shard": 28
       },
       "regnety032": {
@@ -5662,9 +5662,9 @@
           "minimum_retention": 0.0
         },
         "70": {
-          "n": 952,
-          "complete": false,
-          "summary_n": 950,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.0
         },
         "80": {
@@ -5724,9 +5724,9 @@
           "minimum_retention": 0.0
         },
         "70": {
-          "n": 146,
+          "n": 361,
           "complete": false,
-          "summary_n": 125,
+          "summary_n": 350,
           "minimum_retention": 0.0
         },
         "80": {
@@ -5786,10 +5786,10 @@
           "minimum_retention": 0.0
         },
         "70": {
-          "n": 0,
+          "n": 100,
           "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "summary_n": 100,
+          "minimum_retention": 0.0002450379808870375
         },
         "80": {
           "n": 0,
@@ -6617,9 +6617,9 @@
         }
       }
     },
-    "candidate_rows": 216721,
+    "candidate_rows": 217084,
     "inherited_candidate_rows": 205623,
-    "new_candidate_rows": 11098,
+    "new_candidate_rows": 11461,
     "candidate_base_complete": 31,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6840,18 +6840,18 @@
       }
     },
     "gpu": {
-      "1": {
-        "model": "regnetx032",
-        "sigma": 70,
-        "rows": 952,
-        "started": 1798084488.7099316,
-        "task_kind": "compute"
-      },
       "0": {
         "model": "regnety032",
         "sigma": 70,
-        "rows": 147,
+        "rows": 361,
         "started": 1798085118.5303376,
+        "task_kind": "compute"
+      },
+      "1": {
+        "model": "resnext50",
+        "sigma": 70,
+        "rows": 100,
+        "started": 1798085316.663187,
         "task_kind": "compute"
       }
     },
@@ -6880,9 +6880,9 @@
       "rest_health": {
         "version": "0.6.3-git-primary",
         "error_type": null,
-        "non_live_pending": 0,
-        "live_pending": 0,
-        "observed_at": 1798085276.6837409,
+        "non_live_pending": 17,
+        "live_pending": 1,
+        "observed_at": 1798085459.474057,
         "transport": "git_ack"
       }
     },
