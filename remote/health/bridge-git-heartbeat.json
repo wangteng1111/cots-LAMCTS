@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798086475.4400392
+      "timestamp": 1798086596.8782291
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798086473.964721
+    "last_success_unix": 1798086599.3411012
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1047,17 +1047,17 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "75",
+      "temperature_c": "69",
       "utilization_pct": "100"
     },
     {
       "index": 1,
-      "memory_free_mb": 29696,
+      "memory_free_mb": 29284,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "66",
-      "utilization_pct": "8"
+      "temperature_c": "82",
+      "utilization_pct": "99"
     }
   ],
   "gpu_error": null,
@@ -1104,16 +1104,16 @@
       "gpu": {
         "0": {
           "model": "wideresnet50",
-          "rows": 301,
+          "rows": 387,
           "sigma": 70,
           "started": 1798086003.1345353,
           "task_kind": "compute"
         },
         "1": {
-          "model": "ghostnet",
-          "rows": 0,
+          "model": "mobileone",
+          "rows": 64,
           "sigma": 70,
-          "started": 1798086453.861911,
+          "started": 1798086527.286595,
           "task_kind": "compute"
         }
       },
@@ -3475,7 +3475,7 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1798086463.332087,
+      "timestamp": 1798086585.0832217,
       "validation": {
         "attempt_history": {
           "albert": {
@@ -3630,7 +3630,7 @@
             "error_type": null,
             "returncode": 0,
             "shard": 28,
-            "sigma": 60,
+            "sigma": 70,
             "stage": "compute",
             "state": "ready"
           },
@@ -5144,10 +5144,10 @@
               "summary_n": 1000
             },
             "70": {
-              "complete": false,
-              "minimum_retention": null,
-              "n": 0,
-              "summary_n": 0
+              "complete": true,
+              "minimum_retention": 0.0,
+              "n": 1000,
+              "summary_n": 1000
             },
             "80": {
               "complete": false,
@@ -5703,9 +5703,9 @@
             },
             "70": {
               "complete": false,
-              "minimum_retention": null,
-              "n": 0,
-              "summary_n": 0
+              "minimum_retention": 0.0,
+              "n": 64,
+              "summary_n": 50
             },
             "80": {
               "complete": false,
@@ -7192,8 +7192,8 @@
             "70": {
               "complete": false,
               "minimum_retention": 0.0,
-              "n": 301,
-              "summary_n": 300
+              "n": 387,
+              "summary_n": 375
             },
             "80": {
               "complete": false,
@@ -7209,7 +7209,7 @@
             }
           }
         },
-        "candidate_rows": 218924,
+        "candidate_rows": 220074,
         "deferred_detection": [
           "yolov8",
           "yolov10",
@@ -7446,16 +7446,16 @@
         "gpu": {
           "0": {
             "model": "wideresnet50",
-            "rows": 301,
+            "rows": 387,
             "sigma": 70,
             "started": 1798086003.1345353,
             "task_kind": "compute"
           },
           "1": {
-            "model": "ghostnet",
-            "rows": 0,
+            "model": "mobileone",
+            "rows": 64,
             "sigma": 70,
-            "started": 1798086453.861911,
+            "started": 1798086527.286595,
             "task_kind": "compute"
           }
         },
@@ -7489,7 +7489,7 @@
           "mode": "offline",
           "online_admission": false
         },
-        "new_candidate_rows": 13301,
+        "new_candidate_rows": 14451,
         "nms_paired_trials": 0,
         "non_detection_pending_adapter": 36,
         "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
@@ -7668,13 +7668,13 @@
           "ghostnet": {
             "cache_only": false,
             "candidate_checkpoint": "ghostnet_100.in1k",
-            "candidate_rows": 6000,
+            "candidate_rows": 7000,
             "error_type": null,
             "gpu": 1,
             "online_attempts": 1,
             "returncode": 0,
             "sigma": 70,
-            "state": "running"
+            "state": "ready"
           },
           "hrnet": {
             "cache_only": false,
@@ -7737,13 +7737,13 @@
           "mobileone": {
             "cache_only": false,
             "candidate_checkpoint": "mobileone_s1.apple_in1k",
-            "candidate_rows": 6000,
+            "candidate_rows": 6064,
             "error_type": null,
-            "gpu": 0,
+            "gpu": 1,
             "online_attempts": 1,
             "returncode": 0,
-            "sigma": 60,
-            "state": "ready"
+            "sigma": 70,
+            "state": "running"
           },
           "modernbert": {
             "cache_only": true,
@@ -7968,7 +7968,7 @@
           "wideresnet50": {
             "cache_only": false,
             "candidate_checkpoint": "wide_resnet50_2.racm_in1k",
-            "candidate_rows": 6301,
+            "candidate_rows": 6387,
             "error_type": null,
             "gpu": 0,
             "online_attempts": 1,
@@ -7977,13 +7977,13 @@
             "state": "running"
           }
         },
-        "timestamp": 1798086463.332087,
+        "timestamp": 1798086585.0832217,
         "transport_recovery": {
           "rest_health": {
             "error_type": null,
             "live_pending": 3,
-            "non_live_pending": 7,
-            "observed_at": 1798086458.8140798,
+            "non_live_pending": 17,
+            "observed_at": 1798086580.7322521,
             "transport": "git_ack",
             "version": "0.6.3-git-primary"
           },
@@ -7994,16 +7994,16 @@
     }
   },
   "loadavg": [
-    3.21142578125,
-    2.525390625,
-    2.4091796875
+    2.90576171875,
+    2.69775390625,
+    2.4892578125
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1798080242.0742133,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1798086475.4400392,
+  "local_supervisor_updated_at": 1798086596.8782291,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 26,
+  "outbox_count": 36,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -8012,7 +8012,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798086475.4400392
+      "timestamp": 1798086596.8782291
     },
     {
       "exit_time": 1798039508.740877,
@@ -8291,19 +8291,19 @@
   "rest_publisher_health": {
     "acknowledged": 0,
     "archive_error": null,
-    "audit_checked_at": 1798086469.4877813,
+    "audit_checked_at": 1798086559.5271409,
     "audit_error": null,
     "audit_pending": {
       "nice-et-whisper-diagnostic-20261223-28": 1
     },
     "error_type": null,
-    "git_ack_total": 10000,
+    "git_ack_total": 10062,
     "initial_paths_remaining": 0,
     "live_pending": 3,
-    "non_live_pending": 23,
-    "observed_at": 1798086479.0742676,
-    "oldest_non_live_sec": 33.6,
-    "outbox_count": 26,
+    "non_live_pending": 33,
+    "observed_at": 1798086600.981656,
+    "oldest_non_live_sec": 34.2,
+    "outbox_count": 36,
     "rest_ack_total": 68,
     "startup_pending": false,
     "transport": "git_ack",
@@ -8347,16 +8347,16 @@
     "gpu": {
       "0": {
         "model": "wideresnet50",
-        "rows": 301,
+        "rows": 387,
         "sigma": 70,
         "started": 1798086003.1345353,
         "task_kind": "compute"
       },
       "1": {
-        "model": "ghostnet",
-        "rows": 0,
+        "model": "mobileone",
+        "rows": 64,
         "sigma": 70,
-        "started": 1798086453.861911,
+        "started": 1798086527.286595,
         "task_kind": "compute"
       }
     },
@@ -10718,7 +10718,7 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1798086463.332087,
+    "timestamp": 1798086585.0832217,
     "validation": {
       "attempt_history": {
         "albert": {
@@ -10873,7 +10873,7 @@
           "error_type": null,
           "returncode": 0,
           "shard": 28,
-          "sigma": 60,
+          "sigma": 70,
           "stage": "compute",
           "state": "ready"
         },
@@ -12387,10 +12387,10 @@
             "summary_n": 1000
           },
           "70": {
-            "complete": false,
-            "minimum_retention": null,
-            "n": 0,
-            "summary_n": 0
+            "complete": true,
+            "minimum_retention": 0.0,
+            "n": 1000,
+            "summary_n": 1000
           },
           "80": {
             "complete": false,
@@ -12946,9 +12946,9 @@
           },
           "70": {
             "complete": false,
-            "minimum_retention": null,
-            "n": 0,
-            "summary_n": 0
+            "minimum_retention": 0.0,
+            "n": 64,
+            "summary_n": 50
           },
           "80": {
             "complete": false,
@@ -14435,8 +14435,8 @@
           "70": {
             "complete": false,
             "minimum_retention": 0.0,
-            "n": 301,
-            "summary_n": 300
+            "n": 387,
+            "summary_n": 375
           },
           "80": {
             "complete": false,
@@ -14452,7 +14452,7 @@
           }
         }
       },
-      "candidate_rows": 218924,
+      "candidate_rows": 220074,
       "deferred_detection": [
         "yolov8",
         "yolov10",
@@ -14689,16 +14689,16 @@
       "gpu": {
         "0": {
           "model": "wideresnet50",
-          "rows": 301,
+          "rows": 387,
           "sigma": 70,
           "started": 1798086003.1345353,
           "task_kind": "compute"
         },
         "1": {
-          "model": "ghostnet",
-          "rows": 0,
+          "model": "mobileone",
+          "rows": 64,
           "sigma": 70,
-          "started": 1798086453.861911,
+          "started": 1798086527.286595,
           "task_kind": "compute"
         }
       },
@@ -14732,7 +14732,7 @@
         "mode": "offline",
         "online_admission": false
       },
-      "new_candidate_rows": 13301,
+      "new_candidate_rows": 14451,
       "nms_paired_trials": 0,
       "non_detection_pending_adapter": 36,
       "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
@@ -14911,13 +14911,13 @@
         "ghostnet": {
           "cache_only": false,
           "candidate_checkpoint": "ghostnet_100.in1k",
-          "candidate_rows": 6000,
+          "candidate_rows": 7000,
           "error_type": null,
           "gpu": 1,
           "online_attempts": 1,
           "returncode": 0,
           "sigma": 70,
-          "state": "running"
+          "state": "ready"
         },
         "hrnet": {
           "cache_only": false,
@@ -14980,13 +14980,13 @@
         "mobileone": {
           "cache_only": false,
           "candidate_checkpoint": "mobileone_s1.apple_in1k",
-          "candidate_rows": 6000,
+          "candidate_rows": 6064,
           "error_type": null,
-          "gpu": 0,
+          "gpu": 1,
           "online_attempts": 1,
           "returncode": 0,
-          "sigma": 60,
-          "state": "ready"
+          "sigma": 70,
+          "state": "running"
         },
         "modernbert": {
           "cache_only": true,
@@ -15211,7 +15211,7 @@
         "wideresnet50": {
           "cache_only": false,
           "candidate_checkpoint": "wide_resnet50_2.racm_in1k",
-          "candidate_rows": 6301,
+          "candidate_rows": 6387,
           "error_type": null,
           "gpu": 0,
           "online_attempts": 1,
@@ -15220,13 +15220,13 @@
           "state": "running"
         }
       },
-      "timestamp": 1798086463.332087,
+      "timestamp": 1798086585.0832217,
       "transport_recovery": {
         "rest_health": {
           "error_type": null,
           "live_pending": 3,
-          "non_live_pending": 7,
-          "observed_at": 1798086458.8140798,
+          "non_live_pending": 17,
+          "observed_at": 1798086580.7322521,
           "transport": "git_ack",
           "version": "0.6.3-git-primary"
         },
@@ -15238,7 +15238,7 @@
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798086479.6401842,
+  "timestamp": 1798086602.609952,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
