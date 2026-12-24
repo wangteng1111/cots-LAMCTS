@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798082689.691321,
+  "timestamp": 1798082720.067943,
   "campaign_shard": 28,
   "phase": "non_detection",
   "priority_policy": "imagenet-vision-only-shard28r2",
@@ -333,11 +333,11 @@
       "sigma": 60
     },
     "wideresnet50": {
-      "state": "running",
+      "state": "ready",
       "candidate_checkpoint": "wide_resnet50_2.racm_in1k",
-      "candidate_rows": 5988,
+      "candidate_rows": 6000,
       "error_type": null,
-      "returncode": null,
+      "returncode": 0,
       "cache_only": false,
       "online_attempts": 1,
       "gpu": 1,
@@ -357,7 +357,7 @@
     "mobileone": {
       "state": "running",
       "candidate_checkpoint": "mobileone_s1.apple_in1k",
-      "candidate_rows": 5362,
+      "candidate_rows": 5420,
       "error_type": null,
       "returncode": null,
       "cache_only": false,
@@ -366,15 +366,15 @@
       "sigma": 60
     },
     "hrnet": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "hrnet_w32.ms_in1k",
       "candidate_rows": 5000,
       "error_type": null,
       "returncode": null,
       "cache_only": false,
       "online_attempts": 1,
-      "gpu": 0,
-      "sigma": 50
+      "gpu": 1,
+      "sigma": 60
     },
     "levit": {
       "state": "blocked_prepare",
@@ -729,8 +729,8 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 50,
-      "shard": 24
+      "sigma": 60,
+      "shard": 28
     },
     "ghostnet": {
       "stage": "compute",
@@ -3464,9 +3464,9 @@
         "minimum_retention": 0.0
       },
       "60": {
-        "n": 988,
-        "complete": false,
-        "summary_n": 975,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.0
       },
       "70": {
@@ -3588,9 +3588,9 @@
         "minimum_retention": 0.0
       },
       "60": {
-        "n": 362,
+        "n": 420,
         "complete": false,
-        "summary_n": 350,
+        "summary_n": 400,
         "minimum_retention": 0.0
       },
       "70": {
@@ -4239,9 +4239,9 @@
       }
     }
   },
-  "candidate_rows": 210973,
+  "candidate_rows": 211043,
   "inherited_candidate_rows": 205623,
-  "new_candidate_rows": 5350,
+  "new_candidate_rows": 5420,
   "candidate_base_complete": 31,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4462,18 +4462,18 @@
     }
   },
   "gpu": {
-    "1": {
-      "model": "wideresnet50",
-      "sigma": 60,
-      "rows": 988,
-      "started": 1798081219.245258,
-      "task_kind": "compute"
-    },
     "0": {
       "model": "mobileone",
       "sigma": 60,
-      "rows": 362,
+      "rows": 420,
       "started": 1798082467.2918735,
+      "task_kind": "compute"
+    },
+    "1": {
+      "model": "hrnet",
+      "sigma": 60,
+      "rows": 0,
+      "started": 1798082707.7354045,
       "task_kind": "compute"
     }
   },
@@ -4502,9 +4502,9 @@
     "rest_health": {
       "version": "0.6.3-git-primary",
       "error_type": null,
-      "non_live_pending": 7,
-      "live_pending": 3,
-      "observed_at": 1798082684.415305,
+      "non_live_pending": 0,
+      "live_pending": 0,
+      "observed_at": 1798082714.8712997,
       "transport": "git_ack"
     }
   },
