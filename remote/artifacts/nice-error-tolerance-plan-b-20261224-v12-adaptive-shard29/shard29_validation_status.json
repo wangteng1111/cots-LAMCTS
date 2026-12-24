@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798145617.1466613,
+  "timestamp": 1798146136.4788558,
   "campaign_shard": 29,
   "phase": "non_detection",
   "priority_policy": "coat-first-visual-extensions-independent-asr",
@@ -28,9 +28,9 @@
       "sigma": 90
     },
     "nfnet": {
-      "state": "running",
+      "state": "completed_extension",
       "candidate_checkpoint": "dm_nfnet_f0",
-      "candidate_rows": 9972,
+      "candidate_rows": 10000,
       "error_type": null,
       "returncode": 0,
       "gpu": 0,
@@ -46,13 +46,13 @@
       "sigma": 100
     },
     "deeplab": {
-      "state": "ready",
+      "state": "completed_extension",
       "candidate_checkpoint": "deeplabv3_mobilenet_v3_large",
-      "candidate_rows": 9000,
+      "candidate_rows": 10000,
       "error_type": null,
       "returncode": 0,
       "gpu": 0,
-      "sigma": 90
+      "sigma": 100
     },
     "albert": {
       "state": "completed_candidate_base",
@@ -145,7 +145,7 @@
     "clipl": {
       "state": "running",
       "candidate_checkpoint": "openai/clip-vit-large-patch14",
-      "candidate_rows": 8863,
+      "candidate_rows": 8933,
       "error_type": null,
       "returncode": 0,
       "gpu": 1,
@@ -464,15 +464,15 @@
       "online_attempts": 0
     },
     "sam": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "facebook/sam-vit-base",
-      "candidate_rows": 9000,
+      "candidate_rows": 9184,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
       "online_attempts": 1,
       "gpu": 0,
-      "sigma": 90
+      "sigma": 100
     },
     "mask2former": {
       "state": "blocked_prepare",
@@ -501,7 +501,7 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 90,
+      "sigma": 100,
       "shard": 29
     },
     "llama32_1b": {
@@ -895,7 +895,7 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 90,
+      "sigma": 100,
       "shard": 29
     },
     "swinv2base": {
@@ -1194,9 +1194,9 @@
         "minimum_retention": 0.0
       },
       "100": {
-        "n": 972,
-        "complete": false,
-        "summary_n": 950,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.0
       }
     },
@@ -1318,10 +1318,10 @@
         "minimum_retention": 0.0
       },
       "100": {
-        "n": 0,
-        "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
+        "minimum_retention": 0.0
       }
     },
     "albert": {
@@ -2180,9 +2180,9 @@
         "minimum_retention": 0.0
       },
       "90": {
-        "n": 863,
+        "n": 933,
         "complete": false,
-        "summary_n": 850,
+        "summary_n": 925,
         "minimum_retention": 0.0
       },
       "100": {
@@ -4170,10 +4170,10 @@
         "minimum_retention": 0.0
       },
       "100": {
-        "n": 0,
+        "n": 184,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 175,
+        "minimum_retention": 0.0
       }
     },
     "mask2former": {
@@ -4301,9 +4301,9 @@
       }
     }
   },
-  "candidate_rows": 291458,
+  "candidate_rows": 292740,
   "inherited_candidate_rows": 255623,
-  "new_candidate_rows": 35835,
+  "new_candidate_rows": 37117,
   "candidate_base_complete": 31,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4527,15 +4527,15 @@
     "1": {
       "model": "clipl",
       "sigma": 90,
-      "rows": 863,
+      "rows": 933,
       "started": 1798139184.487837,
       "task_kind": "compute"
     },
     "0": {
-      "model": "nfnet",
+      "model": "sam",
       "sigma": 100,
-      "rows": 972,
-      "started": 1798144144.1395922,
+      "rows": 184,
+      "started": 1798145696.3009624,
       "task_kind": "compute"
     }
   },
@@ -4565,8 +4565,8 @@
       "version": "0.6.3-git-primary",
       "error_type": null,
       "non_live_pending": 5,
-      "live_pending": 3,
-      "observed_at": 1798145616.8651528,
+      "live_pending": 1,
+      "observed_at": 1798146126.4521165,
       "transport": "git_ack"
     }
   },
