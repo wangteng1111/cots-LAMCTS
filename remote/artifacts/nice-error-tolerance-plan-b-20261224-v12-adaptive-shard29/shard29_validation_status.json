@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798129337.7728963,
+  "timestamp": 1798129734.7282307,
   "campaign_shard": 29,
   "phase": "non_detection",
   "priority_policy": "coat-first-visual-extensions-independent-asr",
@@ -28,9 +28,9 @@
       "sigma": 70
     },
     "nfnet": {
-      "state": "running",
+      "state": "ready",
       "candidate_checkpoint": "dm_nfnet_f0",
-      "candidate_rows": 7980,
+      "candidate_rows": 8000,
       "error_type": null,
       "returncode": 0,
       "gpu": 1,
@@ -48,11 +48,11 @@
     "deeplab": {
       "state": "ready",
       "candidate_checkpoint": "deeplabv3_mobilenet_v3_large",
-      "candidate_rows": 7000,
+      "candidate_rows": 8000,
       "error_type": null,
       "returncode": 0,
       "gpu": 1,
-      "sigma": 70
+      "sigma": 80
     },
     "albert": {
       "state": "completed_candidate_base",
@@ -145,7 +145,7 @@
     "clipl": {
       "state": "running",
       "candidate_checkpoint": "openai/clip-vit-large-patch14",
-      "candidate_rows": 6834,
+      "candidate_rows": 6896,
       "error_type": null,
       "returncode": 0,
       "gpu": 0,
@@ -464,15 +464,15 @@
       "online_attempts": 0
     },
     "sam": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "facebook/sam-vit-base",
-      "candidate_rows": 7000,
+      "candidate_rows": 7135,
       "error_type": null,
       "returncode": 0,
       "cache_only": false,
       "online_attempts": 1,
       "gpu": 1,
-      "sigma": 70
+      "sigma": 80
     },
     "mask2former": {
       "state": "blocked_prepare",
@@ -501,7 +501,7 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 70,
+      "sigma": 80,
       "shard": 29
     },
     "llama32_1b": {
@@ -895,7 +895,7 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 70,
+      "sigma": 80,
       "shard": 29
     },
     "swinv2base": {
@@ -1182,9 +1182,9 @@
         "minimum_retention": 0.0
       },
       "80": {
-        "n": 980,
-        "complete": false,
-        "summary_n": 975,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.0
       },
       "90": {
@@ -1306,10 +1306,10 @@
         "minimum_retention": 0.0
       },
       "80": {
-        "n": 0,
-        "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
+        "minimum_retention": 0.0
       },
       "90": {
         "n": 0,
@@ -2168,9 +2168,9 @@
         "minimum_retention": 0.0
       },
       "70": {
-        "n": 834,
+        "n": 896,
         "complete": false,
-        "summary_n": 825,
+        "summary_n": 875,
         "minimum_retention": 0.0
       },
       "80": {
@@ -4158,10 +4158,10 @@
         "minimum_retention": 0.0
       },
       "80": {
-        "n": 0,
+        "n": 135,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 125,
+        "minimum_retention": 0.0
       },
       "90": {
         "n": 0,
@@ -4301,9 +4301,9 @@
       }
     }
   },
-  "candidate_rows": 277437,
+  "candidate_rows": 278654,
   "inherited_candidate_rows": 255623,
-  "new_candidate_rows": 21814,
+  "new_candidate_rows": 23031,
   "candidate_base_complete": 31,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4527,15 +4527,15 @@
     "0": {
       "model": "clipl",
       "sigma": 70,
-      "rows": 834,
+      "rows": 896,
       "started": 1798124037.0455568,
       "task_kind": "compute"
     },
     "1": {
-      "model": "nfnet",
+      "model": "sam",
       "sigma": 80,
-      "rows": 980,
-      "started": 1798127923.5989907,
+      "rows": 135,
+      "started": 1798129401.9436264,
       "task_kind": "compute"
     }
   },
@@ -4566,7 +4566,7 @@
       "error_type": null,
       "non_live_pending": 0,
       "live_pending": 0,
-      "observed_at": 1798129332.6602094,
+      "observed_at": 1798129729.544546,
       "transport": "git_ack"
     }
   },
