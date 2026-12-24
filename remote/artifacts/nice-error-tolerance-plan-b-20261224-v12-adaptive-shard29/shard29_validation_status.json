@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798118314.5842056,
+  "timestamp": 1798118710.817098,
   "campaign_shard": 29,
   "phase": "non_detection",
   "priority_policy": "coat-first-visual-extensions-independent-asr",
@@ -7,11 +7,11 @@
     "repvit": {
       "state": "ready",
       "candidate_checkpoint": "repvit_m1_5.dist_450e_in1k",
-      "candidate_rows": 6000,
+      "candidate_rows": 7000,
       "error_type": null,
       "returncode": 0,
       "gpu": 1,
-      "sigma": 60
+      "sigma": 70
     },
     "convnextv2huge": {
       "state": "completed_candidate_base",
@@ -28,18 +28,18 @@
       "sigma": 60
     },
     "nfnet": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "dm_nfnet_f0",
-      "candidate_rows": 6000,
+      "candidate_rows": 6139,
       "error_type": null,
       "returncode": 0,
       "gpu": 1,
-      "sigma": 60
+      "sigma": 70
     },
     "efficientformerv2": {
-      "state": "running",
+      "state": "ready",
       "candidate_checkpoint": "efficientformerv2_s2.snap_dist_in1k",
-      "candidate_rows": 6693,
+      "candidate_rows": 7000,
       "error_type": null,
       "returncode": 0,
       "gpu": 1,
@@ -145,7 +145,7 @@
     "clipl": {
       "state": "running",
       "candidate_checkpoint": "openai/clip-vit-large-patch14",
-      "candidate_rows": 5097,
+      "candidate_rows": 5158,
       "error_type": null,
       "returncode": null,
       "gpu": 0,
@@ -879,7 +879,7 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 60,
+      "sigma": 70,
       "shard": 29
     },
     "repvit": {
@@ -887,7 +887,7 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 60,
+      "sigma": 70,
       "shard": 29
     },
     "nfnet": {
@@ -982,10 +982,10 @@
         "minimum_retention": 0.0
       },
       "70": {
-        "n": 0,
-        "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
+        "minimum_retention": 0.0
       },
       "80": {
         "n": 0,
@@ -1168,10 +1168,10 @@
         "minimum_retention": 0.0
       },
       "70": {
-        "n": 0,
+        "n": 139,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 125,
+        "minimum_retention": 0.0002436647173489279
       },
       "80": {
         "n": 0,
@@ -1230,9 +1230,9 @@
         "minimum_retention": 0.0
       },
       "70": {
-        "n": 693,
-        "complete": false,
-        "summary_n": 675,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.0
       },
       "80": {
@@ -2154,10 +2154,10 @@
         "minimum_retention": 0.0
       },
       "60": {
-        "n": 97,
+        "n": 158,
         "complete": false,
-        "summary_n": 75,
-        "minimum_retention": 0.0005583472920156337
+        "summary_n": 150,
+        "minimum_retention": 0.00027917364600781687
       },
       "70": {
         "n": 0,
@@ -4293,9 +4293,9 @@
       }
     }
   },
-  "candidate_rows": 267413,
+  "candidate_rows": 268920,
   "inherited_candidate_rows": 255623,
-  "new_candidate_rows": 11790,
+  "new_candidate_rows": 13297,
   "candidate_base_complete": 31,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4519,15 +4519,15 @@
     "0": {
       "model": "clipl",
       "sigma": 60,
-      "rows": 97,
+      "rows": 159,
       "started": 1798117670.337972,
       "task_kind": "compute"
     },
     "1": {
-      "model": "efficientformerv2",
+      "model": "nfnet",
       "sigma": 70,
-      "rows": 696,
-      "started": 1798118174.1467369,
+      "rows": 139,
+      "started": 1798118473.1435611,
       "task_kind": "compute"
     }
   },
@@ -4558,7 +4558,7 @@
       "error_type": null,
       "non_live_pending": 17,
       "live_pending": 3,
-      "observed_at": 1798118308.8106227,
+      "observed_at": 1798118705.3639305,
       "transport": "git_ack"
     }
   },
