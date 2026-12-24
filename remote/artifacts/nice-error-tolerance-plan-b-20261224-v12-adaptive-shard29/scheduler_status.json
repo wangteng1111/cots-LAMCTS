@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798131750.332627,
+  "timestamp": 1798131963.981111,
   "deadline": 1798279688.2853868,
   "priority_policy": "coat-first-visual-extensions-independent-asr",
   "states": {
@@ -2361,23 +2361,23 @@
   },
   "formal_rows_published": 293117,
   "gpu": {
-    "1": {
-      "model": "sam",
-      "sigma": 80,
-      "rows": 994,
-      "started": 1798129401.9436264,
-      "task_kind": "compute"
-    },
     "0": {
       "model": "swinv2base",
       "sigma": 80,
-      "rows": 285,
+      "rows": 331,
       "started": 1798130388.174043,
+      "task_kind": "compute"
+    },
+    "1": {
+      "model": "clipl",
+      "sigma": 80,
+      "rows": 23,
+      "started": 1798131765.391917,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1798131750.332627,
+    "timestamp": 1798131963.981111,
     "campaign_shard": 29,
     "phase": "non_detection",
     "priority_policy": "coat-first-visual-extensions-independent-asr",
@@ -2399,7 +2399,7 @@
       "swinv2base": {
         "state": "running",
         "candidate_checkpoint": "swinv2_base_window12to16_192to256.ms_in22k_ft_in1k",
-        "candidate_rows": 7285,
+        "candidate_rows": 7331,
         "error_type": null,
         "returncode": 0,
         "gpu": 0,
@@ -2521,13 +2521,13 @@
         "candidate_rows": 0
       },
       "clipl": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "openai/clip-vit-large-patch14",
-        "candidate_rows": 7000,
+        "candidate_rows": 7023,
         "error_type": null,
         "returncode": 0,
-        "gpu": 0,
-        "sigma": 70
+        "gpu": 1,
+        "sigma": 80
       },
       "modernbert": {
         "state": "blocked_prepare",
@@ -2842,9 +2842,9 @@
         "online_attempts": 0
       },
       "sam": {
-        "state": "running",
+        "state": "ready",
         "candidate_checkpoint": "facebook/sam-vit-base",
-        "candidate_rows": 7994,
+        "candidate_rows": 8000,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -3234,7 +3234,7 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 70,
+        "sigma": 80,
         "shard": 29
       },
       "mask2former": {
@@ -3498,9 +3498,9 @@
           "minimum_retention": 0.0
         },
         "80": {
-          "n": 285,
+          "n": 331,
           "complete": false,
-          "summary_n": 275,
+          "summary_n": 325,
           "minimum_retention": 0.0002285714285714286
         },
         "90": {
@@ -4552,10 +4552,10 @@
           "minimum_retention": 0.0
         },
         "80": {
-          "n": 0,
+          "n": 23,
           "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "summary_n": 1,
+          "minimum_retention": 0.001954215522054718
         },
         "90": {
           "n": 0,
@@ -6536,9 +6536,9 @@
           "minimum_retention": 0.0
         },
         "80": {
-          "n": 994,
-          "complete": false,
-          "summary_n": 975,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.0
         },
         "90": {
@@ -6679,9 +6679,9 @@
         }
       }
     },
-    "candidate_rows": 279902,
+    "candidate_rows": 279977,
     "inherited_candidate_rows": 255623,
-    "new_candidate_rows": 24279,
+    "new_candidate_rows": 24354,
     "candidate_base_complete": 31,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6902,18 +6902,18 @@
       }
     },
     "gpu": {
-      "1": {
-        "model": "sam",
-        "sigma": 80,
-        "rows": 994,
-        "started": 1798129401.9436264,
-        "task_kind": "compute"
-      },
       "0": {
         "model": "swinv2base",
         "sigma": 80,
-        "rows": 285,
+        "rows": 331,
         "started": 1798130388.174043,
+        "task_kind": "compute"
+      },
+      "1": {
+        "model": "clipl",
+        "sigma": 80,
+        "rows": 23,
+        "started": 1798131765.391917,
         "task_kind": "compute"
       }
     },
@@ -6941,10 +6941,10 @@
       "stage": "delegated_to_bridge_service",
       "rest_health": {
         "version": "0.6.3-git-primary",
-        "error_type": null,
-        "non_live_pending": 7,
-        "live_pending": 3,
-        "observed_at": 1798131744.0050826,
+        "error_type": "exit_1",
+        "non_live_pending": 17,
+        "live_pending": 2,
+        "observed_at": 1798131952.3704827,
         "transport": "git_ack"
       }
     },
