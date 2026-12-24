@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798090665.934421,
+  "timestamp": 1798091274.5066981,
   "deadline": 1798251242.3165185,
   "priority_policy": "imagenet-vision-only-shard28r2",
   "states": {
@@ -2361,23 +2361,23 @@
   },
   "formal_rows_published": 293117,
   "gpu": {
-    "1": {
-      "model": "resnext50",
-      "sigma": 80,
-      "rows": 981,
-      "started": 1798089588.0211203,
-      "task_kind": "compute"
-    },
     "0": {
       "model": "wideresnet50",
       "sigma": 80,
-      "rows": 149,
+      "rows": 582,
       "started": 1798090418.7693322,
+      "task_kind": "compute"
+    },
+    "1": {
+      "model": "hrnet",
+      "sigma": 80,
+      "rows": 225,
+      "started": 1798090851.4094152,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1798090665.934421,
+    "timestamp": 1798091274.5066981,
     "campaign_shard": 28,
     "phase": "non_detection",
     "priority_policy": "imagenet-vision-only-shard28r2",
@@ -2700,9 +2700,9 @@
         "sigma": 80
       },
       "resnext50": {
-        "state": "running",
+        "state": "ready",
         "candidate_checkpoint": "resnext50_32x4d.a1_in1k",
-        "candidate_rows": 7981,
+        "candidate_rows": 8000,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -2713,7 +2713,7 @@
       "wideresnet50": {
         "state": "running",
         "candidate_checkpoint": "wide_resnet50_2.racm_in1k",
-        "candidate_rows": 7149,
+        "candidate_rows": 7582,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -2724,35 +2724,35 @@
       "ghostnet": {
         "state": "ready",
         "candidate_checkpoint": "ghostnet_100.in1k",
-        "candidate_rows": 7000,
+        "candidate_rows": 8000,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
         "online_attempts": 1,
         "gpu": 1,
-        "sigma": 70
+        "sigma": 80
       },
       "mobileone": {
         "state": "ready",
         "candidate_checkpoint": "mobileone_s1.apple_in1k",
-        "candidate_rows": 7000,
+        "candidate_rows": 8000,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
         "online_attempts": 1,
         "gpu": 1,
-        "sigma": 70
+        "sigma": 80
       },
       "hrnet": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "hrnet_w32.ms_in1k",
-        "candidate_rows": 7000,
+        "candidate_rows": 7224,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
         "online_attempts": 1,
         "gpu": 1,
-        "sigma": 70
+        "sigma": 80
       },
       "levit": {
         "state": "blocked_prepare",
@@ -3099,7 +3099,7 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 70,
+        "sigma": 80,
         "shard": 28
       },
       "wideresnet50": {
@@ -3115,7 +3115,7 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 70,
+        "sigma": 80,
         "shard": 28
       },
       "distilbert": {
@@ -3131,7 +3131,7 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 70,
+        "sigma": 80,
         "shard": 28
       },
       "hrnet": {
@@ -5792,9 +5792,9 @@
           "minimum_retention": 0.0
         },
         "80": {
-          "n": 981,
-          "complete": false,
-          "summary_n": 975,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.0
         },
         "90": {
@@ -5854,10 +5854,10 @@
           "minimum_retention": 0.0
         },
         "80": {
-          "n": 149,
+          "n": 582,
           "complete": false,
-          "summary_n": 125,
-          "minimum_retention": 0.00024248302618816686
+          "summary_n": 575,
+          "minimum_retention": 0.0
         },
         "90": {
           "n": 0,
@@ -5916,10 +5916,10 @@
           "minimum_retention": 0.0
         },
         "80": {
-          "n": 0,
-          "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
+          "minimum_retention": 0.0
         },
         "90": {
           "n": 0,
@@ -5978,10 +5978,10 @@
           "minimum_retention": 0.0
         },
         "80": {
-          "n": 0,
-          "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
+          "minimum_retention": 0.0
         },
         "90": {
           "n": 0,
@@ -6040,10 +6040,10 @@
           "minimum_retention": 0.00025284450063211124
         },
         "80": {
-          "n": 0,
+          "n": 224,
           "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "summary_n": 200,
+          "minimum_retention": 0.0005056890012642225
         },
         "90": {
           "n": 0,
@@ -6617,9 +6617,9 @@
         }
       }
     },
-    "candidate_rows": 228753,
+    "candidate_rows": 231429,
     "inherited_candidate_rows": 205623,
-    "new_candidate_rows": 23130,
+    "new_candidate_rows": 25806,
     "candidate_base_complete": 31,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6840,18 +6840,18 @@
       }
     },
     "gpu": {
-      "1": {
-        "model": "resnext50",
-        "sigma": 80,
-        "rows": 981,
-        "started": 1798089588.0211203,
-        "task_kind": "compute"
-      },
       "0": {
         "model": "wideresnet50",
         "sigma": 80,
-        "rows": 149,
+        "rows": 582,
         "started": 1798090418.7693322,
+        "task_kind": "compute"
+      },
+      "1": {
+        "model": "hrnet",
+        "sigma": 80,
+        "rows": 225,
+        "started": 1798090851.4094152,
         "task_kind": "compute"
       }
     },
@@ -6879,11 +6879,11 @@
       "stage": "delegated_to_bridge_service",
       "rest_health": {
         "version": "0.6.3-git-primary",
-        "error_type": "URLError",
-        "non_live_pending": 9,
+        "error_type": null,
+        "non_live_pending": 17,
         "live_pending": 3,
-        "observed_at": 1798090660.2845242,
-        "transport": "rest_fallback"
+        "observed_at": 1798091264.8609922,
+        "transport": "git_ack"
       }
     },
     "network": {
