@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798112302.5303416,
+  "timestamp": 1798112485.6695297,
   "deadline": 1798279688.2853868,
   "priority_policy": "coat-first-visual-extensions-independent-asr",
   "states": {
@@ -2361,23 +2361,23 @@
   },
   "formal_rows_published": 293117,
   "gpu": {
-    "0": {
-      "model": "coat",
-      "sigma": 70,
-      "rows": 985,
-      "started": 1798110550.1542275,
-      "task_kind": "compute"
-    },
     "1": {
       "model": "sam",
       "sigma": 60,
-      "rows": 731,
+      "rows": 811,
       "started": 1798110568.6832387,
+      "task_kind": "compute"
+    },
+    "0": {
+      "model": "coat",
+      "sigma": 80,
+      "rows": 69,
+      "started": 1798112329.5928288,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1798112302.5303416,
+    "timestamp": 1798112485.6695297,
     "campaign_shard": 29,
     "phase": "non_detection",
     "priority_policy": "coat-first-visual-extensions-independent-asr",
@@ -2786,13 +2786,13 @@
       "coat": {
         "state": "running",
         "candidate_checkpoint": "coat_tiny.in1k",
-        "candidate_rows": 6985,
+        "candidate_rows": 7069,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
         "online_attempts": 1,
         "gpu": 0,
-        "sigma": 70,
+        "sigma": 80,
         "previous_error": "RuntimeError"
       },
       "davit": {
@@ -2840,7 +2840,7 @@
       "sam": {
         "state": "running",
         "candidate_checkpoint": "facebook/sam-vit-base",
-        "candidate_rows": 5731,
+        "candidate_rows": 5810,
         "error_type": null,
         "returncode": null,
         "cache_only": false,
@@ -3175,7 +3175,7 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 60,
+        "sigma": 70,
         "shard": 29
       },
       "davit": {
@@ -6200,16 +6200,16 @@
           "minimum_retention": 0.0
         },
         "70": {
-          "n": 985,
-          "complete": false,
-          "summary_n": 975,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.0
         },
         "80": {
-          "n": 0,
+          "n": 69,
           "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "summary_n": 50,
+          "minimum_retention": 0.00025119316754584274
         },
         "90": {
           "n": 0,
@@ -6504,9 +6504,9 @@
           "minimum_retention": 1.1196441268431464e-05
         },
         "60": {
-          "n": 731,
+          "n": 810,
           "complete": false,
-          "summary_n": 725,
+          "summary_n": 800,
           "minimum_retention": 1.291763884946225e-05
         },
         "70": {
@@ -6659,9 +6659,9 @@
         }
       }
     },
-    "candidate_rows": 262339,
+    "candidate_rows": 262502,
     "inherited_candidate_rows": 255623,
-    "new_candidate_rows": 6716,
+    "new_candidate_rows": 6879,
     "candidate_base_complete": 31,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6882,18 +6882,18 @@
       }
     },
     "gpu": {
-      "0": {
-        "model": "coat",
-        "sigma": 70,
-        "rows": 985,
-        "started": 1798110550.1542275,
-        "task_kind": "compute"
-      },
       "1": {
         "model": "sam",
         "sigma": 60,
-        "rows": 731,
+        "rows": 811,
         "started": 1798110568.6832387,
+        "task_kind": "compute"
+      },
+      "0": {
+        "model": "coat",
+        "sigma": 80,
+        "rows": 69,
+        "started": 1798112329.5928288,
         "task_kind": "compute"
       }
     },
@@ -6922,9 +6922,9 @@
       "rest_health": {
         "version": "0.6.3-git-primary",
         "error_type": null,
-        "non_live_pending": 8,
+        "non_live_pending": 33,
         "live_pending": 3,
-        "observed_at": 1798112294.3255193,
+        "observed_at": 1798112477.3775778,
         "transport": "git_ack"
       }
     },
