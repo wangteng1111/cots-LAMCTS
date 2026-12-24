@@ -3,18 +3,18 @@
   "active_jobs": [
     {
       "exit_time": null,
-      "job_id": "nice-error-tolerance-plan-b-20261224-v12-adaptive-shard29",
+      "job_id": "nice-error-tolerance-plan-b-20261225-v12-adaptive-shard30",
       "kind": "formal_shard",
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798154339.9288213
+      "timestamp": 1798154581.798801
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798154356.468405
+    "last_success_unix": 1798154605.154231
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1043,30 +1043,30 @@
   "gpu": [
     {
       "index": 0,
-      "memory_free_mb": 26834,
+      "memory_free_mb": 28452,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "77",
-      "utilization_pct": "100"
+      "temperature_c": "51",
+      "utilization_pct": "27"
     },
     {
       "index": 1,
-      "memory_free_mb": 32105,
+      "memory_free_mb": 29282,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "45",
-      "utilization_pct": "0"
+      "temperature_c": "66",
+      "utilization_pct": "71"
     }
   ],
   "gpu_error": null,
   "hostname": "aipss-Rack-Server",
-  "job_id": "nice-error-tolerance-plan-b-20261224-v12-adaptive-shard29",
+  "job_id": "nice-error-tolerance-plan-b-20261225-v12-adaptive-shard30",
   "job_kind": "formal_shard",
   "latest_formal": {
     "completion": null,
-    "job_id": "nice-error-tolerance-plan-b-20261224-v12-adaptive-shard29",
+    "job_id": "nice-error-tolerance-plan-b-20261225-v12-adaptive-shard30",
     "live": true,
     "resume_audit": {
       "deferred_detection": [
@@ -1092,21 +1092,28 @@
         "registry_source_sha256": "744830ac7686eeab44c7ba7e2c91c2a0c06004bac0b4d8714c698895629ace9c",
         "spec_hash": "4b29d2da109a009533a7d338f801c411ce9face0df02d5e5e2d71bbc0a17edbf"
       },
-      "inherited_candidate_rows": 255623,
-      "previous_shard": "nice-error-tolerance-plan-b-20261223-v12-adaptive-shard28r2",
-      "priority_policy": "coat-first-visual-extensions-independent-asr",
-      "timestamp": 1798108697.4194157
+      "inherited_candidate_rows": 295623,
+      "previous_shard": "nice-error-tolerance-plan-b-20261224-v12-adaptive-shard29",
+      "priority_policy": "B1.2-repair-AB",
+      "timestamp": 1798154439.8152807
     },
     "scheduler": {
-      "deadline": 1798279688.2853868,
+      "deadline": 1798325430.1656308,
       "formal_ledger_read_only": true,
       "formal_rows_published": 293117,
       "gpu": {
         "0": {
-          "model": "clipl",
-          "rows": 990,
-          "sigma": 100,
-          "started": 1798147988.0042036,
+          "model": "whispermedium",
+          "rows": 479,
+          "sigma": 30,
+          "started": 1798154439.821332,
+          "task_kind": "compute"
+        },
+        "1": {
+          "model": "whisperlarge",
+          "rows": 147,
+          "sigma": 40,
+          "started": 1798154529.4030344,
           "task_kind": "compute"
         }
       },
@@ -2763,7 +2770,7 @@
         },
         "yolov9c": {}
       },
-      "priority_policy": "coat-first-visual-extensions-independent-asr",
+      "priority_policy": "B1.2-repair-AB",
       "states": {
         "albert": {
           "attempts": 3,
@@ -3468,7 +3475,7 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1798154354.8124347,
+      "timestamp": 1798154602.9164493,
       "validation": {
         "attempt_history": {
           "albert": {
@@ -3480,9 +3487,9 @@
             "state": "ready"
           },
           "ast": {
-            "error_type": "RuntimeError",
+            "error_type": "ConnectionError",
             "returncode": 1,
-            "shard": 26,
+            "shard": 30,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -3506,7 +3513,7 @@
             "error_type": null,
             "returncode": 0,
             "shard": 29,
-            "sigma": 90,
+            "sigma": 100,
             "stage": "compute",
             "state": "ready"
           },
@@ -3652,9 +3659,9 @@
             "state": "ready"
           },
           "levit": {
-            "error_type": "RuntimeError",
+            "error_type": "ConnectionError",
             "returncode": 1,
-            "shard": 26,
+            "shard": 30,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -3690,9 +3697,9 @@
             "state": "blocked_compute"
           },
           "mask2former": {
-            "error_type": "RuntimeError",
+            "error_type": "ConnectionError",
             "returncode": 1,
-            "shard": 26,
+            "shard": 30,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -3705,9 +3712,9 @@
             "state": "ready"
           },
           "modernbert": {
-            "error_type": "ValueError",
+            "error_type": "ConnectionError",
             "returncode": 1,
-            "shard": 26,
+            "shard": 30,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -3806,9 +3813,9 @@
             "state": "ready"
           },
           "siglip2": {
-            "error_type": "RuntimeError",
+            "error_type": "ConnectionError",
             "returncode": 1,
-            "shard": 26,
+            "shard": 30,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -3821,9 +3828,9 @@
             "state": "ready"
           },
           "t5": {
-            "error_type": "ValueError",
+            "error_type": "ConnectionError",
             "returncode": 1,
-            "shard": 26,
+            "shard": 30,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -3851,9 +3858,9 @@
             "state": "policy_review"
           },
           "wav2vec2": {
-            "error_type": "RuntimeError",
+            "error_type": "ConnectionError",
             "returncode": 1,
-            "shard": 26,
+            "shard": 30,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -3890,7 +3897,7 @@
             "state": "ready"
           }
         },
-        "campaign_shard": 29,
+        "campaign_shard": 30,
         "candidate_base_complete": 31,
         "candidate_levels": {
           "albert": {
@@ -4087,10 +4094,10 @@
               "summary_n": 1000
             },
             "100": {
-              "complete": false,
+              "complete": true,
               "minimum_retention": 0.0,
-              "n": 990,
-              "summary_n": 975
+              "n": 1000,
+              "summary_n": 1000
             },
             "20": {
               "complete": true,
@@ -7021,7 +7028,7 @@
             "40": {
               "complete": false,
               "minimum_retention": 0.0,
-              "n": 145,
+              "n": 147,
               "summary_n": 145
             },
             "50": {
@@ -7077,7 +7084,7 @@
             "30": {
               "complete": false,
               "minimum_retention": 0.0,
-              "n": 478,
+              "n": 479,
               "summary_n": 478
             },
             "40": {
@@ -7242,7 +7249,8 @@
             }
           }
         },
-        "candidate_rows": 295613,
+        "candidate_rows": 295626,
+        "cpu_prepare": null,
         "deferred_detection": [
           "yolov8",
           "yolov10",
@@ -7478,10 +7486,17 @@
         "formal_rows_preserved": 293117,
         "gpu": {
           "0": {
-            "model": "clipl",
-            "rows": 990,
-            "sigma": 100,
-            "started": 1798147988.0042036,
+            "model": "whispermedium",
+            "rows": 479,
+            "sigma": 30,
+            "started": 1798154439.821332,
+            "task_kind": "compute"
+          },
+          "1": {
+            "model": "whisperlarge",
+            "rows": 147,
+            "sigma": 40,
+            "started": 1798154529.4030344,
             "task_kind": "compute"
           }
         },
@@ -7494,45 +7509,41 @@
           "gemma3_1b",
           "mamba2",
           "vmamba",
-          "modernbert",
           "qwen35_4b",
           "qwen35_9b",
           "gemma3_4b",
           "gemma3_12b",
           "deepseekmoe",
-          "dinov3",
-          "siglip2",
-          "whispermedium",
-          "whisperlarge",
-          "wav2vec2",
-          "t5",
-          "levit",
-          "ast",
-          "mask2former"
+          "dinov3"
         ],
-        "inherited_candidate_rows": 255623,
+        "inherited_candidate_rows": 295623,
         "network": {
-          "mode": "offline",
-          "online_admission": false
+          "mode": "pinned CPU preparation; GPU offline",
+          "online_admission": true
         },
-        "new_candidate_rows": 39990,
+        "new_candidate_rows": 3,
         "nms_paired_trials": 0,
         "non_detection_pending_adapter": 36,
         "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
         "phase": "non_detection",
-        "priority_policy": "coat-first-visual-extensions-independent-asr",
-        "revision": "29",
-        "scheduled_candidate_extensions": [
-          "coat",
-          "efficientformerv2",
-          "repvit",
-          "nfnet",
-          "deeplab",
-          "sam",
-          "swinv2base",
-          "clipl"
+        "planned_candidate_rows": 39377,
+        "priority_policy": "B1.2-repair-AB",
+        "remaining_candidate_rows": 39374,
+        "resumed_candidates": [
+          "whispermedium",
+          "whisperlarge"
         ],
-        "scheduled_preparations": [],
+        "revision": "30",
+        "scheduled_candidate_extensions": [],
+        "scheduled_preparations": [
+          "levit",
+          "ast",
+          "mask2former",
+          "modernbert",
+          "wav2vec2",
+          "t5",
+          "siglip2"
+        ],
         "tasks": {
           "albert": {
             "candidate_checkpoint": "textattack/albert-base-v2-SST-2",
@@ -7547,9 +7558,12 @@
             "cache_only": true,
             "candidate_checkpoint": "MIT/ast-finetuned-speech-commands-v2",
             "candidate_rows": 0,
-            "error_type": "RuntimeError",
+            "error_type": "ConnectionError",
+            "gpu": null,
             "online_attempts": 0,
+            "previous_error": "RuntimeError",
             "returncode": 1,
+            "sigma": null,
             "state": "blocked_prepare"
           },
           "bart": {
@@ -7565,12 +7579,12 @@
           },
           "clipl": {
             "candidate_checkpoint": "openai/clip-vit-large-patch14",
-            "candidate_rows": 9990,
+            "candidate_rows": 10000,
             "error_type": null,
             "gpu": 0,
             "returncode": 0,
             "sigma": 100,
-            "state": "running"
+            "state": "completed_extension"
           },
           "coat": {
             "cache_only": false,
@@ -7727,9 +7741,12 @@
             "cache_only": true,
             "candidate_checkpoint": "levit_128",
             "candidate_rows": 0,
-            "error_type": "RuntimeError",
+            "error_type": "ConnectionError",
+            "gpu": null,
             "online_attempts": 0,
+            "previous_error": "RuntimeError",
             "returncode": 1,
+            "sigma": null,
             "state": "blocked_prepare"
           },
           "llama31_8b": {
@@ -7760,9 +7777,12 @@
             "cache_only": true,
             "candidate_checkpoint": "facebook/mask2former-swin-base-ade-semantic",
             "candidate_rows": 0,
-            "error_type": "RuntimeError",
+            "error_type": "ConnectionError",
+            "gpu": null,
             "online_attempts": 0,
+            "previous_error": "RuntimeError",
             "returncode": 1,
+            "sigma": null,
             "state": "blocked_prepare"
           },
           "mistral7b": {
@@ -7785,10 +7805,12 @@
             "cache_only": true,
             "candidate_checkpoint": "AnkitAI/Sensible-ModernBERT-Sentiment-Analysis",
             "candidate_rows": 0,
-            "error_type": "ValueError",
+            "error_type": "ConnectionError",
+            "gpu": null,
             "online_attempts": 0,
             "previous_error": "ValueError",
             "returncode": 1,
+            "sigma": null,
             "state": "blocked_prepare"
           },
           "nfnet": {
@@ -7915,10 +7937,12 @@
             "cache_only": true,
             "candidate_checkpoint": "google/siglip2-base-patch16-224",
             "candidate_rows": 0,
-            "error_type": "RuntimeError",
+            "error_type": "ConnectionError",
+            "gpu": null,
             "online_attempts": 0,
             "previous_error": "RuntimeError",
             "returncode": 1,
+            "sigma": null,
             "state": "blocked_prepare"
           },
           "swinv2base": {
@@ -7934,9 +7958,12 @@
             "cache_only": true,
             "candidate_checkpoint": "tanganke/flan-t5-base_glue-sst2",
             "candidate_rows": 0,
-            "error_type": "ValueError",
+            "error_type": "ConnectionError",
+            "gpu": null,
             "online_attempts": 0,
+            "previous_error": "ValueError",
             "returncode": 1,
+            "sigma": null,
             "state": "blocked_prepare"
           },
           "twins": {
@@ -7971,35 +7998,37 @@
             "cache_only": true,
             "candidate_checkpoint": "facebook/wav2vec2-base-960h",
             "candidate_rows": 0,
-            "error_type": "RuntimeError",
+            "error_type": "ConnectionError",
+            "gpu": null,
             "online_attempts": 0,
-            "previous_error": "ModuleNotFoundError",
+            "previous_error": "RuntimeError",
             "returncode": 1,
+            "sigma": null,
             "state": "blocked_prepare"
           },
           "whisperlarge": {
             "cache_only": false,
             "candidate_checkpoint": "openai/whisper-large-v3-turbo",
-            "candidate_rows": 3145,
-            "error_type": "SIGKILL",
-            "gpu": null,
+            "candidate_rows": 3147,
+            "error_type": null,
+            "gpu": 1,
             "online_attempts": 1,
-            "previous_error": "TimeoutError",
-            "returncode": -9,
+            "previous_error": "SIGKILL",
+            "returncode": null,
             "sigma": 40,
-            "state": "held_separate_diagnostic"
+            "state": "running"
           },
           "whispermedium": {
             "cache_only": false,
             "candidate_checkpoint": "openai/whisper-medium",
-            "candidate_rows": 2478,
-            "error_type": "SIGKILL",
-            "gpu": null,
+            "candidate_rows": 2479,
+            "error_type": null,
+            "gpu": 0,
             "online_attempts": 1,
-            "previous_error": "TimeoutError",
-            "returncode": -9,
+            "previous_error": "SIGKILL",
+            "returncode": null,
             "sigma": 30,
-            "state": "held_separate_diagnostic"
+            "state": "running"
           },
           "whispertiny": {
             "cache_only": false,
@@ -8025,64 +8054,51 @@
             "state": "completed_extension"
           }
         },
-        "timestamp": 1798154354.8124347,
+        "timestamp": 1798154602.9164493,
         "transport_recovery": {
           "rest_health": {
             "error_type": null,
             "live_pending": 3,
-            "non_live_pending": 3,
-            "observed_at": 1798154353.837455,
+            "non_live_pending": 58,
+            "observed_at": 1798154596.6822772,
             "transport": "git_ack",
             "version": "0.6.3-git-primary"
           },
           "stage": "delegated_to_bridge_service"
         },
-        "watchdog_events": [],
-        "whisper_validation": {
-          "whisperlarge": {
-            "active_trial": 145,
-            "baseline_verified": true,
-            "control_verified": true,
-            "ledger_rows_written": 0,
-            "phase": "independent_replay",
-            "replay_verified": true,
-            "state": "repair_verified",
-            "timestamp": 1798108892.699604
-          },
-          "whispermedium": {
-            "active_trial": 478,
-            "baseline_verified": true,
-            "control_verified": true,
-            "ledger_rows_written": 0,
-            "phase": "independent_replay",
-            "replay_verified": true,
-            "state": "repair_verified",
-            "timestamp": 1798109112.754515
-          }
-        }
+        "watchdog_events": []
       }
     }
   },
   "loadavg": [
-    1.24951171875,
-    1.25537109375,
-    1.3193359375
+    3.40576171875,
+    2.16357421875,
+    1.6533203125
   ],
   "local_receipt_present": true,
-  "local_supervisor_started_at": 1798108688.0298684,
+  "local_supervisor_started_at": 1798154429.9140897,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1798154339.9288213,
+  "local_supervisor_updated_at": 1798154581.798801,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 6,
+  "outbox_count": 61,
   "recent_jobs": [
     {
       "exit_time": null,
-      "job_id": "nice-error-tolerance-plan-b-20261224-v12-adaptive-shard29",
+      "job_id": "nice-error-tolerance-plan-b-20261225-v12-adaptive-shard30",
       "kind": "formal_shard",
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798154339.9288213
+      "timestamp": 1798154581.798801
+    },
+    {
+      "exit_time": 1798154428.1901326,
+      "job_id": "nice-error-tolerance-plan-b-20261224-v12-adaptive-shard29",
+      "kind": "formal_shard",
+      "live": false,
+      "returncode": 0,
+      "state": "exited",
+      "timestamp": 1798154428.1901326
     },
     {
       "exit_time": 1798100885.8167505,
@@ -8137,15 +8153,6 @@
       "returncode": 0,
       "state": "exited",
       "timestamp": 1797961711.9077675
-    },
-    {
-      "exit_time": 1797961451.458359,
-      "job_id": "bridge-v063-service-transport-20261223",
-      "kind": "other",
-      "live": false,
-      "returncode": 0,
-      "state": "exited",
-      "timestamp": 1797961451.458359
     }
   ],
   "repair": {
@@ -8361,19 +8368,20 @@
   "rest_publisher_health": {
     "acknowledged": 0,
     "archive_error": null,
-    "audit_checked_at": 1798154352.909495,
+    "audit_checked_at": 1798154592.2955542,
     "audit_error": null,
     "audit_pending": {
+      "nice-error-tolerance-plan-b-20261224-v12-adaptive-shard29": 1,
       "nice-et-whisper-diagnostic-20261223-28": 1
     },
     "error_type": null,
-    "git_ack_total": 27313,
+    "git_ack_total": 30055,
     "initial_paths_remaining": 0,
     "live_pending": 3,
-    "non_live_pending": 3,
-    "observed_at": 1798154353.837455,
-    "oldest_non_live_sec": 13.8,
-    "outbox_count": 6,
+    "non_live_pending": 58,
+    "observed_at": 1798154606.8726213,
+    "oldest_non_live_sec": 146.5,
+    "outbox_count": 61,
     "rest_ack_total": 144,
     "startup_pending": false,
     "transport": "git_ack",
@@ -8404,22 +8412,29 @@
       "registry_source_sha256": "744830ac7686eeab44c7ba7e2c91c2a0c06004bac0b4d8714c698895629ace9c",
       "spec_hash": "4b29d2da109a009533a7d338f801c411ce9face0df02d5e5e2d71bbc0a17edbf"
     },
-    "inherited_candidate_rows": 255623,
-    "previous_shard": "nice-error-tolerance-plan-b-20261223-v12-adaptive-shard28r2",
-    "priority_policy": "coat-first-visual-extensions-independent-asr",
-    "timestamp": 1798108697.4194157
+    "inherited_candidate_rows": 295623,
+    "previous_shard": "nice-error-tolerance-plan-b-20261224-v12-adaptive-shard29",
+    "priority_policy": "B1.2-repair-AB",
+    "timestamp": 1798154439.8152807
   },
-  "running_job": "nice-error-tolerance-plan-b-20261224-v12-adaptive-shard29",
+  "running_job": "nice-error-tolerance-plan-b-20261225-v12-adaptive-shard30",
   "scheduler": {
-    "deadline": 1798279688.2853868,
+    "deadline": 1798325430.1656308,
     "formal_ledger_read_only": true,
     "formal_rows_published": 293117,
     "gpu": {
       "0": {
-        "model": "clipl",
-        "rows": 990,
-        "sigma": 100,
-        "started": 1798147988.0042036,
+        "model": "whispermedium",
+        "rows": 479,
+        "sigma": 30,
+        "started": 1798154439.821332,
+        "task_kind": "compute"
+      },
+      "1": {
+        "model": "whisperlarge",
+        "rows": 147,
+        "sigma": 40,
+        "started": 1798154529.4030344,
         "task_kind": "compute"
       }
     },
@@ -10076,7 +10091,7 @@
       },
       "yolov9c": {}
     },
-    "priority_policy": "coat-first-visual-extensions-independent-asr",
+    "priority_policy": "B1.2-repair-AB",
     "states": {
       "albert": {
         "attempts": 3,
@@ -10781,7 +10796,7 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1798154354.8124347,
+    "timestamp": 1798154602.9164493,
     "validation": {
       "attempt_history": {
         "albert": {
@@ -10793,9 +10808,9 @@
           "state": "ready"
         },
         "ast": {
-          "error_type": "RuntimeError",
+          "error_type": "ConnectionError",
           "returncode": 1,
-          "shard": 26,
+          "shard": 30,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -10819,7 +10834,7 @@
           "error_type": null,
           "returncode": 0,
           "shard": 29,
-          "sigma": 90,
+          "sigma": 100,
           "stage": "compute",
           "state": "ready"
         },
@@ -10965,9 +10980,9 @@
           "state": "ready"
         },
         "levit": {
-          "error_type": "RuntimeError",
+          "error_type": "ConnectionError",
           "returncode": 1,
-          "shard": 26,
+          "shard": 30,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -11003,9 +11018,9 @@
           "state": "blocked_compute"
         },
         "mask2former": {
-          "error_type": "RuntimeError",
+          "error_type": "ConnectionError",
           "returncode": 1,
-          "shard": 26,
+          "shard": 30,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -11018,9 +11033,9 @@
           "state": "ready"
         },
         "modernbert": {
-          "error_type": "ValueError",
+          "error_type": "ConnectionError",
           "returncode": 1,
-          "shard": 26,
+          "shard": 30,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -11119,9 +11134,9 @@
           "state": "ready"
         },
         "siglip2": {
-          "error_type": "RuntimeError",
+          "error_type": "ConnectionError",
           "returncode": 1,
-          "shard": 26,
+          "shard": 30,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -11134,9 +11149,9 @@
           "state": "ready"
         },
         "t5": {
-          "error_type": "ValueError",
+          "error_type": "ConnectionError",
           "returncode": 1,
-          "shard": 26,
+          "shard": 30,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -11164,9 +11179,9 @@
           "state": "policy_review"
         },
         "wav2vec2": {
-          "error_type": "RuntimeError",
+          "error_type": "ConnectionError",
           "returncode": 1,
-          "shard": 26,
+          "shard": 30,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -11203,7 +11218,7 @@
           "state": "ready"
         }
       },
-      "campaign_shard": 29,
+      "campaign_shard": 30,
       "candidate_base_complete": 31,
       "candidate_levels": {
         "albert": {
@@ -11400,10 +11415,10 @@
             "summary_n": 1000
           },
           "100": {
-            "complete": false,
+            "complete": true,
             "minimum_retention": 0.0,
-            "n": 990,
-            "summary_n": 975
+            "n": 1000,
+            "summary_n": 1000
           },
           "20": {
             "complete": true,
@@ -14334,7 +14349,7 @@
           "40": {
             "complete": false,
             "minimum_retention": 0.0,
-            "n": 145,
+            "n": 147,
             "summary_n": 145
           },
           "50": {
@@ -14390,7 +14405,7 @@
           "30": {
             "complete": false,
             "minimum_retention": 0.0,
-            "n": 478,
+            "n": 479,
             "summary_n": 478
           },
           "40": {
@@ -14555,7 +14570,8 @@
           }
         }
       },
-      "candidate_rows": 295613,
+      "candidate_rows": 295626,
+      "cpu_prepare": null,
       "deferred_detection": [
         "yolov8",
         "yolov10",
@@ -14791,10 +14807,17 @@
       "formal_rows_preserved": 293117,
       "gpu": {
         "0": {
-          "model": "clipl",
-          "rows": 990,
-          "sigma": 100,
-          "started": 1798147988.0042036,
+          "model": "whispermedium",
+          "rows": 479,
+          "sigma": 30,
+          "started": 1798154439.821332,
+          "task_kind": "compute"
+        },
+        "1": {
+          "model": "whisperlarge",
+          "rows": 147,
+          "sigma": 40,
+          "started": 1798154529.4030344,
           "task_kind": "compute"
         }
       },
@@ -14807,45 +14830,41 @@
         "gemma3_1b",
         "mamba2",
         "vmamba",
-        "modernbert",
         "qwen35_4b",
         "qwen35_9b",
         "gemma3_4b",
         "gemma3_12b",
         "deepseekmoe",
-        "dinov3",
-        "siglip2",
-        "whispermedium",
-        "whisperlarge",
-        "wav2vec2",
-        "t5",
-        "levit",
-        "ast",
-        "mask2former"
+        "dinov3"
       ],
-      "inherited_candidate_rows": 255623,
+      "inherited_candidate_rows": 295623,
       "network": {
-        "mode": "offline",
-        "online_admission": false
+        "mode": "pinned CPU preparation; GPU offline",
+        "online_admission": true
       },
-      "new_candidate_rows": 39990,
+      "new_candidate_rows": 3,
       "nms_paired_trials": 0,
       "non_detection_pending_adapter": 36,
       "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
       "phase": "non_detection",
-      "priority_policy": "coat-first-visual-extensions-independent-asr",
-      "revision": "29",
-      "scheduled_candidate_extensions": [
-        "coat",
-        "efficientformerv2",
-        "repvit",
-        "nfnet",
-        "deeplab",
-        "sam",
-        "swinv2base",
-        "clipl"
+      "planned_candidate_rows": 39377,
+      "priority_policy": "B1.2-repair-AB",
+      "remaining_candidate_rows": 39374,
+      "resumed_candidates": [
+        "whispermedium",
+        "whisperlarge"
       ],
-      "scheduled_preparations": [],
+      "revision": "30",
+      "scheduled_candidate_extensions": [],
+      "scheduled_preparations": [
+        "levit",
+        "ast",
+        "mask2former",
+        "modernbert",
+        "wav2vec2",
+        "t5",
+        "siglip2"
+      ],
       "tasks": {
         "albert": {
           "candidate_checkpoint": "textattack/albert-base-v2-SST-2",
@@ -14860,9 +14879,12 @@
           "cache_only": true,
           "candidate_checkpoint": "MIT/ast-finetuned-speech-commands-v2",
           "candidate_rows": 0,
-          "error_type": "RuntimeError",
+          "error_type": "ConnectionError",
+          "gpu": null,
           "online_attempts": 0,
+          "previous_error": "RuntimeError",
           "returncode": 1,
+          "sigma": null,
           "state": "blocked_prepare"
         },
         "bart": {
@@ -14878,12 +14900,12 @@
         },
         "clipl": {
           "candidate_checkpoint": "openai/clip-vit-large-patch14",
-          "candidate_rows": 9990,
+          "candidate_rows": 10000,
           "error_type": null,
           "gpu": 0,
           "returncode": 0,
           "sigma": 100,
-          "state": "running"
+          "state": "completed_extension"
         },
         "coat": {
           "cache_only": false,
@@ -15040,9 +15062,12 @@
           "cache_only": true,
           "candidate_checkpoint": "levit_128",
           "candidate_rows": 0,
-          "error_type": "RuntimeError",
+          "error_type": "ConnectionError",
+          "gpu": null,
           "online_attempts": 0,
+          "previous_error": "RuntimeError",
           "returncode": 1,
+          "sigma": null,
           "state": "blocked_prepare"
         },
         "llama31_8b": {
@@ -15073,9 +15098,12 @@
           "cache_only": true,
           "candidate_checkpoint": "facebook/mask2former-swin-base-ade-semantic",
           "candidate_rows": 0,
-          "error_type": "RuntimeError",
+          "error_type": "ConnectionError",
+          "gpu": null,
           "online_attempts": 0,
+          "previous_error": "RuntimeError",
           "returncode": 1,
+          "sigma": null,
           "state": "blocked_prepare"
         },
         "mistral7b": {
@@ -15098,10 +15126,12 @@
           "cache_only": true,
           "candidate_checkpoint": "AnkitAI/Sensible-ModernBERT-Sentiment-Analysis",
           "candidate_rows": 0,
-          "error_type": "ValueError",
+          "error_type": "ConnectionError",
+          "gpu": null,
           "online_attempts": 0,
           "previous_error": "ValueError",
           "returncode": 1,
+          "sigma": null,
           "state": "blocked_prepare"
         },
         "nfnet": {
@@ -15228,10 +15258,12 @@
           "cache_only": true,
           "candidate_checkpoint": "google/siglip2-base-patch16-224",
           "candidate_rows": 0,
-          "error_type": "RuntimeError",
+          "error_type": "ConnectionError",
+          "gpu": null,
           "online_attempts": 0,
           "previous_error": "RuntimeError",
           "returncode": 1,
+          "sigma": null,
           "state": "blocked_prepare"
         },
         "swinv2base": {
@@ -15247,9 +15279,12 @@
           "cache_only": true,
           "candidate_checkpoint": "tanganke/flan-t5-base_glue-sst2",
           "candidate_rows": 0,
-          "error_type": "ValueError",
+          "error_type": "ConnectionError",
+          "gpu": null,
           "online_attempts": 0,
+          "previous_error": "ValueError",
           "returncode": 1,
+          "sigma": null,
           "state": "blocked_prepare"
         },
         "twins": {
@@ -15284,35 +15319,37 @@
           "cache_only": true,
           "candidate_checkpoint": "facebook/wav2vec2-base-960h",
           "candidate_rows": 0,
-          "error_type": "RuntimeError",
+          "error_type": "ConnectionError",
+          "gpu": null,
           "online_attempts": 0,
-          "previous_error": "ModuleNotFoundError",
+          "previous_error": "RuntimeError",
           "returncode": 1,
+          "sigma": null,
           "state": "blocked_prepare"
         },
         "whisperlarge": {
           "cache_only": false,
           "candidate_checkpoint": "openai/whisper-large-v3-turbo",
-          "candidate_rows": 3145,
-          "error_type": "SIGKILL",
-          "gpu": null,
+          "candidate_rows": 3147,
+          "error_type": null,
+          "gpu": 1,
           "online_attempts": 1,
-          "previous_error": "TimeoutError",
-          "returncode": -9,
+          "previous_error": "SIGKILL",
+          "returncode": null,
           "sigma": 40,
-          "state": "held_separate_diagnostic"
+          "state": "running"
         },
         "whispermedium": {
           "cache_only": false,
           "candidate_checkpoint": "openai/whisper-medium",
-          "candidate_rows": 2478,
-          "error_type": "SIGKILL",
-          "gpu": null,
+          "candidate_rows": 2479,
+          "error_type": null,
+          "gpu": 0,
           "online_attempts": 1,
-          "previous_error": "TimeoutError",
-          "returncode": -9,
+          "previous_error": "SIGKILL",
+          "returncode": null,
           "sigma": 30,
-          "state": "held_separate_diagnostic"
+          "state": "running"
         },
         "whispertiny": {
           "cache_only": false,
@@ -15338,47 +15375,25 @@
           "state": "completed_extension"
         }
       },
-      "timestamp": 1798154354.8124347,
+      "timestamp": 1798154602.9164493,
       "transport_recovery": {
         "rest_health": {
           "error_type": null,
           "live_pending": 3,
-          "non_live_pending": 3,
-          "observed_at": 1798154353.837455,
+          "non_live_pending": 58,
+          "observed_at": 1798154596.6822772,
           "transport": "git_ack",
           "version": "0.6.3-git-primary"
         },
         "stage": "delegated_to_bridge_service"
       },
-      "watchdog_events": [],
-      "whisper_validation": {
-        "whisperlarge": {
-          "active_trial": 145,
-          "baseline_verified": true,
-          "control_verified": true,
-          "ledger_rows_written": 0,
-          "phase": "independent_replay",
-          "replay_verified": true,
-          "state": "repair_verified",
-          "timestamp": 1798108892.699604
-        },
-        "whispermedium": {
-          "active_trial": 478,
-          "baseline_verified": true,
-          "control_verified": true,
-          "ledger_rows_written": 0,
-          "phase": "independent_replay",
-          "replay_verified": true,
-          "state": "repair_verified",
-          "timestamp": 1798109112.754515
-        }
-      }
+      "watchdog_events": []
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798154363.9610655,
+  "timestamp": 1798154608.5709302,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
