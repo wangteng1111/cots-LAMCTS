@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798085094.4739654,
+  "timestamp": 1798085124.9587731,
   "deadline": 1798251242.3165185,
   "priority_policy": "imagenet-vision-only-shard28r2",
   "states": {
@@ -2361,23 +2361,23 @@
   },
   "formal_rows_published": 293117,
   "gpu": {
-    "0": {
-      "model": "twins",
-      "sigma": 60,
-      "rows": 973,
-      "started": 1798084309.1035528,
-      "task_kind": "compute"
-    },
     "1": {
       "model": "regnetx032",
       "sigma": 70,
-      "rows": 723,
+      "rows": 761,
       "started": 1798084488.7099316,
+      "task_kind": "compute"
+    },
+    "0": {
+      "model": "regnety032",
+      "sigma": 70,
+      "rows": 0,
+      "started": 1798085118.5303376,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1798085094.4739654,
+    "timestamp": 1798085124.9587731,
     "campaign_shard": 28,
     "phase": "non_detection",
     "priority_policy": "imagenet-vision-only-shard28r2",
@@ -2680,7 +2680,7 @@
       "regnetx032": {
         "state": "running",
         "candidate_checkpoint": "regnetx_032.pycls_in1k",
-        "candidate_rows": 6722,
+        "candidate_rows": 6761,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
@@ -2689,15 +2689,15 @@
         "sigma": 70
       },
       "regnety032": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "regnety_032.pycls_in1k",
         "candidate_rows": 6000,
         "error_type": null,
         "returncode": 0,
         "cache_only": false,
         "online_attempts": 1,
-        "gpu": 1,
-        "sigma": 60
+        "gpu": 0,
+        "sigma": 70
       },
       "resnext50": {
         "state": "ready",
@@ -2797,11 +2797,11 @@
         "sigma": 60
       },
       "twins": {
-        "state": "running",
+        "state": "ready",
         "candidate_checkpoint": "twins_svt_small.in1k",
-        "candidate_rows": 5973,
+        "candidate_rows": 6000,
         "error_type": null,
-        "returncode": null,
+        "returncode": 0,
         "cache_only": false,
         "online_attempts": 1,
         "gpu": 0,
@@ -3178,8 +3178,8 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 50,
-        "shard": 24
+        "sigma": 60,
+        "shard": 28
       },
       "bert": {
         "stage": "compute",
@@ -5662,9 +5662,9 @@
           "minimum_retention": 0.0
         },
         "70": {
-          "n": 722,
+          "n": 761,
           "complete": false,
-          "summary_n": 700,
+          "summary_n": 750,
           "minimum_retention": 0.0
         },
         "80": {
@@ -6338,9 +6338,9 @@
           "minimum_retention": 0.0
         },
         "60": {
-          "n": 973,
-          "complete": false,
-          "summary_n": 950,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.0
         },
         "70": {
@@ -6617,9 +6617,9 @@
         }
       }
     },
-    "candidate_rows": 216318,
+    "candidate_rows": 216384,
     "inherited_candidate_rows": 205623,
-    "new_candidate_rows": 10695,
+    "new_candidate_rows": 10761,
     "candidate_base_complete": 31,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6840,18 +6840,18 @@
       }
     },
     "gpu": {
-      "0": {
-        "model": "twins",
-        "sigma": 60,
-        "rows": 973,
-        "started": 1798084309.1035528,
-        "task_kind": "compute"
-      },
       "1": {
         "model": "regnetx032",
         "sigma": 70,
-        "rows": 723,
+        "rows": 761,
         "started": 1798084488.7099316,
+        "task_kind": "compute"
+      },
+      "0": {
+        "model": "regnety032",
+        "sigma": 70,
+        "rows": 0,
+        "started": 1798085118.5303376,
         "task_kind": "compute"
       }
     },
@@ -6880,9 +6880,9 @@
       "rest_health": {
         "version": "0.6.3-git-primary",
         "error_type": null,
-        "non_live_pending": 0,
-        "live_pending": 0,
-        "observed_at": 1798085093.8020098,
+        "non_live_pending": 7,
+        "live_pending": 3,
+        "observed_at": 1798085124.1747518,
         "transport": "git_ack"
       }
     },
