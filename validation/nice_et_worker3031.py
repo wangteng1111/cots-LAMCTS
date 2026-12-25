@@ -13,7 +13,8 @@ MASK=("levit","ast","mask2former")
 LM=("llama32_1b","llama32_3b","gemma2_2b","gemma3_4b","llama31_8b","gemma2_9b","gemma3_12b")
 TARGET={30:("levit","ast","mask2former","modernbert","wav2vec2","t5","siglip2")+ASR,31:LM}
 IDS={i:"nice-error-tolerance-plan-b-20261225-v12-adaptive-shard%d"%i for i in TARGET}
-IS_R1=b.JOB.name==IDS[30]+"r1"
+IS_PARALLEL=b.JOB.name==IDS[30]+"r1p"
+IS_R1=IS_PARALLEL or b.JOB.name==IDS[30]+"r1"
 SHARD=30 if IS_R1 else next(i for i,s in IDS.items() if s==b.JOB.name)
 if IS_R1:TARGET[30]=tuple(n for n in TARGET[30] if n not in ASR)
 PREV=b.JOB.parent/(IDS[30] if IS_R1 else IDS[30]+"r1" if SHARD==31 else "nice-error-tolerance-plan-b-20261224-v12-adaptive-shard29")
