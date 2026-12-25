@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798173417.6811607,
+  "timestamp": 1798173482.7553933,
   "deadline": 1798325430.1656308,
   "priority_policy": "B1.2-repair-AB",
   "states": {
@@ -2364,20 +2364,20 @@
     "0": {
       "model": "whispermedium",
       "sigma": 30,
-      "rows": 782,
+      "rows": 783,
       "started": 1798154439.821332,
       "task_kind": "compute"
     },
     "1": {
       "model": "whisperlarge",
-      "sigma": 40,
-      "rows": 998,
-      "started": 1798154529.4030344,
+      "sigma": 50,
+      "rows": 0,
+      "started": 1798173449.733866,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1798173417.6811607,
+    "timestamp": 1798173482.7553933,
     "campaign_shard": 30,
     "phase": "non_detection",
     "priority_policy": "B1.2-repair-AB",
@@ -2622,7 +2622,7 @@
         "state": "running",
         "candidate_checkpoint": "openai/whisper-medium",
         "previous_error": "SIGKILL",
-        "candidate_rows": 2782,
+        "candidate_rows": 2783,
         "cache_only": false,
         "online_attempts": 1,
         "error_type": null,
@@ -2634,13 +2634,13 @@
         "state": "running",
         "candidate_checkpoint": "openai/whisper-large-v3-turbo",
         "previous_error": "SIGKILL",
-        "candidate_rows": 3998,
+        "candidate_rows": 4000,
         "cache_only": false,
         "online_attempts": 1,
         "error_type": null,
-        "returncode": null,
+        "returncode": 0,
         "gpu": 1,
-        "sigma": 40
+        "sigma": 50
       },
       "wav2vec2": {
         "state": "blocked_prepare",
@@ -3039,11 +3039,11 @@
       },
       "whisperlarge": {
         "stage": "compute",
-        "state": "blocked_compute",
-        "error_type": "SIGKILL",
-        "returncode": -9,
+        "state": "ready",
+        "error_type": null,
+        "returncode": 0,
         "sigma": 40,
-        "shard": 28
+        "shard": 30
       },
       "gemma3_12b": {
         "stage": "prepare",
@@ -5212,7 +5212,7 @@
           "minimum_retention": 0.0
         },
         "30": {
-          "n": 782,
+          "n": 783,
           "complete": false,
           "summary_n": 775,
           "minimum_retention": 0.0
@@ -5280,9 +5280,9 @@
           "minimum_retention": 0.0
         },
         "40": {
-          "n": 998,
-          "complete": false,
-          "summary_n": 975,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.0
         },
         "50": {
@@ -6687,9 +6687,9 @@
         }
       }
     },
-    "candidate_rows": 296780,
+    "candidate_rows": 296783,
     "inherited_candidate_rows": 295623,
-    "new_candidate_rows": 1157,
+    "new_candidate_rows": 1160,
     "candidate_base_complete": 31,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6913,15 +6913,15 @@
       "0": {
         "model": "whispermedium",
         "sigma": 30,
-        "rows": 782,
+        "rows": 783,
         "started": 1798154439.821332,
         "task_kind": "compute"
       },
       "1": {
         "model": "whisperlarge",
-        "sigma": 40,
-        "rows": 998,
-        "started": 1798154529.4030344,
+        "sigma": 50,
+        "rows": 0,
+        "started": 1798173449.733866,
         "task_kind": "compute"
       }
     },
@@ -6954,14 +6954,14 @@
       "rest_health": {
         "version": "0.6.3-git-primary",
         "error_type": null,
-        "non_live_pending": 0,
-        "live_pending": 0,
-        "observed_at": 1798173412.5106254,
+        "non_live_pending": 3,
+        "live_pending": 3,
+        "observed_at": 1798173473.6677809,
         "transport": "git_ack"
       }
     },
     "planned_candidate_rows": 39377,
-    "remaining_candidate_rows": 38220,
+    "remaining_candidate_rows": 38217,
     "cpu_prepare": null,
     "network": {
       "online_admission": true,
