@@ -13,8 +13,10 @@ MASK=("levit","ast","mask2former")
 LM=("llama32_1b","llama32_3b","gemma2_2b","gemma3_4b","llama31_8b","gemma2_9b","gemma3_12b")
 TARGET={30:("levit","ast","mask2former","modernbert","wav2vec2","t5","siglip2")+ASR,31:LM}
 IDS={i:"nice-error-tolerance-plan-b-20261225-v12-adaptive-shard%d"%i for i in TARGET}
-SHARD=next(i for i,s in IDS.items() if s==b.JOB.name)
-PREV=b.JOB.parent/("nice-error-tolerance-plan-b-20261224-v12-adaptive-shard29" if SHARD==30 else IDS[30])
+IS_R1=b.JOB.name==IDS[30]+"r1"
+SHARD=30 if IS_R1 else next(i for i,s in IDS.items() if s==b.JOB.name)
+if IS_R1:TARGET[30]=tuple(n for n in TARGET[30] if n not in ASR)
+PREV=b.JOB.parent/(IDS[30] if IS_R1 else IDS[30]+"r1" if SHARD==31 else "nice-error-tolerance-plan-b-20261224-v12-adaptive-shard29")
 def versions():
     return {k:md.version(k) for k in ("torch","transformers","tokenizers","huggingface_hub","timm")}
 def special(n,key,module,shape):
@@ -48,7 +50,10 @@ def tokenizer(n,p,meta,preparing):
     root=base
     if n=="t5" and not any((base/f).is_file() for f in ("spiece.model","tokenizer.json")):
         # Keep a separate pinned base-tokenizer identity; never mix its weights with the tuned copy.
-        if preparing:
+        if preparing and IS_R1:
+            import nice_et_cache30r1 as local_cache
+            local_cache.sentencepiece(sys.modules[__name__],p,meta)
+        elif preparing:
             from huggingface_hub import snapshot_download,HfApi
             repo="google/flan-t5-base"
             cfg=b.read(base/"config.json")
@@ -64,7 +69,13 @@ def tokenizer(n,p,meta,preparing):
         if any(b.sha(root/k)!=h for k,h in info["files"].items()):raise RuntimeError("T5 tokenizer drift")
         b.emit(n,"tokenizer_source",info)
     if n=="t5":
-        tok=tr.AutoTokenizer.from_pretrained(str(root),local_files_only=True,trust_remote_code=False)
+        if IS_R1 and root!=base:
+            import nice_et_cache30r1 as local_cache
+            if info["files"]!={"spiece.model":local_cache.SPM}:raise RuntimeError("unexpected vocabulary")
+            tok=tr.T5Tokenizer(vocab_file=str(root/"spiece.model"),legacy=True,extra_ids=100)
+            if len(tok)!=32100 or tok.unk_token_id!=2 or tok.convert_tokens_to_ids("<extra_id_0>")!=32099:
+                raise RuntimeError("invalid T5 vocabulary")
+        else:tok=tr.AutoTokenizer.from_pretrained(str(root),local_files_only=True,trust_remote_code=False)
         if (tok.pad_token_id,tok.eos_token_id)!=(0,1):raise RuntimeError("T5 special token mismatch")
     else:
         raw=Tokenizer.from_file(str(base/"tokenizer.json"))
@@ -179,6 +190,9 @@ def custom(n,p,prep,gpu,a):
     orig=ex.identity()
     repo=old.CHECKPOINTS.get(n,b.REG[n]["checkpoint"])
     b.REG[n]=dict(b.REG[n],checkpoint=repo,adapter="llm" if n in LM else "candidate_sst" if n=="modernbert" else "candidate_audio" if n=="wav2vec2" else "candidate_siglip")
+    if n=="modernbert":b.REG[n].update(adapter="legacy_bert",cohort="GLUE SST-2 validation",metric="accuracy")
+    if n=="wav2vec2":b.REG[n].update(cohort="LibriSpeech clean test frozen 100",metric="max(0,1-WER)")
+    if n=="siglip2":b.REG[n].update(cohort="ImageNet-1K val",metric="zero-shot top1")
     b.STORE=ex.CANDIDATE
     if n in extra.EXTRA:extra.checked_model=lambda cls,meta:audit_load(n,cls,meta)
     if prep:
@@ -249,6 +263,12 @@ def execute(mode,n,gpu=None,a=None):
         return asr.compute(n,gpu,a)
     cache.ACTIVE=n
     env={"versions":versions(),"worker_sha256":b.sha(__file__)}
+    if IS_R1:
+        import nice_et_cache30r1 as resolver
+        import nice_et_adapters30r1 as adapters
+        env.update(resolver.install(n,sys.modules[__name__]))
+        adapters.install(n,sys.modules[__name__])
+        env["adapters"]=b.sha(adapters.__file__)
     if prep:
         import torch
         if torch.cuda.is_available():raise RuntimeError("CPU only")
@@ -264,7 +284,10 @@ def execute(mode,n,gpu=None,a=None):
         if n=="levit":b.old.Vision=SerialVision
         if n=="mask2former":
             import nice_et_shard25_datasets_v01 as data
-            ex.make_cohort=lambda name,path,model:data.mask_cohort()
+            def mask_cohort(name,path,model):
+                if model.config.num_labels!=150:raise RuntimeError("ADE checkpoint class mismatch")
+                return data.mask_cohort()
+            ex.make_cohort=mask_cohort
         extra.safe_snapshot=lambda repo:cache.snapshot(repo)
         if prep:
             ex.prepare(n)

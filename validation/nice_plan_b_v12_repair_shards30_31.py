@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Serial 30/31 candidate repair with per-model CPU and GPU quarantine."""
+"""Serial 30/30R1/31 candidate repair with per-model CPU and GPU quarantine."""
 import os,sys,time,json,fcntl,signal,subprocess,shutil,tempfile
 from pathlib import Path
 import nice_plan_b_v12 as b
@@ -9,7 +9,9 @@ JOB,ART,STORE=b.JOB,b.ART,b.STORE
 SHARD=fix.SHARD
 PREV=fix.PREV
 ORDER=fix.TARGET[SHARD]
-POLICY="B1.2-repair-AB" if SHARD==30 else "B1.2-gated-C"
+R1=fix.IS_R1
+REV="30R1" if R1 else str(SHARD)
+POLICY="B1.2-repair-26-cache" if R1 else "B1.2-repair-AB" if SHARD==30 else "B1.2-gated-C"
 WORKER=Path(fix.__file__)
 PY=JOB.parent/"nice-weight-variation-plan-a-20261201-v11/nice-venv/bin/python"
 CAND=JOB/"candidate-store";EXT=JOB/"formal-extension-store"
@@ -87,19 +89,52 @@ def choose(tasks,busy,tried,counts):
         _,a,_,n=min(choices)
         return n,a
 
+CODE30="0956fd1fca081d731d3fa2e465e9e6fea9e21e2c"
+SCHED30="0943596314cb1774ba2789017a07908bff244c4d9ceab71c829ec3e1a092e3b1"
+WORK30="3bbd5755a6e6ef1bc9c3fb05ade581b6d2d882924d4a71a3af9881b31aa0c396"
+
+def previous_status():
+    folder=PREV/"artifacts"
+    if R1:
+        # The frozen Shard 30 controller wrote the final validation inside scheduler_status.
+        return b.read(folder/"scheduler_status.json")["validation"]
+    return b.read(folder/("shard30r1_validation_status.json" if SHARD==31 else "shard29_validation_status.json"))
+
 def gate(ex,prev,status):
     if ex.get("job_id")!=PREV.name or ex.get("returncode") not in (0,1) or ex.get("stopped") or ex.get("timed_out"):raise RuntimeError("missing clean predecessor exit")
-    if SHARD==30 and ex.get("code_commit")!="3fe2ac3e2ebc4bcc337336fc3c4751e6923883fd":raise RuntimeError("unexpected Shard 29 code")
-    if status.get("campaign_shard")!=SHARD-1 or status.get("phase")!="finished" or prev["continuation_store"]!=str(STORE) or prev["formal_rows"]!=293117 or prev["candidate_rows"]!=status["candidate_rows"] or prev["nms_paired_trials"]!=0:raise RuntimeError("predecessor identity/count mismatch")
-    if SHARD==30 and (status["inherited_candidate_rows"]!=255623 or not 0<=status["new_candidate_rows"]<=40000):raise RuntimeError("unexpected 29 coverage")
-    if SHARD==31 and (prev.get("audit")!="verified" or prev.get("controller_sha256")!=b.sha(__file__) or prev.get("worker_sha256")!=b.sha(WORKER) or status["planned_candidate_rows"]!=39377):raise RuntimeError("missing audited Shard 30 ledger")
+    if status.get("campaign_shard")!=(30 if R1 else SHARD-1) or status.get("phase")!="finished" or prev["continuation_store"]!=str(STORE) or prev["formal_rows"]!=293117 or prev["candidate_rows"]!=status["candidate_rows"] or prev["nms_paired_trials"]!=0:raise RuntimeError("predecessor identity/count mismatch")
     if status["inherited_candidate_rows"]+status["new_candidate_rows"]!=prev["candidate_rows"]:raise RuntimeError("non-additive ledger")
+    if SHARD==30 and not R1:
+        if ex.get("code_commit")!="3fe2ac3e2ebc4bcc337336fc3c4751e6923883fd" or status["inherited_candidate_rows"]!=255623 or not 0<=status["new_candidate_rows"]<=40000:raise RuntimeError("unexpected 29 coverage")
+        return
+    if R1 and (ex.get("code_commit")!=CODE30 or status["inherited_candidate_rows"]!=295623):
+        raise RuntimeError("unexpected Shard 30 origin")
+    expected=(SCHED30,WORK30,"30",39377) if R1 else (b.sha(__file__),b.sha(WORKER),"30R1",35000)
+    actual=(prev.get("controller_sha256"),prev.get("worker_sha256"),status.get("revision"),status["planned_candidate_rows"])
+    if actual!=expected or prev.get("audit")!="verified":raise RuntimeError("missing audited predecessor")
+    if not 0<=status["new_candidate_rows"]<=expected[-1] or any(prev[k]!=status[k] for k in ("inherited_candidate_rows","new_candidate_rows","formal_extension_rows")):
+        raise RuntimeError("predecessor counts disagree")
+
+def run_probe(env):
+    # Same interpreter, token location and package paths as LM preparation.
+    dep=JOB.parent/"nice-error-tolerance-plan-b-20261212-repair-shard01"
+    e=dict(env,CUDA_VISIBLE_DEVICES="",HF_HOME=os.environ.get("HF_HOME") or str(b.HF_OLD),
+           HF_HUB_CACHE=str(b.HF_BIG/"hub"),
+           PYTHONPATH=os.pathsep.join([str(dep/"repair-deps-protobuf-7.36.1"),str(dep/"repair-deps"),env["PYTHONPATH"]]))
+    for k in ("HF_HUB_OFFLINE","HF_DATASETS_OFFLINE","TRANSFORMERS_OFFLINE","ET_CACHE_ONLY"):e.pop(k,None)
+    try:
+        result=subprocess.run([str(PY),str(WORKER.with_name("nice_et_hf_probe30r1.py"))],
+                  env=e,timeout=125,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=False)
+        code=result.returncode
+    except (OSError,subprocess.TimeoutExpired) as exc:
+        code=type(exc).__name__
+    b.atom(ART/"hf_probe_exit.json",dict(timestamp=time.time(),returncode=code))
 
 def main(tmp):
     start=time.time()
     if not PY.is_file():raise RuntimeError("benchmark venv missing")
     original=w.identity()
-    ex=b.read(PREV/"worker-exit.json");prev=b.read(PREV/"artifacts/shard_completion.json");status=b.read(PREV/"artifacts"/("shard%d_validation_status.json"%(SHARD-1)))
+    ex=b.read(PREV/"worker-exit.json");prev=b.read(PREV/"artifacts/shard_completion.json");status=previous_status()
     gate(ex,prev,status)
     levels=formal_levels()
     if sum(x["n"] for v in levels.values() for x in v.values())!=prev["formal_rows"]:raise RuntimeError("formal count changed")
@@ -134,15 +169,16 @@ def main(tmp):
     held=[n for n in names if n not in order and not tasks[n]["state"].startswith("completed")]
     pending=[n for n in order if n not in fix.ASR]
     if any(n in inherited or n in DEFERRED for n in pending):raise RuntimeError("unexpected prior candidates")
-    if SHARD==30 and [[count(n,a) for a in BASE] for n in fix.ASR]!=[[1000,1000,478,0,0],[1000,1000,1000,145,0]]:raise RuntimeError("ASR level mismatch")
-    if SHARD==30 and [inherited.get(n) for n in fix.ASR]!=[2478,3145]:raise RuntimeError("unexpected ASR ledger")
+    if SHARD==30 and not R1 and [[count(n,a) for a in BASE] for n in fix.ASR]!=[[1000,1000,478,0,0],[1000,1000,1000,145,0]]:raise RuntimeError("ASR level mismatch")
+    if SHARD==30 and not R1 and [inherited.get(n) for n in fix.ASR]!=[2478,3145]:raise RuntimeError("unexpected ASR ledger")
     remaining={n:sum(b.TRIALS-count(n,a) for a in BASE) for n in order}
     target=sum(remaining.values())
-    if target!={30:39377,31:35000}[SHARD]:raise RuntimeError("unexpected coverage")
+    if target!=(35000 if R1 or SHARD==31 else 39377):raise RuntimeError("unexpected coverage")
     ext_tasks={n:dict(status.get("formal_extension_tasks",{}).get(n,{"state":"not_scheduled"})) for n in w.FORMAL}
     def task(n):return ext_tasks[n] if n in w.FORMAL else tasks[n]
     for n in order:
         t=task(n)
+        t.update(cache_only=R1,revision=REV)
         if t.get("error_type"):t["previous_error"]=t["error_type"]
         t.update(state="pending_prepare" if n in pending else "ready",error_type=None,returncode=None,gpu=None,sigma=None)
     env=os.environ.copy()
@@ -151,9 +187,10 @@ def main(tmp):
     env["PYTHONPATH"]=os.pathsep.join([str(STORE/"python-deps"),env.get("PYTHONPATH","")])
     b.atom(ART/"resume_audit.json",{"timestamp":time.time(),"existing_rows":prev["formal_rows"],"identity":original,"previous_shard":PREV.name,"inherited_candidate_rows":sum(inherited.values()),"formal_ledger_read_only":True,"deferred_detection":DEFERRED,"priority_policy":POLICY})
 
-    b.atom(ART/"campaign_plan.json",dict(campaign_shard=SHARD,predecessor=PREV.name,target=order,
+    b.atom(ART/"campaign_plan.json",dict(campaign_shard=SHARD,revision=REV,predecessor=PREV.name,target=order,
         remaining=remaining,planned_candidate_rows=target,deferred_detection=DEFERRED,budget_hours=47.5,
         policy=POLICY,formal_promotion="none",inherited_verified=True))
+    if R1 or SHARD==31:run_probe(env)
     gpus={};tried=set();events=[];cpu=None
     def infra_status():
         health=read(ROOT/"state/publisher_health_v06.json",{}) or {}
@@ -179,6 +216,7 @@ def main(tmp):
         if prep:
             for k in ("HF_HUB_OFFLINE","HF_DATASETS_OFFLINE","TRANSFORMERS_OFFLINE","ET_CACHE_ONLY"):e.pop(k,None)
             e.update(CUDA_VISIBLE_DEVICES="",HF_HUB_DISABLE_PROGRESS_BARS="1")
+            if R1:e.update(ET_CACHE_ONLY="1",HF_HUB_OFFLINE="1",HF_DATASETS_OFFLINE="1",TRANSFORMERS_OFFLINE="1")
             args.extend(["prepare",n])
             with (JOB/(n+"-prep.log")).open("ab") as log:
                 p=subprocess.Popen(args,env=e,start_new_session=True,stdout=log,stderr=subprocess.STDOUT)
@@ -201,9 +239,12 @@ def main(tmp):
         report={"timestamp":time.time(),"campaign_shard":SHARD,"phase":"finished" if final else "non_detection","priority_policy":POLICY,"tasks":tasks,"attempt_history":history,"scheduled_preparations":[n for n in order if n not in fix.ASR],"scheduled_candidate_extensions":extended,"held_review":held,"candidate_levels":cs,"candidate_rows":total,"inherited_candidate_rows":sum(inherited.values()),"new_candidate_rows":total-sum(inherited.values()),"candidate_base_complete":sum(all(l[str(a)]["complete"] for a in BASE) for l in cs.values()),"formal_rows_preserved":prev["formal_rows"],"formal_rows_added":0,"formal_extension_rows":high,"formal_extension_rows_added":high-prior_ext,"formal_extension_levels":es,"formal_extension_tasks":ext_tasks,"gpu":gpu,"deferred_detection":DEFERRED,"nms_paired_trials":0,"non_detection_pending_adapter":sum(r["adapter"]=="pending" and n not in DEFERRED for n,r in b.REG.items()),"note":"Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion."}
 
         report["resumed_candidates"]=[n for n in order if n in fix.ASR]
-        report.update(revision=str(SHARD),watchdog_events=list(events),transport_recovery=infra_status(),
+        report.update(revision=REV,watchdog_events=list(events),transport_recovery=infra_status(),
             planned_candidate_rows=target,remaining_candidate_rows=target-report["new_candidate_rows"],
             cpu_prepare=cpu["model"] if cpu else None,network={"online_admission":True,"mode":"pinned CPU preparation; GPU offline"})
+        if R1:report["network"]={"online_admission":False,"mode":"Shard 26 local checkpoints, FLAN tokenizer only on miss, separate HF probe"}
+        b.atom(ART/STATUS,report)
+        if R1:b.atom(ART/"shard30r1_validation_status.json",report)
         b.atom(ART/"scheduler_status.json",{"timestamp":report["timestamp"],"deadline":deadline,"priority_policy":POLICY,"states":prev["states"],"levels":levels,"formal_rows_published":prev["formal_rows"],"gpu":gpu,"validation":report,"formal_ledger_read_only":True})
         return report
     def sig(s,f):raise KeyboardInterrupt()
