@@ -36,18 +36,61 @@ def wait_idle(side):
                 time.sleep(2)
 
 
+# This producer is already running on GPU 1. Only the serial launch selector
+# and this handoff module may differ; every model and data dependency must match.
+PARALLEL_PIN = "5594c667f3d93866498df3c6586a6d34d86c0a0d"
+SERIAL_NAME = "nice_plan_b_v12_repair_shards30_31.py"
+PINNED_SHA = {
+    SERIAL_NAME: "451aee862d9ee14bf789fec27726029f8fbd5788a7e893d0aa85a1e105094960",
+    "nice_et_handoff30r1.py": "c10e05b39a2ef28a1531e5ae9af6c688d211ee4cb45b1528c61a973cedcb940a",
+}
+SHARED = (
+    "nice_et_parallel30r1", "nice_et_worker3031", "nice_et_hf_probe30r1", "nice_et_adapters30r1",
+    "nice_et_cache30r1", "nice_plan_b_v12", "nice_plan_b_expansion_worker_v01",
+    "nice_plan_b_shard20_retry_worker_v01", "nice_plan_b_repair_shard24_worker_v01",
+    "nice_plan_b_readyfirst_shard19_worker_v01", "nice_et_campaign_extra_v01",
+    "nice_et_shard25_datasets_v01", "nice_plan_b_v11_registry", "nice_weight_variation_plan_a2_v10",
+    "nice_weight_variation_plan_a31_v10", "nice_weight_variation_plan_a3_v11",
+)
+
+
+def verify_producer(s,side,seal):
+    b=s.b
+    src=side/"src/validation"
+    local=Path(__file__).resolve().parent
+    start=b.read(side/"artifacts/parallel_start.json")
+    require(start["job_id"]==side.name and start["code_commit"]==PARALLEL_PIN and
+            start["predecessor"]==s.PREV.name and start["physical_gpu"]==1 and start["logical_gpu"]==0
+            and start["gpu_uuid"]==seal["gpu_uuid"],"wrong producer launch")
+    hashes=dict(PINNED_SHA)
+    for name in ["et_pins26.json",*(x+".py" for x in SHARED)]:
+        hashes[name]=b.sha(local/name)
+    for name,digest in hashes.items():
+        require(not (src/name).is_symlink() and b.sha(src/name)==digest, "producer source mismatch")
+    # No Wav2Vec2 data was admitted by this producer. Never mix versions.
+    item=seal["models"]["wav2vec2"]
+    require(item["state"]=="blocked_prepare" and not any(item["counts"].values()),
+            "unexpected pre-retry Wav2Vec2 data")
+
+
 def header(s, side):
     import nice_et_parallel30r1 as producer
     b = s.b
     code = os.environ["COTS_GIT_COMMIT"]
     ex = b.read(side/"worker-exit.json")
+    seal = b.read(side/"artifacts/parallel_seal.json")
+    scheduler_sha=b.sha(s.__file__)
+    if ex["code_commit"]!=code:
+        require(ex["code_commit"]==PARALLEL_PIN,"unexpected GPU-1 commit")
+        verify_producer(s,side,seal)
+        code=PARALLEL_PIN
+        scheduler_sha=PINNED_SHA[SERIAL_NAME]
     require(ex["job_id"]==side.name and ex["returncode"]==0 and ex["code_commit"]==code
             and not ex.get("timed_out") and not ex.get("stopped"), "unclean parallel exit")
-    seal = b.read(side/"artifacts/parallel_seal.json")
     expected = dict(schema=1, job_id=producer.JOB_ID, code_commit=code, audit="verified",
                     revision="30R1P", campaign_shard=30, physical_gpu=1, logical_gpu=0,
                     formal_rows_added=0, planned_candidate_rows=35000,
-                    controller_sha256=b.sha(producer.__file__), scheduler_sha256=b.sha(s.__file__),
+                    controller_sha256=b.sha(producer.__file__), scheduler_sha256=scheduler_sha,
                     worker_sha256=b.sha(s.WORKER))
     require(side.name==producer.JOB_ID and all(seal.get(k)==v for k,v in expected.items())
             and producer.UUID.fullmatch(seal["gpu_uuid"]), "unverified parallel identity")
@@ -116,7 +159,7 @@ def consume(s,side):
         # An incomplete or corrupt producer is never authoritative. Preserve it for review.
         report.update(state="rejected", error_type=type(e).__name__)
     else:
-        report.update(state="verified",physical_gpu=1,logical_gpu=0,gpu_uuid=seal["gpu_uuid"],
+        report.update(state="verified",source_commit=seal["code_commit"],consumer_commit=os.environ["COTS_GIT_COMMIT"],physical_gpu=1,logical_gpu=0,gpu_uuid=seal["gpu_uuid"],
                       source_rows=seal["new_candidate_rows"],seal_sha256=s.b.sha(side/"artifacts/parallel_seal.json"))
         for n,record in seal["models"].items():
             if not sum(record["counts"].values()) and record["state"]!="ready":continue

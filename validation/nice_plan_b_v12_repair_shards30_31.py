@@ -218,7 +218,8 @@ def main(tmp):
             if os.environ.get("HF_HOME"):e["HF_HOME"]=os.environ["HF_HOME"]
         for k,leaf in (("TRITON_CACHE_DIR","triton"),("TORCHINDUCTOR_CACHE_DIR","inductor"),("CUDA_CACHE_PATH","cuda"),("XDG_CACHE_HOME","xdg")):
             p=JOB/"runtime-cache"/n/leaf;p.mkdir(parents=True,exist_ok=True);e[k]=str(p)
-        args=[str(PY),"-u",str(WORKER)]
+        script=WORKER.with_name("nice_et_wav30r1.py") if R1 and n=="wav2vec2" else WORKER
+        args=[str(PY),"-u",str(script)]
         if prep:
             for k in ("HF_HUB_OFFLINE","HF_DATASETS_OFFLINE","TRANSFORMERS_OFFLINE","ET_CACHE_ONLY"):e.pop(k,None)
             e.update(CUDA_VISIBLE_DEVICES="",HF_HUB_DISABLE_PROGRESS_BARS="1")
