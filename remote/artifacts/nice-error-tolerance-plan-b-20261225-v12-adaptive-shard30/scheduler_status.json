@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798325226.9329011,
+  "timestamp": 1798325262.466229,
   "deadline": 1798325430.1656308,
   "priority_policy": "B1.2-repair-AB",
   "states": {
@@ -2360,19 +2360,11 @@
     "sd35": {}
   },
   "formal_rows_published": 293117,
-  "gpu": {
-    "0": {
-      "model": "whispermedium",
-      "sigma": 50,
-      "rows": 937,
-      "started": 1798252953.2418134,
-      "task_kind": "compute"
-    }
-  },
+  "gpu": {},
   "validation": {
-    "timestamp": 1798325226.9329011,
+    "timestamp": 1798325262.466229,
     "campaign_shard": 30,
-    "phase": "non_detection",
+    "phase": "finished",
     "priority_policy": "B1.2-repair-AB",
     "tasks": {
       "repvit": {
@@ -2612,10 +2604,10 @@
         "sigma": 50
       },
       "whispermedium": {
-        "state": "running",
+        "state": "interrupted_or_budget",
         "candidate_checkpoint": "openai/whisper-medium",
         "previous_error": "SIGKILL",
-        "candidate_rows": 4937,
+        "candidate_rows": 4938,
         "cache_only": false,
         "online_attempts": 1,
         "error_type": null,
@@ -3024,10 +3016,8 @@
       },
       "whispermedium": {
         "stage": "compute",
-        "state": "ready",
-        "error_type": null,
-        "returncode": 0,
-        "sigma": 40,
+        "state": "interrupted_or_budget",
+        "error_type": "TimeoutError",
         "shard": 30
       },
       "whisperlarge": {
@@ -5217,9 +5207,9 @@
           "minimum_retention": 0.0
         },
         "50": {
-          "n": 937,
+          "n": 938,
           "complete": false,
-          "summary_n": 925,
+          "summary_n": 938,
           "minimum_retention": 0.0
         },
         "60": {
@@ -6680,9 +6670,9 @@
         }
       }
     },
-    "candidate_rows": 299937,
+    "candidate_rows": 299938,
     "inherited_candidate_rows": 295623,
-    "new_candidate_rows": 4314,
+    "new_candidate_rows": 4315,
     "candidate_base_complete": 32,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6902,15 +6892,7 @@
         "error_type": null
       }
     },
-    "gpu": {
-      "0": {
-        "model": "whispermedium",
-        "sigma": 50,
-        "rows": 937,
-        "started": 1798252953.2418134,
-        "task_kind": "compute"
-      }
-    },
+    "gpu": {},
     "deferred_detection": [
       "yolov8",
       "yolov10",
@@ -6947,7 +6929,7 @@
       }
     },
     "planned_candidate_rows": 39377,
-    "remaining_candidate_rows": 35063,
+    "remaining_candidate_rows": 35062,
     "cpu_prepare": null,
     "network": {
       "online_admission": true,
