@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798326885.2431092,
+  "timestamp": 1798327080.9031322,
   "deadline": 1798496264.451568,
   "priority_policy": "B1.2-repair-26-cache",
   "states": {
@@ -2361,23 +2361,23 @@
   },
   "formal_rows_published": 293117,
   "gpu": {
-    "0": {
-      "model": "mask2former",
-      "sigma": 40,
-      "rows": 988,
-      "started": 1798325286.7260315,
-      "task_kind": "compute"
-    },
     "1": {
       "model": "wav2vec2",
       "sigma": 20,
-      "rows": 321,
+      "rows": 672,
       "started": 1798326460.4272475,
+      "task_kind": "compute"
+    },
+    "0": {
+      "model": "t5",
+      "sigma": 40,
+      "rows": 156,
+      "started": 1798326929.9530206,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1798326885.2431092,
+    "timestamp": 1798327080.9031322,
     "campaign_shard": 30,
     "phase": "non_detection",
     "priority_policy": "B1.2-repair-26-cache",
@@ -2650,7 +2650,7 @@
         "state": "running",
         "candidate_checkpoint": "facebook/wav2vec2-base-960h",
         "previous_error": "ConnectionError",
-        "candidate_rows": 1320,
+        "candidate_rows": 1671,
         "cache_only": true,
         "online_attempts": 0,
         "error_type": null,
@@ -2672,16 +2672,16 @@
         "sigma": 100
       },
       "t5": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "tanganke/flan-t5-base_glue-sst2",
-        "candidate_rows": 3000,
+        "candidate_rows": 3156,
         "cache_only": true,
         "online_attempts": 0,
         "error_type": null,
         "returncode": null,
         "previous_error": "ConnectionError",
-        "gpu": null,
-        "sigma": null,
+        "gpu": 0,
+        "sigma": 40,
         "revision": "30R1",
         "parallel_rows": 3000
       },
@@ -2880,11 +2880,11 @@
         "sigma": 100
       },
       "mask2former": {
-        "state": "running",
+        "state": "ready",
         "candidate_checkpoint": "facebook/mask2former-swin-base-ade-semantic",
-        "candidate_rows": 3988,
+        "candidate_rows": 4000,
         "error_type": null,
-        "returncode": null,
+        "returncode": 0,
         "cache_only": true,
         "online_attempts": 0,
         "previous_error": "ConnectionError",
@@ -3270,10 +3270,11 @@
         "shard": 29
       },
       "mask2former": {
-        "stage": "prepare",
-        "state": "blocked_prepare",
-        "error_type": "ConnectionError",
-        "returncode": 1,
+        "stage": "compute",
+        "state": "ready",
+        "error_type": null,
+        "returncode": 0,
+        "sigma": 40,
         "shard": 30
       },
       "depthanything": {
@@ -5339,10 +5340,10 @@
           "minimum_retention": 0.3589087809036658
         },
         "20": {
-          "n": 320,
+          "n": 671,
           "complete": false,
-          "summary_n": 300,
-          "minimum_retention": 0.14151747655583977
+          "summary_n": 650,
+          "minimum_retention": 0.004262574595055422
         },
         "30": {
           "n": 0,
@@ -5475,10 +5476,10 @@
           "minimum_retention": 0.6002766251728907
         },
         "40": {
-          "n": 0,
+          "n": 156,
           "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "summary_n": 150,
+          "minimum_retention": 0.5961272475795297
         },
         "50": {
           "n": 0,
@@ -6591,9 +6592,9 @@
           "minimum_retention": 0.05110092055048761
         },
         "40": {
-          "n": 988,
-          "complete": false,
-          "summary_n": 975,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.002302223741179381
         },
         "50": {
@@ -6696,9 +6697,9 @@
         }
       }
     },
-    "candidate_rows": 323246,
+    "candidate_rows": 323765,
     "inherited_candidate_rows": 299938,
-    "new_candidate_rows": 23308,
+    "new_candidate_rows": 23827,
     "candidate_base_complete": 32,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6919,18 +6920,18 @@
       }
     },
     "gpu": {
-      "0": {
-        "model": "mask2former",
-        "sigma": 40,
-        "rows": 988,
-        "started": 1798325286.7260315,
-        "task_kind": "compute"
-      },
       "1": {
         "model": "wav2vec2",
         "sigma": 20,
-        "rows": 321,
+        "rows": 672,
         "started": 1798326460.4272475,
+        "task_kind": "compute"
+      },
+      "0": {
+        "model": "t5",
+        "sigma": 40,
+        "rows": 156,
+        "started": 1798326929.9530206,
         "task_kind": "compute"
       }
     },
@@ -6968,14 +6969,14 @@
       "rest_health": {
         "version": "0.6.3-git-primary",
         "error_type": null,
-        "non_live_pending": 12,
+        "non_live_pending": 20,
         "live_pending": 3,
-        "observed_at": 1798326879.2605357,
-        "transport": "rest_fallback"
+        "observed_at": 1798327028.630182,
+        "transport": "git_ack"
       }
     },
     "planned_candidate_rows": 35000,
-    "remaining_candidate_rows": 11692,
+    "remaining_candidate_rows": 11173,
     "cpu_prepare": null,
     "network": {
       "online_admission": false,
