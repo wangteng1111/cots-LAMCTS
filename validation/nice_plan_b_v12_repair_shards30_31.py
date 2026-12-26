@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""30/30R1/31 repair with optional early GPU-1 work and audited serial handoff."""
+"""30 through 34 repair with optional early GPU-1 work and audited serial handoff."""
 import os,sys,time,json,fcntl,signal,subprocess,shutil,tempfile
 from pathlib import Path
 import nice_plan_b_v12 as b
@@ -7,12 +7,15 @@ import nice_plan_b_expansion_worker_v01 as w
 import nice_et_worker3031 as fix
 import nice_et_handoff30r1 as handoff
 JOB,ART,STORE=b.JOB,b.ART,b.STORE
-SHARD=fix.SHARD
-PREV=fix.PREV
-ORDER=fix.TARGET[SHARD]
-R1=fix.IS_R1
+import nice_et_followup as follow
+FOLLOW=fix.FOLLOW
+SHARD=FOLLOW or fix.SHARD
+PREV=JOB.parent/(fix.IDS[31] if SHARD==32 else follow.IDS[SHARD-1]) if FOLLOW else fix.PREV
+ORDER=follow.GROUPS[SHARD] if FOLLOW else fix.TARGET[SHARD]
+R1=fix.IS_R1 and not FOLLOW
 REV="30R1" if R1 else str(SHARD)
 POLICY="B1.2-repair-26-cache" if R1 else "B1.2-repair-AB" if SHARD==30 else "B1.2-gated-C"
+if FOLLOW:POLICY="B1.2-verified-base-resume" if SHARD==32 else "B1.2-verified-base-before-extension"
 WORKER=Path(fix.__file__)
 PY=JOB.parent/"nice-weight-variation-plan-a-20261201-v11/nice-venv/bin/python"
 CAND=JOB/"candidate-store";EXT=JOB/"formal-extension-store"
@@ -76,6 +79,7 @@ def stop(proc):
         proc.wait()
 
 def choose(tasks,busy,tried,counts):
+    if FOLLOW:return follow.choose(sys.modules[__name__],tasks,busy,tried,counts)
     choices=[]
     for j,n in enumerate(ORDER):
         if n in busy or tasks[n]["state"]!="ready":continue
@@ -96,12 +100,14 @@ WORK30="3bbd5755a6e6ef1bc9c3fb05ade581b6d2d882924d4a71a3af9881b31aa0c396"
 
 def previous_status():
     folder=PREV/"artifacts"
+    if FOLLOW:return b.read(folder/("shard%d_validation_status.json"%(SHARD-1)))
     if R1:
         # The frozen Shard 30 controller wrote the final validation inside scheduler_status.
         return b.read(folder/"scheduler_status.json")["validation"]
     return b.read(folder/("shard30r1_validation_status.json" if SHARD==31 else "shard29_validation_status.json"))
 
 def gate(ex,prev,status):
+    if FOLLOW:return follow.gate(sys.modules[__name__],ex,prev,status)
     if ex.get("job_id")!=PREV.name or ex.get("returncode") not in (0,1) or ex.get("stopped") or ex.get("timed_out"):raise RuntimeError("missing clean predecessor exit")
     if status.get("campaign_shard")!=(30 if R1 else SHARD-1) or status.get("phase")!="finished" or prev["continuation_store"]!=str(STORE) or prev["formal_rows"]!=293117 or prev["candidate_rows"]!=status["candidate_rows"] or prev["nms_paired_trials"]!=0:raise RuntimeError("predecessor identity/count mismatch")
     if status["inherited_candidate_rows"]+status["new_candidate_rows"]!=prev["candidate_rows"]:raise RuntimeError("non-additive ledger")
@@ -170,21 +176,27 @@ def main(tmp):
     order=ORDER
     extended=()
     held=[n for n in names if n not in order and not tasks[n]["state"].startswith("completed")]
-    pending=[n for n in order if n not in fix.ASR]
-    if any(n in inherited or n in DEFERRED for n in pending):raise RuntimeError("unexpected prior candidates")
-    if SHARD==30 and not R1 and [[count(n,a) for a in BASE] for n in fix.ASR]!=[[1000,1000,478,0,0],[1000,1000,1000,145,0]]:raise RuntimeError("ASR level mismatch")
-    if SHARD==30 and not R1 and [inherited.get(n) for n in fix.ASR]!=[2478,3145]:raise RuntimeError("unexpected ASR ledger")
-    imported=handoff.consume(sys.modules[__name__],side)
-    pending=[n for n in pending if n not in imported]
-    for n in imported:export(n)
-    remaining={n:sum(b.TRIALS-count(n,a) for a in BASE) for n in order}
-    target=sum(remaining.values())+sum(imported.values())
-    if target!=(35000 if R1 or SHARD==31 else 39377):raise RuntimeError("unexpected coverage")
+    if FOLLOW:
+        order,extended,pending,remaining=follow.plan(sys.modules[__name__],inherited)
+        imported={}
+        target=sum(remaining.values())
+    else:
+        pending=[n for n in order if n not in fix.ASR]
+        if any(n in inherited or n in DEFERRED for n in pending):raise RuntimeError("unexpected prior candidates")
+        if SHARD==30 and not R1 and [[count(n,a) for a in BASE] for n in fix.ASR]!=[[1000,1000,478,0,0],[1000,1000,1000,145,0]]:raise RuntimeError("ASR level mismatch")
+        if SHARD==30 and not R1 and [inherited.get(n) for n in fix.ASR]!=[2478,3145]:raise RuntimeError("unexpected ASR ledger")
+        imported=handoff.consume(sys.modules[__name__],side)
+        pending=[n for n in pending if n not in imported]
+        for n in imported:export(n)
+        remaining={n:sum(b.TRIALS-count(n,a) for a in BASE) for n in order}
+        target=sum(remaining.values())+sum(imported.values())
+        if target!=(35000 if R1 or SHARD==31 else 39377):raise RuntimeError("unexpected coverage")
     ext_tasks={n:dict(status.get("formal_extension_tasks",{}).get(n,{"state":"not_scheduled"})) for n in w.FORMAL}
+    preparations=list(pending)
     def task(n):return ext_tasks[n] if n in w.FORMAL else tasks[n]
     for n in order:
         t=task(n)
-        t.update(cache_only=R1,revision=REV,parallel_rows=imported.get(n,0))
+        t.update(cache_only=bool(R1 or FOLLOW),revision=REV,parallel_rows=imported.get(n,0))
         if t.get("error_type"):t["previous_error"]=t["error_type"]
         t.update(state="pending_prepare" if n in pending else "ready",error_type=None,returncode=None,gpu=None,sigma=None)
     env=os.environ.copy()
@@ -197,6 +209,7 @@ def main(tmp):
         remaining=remaining,parallel_rows=imported,planned_candidate_rows=target,deferred_detection=DEFERRED,budget_hours=47.5,
         policy=POLICY,formal_promotion="none",inherited_verified=True))
     if R1 or SHARD==31:run_probe(env)
+    if SHARD==32:follow.screen(sys.modules[__name__],env)
     gpus={};tried=set();events=[];cpu=None
     def infra_status():
         health=read(ROOT/"state/publisher_health_v06.json",{}) or {}
@@ -223,7 +236,7 @@ def main(tmp):
         if prep:
             for k in ("HF_HUB_OFFLINE","HF_DATASETS_OFFLINE","TRANSFORMERS_OFFLINE","ET_CACHE_ONLY"):e.pop(k,None)
             e.update(CUDA_VISIBLE_DEVICES="",HF_HUB_DISABLE_PROGRESS_BARS="1")
-            if R1:e.update(ET_CACHE_ONLY="1",HF_HUB_OFFLINE="1",HF_DATASETS_OFFLINE="1",TRANSFORMERS_OFFLINE="1")
+            if R1 or FOLLOW:e.update(ET_CACHE_ONLY="1",HF_HUB_OFFLINE="1",HF_DATASETS_OFFLINE="1",TRANSFORMERS_OFFLINE="1")
             args.extend(["prepare",n])
             with (JOB/(n+"-prep.log")).open("ab") as log:
                 p=subprocess.Popen(args,env=e,start_new_session=True,stdout=log,stderr=subprocess.STDOUT)
@@ -243,14 +256,15 @@ def main(tmp):
             if d.get("checkpoint"):t["candidate_checkpoint"]=d["checkpoint"]
         for n,t in ext_tasks.items():t["extension_rows"]=sum(es[n][str(a)]["n"] for a in HIGH)
         gpu={str(i):{"model":v["model"],"sigma":v["sigma"],"rows":count(v["model"],v["sigma"]),"started":v["started"],"task_kind":"compute"} for i,v in gpus.items()}
-        report={"timestamp":time.time(),"campaign_shard":SHARD,"phase":"finished" if final else "non_detection","priority_policy":POLICY,"tasks":tasks,"attempt_history":history,"scheduled_preparations":[n for n in order if n not in fix.ASR and n not in imported],"scheduled_candidate_extensions":extended,"held_review":held,"candidate_levels":cs,"candidate_rows":total,"inherited_candidate_rows":sum(inherited.values()),"new_candidate_rows":total-sum(inherited.values()),"candidate_base_complete":sum(all(l[str(a)]["complete"] for a in BASE) for l in cs.values()),"formal_rows_preserved":prev["formal_rows"],"formal_rows_added":0,"formal_extension_rows":high,"formal_extension_rows_added":high-prior_ext,"formal_extension_levels":es,"formal_extension_tasks":ext_tasks,"gpu":gpu,"deferred_detection":DEFERRED,"nms_paired_trials":0,"non_detection_pending_adapter":sum(r["adapter"]=="pending" and n not in DEFERRED for n,r in b.REG.items()),"note":"Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion."}
+        report={"timestamp":time.time(),"campaign_shard":SHARD,"phase":"finished" if final else "non_detection","priority_policy":POLICY,"tasks":tasks,"attempt_history":history,"scheduled_preparations":preparations,"scheduled_candidate_extensions":extended,"held_review":held,"candidate_levels":cs,"candidate_rows":total,"inherited_candidate_rows":sum(inherited.values()),"new_candidate_rows":total-sum(inherited.values()),"candidate_base_complete":sum(all(l[str(a)]["complete"] for a in BASE) for l in cs.values()),"formal_rows_preserved":prev["formal_rows"],"formal_rows_added":0,"formal_extension_rows":high,"formal_extension_rows_added":high-prior_ext,"formal_extension_levels":es,"formal_extension_tasks":ext_tasks,"gpu":gpu,"deferred_detection":DEFERRED,"nms_paired_trials":0,"non_detection_pending_adapter":sum(r["adapter"]=="pending" and n not in DEFERRED for n,r in b.REG.items()),"note":"Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion."}
 
-        report["resumed_candidates"]=[n for n in order if n in fix.ASR or n in imported]
+        report["resumed_candidates"]=[n for n in order if n not in preparations]
         report["parallel_rows_included"]=sum(imported.values())
         report.update(revision=REV,watchdog_events=list(events),transport_recovery=infra_status(),
             planned_candidate_rows=target,remaining_candidate_rows=target-report["new_candidate_rows"],
             cpu_prepare=cpu["model"] if cpu else None,network={"online_admission":True,"mode":"pinned CPU preparation; GPU offline"})
         if R1:report["network"]={"online_admission":False,"mode":"Shard 26 local checkpoints, FLAN tokenizer only on miss, separate HF probe"}
+        if FOLLOW:report["network"]={"online_admission":False,"mode":"Offline scoring, separate config-only preflight in 32"}
         b.atom(ART/STATUS,report)
         if R1:b.atom(ART/"shard30r1_validation_status.json",report)
         b.atom(ART/"scheduler_status.json",{"timestamp":report["timestamp"],"deadline":deadline,"priority_policy":POLICY,"states":prev["states"],"levels":levels,"formal_rows_published":prev["formal_rows"],"gpu":gpu,"validation":report,"formal_ledger_read_only":True})
@@ -323,8 +337,13 @@ def main(tmp):
             if rowdir(n).is_dir():
                 checked(n);export(n)
         if formal_levels()!=levels or w.identity()!=original:raise RuntimeError("formal ledger changed")
+        if FOLLOW:
+            follow.failures(sys.modules[__name__])
+            for n in order:
+                if any(count(n,a)>0 for a in HIGH) and any(count(n,a)!=b.TRIALS for a in BASE):
+                    raise RuntimeError("extension without complete base")
         r=snapshot(True)
-        b.atom(ART/"shard_completion.json",{"timestamp":time.time(),"formal_rows":prev["formal_rows"],"complete_base_models":prev["complete_base_models"],"states":prev["states"],"rows":prev["rows"],"continuation_store":str(STORE),"candidate_rows":r["candidate_rows"],"inherited_candidate_rows":r["inherited_candidate_rows"],"new_candidate_rows":r["new_candidate_rows"],"candidate_base_complete":r["candidate_base_complete"],"formal_extension_rows":r["formal_extension_rows"],"formal_extension_rows_added":r["formal_extension_rows_added"],"formal_rows_added":0,"nms_paired_trials":0,"deferred_detection":DEFERRED,"transport_recovery":r["transport_recovery"],"audit":"verified","controller_sha256":b.sha(__file__),"worker_sha256":b.sha(WORKER),"note":"Candidate and formal extension ledgers kept separate"})
+        b.atom(ART/"shard_completion.json",{"timestamp":time.time(),"formal_rows":prev["formal_rows"],"complete_base_models":prev["complete_base_models"],"states":prev["states"],"rows":prev["rows"],"continuation_store":str(STORE),"candidate_rows":r["candidate_rows"],"inherited_candidate_rows":r["inherited_candidate_rows"],"new_candidate_rows":r["new_candidate_rows"],"candidate_base_complete":r["candidate_base_complete"],"formal_extension_rows":r["formal_extension_rows"],"formal_extension_rows_added":r["formal_extension_rows_added"],"formal_rows_added":0,"nms_paired_trials":0,"deferred_detection":DEFERRED,"transport_recovery":r["transport_recovery"],"audit":"verified","controller_sha256":b.sha(__file__),"followup_sha256":b.sha(follow.__file__),"worker_sha256":b.sha(WORKER),"note":"Candidate and formal extension ledgers kept separate"})
         b.atom(ART/"campaign_audit.json",{"timestamp":time.time(),"audit":"PASS" if r["new_candidate_rows"]==target else "INCOMPLETE","campaign_shard":SHARD,"formal_rows":prev["formal_rows"],"candidate_rows":r["candidate_rows"],"formal_extension_rows":r["formal_extension_rows"],"formal_promotion":"none","deferred_detection":DEFERRED})
 
         print("ET_REPAIR_END",SHARD,r["new_candidate_rows"],target,flush=True)

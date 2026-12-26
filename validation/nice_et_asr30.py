@@ -6,7 +6,9 @@ from pathlib import Path
 import nice_plan_b_v12 as b
 import nice_plan_b_expansion_worker_v01 as ex
 import nice_et_campaign_extra_v01 as extra
-if b.JOB.name!="nice-error-tolerance-plan-b-20261225-v12-adaptive-shard30":raise RuntimeError("diagnostic identity mismatch")
+from nice_et_followup import index
+RESUME=index(b.JOB.name)==32
+if not RESUME and b.JOB.name!="nice-error-tolerance-plan-b-20261225-v12-adaptive-shard30":raise RuntimeError("diagnostic identity mismatch")
 PREV=b.JOB.parent/"nice-error-tolerance-plan-b-20261224-v12-adaptive-shard29"
 TARGETS={"whispermedium":(30,478,0),"whisperlarge":(40,145,1)}
 AUDIO=("whispertiny","whispermedium","whisperlarge")
@@ -138,7 +140,10 @@ def compute(n,gpu,a):
     meta=b.read(p/"baseline.json")
     start,k,_=TARGETS[n]
     ids=sorted(x["trial_id"] for x in b.all_rows(n,a))
-    if a<start or ids!=list(range(k if a==start else 0)):raise RuntimeError("unexpected ASR prefix")
+    if RESUME:
+        if (n,a,gpu)!=("whispermedium",50,0) or len(ids)>=b.TRIALS or ids!=list(range(len(ids))):
+            raise RuntimeError("unexpected 32 prefix or GPU")
+    elif a<start or ids!=list(range(k if a==start else 0)):raise RuntimeError("unexpected ASR prefix")
     extra.audio_model=audio_model
     def build(name,dev):
         m,ready=extra.build(name,dev,p)

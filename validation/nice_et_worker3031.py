@@ -14,7 +14,9 @@ LM=("llama32_1b","llama32_3b","gemma2_2b","gemma3_4b","llama31_8b","gemma2_9b","
 TARGET={30:("levit","ast","mask2former","modernbert","wav2vec2","t5","siglip2")+ASR,31:LM}
 IDS={i:"nice-error-tolerance-plan-b-20261225-v12-adaptive-shard%d"%i for i in TARGET}
 IS_PARALLEL=b.JOB.name==IDS[30]+"r1p"
-IS_R1=IS_PARALLEL or b.JOB.name==IDS[30]+"r1"
+import nice_et_followup as follow
+FOLLOW=follow.index(b.JOB.name)
+IS_R1=bool(FOLLOW) or IS_PARALLEL or b.JOB.name==IDS[30]+"r1"
 SHARD=30 if IS_R1 else next(i for i,s in IDS.items() if s==b.JOB.name)
 if IS_R1:TARGET[30]=tuple(n for n in TARGET[30] if n not in ASR)
 PREV=b.JOB.parent/(IDS[30] if IS_R1 else IDS[30]+"r1" if SHARD==31 else "nice-error-tolerance-plan-b-20261224-v12-adaptive-shard29")
@@ -225,6 +227,8 @@ def custom(n,p,prep,gpu,a):
     if prep:
         b.atom(p/"candidate_identity.json",identity)
         return
+    if FOLLOW:
+        identity["worker_sha256"]=b.read(p/"repair_runtime.json")["worker_sha256"]
     if b.digest(b.read(p/"candidate_identity.json"))!=b.digest(identity):raise RuntimeError("candidate identity drift")
     original=b.build
     def build(name,dev):
@@ -253,9 +257,20 @@ def custom(n,p,prep,gpu,a):
     b.run(n,gpu,a)
 
 def execute(mode,n,gpu=None,a=None):
+    if FOLLOW:
+        if n not in follow.GROUPS[FOLLOW]:raise ValueError("outside followup assignment")
+        if n=="whispermedium":
+            if mode!="compute" or a!=50 or gpu!=0:raise ValueError("invalid ASR assignment")
+            import nice_et_asr30 as asr
+            return asr.compute(n,gpu,a)
+        if n=="wav2vec2":
+            import nice_et_wav30r1 as wav
+            import nice_et_adapters30r1 as adapters
+            adapters._ctc_conv=wav.materialize
+            old.POLICIES[n]+="; exact positional kernel parameter registration sha256="+b.sha(wav.__file__)
     if n not in TARGET[SHARD] or mode not in ("prepare","compute"):raise ValueError("outside assignment")
     prep=mode=="prepare"
-    if not prep and (gpu not in (0,1) or a not in ex.BASE):raise ValueError("invalid device or level")
+    if not prep and (gpu not in (0,1) or a not in (b.LEVELS if FOLLOW in (33,34) else ex.BASE)):raise ValueError("invalid device or level")
     if any((ex.ORIGINAL/"models"/n).glob("s*_b*.jsonl")):raise RuntimeError("formal ledger collision")
     p=ex.CANDIDATE/"models"/n
     if n in ASR:
@@ -279,7 +294,8 @@ def execute(mode,n,gpu=None,a=None):
     else:
         for f in ("tokenizer_source.json","token_audit.json","download_pin.json"):
             if (p/f).exists():env[f]=b.sha(p/f)
-        if b.read(p/"repair_runtime.json")!=env:raise RuntimeError("runtime changed")
+        if FOLLOW:follow.verify_runtime(b,p,env,n)
+        elif b.read(p/"repair_runtime.json")!=env:raise RuntimeError("runtime changed")
     if n in MASK:
         masks(n)
         if n=="levit":b.old.Vision=SerialVision
