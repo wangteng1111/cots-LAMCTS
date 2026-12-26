@@ -80,6 +80,9 @@ def compare(root,jid,submit=queue_missing):
                 data = p.read_bytes()
                 if p==job/'job.log':
                     data=data[-5*1024*1024:]
+                path = policy.destination(path,data)
+                name = path[len(prefix):]
+                if name in files:raise ValueError('duplicate resolved artifact')
                 digest = SHA(data)
                 files[name] = digest
                 old = None

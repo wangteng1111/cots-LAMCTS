@@ -121,7 +121,7 @@ def retire(p,dest):
     else:p.unlink()
 ORIGINAL_PATHS=set()
 
-def drain(tree):
+def drain(tree,versioned=False):
     # Only the live publisher may call this in production. Precheck off-lock,
     # then compare the entire queue record again under the writer's lock.
     if not tree:return 0
@@ -137,10 +137,22 @@ def drain(tree):
             receipt=receipts.get(policy.receipt_key(r),{})
             mh=receipt.get('manifest_sha256','')
             vc=receipt.get('verified_commit','')
-            if not (receipt.get('canonical_exact') is True and receipt.get('path')==path and
+            mapped=policy.destination(path,data) if versioned else path
+            legacy=mapped!=path and receipt.get('canonical_exact') is False and receipt.get('decision')=='different_version_preserved'
+            if legacy:
+                # A non-exact historical receipt alone never authorizes removal.
+                obj=policy.PREFIX+'/objects/'+r['sha256'][:2]+'/'+r['sha256']
+                if not matches(data,tree.get(obj)):continue
+                if mapped not in tree:
+                    with bridge.LOCK:
+                        if p.is_file() and p.read_bytes()==raw:
+                            from cots_terminal_audit_v063 import queue_missing
+                            queue_missing(v3.ROOT,mapped,data)
+                    continue
+            if not ((legacy or receipt.get('canonical_exact') is True) and receipt.get('path')==path and
                 receipt.get('sha256')==r['sha256'] and bridge.re.fullmatch('[a-f0-9]{40}',vc) and
                 bridge.re.fullmatch('[a-f0-9]{64}',mh) and receipt.get('manifest_path')==policy.PREFIX+'/snapshots/'+mh+'.json'
-                and receipt['manifest_path'] in tree and matches(data,tree.get(path))):continue
+                and receipt['manifest_path'] in tree and matches(data,tree.get(mapped if legacy else path))):continue
             if not isinstance(r['freshness'],list) or len(r['freshness'])!=2:continue
             verified.append((p,raw,r,vc))
         except (OSError,KeyError,ValueError,TypeError,AttributeError):continue

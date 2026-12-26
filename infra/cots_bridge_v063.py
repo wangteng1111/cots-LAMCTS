@@ -152,7 +152,7 @@ def launch(mode):
                             stderr=subprocess.DEVNULL)
 
 
-def publisher():
+def publisher(fallback=None):
     STATE.mkdir(exist_ok=True,parents=True)
     initial={p.name for p in bridge.OUTBOX.glob("*.json")}
     handoff.ORIGINAL_PATHS.update(initial)
@@ -183,7 +183,7 @@ def publisher():
                 else:
                     errors[mode]=status.get("error_type") or "exit_"+str(rc)
                     next_try[mode]=now+45
-            count=handoff.drain(handoff.git_tree())
+            count=handoff.drain(handoff.git_tree(),versioned=fallback is not None)
             total+=count
             files=sorted(bridge.OUTBOX.glob("*.json"))
             durable=[p for p in files if p.name not in LIVE_NAMES]
@@ -203,7 +203,16 @@ def publisher():
                     next_try[mode]=now+20
             health=read(STATE/"recovery_status.json")
             success=health.get("last_success_unix",0)
-            if files and now>=next_rest and ("recovery" in errors or now-max(success,started)>420 or oldest>600):
+            need="recovery" in errors or now-max(success,started)>420 or oldest>600
+            if fallback is not None:
+                fallback.tick(durable or files,need)
+                rest_total=fallback.ack
+                report=fallback.report
+                LATEST["rest_detail"]=report
+                if report["state"] in ("error","unconfirmed"):
+                    error="rest_"+report.get("detail",{}).get("kind","unconfirmed")
+                if fallback.thread and fallback.thread.is_alive():transport="git_with_rest_probe" if not need else "git_with_rest_fallback"
+            elif files and now>=next_rest and need:
                 next_rest=now+25
                 transport="rest_fallback"
                 candidates=durable or files
@@ -216,6 +225,9 @@ def publisher():
         except Exception as exc:
             error=type(exc).__name__
         present={p.name for p in bridge.OUTBOX.glob("*.json")}
+        if fallback is not None:
+            LATEST.update(non_live_pending=len(present-LIVE_NAMES),live_pending=len(present&LIVE_NAMES),
+                          git_recovery_error=errors.get("recovery"))
         initial.intersection_update(present)
         handoff.ORIGINAL_PATHS.intersection_update(present)
         try:
@@ -229,15 +241,18 @@ def publisher():
         time.sleep(10)
 
 
-def main():
+def main(fallback=None,initialize=None):
     os.environ["COTS_BRIDGE_PUBLICATION"]="service-v063"
     handoff.VERSION=bridge.VERSION=VERSION
     handoff.BACKUP=v3.STATE/"acknowledged_v063"
     bridge.upload_changed=upload_changed
-    bridge.publisher=publisher
+    if fallback is not None:handoff.BACKUP=v3.STATE/"acknowledged_v064"
+    def start_publisher():
+        publisher(fallback)
+    bridge.publisher=start_publisher
     bridge.MANAGED.update(handoff.unfinished())
     v5.daemon=handoff.resume_before_queue
-    bridge.main()
+    bridge.main(initialize=initialize)
 
 
 if __name__=="__main__":

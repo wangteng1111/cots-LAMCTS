@@ -361,12 +361,13 @@ def install_patches():
     v5.already_claimed=cached_claimed
     v4.run_job=run_job
 
-def main():
+def main(initialize=None):
     if not v3.TOKEN:raise RuntimeError('COTS_GITHUB_TOKEN is not set')
     lock=(v3.STATE/'daemon_v06.lock').open('w')
     try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     except BlockingIOError:raise SystemExit('another v0.6 supervisor is active')
     install_patches();migrate_pending()
+    if initialize is not None:initialize()
     atomic(v3.STATE/'daemon_identity_v06.json',{'pid':os.getpid(),'version':VERSION,
         'start_ticks':Path('/proc/self/stat').read_text().rsplit(')',1)[1].split()[19]})
     v3.put_json('remote/health/bridge-v06-start.json',{'bridge_version':VERSION,'timestamp':time.time(),

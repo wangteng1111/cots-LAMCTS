@@ -2,7 +2,7 @@
 """Online Bridge policy: verified Git replay every 5 min, terminal-triggered ET archive.
 No external deletion of active outbox files; REST V0.6 owns queue acknowledgment.
 """
-import argparse, collections, fcntl, hashlib, json, os, subprocess, sys, tempfile, time
+import re, argparse, collections, fcntl, hashlib, json, os, subprocess, sys, tempfile, time
 from pathlib import Path
 import cots_et_git_batch_v01 as batch
 import cots_rest_outbox_git_recovery_v01 as recovery
@@ -56,7 +56,27 @@ def transport_times(data):
     except (ValueError,TypeError,KeyError):
         return None
 
+DIAGNOSTIC="remote/artifacts/nice-et-whisper-diagnostic-20261223-28/isolated_diagnostics.json"
+# The original single-model aggregate, then the exact encoding of the two
+# separate diagnostic traces and the exit codes recorded by job.log.
+PARTIAL="e5afd1ace1a0ab77dbbe5a62ae59c691c252eea418b5150443a63942776ff3a0"
+COMPLETE="ef1718613ae32dfe70371a269a9bb179578c4d5ed840082fcd16d467ed72c971"
+
+def destination(path,data):
+    """Keep the upstream worker's local name; namespace only its published copy."""
+    if not path.endswith("_admission.json") or len(data)>16384:return path
+    if not re.fullmatch(r"remote/artifacts/[A-Za-z0-9_-][A-Za-z0-9_.-]*/[a-z0-9_]+_admission[.]json",path):return path
+    try:d=batch.strict_json(data)
+    except (ValueError,TypeError):return path
+    if not isinstance(d,dict) or set(d)!={"sigma","seed_replay_verified","model_hash","manifest","mask"}:return path
+    if type(d["sigma"]) is not int or d["sigma"] not in range(10,101,10) or d["seed_replay_verified"] is not True:return path
+    if not all(isinstance(d[k],str) and re.fullmatch("[0-9a-f]{64}",d[k]) for k in ("model_hash","manifest","mask")):return path
+    return path[:-5]+"_s%03d.json"%d["sigma"]
+
 def decision(path,data,existing):
+    # Publish the actual final workstation file only. No synthesis of traces.
+    if path==DIAGNOSTIC and existing and batch.sha(existing)==PARTIAL and batch.sha(data)==COMPLETE:
+        return "newer_artifact_status"
     # Never modify the independent Git heartbeat, even if a REST record exists.
     if path=="remote/health/bridge-git-heartbeat.json":
         return "independent_heartbeat_preserved"
