@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798327961.9822116,
+  "timestamp": 1798328027.2485545,
   "deadline": 1798496264.451568,
   "priority_policy": "B1.2-repair-26-cache",
   "states": {
@@ -2361,23 +2361,23 @@
   },
   "formal_rows_published": 293117,
   "gpu": {
-    "1": {
-      "model": "wav2vec2",
-      "sigma": 30,
-      "rows": 918,
-      "started": 1798327260.29012,
-      "task_kind": "compute"
-    },
     "0": {
       "model": "siglip2",
       "sigma": 40,
-      "rows": 8,
+      "rows": 13,
       "started": 1798327794.3625665,
+      "task_kind": "compute"
+    },
+    "1": {
+      "model": "wav2vec2",
+      "sigma": 40,
+      "rows": 0,
+      "started": 1798328002.642937,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1798327961.9822116,
+    "timestamp": 1798328027.2485545,
     "campaign_shard": 30,
     "phase": "non_detection",
     "priority_policy": "B1.2-repair-26-cache",
@@ -2600,7 +2600,7 @@
         "state": "running",
         "candidate_checkpoint": "google/siglip2-base-patch16-224",
         "previous_error": "ConnectionError",
-        "candidate_rows": 3008,
+        "candidate_rows": 3013,
         "cache_only": true,
         "online_attempts": 0,
         "error_type": null,
@@ -2650,13 +2650,13 @@
         "state": "running",
         "candidate_checkpoint": "facebook/wav2vec2-base-960h",
         "previous_error": "ConnectionError",
-        "candidate_rows": 2917,
+        "candidate_rows": 3000,
         "cache_only": true,
         "online_attempts": 0,
         "error_type": null,
         "returncode": 0,
         "gpu": 1,
-        "sigma": 30,
+        "sigma": 40,
         "revision": "30R1",
         "parallel_rows": 0
       },
@@ -3042,7 +3042,7 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 20,
+        "sigma": 30,
         "shard": 30
       },
       "whispermedium": {
@@ -5105,7 +5105,7 @@
           "minimum_retention": 0.0
         },
         "40": {
-          "n": 8,
+          "n": 13,
           "complete": false,
           "summary_n": 1,
           "minimum_retention": 0.0014326647564469916
@@ -5347,9 +5347,9 @@
           "minimum_retention": 0.004262574595055422
         },
         "30": {
-          "n": 917,
-          "complete": false,
-          "summary_n": 900,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.0
         },
         "40": {
@@ -6698,9 +6698,9 @@
         }
       }
     },
-    "candidate_rows": 325863,
+    "candidate_rows": 325951,
     "inherited_candidate_rows": 299938,
-    "new_candidate_rows": 25925,
+    "new_candidate_rows": 26013,
     "candidate_base_complete": 32,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6921,18 +6921,18 @@
       }
     },
     "gpu": {
-      "1": {
-        "model": "wav2vec2",
-        "sigma": 30,
-        "rows": 918,
-        "started": 1798327260.29012,
-        "task_kind": "compute"
-      },
       "0": {
         "model": "siglip2",
         "sigma": 40,
-        "rows": 8,
+        "rows": 13,
         "started": 1798327794.3625665,
+        "task_kind": "compute"
+      },
+      "1": {
+        "model": "wav2vec2",
+        "sigma": 40,
+        "rows": 0,
+        "started": 1798328002.642937,
         "task_kind": "compute"
       }
     },
@@ -6969,15 +6969,15 @@
       "stage": "delegated_to_bridge_service",
       "rest_health": {
         "version": "0.6.3-git-primary",
-        "error_type": null,
-        "non_live_pending": 20,
+        "error_type": "URLError",
+        "non_live_pending": 33,
         "live_pending": 3,
-        "observed_at": 1798327897.4349887,
-        "transport": "git_ack"
+        "observed_at": 1798327967.808475,
+        "transport": "rest_fallback"
       }
     },
     "planned_candidate_rows": 35000,
-    "remaining_candidate_rows": 9075,
+    "remaining_candidate_rows": 8987,
     "cpu_prepare": null,
     "network": {
       "online_admission": false,
