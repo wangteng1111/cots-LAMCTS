@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798328679.2699437,
+  "timestamp": 1798328777.1997964,
   "campaign_shard": 30,
   "phase": "non_detection",
   "priority_policy": "B1.2-repair-26-cache",
@@ -222,7 +222,7 @@
       "state": "running",
       "candidate_checkpoint": "google/siglip2-base-patch16-224",
       "previous_error": "ConnectionError",
-      "candidate_rows": 3063,
+      "candidate_rows": 3070,
       "cache_only": true,
       "online_attempts": 0,
       "error_type": null,
@@ -269,10 +269,10 @@
       "sigma": 50
     },
     "wav2vec2": {
-      "state": "running",
+      "state": "ready",
       "candidate_checkpoint": "facebook/wav2vec2-base-960h",
       "previous_error": "ConnectionError",
-      "candidate_rows": 3873,
+      "candidate_rows": 4000,
       "cache_only": true,
       "online_attempts": 0,
       "error_type": null,
@@ -418,16 +418,16 @@
       "sigma": 100
     },
     "levit": {
-      "state": "ready",
+      "state": "running",
       "candidate_checkpoint": "levit_128.fb_dist_in1k",
-      "candidate_rows": 4000,
+      "candidate_rows": 4127,
       "error_type": null,
       "returncode": null,
       "cache_only": true,
       "online_attempts": 0,
       "previous_error": "ConnectionError",
-      "gpu": null,
-      "sigma": null,
+      "gpu": 1,
+      "sigma": 50,
       "revision": "30R1",
       "parallel_rows": 4000
     },
@@ -664,7 +664,7 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 30,
+      "sigma": 40,
       "shard": 30
     },
     "whispermedium": {
@@ -2727,7 +2727,7 @@
         "minimum_retention": 0.0
       },
       "40": {
-        "n": 63,
+        "n": 70,
         "complete": false,
         "summary_n": 50,
         "minimum_retention": 0.0005730659025787966
@@ -2975,9 +2975,9 @@
         "minimum_retention": 0.0
       },
       "40": {
-        "n": 873,
-        "complete": false,
-        "summary_n": 850,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.0
       },
       "50": {
@@ -3787,10 +3787,10 @@
         "minimum_retention": 0.0
       },
       "50": {
-        "n": 0,
+        "n": 127,
         "complete": false,
-        "summary_n": 0,
-        "minimum_retention": null
+        "summary_n": 125,
+        "minimum_retention": 0.0
       },
       "60": {
         "n": 0,
@@ -4320,9 +4320,9 @@
       }
     }
   },
-  "candidate_rows": 326874,
+  "candidate_rows": 327135,
   "inherited_candidate_rows": 299938,
-  "new_candidate_rows": 26936,
+  "new_candidate_rows": 27197,
   "candidate_base_complete": 32,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4546,15 +4546,15 @@
     "0": {
       "model": "siglip2",
       "sigma": 40,
-      "rows": 63,
+      "rows": 70,
       "started": 1798327794.3625665,
       "task_kind": "compute"
     },
     "1": {
-      "model": "wav2vec2",
-      "sigma": 40,
-      "rows": 874,
-      "started": 1798328002.642937,
+      "model": "levit",
+      "sigma": 50,
+      "rows": 133,
+      "started": 1798328740.005407,
       "task_kind": "compute"
     }
   },
@@ -4591,15 +4591,15 @@
     "stage": "delegated_to_bridge_service",
     "rest_health": {
       "version": "0.6.3-git-primary",
-      "error_type": null,
+      "error_type": "URLError",
       "non_live_pending": 9,
-      "live_pending": 1,
-      "observed_at": 1798328641.2621102,
-      "transport": "git_ack"
+      "live_pending": 3,
+      "observed_at": 1798328711.551644,
+      "transport": "rest_fallback"
     }
   },
   "planned_candidate_rows": 35000,
-  "remaining_candidate_rows": 8064,
+  "remaining_candidate_rows": 7803,
   "cpu_prepare": null,
   "network": {
     "online_admission": false,
