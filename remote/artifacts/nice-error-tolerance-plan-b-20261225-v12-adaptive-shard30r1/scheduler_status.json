@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798334062.5937746,
+  "timestamp": 1798334095.3027606,
   "deadline": 1798496264.451568,
   "priority_policy": "B1.2-repair-26-cache",
   "states": {
@@ -2364,20 +2364,20 @@
     "0": {
       "model": "siglip2",
       "sigma": 40,
-      "rows": 476,
+      "rows": 478,
       "started": 1798327794.3625665,
       "task_kind": "compute"
     },
     "1": {
-      "model": "wav2vec2",
+      "model": "t5",
       "sigma": 50,
-      "rows": 937,
-      "started": 1798333361.2750344,
+      "rows": 0,
+      "started": 1798334094.660926,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1798334062.5937746,
+    "timestamp": 1798334095.3027606,
     "campaign_shard": 30,
     "phase": "non_detection",
     "priority_policy": "B1.2-repair-26-cache",
@@ -2600,7 +2600,7 @@
         "state": "running",
         "candidate_checkpoint": "google/siglip2-base-patch16-224",
         "previous_error": "ConnectionError",
-        "candidate_rows": 3476,
+        "candidate_rows": 3478,
         "cache_only": true,
         "online_attempts": 0,
         "error_type": null,
@@ -2647,10 +2647,10 @@
         "sigma": 50
       },
       "wav2vec2": {
-        "state": "running",
+        "state": "completed_candidate_base",
         "candidate_checkpoint": "facebook/wav2vec2-base-960h",
         "previous_error": "ConnectionError",
-        "candidate_rows": 4936,
+        "candidate_rows": 5000,
         "cache_only": true,
         "online_attempts": 0,
         "error_type": null,
@@ -2672,7 +2672,7 @@
         "sigma": 100
       },
       "t5": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "tanganke/flan-t5-base_glue-sst2",
         "candidate_rows": 4000,
         "cache_only": true,
@@ -2680,8 +2680,8 @@
         "error_type": null,
         "returncode": 0,
         "previous_error": "ConnectionError",
-        "gpu": 0,
-        "sigma": 40,
+        "gpu": 1,
+        "sigma": 50,
         "revision": "30R1",
         "parallel_rows": 3000
       },
@@ -3042,7 +3042,7 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 40,
+        "sigma": 50,
         "shard": 30
       },
       "whispermedium": {
@@ -5107,7 +5107,7 @@
           "minimum_retention": 0.0
         },
         "40": {
-          "n": 476,
+          "n": 478,
           "complete": false,
           "summary_n": 475,
           "minimum_retention": 0.0
@@ -5361,9 +5361,9 @@
           "minimum_retention": 0.0
         },
         "50": {
-          "n": 936,
-          "complete": false,
-          "summary_n": 925,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.0
         },
         "60": {
@@ -6700,10 +6700,10 @@
         }
       }
     },
-    "candidate_rows": 332350,
+    "candidate_rows": 332416,
     "inherited_candidate_rows": 299938,
-    "new_candidate_rows": 32412,
-    "candidate_base_complete": 36,
+    "new_candidate_rows": 32478,
+    "candidate_base_complete": 37,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
     "formal_extension_rows": 15000,
@@ -6926,15 +6926,15 @@
       "0": {
         "model": "siglip2",
         "sigma": 40,
-        "rows": 476,
+        "rows": 478,
         "started": 1798327794.3625665,
         "task_kind": "compute"
       },
       "1": {
-        "model": "wav2vec2",
+        "model": "t5",
         "sigma": 50,
-        "rows": 937,
-        "started": 1798333361.2750344,
+        "rows": 0,
+        "started": 1798334094.660926,
         "task_kind": "compute"
       }
     },
@@ -6972,14 +6972,14 @@
       "rest_health": {
         "version": "0.6.3-git-primary",
         "error_type": "exit_1",
-        "non_live_pending": 12,
-        "live_pending": 1,
-        "observed_at": 1798334062.1572745,
+        "non_live_pending": 13,
+        "live_pending": 3,
+        "observed_at": 1798334094.027558,
         "transport": "git_ack"
       }
     },
     "planned_candidate_rows": 35000,
-    "remaining_candidate_rows": 2588,
+    "remaining_candidate_rows": 2522,
     "cpu_prepare": null,
     "network": {
       "online_admission": false,
