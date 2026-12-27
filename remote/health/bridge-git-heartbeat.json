@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798368560.0636976
+      "timestamp": 1798368681.1383722
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798368565.5379274
+    "last_success_unix": 1798368689.7528124
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1043,12 +1043,12 @@
   "gpu": [
     {
       "index": 0,
-      "memory_free_mb": 30804,
+      "memory_free_mb": 31470,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "51",
-      "utilization_pct": "25"
+      "temperature_c": "41",
+      "utilization_pct": "0"
     },
     {
       "index": 1,
@@ -1056,8 +1056,8 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "76",
-      "utilization_pct": "98"
+      "temperature_c": "78",
+      "utilization_pct": "99"
     }
   ],
   "gpu_error": null,
@@ -1103,15 +1103,15 @@
       "formal_rows_published": 293117,
       "gpu": {
         "0": {
-          "model": "mask2former",
-          "rows": 971,
+          "model": "wav2vec2",
+          "rows": 0,
           "sigma": 60,
-          "started": 1798364635.807727,
+          "started": 1798368668.1016731,
           "task_kind": "compute"
         },
         "1": {
           "model": "siglip2",
-          "rows": 257,
+          "rows": 265,
           "sigma": 60,
           "started": 1798364635.814974,
           "task_kind": "compute"
@@ -3475,7 +3475,7 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1798368550.2863505,
+      "timestamp": 1798368680.7455864,
       "validation": {
         "attempt_history": {
           "albert": {
@@ -3696,8 +3696,8 @@
           "mask2former": {
             "error_type": null,
             "returncode": 0,
-            "shard": 30,
-            "sigma": 50,
+            "shard": 34,
+            "sigma": 60,
             "stage": "compute",
             "state": "ready"
           },
@@ -5614,10 +5614,10 @@
               "summary_n": 1000
             },
             "60": {
-              "complete": false,
+              "complete": true,
               "minimum_retention": 9.989929474605607e-05,
-              "n": 971,
-              "summary_n": 950
+              "n": 1000,
+              "summary_n": 1000
             },
             "70": {
               "complete": false,
@@ -6608,7 +6608,7 @@
             "60": {
               "complete": false,
               "minimum_retention": 0.0002865329512893983,
-              "n": 257,
+              "n": 265,
               "summary_n": 250
             },
             "70": {
@@ -7251,7 +7251,7 @@
             }
           }
         },
-        "candidate_rows": 356228,
+        "candidate_rows": 356265,
         "cpu_prepare": null,
         "deferred_detection": [
           "yolov8",
@@ -7488,15 +7488,15 @@
         "formal_rows_preserved": 293117,
         "gpu": {
           "0": {
-            "model": "mask2former",
-            "rows": 971,
+            "model": "wav2vec2",
+            "rows": 0,
             "sigma": 60,
-            "started": 1798364635.807727,
+            "started": 1798368668.1016731,
             "task_kind": "compute"
           },
           "1": {
             "model": "siglip2",
-            "rows": 257,
+            "rows": 265,
             "sigma": 60,
             "started": 1798364635.814974,
             "task_kind": "compute"
@@ -7523,7 +7523,7 @@
           "mode": "Offline scoring, separate config-only preflight in 32",
           "online_admission": false
         },
-        "new_candidate_rows": 1228,
+        "new_candidate_rows": 1265,
         "nms_paired_trials": 0,
         "non_detection_pending_adapter": 36,
         "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
@@ -7531,7 +7531,7 @@
         "phase": "non_detection",
         "planned_candidate_rows": 15000,
         "priority_policy": "B1.2-verified-base-before-extension",
-        "remaining_candidate_rows": 13772,
+        "remaining_candidate_rows": 13735,
         "resumed_candidates": [
           "mask2former",
           "siglip2",
@@ -7829,16 +7829,16 @@
           "mask2former": {
             "cache_only": true,
             "candidate_checkpoint": "facebook/mask2former-swin-base-ade-semantic",
-            "candidate_rows": 5971,
+            "candidate_rows": 6000,
             "error_type": null,
             "gpu": 0,
             "online_attempts": 0,
             "parallel_rows": 0,
             "previous_error": "ConnectionError",
-            "returncode": null,
+            "returncode": 0,
             "revision": "34",
             "sigma": 60,
-            "state": "running"
+            "state": "ready"
           },
           "mistral7b": {
             "candidate_checkpoint": "mistralai/Mistral-7B-v0.3",
@@ -7993,7 +7993,7 @@
           "siglip2": {
             "cache_only": true,
             "candidate_checkpoint": "google/siglip2-base-patch16-224",
-            "candidate_rows": 5257,
+            "candidate_rows": 5265,
             "error_type": null,
             "gpu": 1,
             "online_attempts": 0,
@@ -8060,14 +8060,14 @@
             "candidate_checkpoint": "facebook/wav2vec2-base-960h",
             "candidate_rows": 5000,
             "error_type": null,
-            "gpu": null,
+            "gpu": 0,
             "online_attempts": 0,
             "parallel_rows": 0,
             "previous_error": "ConnectionError",
             "returncode": null,
             "revision": "34",
-            "sigma": null,
-            "state": "ready"
+            "sigma": 60,
+            "state": "running"
           },
           "whisperlarge": {
             "cache_only": false,
@@ -8119,13 +8119,13 @@
             "state": "completed_extension"
           }
         },
-        "timestamp": 1798368550.2863505,
+        "timestamp": 1798368680.7455864,
         "transport_recovery": {
           "rest_health": {
-            "error_type": null,
-            "live_pending": 0,
+            "error_type": "exit_1",
+            "live_pending": 2,
             "non_live_pending": 7,
-            "observed_at": 1798368545.9788525,
+            "observed_at": 1798368680.7325296,
             "transport": "git_ack",
             "version": "0.6.3-git-primary"
           },
@@ -8136,16 +8136,16 @@
     }
   },
   "loadavg": [
-    3.16455078125,
-    3.36669921875,
-    3.46923828125
+    3.71435546875,
+    3.4228515625,
+    3.47119140625
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1798364623.7456553,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1798368560.0636976,
+  "local_supervisor_updated_at": 1798368681.1383722,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 11,
+  "outbox_count": 27,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -8154,7 +8154,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798368560.0636976
+      "timestamp": 1798368681.1383722
     },
     {
       "exit_time": 1798364621.0653222,
@@ -8433,7 +8433,7 @@
   "rest_publisher_health": {
     "acknowledged": 0,
     "archive_error": null,
-    "audit_checked_at": 1798368552.4411645,
+    "audit_checked_at": 1798368654.8069448,
     "audit_error": null,
     "audit_pending": {
       "nice-error-tolerance-plan-b-20261225-v12-adaptive-shard30r1": 3,
@@ -8442,14 +8442,14 @@
       "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard33": 1,
       "nice-et-whisper-diagnostic-20261223-28": 1
     },
-    "error_type": null,
-    "git_ack_total": 68018,
+    "error_type": "exit_1",
+    "git_ack_total": 68032,
     "initial_paths_remaining": 0,
-    "live_pending": 2,
-    "non_live_pending": 7,
-    "observed_at": 1798368556.2246342,
-    "oldest_non_live_sec": 62753.2,
-    "outbox_count": 9,
+    "live_pending": 3,
+    "non_live_pending": 24,
+    "observed_at": 1798368691.011084,
+    "oldest_non_live_sec": 62888.0,
+    "outbox_count": 27,
     "rest_ack_total": 379,
     "startup_pending": false,
     "transport": "git_ack",
@@ -8492,15 +8492,15 @@
     "formal_rows_published": 293117,
     "gpu": {
       "0": {
-        "model": "mask2former",
-        "rows": 971,
+        "model": "wav2vec2",
+        "rows": 0,
         "sigma": 60,
-        "started": 1798364635.807727,
+        "started": 1798368668.1016731,
         "task_kind": "compute"
       },
       "1": {
         "model": "siglip2",
-        "rows": 257,
+        "rows": 265,
         "sigma": 60,
         "started": 1798364635.814974,
         "task_kind": "compute"
@@ -10864,7 +10864,7 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1798368550.2863505,
+    "timestamp": 1798368680.7455864,
     "validation": {
       "attempt_history": {
         "albert": {
@@ -11085,8 +11085,8 @@
         "mask2former": {
           "error_type": null,
           "returncode": 0,
-          "shard": 30,
-          "sigma": 50,
+          "shard": 34,
+          "sigma": 60,
           "stage": "compute",
           "state": "ready"
         },
@@ -13003,10 +13003,10 @@
             "summary_n": 1000
           },
           "60": {
-            "complete": false,
+            "complete": true,
             "minimum_retention": 9.989929474605607e-05,
-            "n": 971,
-            "summary_n": 950
+            "n": 1000,
+            "summary_n": 1000
           },
           "70": {
             "complete": false,
@@ -13997,7 +13997,7 @@
           "60": {
             "complete": false,
             "minimum_retention": 0.0002865329512893983,
-            "n": 257,
+            "n": 265,
             "summary_n": 250
           },
           "70": {
@@ -14640,7 +14640,7 @@
           }
         }
       },
-      "candidate_rows": 356228,
+      "candidate_rows": 356265,
       "cpu_prepare": null,
       "deferred_detection": [
         "yolov8",
@@ -14877,15 +14877,15 @@
       "formal_rows_preserved": 293117,
       "gpu": {
         "0": {
-          "model": "mask2former",
-          "rows": 971,
+          "model": "wav2vec2",
+          "rows": 0,
           "sigma": 60,
-          "started": 1798364635.807727,
+          "started": 1798368668.1016731,
           "task_kind": "compute"
         },
         "1": {
           "model": "siglip2",
-          "rows": 257,
+          "rows": 265,
           "sigma": 60,
           "started": 1798364635.814974,
           "task_kind": "compute"
@@ -14912,7 +14912,7 @@
         "mode": "Offline scoring, separate config-only preflight in 32",
         "online_admission": false
       },
-      "new_candidate_rows": 1228,
+      "new_candidate_rows": 1265,
       "nms_paired_trials": 0,
       "non_detection_pending_adapter": 36,
       "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
@@ -14920,7 +14920,7 @@
       "phase": "non_detection",
       "planned_candidate_rows": 15000,
       "priority_policy": "B1.2-verified-base-before-extension",
-      "remaining_candidate_rows": 13772,
+      "remaining_candidate_rows": 13735,
       "resumed_candidates": [
         "mask2former",
         "siglip2",
@@ -15218,16 +15218,16 @@
         "mask2former": {
           "cache_only": true,
           "candidate_checkpoint": "facebook/mask2former-swin-base-ade-semantic",
-          "candidate_rows": 5971,
+          "candidate_rows": 6000,
           "error_type": null,
           "gpu": 0,
           "online_attempts": 0,
           "parallel_rows": 0,
           "previous_error": "ConnectionError",
-          "returncode": null,
+          "returncode": 0,
           "revision": "34",
           "sigma": 60,
-          "state": "running"
+          "state": "ready"
         },
         "mistral7b": {
           "candidate_checkpoint": "mistralai/Mistral-7B-v0.3",
@@ -15382,7 +15382,7 @@
         "siglip2": {
           "cache_only": true,
           "candidate_checkpoint": "google/siglip2-base-patch16-224",
-          "candidate_rows": 5257,
+          "candidate_rows": 5265,
           "error_type": null,
           "gpu": 1,
           "online_attempts": 0,
@@ -15449,14 +15449,14 @@
           "candidate_checkpoint": "facebook/wav2vec2-base-960h",
           "candidate_rows": 5000,
           "error_type": null,
-          "gpu": null,
+          "gpu": 0,
           "online_attempts": 0,
           "parallel_rows": 0,
           "previous_error": "ConnectionError",
           "returncode": null,
           "revision": "34",
-          "sigma": null,
-          "state": "ready"
+          "sigma": 60,
+          "state": "running"
         },
         "whisperlarge": {
           "cache_only": false,
@@ -15508,13 +15508,13 @@
           "state": "completed_extension"
         }
       },
-      "timestamp": 1798368550.2863505,
+      "timestamp": 1798368680.7455864,
       "transport_recovery": {
         "rest_health": {
-          "error_type": null,
-          "live_pending": 0,
+          "error_type": "exit_1",
+          "live_pending": 2,
           "non_live_pending": 7,
-          "observed_at": 1798368545.9788525,
+          "observed_at": 1798368680.7325296,
           "transport": "git_ack",
           "version": "0.6.3-git-primary"
         },
@@ -15526,7 +15526,7 @@
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798368575.1349688,
+  "timestamp": 1798368698.192239,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
