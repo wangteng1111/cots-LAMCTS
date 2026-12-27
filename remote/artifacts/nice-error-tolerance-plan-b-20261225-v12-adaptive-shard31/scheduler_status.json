@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798354691.0215118,
+  "timestamp": 1798354733.8603861,
   "deadline": 1798525078.7566106,
   "priority_policy": "B1.2-gated-C",
   "states": {
@@ -2362,9 +2362,9 @@
   "formal_rows_published": 293117,
   "gpu": {},
   "validation": {
-    "timestamp": 1798354691.0215118,
+    "timestamp": 1798354733.8603861,
     "campaign_shard": 31,
-    "phase": "non_detection",
+    "phase": "finished",
     "priority_policy": "B1.2-gated-C",
     "tasks": {
       "repvit": {
@@ -2606,15 +2606,15 @@
         "sigma": null
       },
       "gemma3_12b": {
-        "state": "preparing",
+        "state": "blocked_prepare",
         "candidate_checkpoint": "google/gemma-3-12b-pt",
         "previous_error": "GatedRepoError",
         "candidate_rows": 0,
         "cache_only": false,
         "revision": "31",
         "parallel_rows": 0,
-        "error_type": null,
-        "returncode": null,
+        "error_type": "ReadTimeout",
+        "returncode": 1,
         "gpu": null,
         "sigma": null
       },
@@ -3093,10 +3093,9 @@
       "gemma3_12b": {
         "stage": "prepare",
         "state": "blocked_prepare",
-        "error_type": "GatedRepoError",
-        "shard": 20,
+        "error_type": "ReadTimeout",
         "returncode": 1,
-        "attempts": 1
+        "shard": 31
       },
       "vmamba": {
         "stage": "prepare",
@@ -6979,16 +6978,16 @@
       "stage": "delegated_to_bridge_service",
       "rest_health": {
         "version": "0.6.3-git-primary",
-        "error_type": null,
+        "error_type": "URLError",
         "non_live_pending": 6,
         "live_pending": 3,
-        "observed_at": 1798354631.3963592,
-        "transport": "git_ack"
+        "observed_at": 1798354701.7075138,
+        "transport": "rest_fallback"
       }
     },
     "planned_candidate_rows": 35000,
     "remaining_candidate_rows": 35000,
-    "cpu_prepare": "gemma3_12b",
+    "cpu_prepare": null,
     "network": {
       "online_admission": true,
       "mode": "pinned CPU preparation; GPU offline"
