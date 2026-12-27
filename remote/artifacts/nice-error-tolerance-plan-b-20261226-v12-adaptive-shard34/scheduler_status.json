@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798382104.420513,
+  "timestamp": 1798382365.1801155,
   "deadline": 1798535624.004151,
   "priority_policy": "B1.2-verified-base-before-extension",
   "states": {
@@ -2361,23 +2361,23 @@
   },
   "formal_rows_published": 293117,
   "gpu": {
-    "0": {
-      "model": "mask2former",
-      "sigma": 90,
-      "rows": 996,
-      "started": 1798378319.6951842,
-      "task_kind": "compute"
-    },
     "1": {
       "model": "siglip2",
       "sigma": 70,
-      "rows": 157,
+      "rows": 175,
       "started": 1798379670.9936023,
+      "task_kind": "compute"
+    },
+    "0": {
+      "model": "wav2vec2",
+      "sigma": 90,
+      "rows": 0,
+      "started": 1798382124.4737577,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1798382104.420513,
+    "timestamp": 1798382365.1801155,
     "campaign_shard": 34,
     "phase": "non_detection",
     "priority_policy": "B1.2-verified-base-before-extension",
@@ -2649,7 +2649,7 @@
         "state": "running",
         "candidate_checkpoint": "google/siglip2-base-patch16-224",
         "previous_error": "ConnectionError",
-        "candidate_rows": 6157,
+        "candidate_rows": 6175,
         "cache_only": true,
         "online_attempts": 0,
         "error_type": null,
@@ -2698,7 +2698,7 @@
         "sigma": 50
       },
       "wav2vec2": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "facebook/wav2vec2-base-960h",
         "previous_error": "ConnectionError",
         "candidate_rows": 8000,
@@ -2707,7 +2707,7 @@
         "error_type": null,
         "returncode": 0,
         "gpu": 0,
-        "sigma": 80,
+        "sigma": 90,
         "revision": "34",
         "parallel_rows": 0
       },
@@ -2931,9 +2931,9 @@
         "sigma": 100
       },
       "mask2former": {
-        "state": "running",
+        "state": "ready",
         "candidate_checkpoint": "facebook/mask2former-swin-base-ade-semantic",
-        "candidate_rows": 8996,
+        "candidate_rows": 9000,
         "error_type": null,
         "returncode": 0,
         "cache_only": true,
@@ -3326,7 +3326,7 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 80,
+        "sigma": 90,
         "shard": 34
       },
       "depthanything": {
@@ -5175,9 +5175,9 @@
           "minimum_retention": 0.0
         },
         "70": {
-          "n": 157,
+          "n": 175,
           "complete": false,
-          "summary_n": 150,
+          "summary_n": 175,
           "minimum_retention": 0.0005730659025787966
         },
         "80": {
@@ -6675,9 +6675,9 @@
           "minimum_retention": 1.2181920431069752e-05
         },
         "90": {
-          "n": 996,
-          "complete": false,
-          "summary_n": 975,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 1.7873553177334505e-05
         },
         "100": {
@@ -6750,9 +6750,9 @@
         }
       }
     },
-    "candidate_rows": 363153,
+    "candidate_rows": 363175,
     "inherited_candidate_rows": 355000,
-    "new_candidate_rows": 8153,
+    "new_candidate_rows": 8175,
     "candidate_base_complete": 40,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6973,18 +6973,18 @@
       }
     },
     "gpu": {
-      "0": {
-        "model": "mask2former",
-        "sigma": 90,
-        "rows": 996,
-        "started": 1798378319.6951842,
-        "task_kind": "compute"
-      },
       "1": {
         "model": "siglip2",
         "sigma": 70,
-        "rows": 157,
+        "rows": 175,
         "started": 1798379670.9936023,
+        "task_kind": "compute"
+      },
+      "0": {
+        "model": "wav2vec2",
+        "sigma": 90,
+        "rows": 0,
+        "started": 1798382124.4737577,
         "task_kind": "compute"
       }
     },
@@ -7019,14 +7019,14 @@
       "rest_health": {
         "version": "0.6.3-git-primary",
         "error_type": "URLError",
-        "non_live_pending": 9,
+        "non_live_pending": 19,
         "live_pending": 3,
-        "observed_at": 1798382092.1729767,
+        "observed_at": 1798382336.8020253,
         "transport": "rest_fallback"
       }
     },
     "planned_candidate_rows": 15000,
-    "remaining_candidate_rows": 6847,
+    "remaining_candidate_rows": 6825,
     "cpu_prepare": null,
     "network": {
       "online_admission": false,
