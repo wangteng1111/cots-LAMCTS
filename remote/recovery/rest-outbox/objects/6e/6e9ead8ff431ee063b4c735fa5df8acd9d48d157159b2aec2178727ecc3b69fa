@@ -1,0 +1,16 @@
+ET_PREP llama32_1b blocked_prepare GatedRepoError
+ET_PREP llama32_3b blocked_prepare ReadTimeout
+ET_PREP gemma2_2b blocked_prepare ReadTimeout
+ET_PREP gemma3_4b blocked_prepare ReadTimeout
+ET_PREP llama31_8b blocked_prepare GatedRepoError
+ET_PREP gemma2_9b blocked_prepare ReadTimeout
+ET_PREP gemma3_12b blocked_prepare ReadTimeout
+ET_REPAIR_END 31 0 35000
+Traceback (most recent call last):
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261225-v12-adaptive-shard31/src/validation/nice_plan_b_v12_repair_shards30_31.py", line 336, in <module>
+    with tempfile.TemporaryDirectory(prefix="et%d-"%SHARD,dir="/tmp") as tmp:main(tmp)
+                                                                             ^^^^^^^^^
+  File "/var/lib/cots-lamcts/jobs/nice-error-tolerance-plan-b-20261225-v12-adaptive-shard31/src/validation/nice_plan_b_v12_repair_shards30_31.py", line 331, in main
+    if r["new_candidate_rows"]!=target:raise RuntimeError("partial coverage; inspect per-model receipts")
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: partial coverage; inspect per-model receipts
