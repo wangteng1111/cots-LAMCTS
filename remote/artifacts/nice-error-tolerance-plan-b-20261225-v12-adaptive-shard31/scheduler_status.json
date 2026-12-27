@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798354332.6583164,
+  "timestamp": 1798354430.3298166,
   "deadline": 1798525078.7566106,
   "priority_policy": "B1.2-gated-C",
   "states": {
@@ -2362,7 +2362,7 @@
   "formal_rows_published": 293117,
   "gpu": {},
   "validation": {
-    "timestamp": 1798354332.6583164,
+    "timestamp": 1798354430.3298166,
     "campaign_shard": 31,
     "phase": "non_detection",
     "priority_policy": "B1.2-gated-C",
@@ -2437,20 +2437,20 @@
         "candidate_rows": 5000
       },
       "llama32_1b": {
-        "state": "preparing",
+        "state": "blocked_prepare",
         "candidate_checkpoint": "meta-llama/Llama-3.2-1B",
         "previous_error": "GatedRepoError",
         "candidate_rows": 0,
         "cache_only": false,
         "revision": "31",
         "parallel_rows": 0,
-        "error_type": null,
-        "returncode": null,
+        "error_type": "GatedRepoError",
+        "returncode": 1,
         "gpu": null,
         "sigma": null
       },
       "llama32_3b": {
-        "state": "pending_prepare",
+        "state": "preparing",
         "candidate_checkpoint": "meta-llama/Llama-3.2-3B",
         "previous_error": "GatedRepoError",
         "candidate_rows": 0,
@@ -2952,9 +2952,8 @@
         "stage": "prepare",
         "state": "blocked_prepare",
         "error_type": "GatedRepoError",
-        "shard": 20,
         "returncode": 1,
-        "attempts": 1
+        "shard": 31
       },
       "llama32_3b": {
         "stage": "prepare",
@@ -6983,16 +6982,16 @@
       "stage": "delegated_to_bridge_service",
       "rest_health": {
         "version": "0.6.3-git-primary",
-        "error_type": "URLError",
-        "non_live_pending": 3671,
+        "error_type": null,
+        "non_live_pending": 8,
         "live_pending": 3,
-        "observed_at": 1798354327.8663847,
-        "transport": "rest_fallback"
+        "observed_at": 1798354362.6294584,
+        "transport": "git_ack"
       }
     },
     "planned_candidate_rows": 35000,
     "remaining_candidate_rows": 35000,
-    "cpu_prepare": "llama32_1b",
+    "cpu_prepare": "llama32_3b",
     "network": {
       "online_admission": true,
       "mode": "pinned CPU preparation; GPU offline"
