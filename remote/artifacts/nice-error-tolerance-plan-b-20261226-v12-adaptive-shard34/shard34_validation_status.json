@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798379556.8665364,
+  "timestamp": 1798379687.6762888,
   "campaign_shard": 34,
   "phase": "non_detection",
   "priority_policy": "B1.2-verified-base-before-extension",
@@ -271,13 +271,13 @@
       "state": "running",
       "candidate_checkpoint": "google/siglip2-base-patch16-224",
       "previous_error": "ConnectionError",
-      "candidate_rows": 5992,
+      "candidate_rows": 6000,
       "cache_only": true,
       "online_attempts": 0,
       "error_type": null,
-      "returncode": null,
+      "returncode": 0,
       "gpu": 1,
-      "sigma": 60,
+      "sigma": 70,
       "revision": "34",
       "parallel_rows": 0
     },
@@ -555,7 +555,7 @@
     "mask2former": {
       "state": "running",
       "candidate_checkpoint": "facebook/mask2former-swin-base-ade-semantic",
-      "candidate_rows": 8340,
+      "candidate_rows": 8376,
       "error_type": null,
       "returncode": 0,
       "cache_only": true,
@@ -675,8 +675,8 @@
       "state": "ready",
       "error_type": null,
       "returncode": 0,
-      "sigma": 50,
-      "shard": 30
+      "sigma": 60,
+      "shard": 34
     },
     "qwen35_4b": {
       "stage": "prepare",
@@ -2791,9 +2791,9 @@
         "minimum_retention": 0.0
       },
       "60": {
-        "n": 992,
-        "complete": false,
-        "summary_n": 975,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.0
       },
       "70": {
@@ -4297,9 +4297,9 @@
         "minimum_retention": 1.2181920431069752e-05
       },
       "90": {
-        "n": 340,
+        "n": 376,
         "complete": false,
-        "summary_n": 325,
+        "summary_n": 375,
         "minimum_retention": 0.00012705478567982302
       },
       "100": {
@@ -4372,9 +4372,9 @@
       }
     }
   },
-  "candidate_rows": 362332,
+  "candidate_rows": 362376,
   "inherited_candidate_rows": 355000,
-  "new_candidate_rows": 7332,
+  "new_candidate_rows": 7376,
   "candidate_base_complete": 40,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
@@ -4595,18 +4595,18 @@
     }
   },
   "gpu": {
-    "1": {
-      "model": "siglip2",
-      "sigma": 60,
-      "rows": 992,
-      "started": 1798364635.814974,
-      "task_kind": "compute"
-    },
     "0": {
       "model": "mask2former",
       "sigma": 90,
-      "rows": 340,
+      "rows": 376,
       "started": 1798378319.6951842,
+      "task_kind": "compute"
+    },
+    "1": {
+      "model": "siglip2",
+      "sigma": 70,
+      "rows": 0,
+      "started": 1798379670.9936023,
       "task_kind": "compute"
     }
   },
@@ -4640,15 +4640,15 @@
     "stage": "delegated_to_bridge_service",
     "rest_health": {
       "version": "0.6.3-git-primary",
-      "error_type": "URLError",
-      "non_live_pending": 6,
-      "live_pending": 1,
-      "observed_at": 1798379492.706467,
-      "transport": "rest_fallback"
+      "error_type": null,
+      "non_live_pending": 5,
+      "live_pending": 3,
+      "observed_at": 1798379622.041825,
+      "transport": "git_ack"
     }
   },
   "planned_candidate_rows": 15000,
-  "remaining_candidate_rows": 7668,
+  "remaining_candidate_rows": 7624,
   "cpu_prepare": null,
   "network": {
     "online_admission": false,
