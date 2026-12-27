@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798354495.5734792,
+  "timestamp": 1798354528.1439424,
   "campaign_shard": 31,
   "phase": "non_detection",
   "priority_policy": "B1.2-gated-C",
@@ -113,15 +113,15 @@
       "sigma": null
     },
     "gemma2_2b": {
-      "state": "preparing",
+      "state": "blocked_prepare",
       "candidate_checkpoint": "google/gemma-2-2b",
       "previous_error": "GatedRepoError",
       "candidate_rows": 0,
       "cache_only": false,
       "revision": "31",
       "parallel_rows": 0,
-      "error_type": null,
-      "returncode": null,
+      "error_type": "ReadTimeout",
+      "returncode": 1,
       "gpu": null,
       "sigma": null
     },
@@ -230,7 +230,7 @@
       "returncode": 0
     },
     "gemma3_4b": {
-      "state": "pending_prepare",
+      "state": "preparing",
       "candidate_checkpoint": "google/gemma-3-4b-pt",
       "previous_error": "GatedRepoError",
       "candidate_rows": 0,
@@ -610,9 +610,9 @@
     "gemma2_2b": {
       "stage": "prepare",
       "state": "blocked_prepare",
-      "error_type": "GatedRepoError",
-      "shard": 15,
-      "returncode": 1
+      "error_type": "ReadTimeout",
+      "returncode": 1,
+      "shard": 31
     },
     "gemma2_9b": {
       "stage": "prepare",
@@ -4628,7 +4628,7 @@
   },
   "planned_candidate_rows": 35000,
   "remaining_candidate_rows": 35000,
-  "cpu_prepare": "gemma2_2b",
+  "cpu_prepare": "gemma3_4b",
   "network": {
     "online_admission": true,
     "mode": "pinned CPU preparation; GPU offline"
