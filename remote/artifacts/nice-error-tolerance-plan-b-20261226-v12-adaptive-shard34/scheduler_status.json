@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798387296.7827592,
+  "timestamp": 1798387394.7667367,
   "deadline": 1798535624.004151,
   "priority_policy": "B1.2-verified-base-before-extension",
   "states": {
@@ -2364,20 +2364,13 @@
     "1": {
       "model": "siglip2",
       "sigma": 70,
-      "rows": 503,
+      "rows": 509,
       "started": 1798379670.9936023,
-      "task_kind": "compute"
-    },
-    "0": {
-      "model": "wav2vec2",
-      "sigma": 100,
-      "rows": 976,
-      "started": 1798386557.5485928,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1798387296.7827592,
+    "timestamp": 1798387394.7667367,
     "campaign_shard": 34,
     "phase": "non_detection",
     "priority_policy": "B1.2-verified-base-before-extension",
@@ -2649,7 +2642,7 @@
         "state": "running",
         "candidate_checkpoint": "google/siglip2-base-patch16-224",
         "previous_error": "ConnectionError",
-        "candidate_rows": 6502,
+        "candidate_rows": 6509,
         "cache_only": true,
         "online_attempts": 0,
         "error_type": null,
@@ -2698,10 +2691,10 @@
         "sigma": 50
       },
       "wav2vec2": {
-        "state": "running",
+        "state": "completed_extension",
         "candidate_checkpoint": "facebook/wav2vec2-base-960h",
         "previous_error": "ConnectionError",
-        "candidate_rows": 9975,
+        "candidate_rows": 10000,
         "cache_only": true,
         "online_attempts": 0,
         "error_type": null,
@@ -3090,7 +3083,7 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 90,
+        "sigma": 100,
         "shard": 34
       },
       "whispermedium": {
@@ -5175,7 +5168,7 @@
           "minimum_retention": 0.0
         },
         "70": {
-          "n": 502,
+          "n": 509,
           "complete": false,
           "summary_n": 500,
           "minimum_retention": 0.0
@@ -5441,9 +5434,9 @@
           "minimum_retention": 0.0
         },
         "100": {
-          "n": 975,
-          "complete": false,
-          "summary_n": 975,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.0
         }
       },
@@ -6750,9 +6743,9 @@
         }
       }
     },
-    "candidate_rows": 366477,
+    "candidate_rows": 366509,
     "inherited_candidate_rows": 355000,
-    "new_candidate_rows": 11477,
+    "new_candidate_rows": 11509,
     "candidate_base_complete": 40,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6976,15 +6969,8 @@
       "1": {
         "model": "siglip2",
         "sigma": 70,
-        "rows": 503,
+        "rows": 509,
         "started": 1798379670.9936023,
-        "task_kind": "compute"
-      },
-      "0": {
-        "model": "wav2vec2",
-        "sigma": 100,
-        "rows": 976,
-        "started": 1798386557.5485928,
         "task_kind": "compute"
       }
     },
@@ -7018,15 +7004,15 @@
       "stage": "delegated_to_bridge_service",
       "rest_health": {
         "version": "0.6.3-git-primary",
-        "error_type": "URLError",
-        "non_live_pending": 8,
+        "error_type": null,
+        "non_live_pending": 19,
         "live_pending": 3,
-        "observed_at": 1798387246.5375705,
-        "transport": "rest_fallback"
+        "observed_at": 1798387351.1507537,
+        "transport": "git_ack"
       }
     },
     "planned_candidate_rows": 15000,
-    "remaining_candidate_rows": 3523,
+    "remaining_candidate_rows": 3491,
     "cpu_prepare": null,
     "network": {
       "online_admission": false,
