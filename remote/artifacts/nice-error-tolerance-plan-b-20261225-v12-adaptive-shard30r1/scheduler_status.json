@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798340915.2957911,
+  "timestamp": 1798340947.8610687,
   "deadline": 1798496264.451568,
   "priority_policy": "B1.2-repair-26-cache",
   "states": {
@@ -2363,14 +2363,14 @@
   "gpu": {
     "0": {
       "model": "siglip2",
-      "sigma": 40,
-      "rows": 999,
-      "started": 1798327794.3625665,
+      "sigma": 50,
+      "rows": 0,
+      "started": 1798340931.329061,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1798340915.2957911,
+    "timestamp": 1798340947.8610687,
     "campaign_shard": 30,
     "phase": "non_detection",
     "priority_policy": "B1.2-repair-26-cache",
@@ -2593,13 +2593,13 @@
         "state": "running",
         "candidate_checkpoint": "google/siglip2-base-patch16-224",
         "previous_error": "ConnectionError",
-        "candidate_rows": 3999,
+        "candidate_rows": 4000,
         "cache_only": true,
         "online_attempts": 0,
         "error_type": null,
-        "returncode": null,
+        "returncode": 0,
         "gpu": 0,
-        "sigma": 40,
+        "sigma": 50,
         "revision": "30R1",
         "parallel_rows": 3000
       },
@@ -2994,10 +2994,11 @@
         "sigma": 100
       },
       "siglip2": {
-        "stage": "prepare",
-        "state": "blocked_prepare",
-        "error_type": "ConnectionError",
-        "returncode": 1,
+        "stage": "compute",
+        "state": "ready",
+        "error_type": null,
+        "returncode": 0,
+        "sigma": 40,
         "shard": 30
       },
       "qwen35_4b": {
@@ -5100,9 +5101,9 @@
           "minimum_retention": 0.0
         },
         "40": {
-          "n": 999,
-          "complete": false,
-          "summary_n": 975,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.0
         },
         "50": {
@@ -6693,9 +6694,9 @@
         }
       }
     },
-    "candidate_rows": 333937,
+    "candidate_rows": 333938,
     "inherited_candidate_rows": 299938,
-    "new_candidate_rows": 33999,
+    "new_candidate_rows": 34000,
     "candidate_base_complete": 38,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6918,9 +6919,9 @@
     "gpu": {
       "0": {
         "model": "siglip2",
-        "sigma": 40,
-        "rows": 999,
-        "started": 1798327794.3625665,
+        "sigma": 50,
+        "rows": 0,
+        "started": 1798340931.329061,
         "task_kind": "compute"
       }
     },
@@ -6957,15 +6958,15 @@
       "stage": "delegated_to_bridge_service",
       "rest_health": {
         "version": "0.6.3-git-primary",
-        "error_type": "URLError",
+        "error_type": null,
         "non_live_pending": 8,
-        "live_pending": 3,
-        "observed_at": 1798340903.4174469,
-        "transport": "rest_fallback"
+        "live_pending": 1,
+        "observed_at": 1798340928.546045,
+        "transport": "git_ack"
       }
     },
     "planned_candidate_rows": 35000,
-    "remaining_candidate_rows": 1001,
+    "remaining_candidate_rows": 1000,
     "cpu_prepare": null,
     "network": {
       "online_admission": false,
