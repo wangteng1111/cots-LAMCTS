@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798354170.0358088
+      "timestamp": 1798354412.4842682
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798354163.7033772
+    "last_success_unix": 1798354412.4365041
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1047,7 +1047,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "39",
+      "temperature_c": "34",
       "utilization_pct": "0"
     },
     {
@@ -1056,7 +1056,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "41",
+      "temperature_c": "38",
       "utilization_pct": "0"
     }
   ],
@@ -3460,7 +3460,7 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1798354169.5646274,
+      "timestamp": 1798354397.768777,
       "validation": {
         "attempt_history": {
           "albert": {
@@ -3661,10 +3661,9 @@
             "state": "blocked_prepare"
           },
           "llama32_1b": {
-            "attempts": 1,
             "error_type": "GatedRepoError",
             "returncode": 1,
-            "shard": 20,
+            "shard": 31,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -7240,7 +7239,7 @@
           }
         },
         "candidate_rows": 334938,
-        "cpu_prepare": "llama32_1b",
+        "cpu_prepare": "llama32_3b",
         "deferred_detection": [
           "yolov8",
           "yolov10",
@@ -7765,14 +7764,14 @@
             "cache_only": false,
             "candidate_checkpoint": "meta-llama/Llama-3.2-1B",
             "candidate_rows": 0,
-            "error_type": null,
+            "error_type": "GatedRepoError",
             "gpu": null,
             "parallel_rows": 0,
             "previous_error": "GatedRepoError",
-            "returncode": null,
+            "returncode": 1,
             "revision": "31",
             "sigma": null,
-            "state": "preparing"
+            "state": "blocked_prepare"
           },
           "llama32_3b": {
             "cache_only": false,
@@ -7785,7 +7784,7 @@
             "returncode": null,
             "revision": "31",
             "sigma": null,
-            "state": "pending_prepare"
+            "state": "preparing"
           },
           "mamba2": {
             "candidate_checkpoint": "AntonV/mamba2-2.7b-hf",
@@ -8084,14 +8083,14 @@
             "state": "completed_extension"
           }
         },
-        "timestamp": 1798354169.5646274,
+        "timestamp": 1798354397.768777,
         "transport_recovery": {
           "rest_health": {
-            "error_type": "URLError",
+            "error_type": null,
             "live_pending": 3,
-            "non_live_pending": 9,
-            "observed_at": 1798354109.7295673,
-            "transport": "rest_fallback",
+            "non_live_pending": 8,
+            "observed_at": 1798354362.6294584,
+            "transport": "git_ack",
             "version": "0.6.3-git-primary"
           },
           "stage": "delegated_to_bridge_service"
@@ -8101,16 +8100,16 @@
     }
   },
   "loadavg": [
-    1.0849609375,
-    1.396484375,
-    1.4658203125
+    0.8544921875,
+    1.00830078125,
+    1.2744140625
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1798354078.5028167,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1798354170.0358088,
+  "local_supervisor_updated_at": 1798354412.4842682,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 3672,
+  "outbox_count": 12,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -8119,7 +8118,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798354170.0358088
+      "timestamp": 1798354412.4842682
     },
     {
       "exit_time": 1798354076.0152824,
@@ -8396,25 +8395,26 @@
     }
   },
   "rest_publisher_health": {
-    "acknowledged": 0,
+    "acknowledged": 35,
     "archive_error": null,
-    "audit_checked_at": 1798354059.742067,
+    "audit_checked_at": 1798354354.770217,
     "audit_error": null,
     "audit_pending": {
+      "nice-error-tolerance-plan-b-20261225-v12-adaptive-shard30r1": 3,
       "nice-error-tolerance-plan-b-20261225-v12-adaptive-shard30r1p": 2,
       "nice-et-whisper-diagnostic-20261223-28": 1
     },
-    "error_type": "URLError",
-    "git_ack_total": 49641,
+    "error_type": null,
+    "git_ack_total": 53307,
     "initial_paths_remaining": 0,
     "live_pending": 3,
-    "non_live_pending": 9,
-    "observed_at": 1798354109.7295673,
-    "oldest_non_live_sec": 48244.8,
-    "outbox_count": 2893,
+    "non_live_pending": 8,
+    "observed_at": 1798354362.6294584,
+    "oldest_non_live_sec": 48559.5,
+    "outbox_count": 11,
     "rest_ack_total": 371,
     "startup_pending": false,
-    "transport": "rest_fallback",
+    "transport": "git_ack",
     "verified_jobs": 14,
     "version": "0.6.3-git-primary"
   },
@@ -10811,7 +10811,7 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1798354169.5646274,
+    "timestamp": 1798354397.768777,
     "validation": {
       "attempt_history": {
         "albert": {
@@ -11012,10 +11012,9 @@
           "state": "blocked_prepare"
         },
         "llama32_1b": {
-          "attempts": 1,
           "error_type": "GatedRepoError",
           "returncode": 1,
-          "shard": 20,
+          "shard": 31,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -14591,7 +14590,7 @@
         }
       },
       "candidate_rows": 334938,
-      "cpu_prepare": "llama32_1b",
+      "cpu_prepare": "llama32_3b",
       "deferred_detection": [
         "yolov8",
         "yolov10",
@@ -15116,14 +15115,14 @@
           "cache_only": false,
           "candidate_checkpoint": "meta-llama/Llama-3.2-1B",
           "candidate_rows": 0,
-          "error_type": null,
+          "error_type": "GatedRepoError",
           "gpu": null,
           "parallel_rows": 0,
           "previous_error": "GatedRepoError",
-          "returncode": null,
+          "returncode": 1,
           "revision": "31",
           "sigma": null,
-          "state": "preparing"
+          "state": "blocked_prepare"
         },
         "llama32_3b": {
           "cache_only": false,
@@ -15136,7 +15135,7 @@
           "returncode": null,
           "revision": "31",
           "sigma": null,
-          "state": "pending_prepare"
+          "state": "preparing"
         },
         "mamba2": {
           "candidate_checkpoint": "AntonV/mamba2-2.7b-hf",
@@ -15435,14 +15434,14 @@
           "state": "completed_extension"
         }
       },
-      "timestamp": 1798354169.5646274,
+      "timestamp": 1798354397.768777,
       "transport_recovery": {
         "rest_health": {
-          "error_type": "URLError",
+          "error_type": null,
           "live_pending": 3,
-          "non_live_pending": 9,
-          "observed_at": 1798354109.7295673,
-          "transport": "rest_fallback",
+          "non_live_pending": 8,
+          "observed_at": 1798354362.6294584,
+          "transport": "git_ack",
           "version": "0.6.3-git-primary"
         },
         "stage": "delegated_to_bridge_service"
@@ -15453,7 +15452,7 @@
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798354175.402561,
+  "timestamp": 1798354421.4334073,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
