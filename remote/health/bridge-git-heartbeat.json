@@ -3,18 +3,18 @@
   "active_jobs": [
     {
       "exit_time": null,
-      "job_id": "nice-error-tolerance-plan-b-20261225-v12-adaptive-shard31",
+      "job_id": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard32",
       "kind": "formal_shard",
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798354654.482416
+      "timestamp": 1798354888.525673
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798354661.5886724
+    "last_success_unix": 1798354910.6446953
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1043,16 +1043,16 @@
   "gpu": [
     {
       "index": 0,
-      "memory_free_mb": 32110,
+      "memory_free_mb": 28438,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "34",
-      "utilization_pct": "0"
+      "temperature_c": "47",
+      "utilization_pct": "31"
     },
     {
       "index": 1,
-      "memory_free_mb": 32110,
+      "memory_free_mb": 32107,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
@@ -1062,11 +1062,11 @@
   ],
   "gpu_error": null,
   "hostname": "aipss-Rack-Server",
-  "job_id": "nice-error-tolerance-plan-b-20261225-v12-adaptive-shard31",
+  "job_id": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard32",
   "job_kind": "formal_shard",
   "latest_formal": {
     "completion": null,
-    "job_id": "nice-error-tolerance-plan-b-20261225-v12-adaptive-shard31",
+    "job_id": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard32",
     "live": true,
     "resume_audit": {
       "deferred_detection": [
@@ -1093,15 +1093,23 @@
         "spec_hash": "4b29d2da109a009533a7d338f801c411ce9face0df02d5e5e2d71bbc0a17edbf"
       },
       "inherited_candidate_rows": 334938,
-      "previous_shard": "nice-error-tolerance-plan-b-20261225-v12-adaptive-shard30r1",
-      "priority_policy": "B1.2-gated-C",
-      "timestamp": 1798354090.1168873
+      "previous_shard": "nice-error-tolerance-plan-b-20261225-v12-adaptive-shard31",
+      "priority_policy": "B1.2-verified-base-resume",
+      "timestamp": 1798354747.074592
     },
     "scheduler": {
-      "deadline": 1798525078.7566106,
+      "deadline": 1798525736.0740893,
       "formal_ledger_read_only": true,
       "formal_rows_published": 293117,
-      "gpu": {},
+      "gpu": {
+        "0": {
+          "model": "whispermedium",
+          "rows": 939,
+          "sigma": 50,
+          "started": 1798354796.4124682,
+          "task_kind": "compute"
+        }
+      },
       "levels": {
         "albert": {},
         "alexnet": {
@@ -2755,7 +2763,7 @@
         },
         "yolov9c": {}
       },
-      "priority_policy": "B1.2-gated-C",
+      "priority_policy": "B1.2-verified-base-resume",
       "states": {
         "albert": {
           "attempts": 3,
@@ -3460,7 +3468,7 @@
           "state": "held_detection"
         }
       },
-      "timestamp": 1798354658.4559095,
+      "timestamp": 1798354894.636899,
       "validation": {
         "attempt_history": {
           "albert": {
@@ -3604,10 +3612,9 @@
             "state": "blocked_prepare"
           },
           "gemma3_12b": {
-            "attempts": 1,
-            "error_type": "GatedRepoError",
+            "error_type": "ReadTimeout",
             "returncode": 1,
-            "shard": 20,
+            "shard": 31,
             "stage": "prepare",
             "state": "blocked_prepare"
           },
@@ -3883,7 +3890,7 @@
             "state": "ready"
           }
         },
-        "campaign_shard": 31,
+        "campaign_shard": 32,
         "candidate_base_complete": 39,
         "candidate_levels": {
           "albert": {
@@ -7082,7 +7089,7 @@
             "50": {
               "complete": false,
               "minimum_retention": 0.0,
-              "n": 938,
+              "n": 939,
               "summary_n": 938
             },
             "60": {
@@ -7235,8 +7242,8 @@
             }
           }
         },
-        "candidate_rows": 334938,
-        "cpu_prepare": "gemma3_12b",
+        "candidate_rows": 334939,
+        "cpu_prepare": null,
         "deferred_detection": [
           "yolov8",
           "yolov10",
@@ -7470,43 +7477,58 @@
         },
         "formal_rows_added": 0,
         "formal_rows_preserved": 293117,
-        "gpu": {},
+        "gpu": {
+          "0": {
+            "model": "whispermedium",
+            "rows": 939,
+            "sigma": 50,
+            "started": 1798354796.4124682,
+            "task_kind": "compute"
+          }
+        },
         "held_review": [
+          "llama32_1b",
+          "llama32_3b",
+          "llama31_8b",
+          "gemma2_2b",
+          "gemma2_9b",
           "gemma3_1b",
           "mamba2",
           "vmamba",
           "qwen35_4b",
           "qwen35_9b",
+          "gemma3_4b",
+          "gemma3_12b",
           "deepseekmoe",
-          "dinov3",
-          "whispermedium"
+          "dinov3"
         ],
         "inherited_candidate_rows": 334938,
         "network": {
-          "mode": "pinned CPU preparation; GPU offline",
-          "online_admission": true
+          "mode": "Offline scoring, separate config-only preflight in 32",
+          "online_admission": false
         },
-        "new_candidate_rows": 0,
+        "new_candidate_rows": 1,
         "nms_paired_trials": 0,
         "non_detection_pending_adapter": 36,
         "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
         "parallel_rows_included": 0,
         "phase": "non_detection",
-        "planned_candidate_rows": 35000,
-        "priority_policy": "B1.2-gated-C",
-        "remaining_candidate_rows": 35000,
-        "resumed_candidates": [],
-        "revision": "31",
-        "scheduled_candidate_extensions": [],
-        "scheduled_preparations": [
-          "llama32_1b",
-          "llama32_3b",
-          "gemma2_2b",
-          "gemma3_4b",
-          "llama31_8b",
-          "gemma2_9b",
-          "gemma3_12b"
+        "planned_candidate_rows": 62,
+        "priority_policy": "B1.2-verified-base-resume",
+        "remaining_candidate_rows": 61,
+        "resumed_candidates": [
+          "whispermedium",
+          "levit",
+          "ast",
+          "modernbert",
+          "t5",
+          "mask2former",
+          "siglip2",
+          "wav2vec2"
         ],
+        "revision": "32",
+        "scheduled_candidate_extensions": [],
+        "scheduled_preparations": [],
         "tasks": {
           "albert": {
             "candidate_checkpoint": "textattack/albert-base-v2-SST-2",
@@ -7522,13 +7544,13 @@
             "candidate_checkpoint": "MIT/ast-finetuned-speech-commands-v2",
             "candidate_rows": 5000,
             "error_type": null,
-            "gpu": 1,
+            "gpu": null,
             "online_attempts": 0,
-            "parallel_rows": 4000,
+            "parallel_rows": 0,
             "previous_error": "ConnectionError",
-            "returncode": 0,
-            "revision": "30R1",
-            "sigma": 50,
+            "returncode": null,
+            "revision": "32",
+            "sigma": null,
             "state": "completed_candidate_base"
           },
           "bart": {
@@ -7680,14 +7702,14 @@
             "cache_only": false,
             "candidate_checkpoint": "google/gemma-3-12b-pt",
             "candidate_rows": 0,
-            "error_type": null,
+            "error_type": "ReadTimeout",
             "gpu": null,
             "parallel_rows": 0,
             "previous_error": "GatedRepoError",
-            "returncode": null,
+            "returncode": 1,
             "revision": "31",
             "sigma": null,
-            "state": "preparing"
+            "state": "blocked_prepare"
           },
           "gemma3_1b": {
             "candidate_checkpoint": "google/gemma-3-1b-pt",
@@ -7735,13 +7757,13 @@
             "candidate_checkpoint": "levit_128.fb_dist_in1k",
             "candidate_rows": 5000,
             "error_type": null,
-            "gpu": 1,
+            "gpu": null,
             "online_attempts": 0,
-            "parallel_rows": 4000,
+            "parallel_rows": 0,
             "previous_error": "ConnectionError",
-            "returncode": 0,
-            "revision": "30R1",
-            "sigma": 50,
+            "returncode": null,
+            "revision": "32",
+            "sigma": null,
             "state": "completed_candidate_base"
           },
           "llama31_8b": {
@@ -7794,13 +7816,13 @@
             "candidate_checkpoint": "facebook/mask2former-swin-base-ade-semantic",
             "candidate_rows": 5000,
             "error_type": null,
-            "gpu": 1,
+            "gpu": null,
             "online_attempts": 0,
-            "parallel_rows": 3582,
+            "parallel_rows": 0,
             "previous_error": "ConnectionError",
-            "returncode": 0,
-            "revision": "30R1",
-            "sigma": 50,
+            "returncode": null,
+            "revision": "32",
+            "sigma": null,
             "state": "completed_candidate_base"
           },
           "mistral7b": {
@@ -7824,13 +7846,13 @@
             "candidate_checkpoint": "AnkitAI/Sensible-ModernBERT-Sentiment-Analysis",
             "candidate_rows": 5000,
             "error_type": null,
-            "gpu": 1,
+            "gpu": null,
             "online_attempts": 0,
-            "parallel_rows": 3000,
+            "parallel_rows": 0,
             "previous_error": "ConnectionError",
-            "returncode": 0,
-            "revision": "30R1",
-            "sigma": 50,
+            "returncode": null,
+            "revision": "32",
+            "sigma": null,
             "state": "completed_candidate_base"
           },
           "nfnet": {
@@ -7958,13 +7980,13 @@
             "candidate_checkpoint": "google/siglip2-base-patch16-224",
             "candidate_rows": 5000,
             "error_type": null,
-            "gpu": 0,
+            "gpu": null,
             "online_attempts": 0,
-            "parallel_rows": 3000,
+            "parallel_rows": 0,
             "previous_error": "ConnectionError",
-            "returncode": 0,
-            "revision": "30R1",
-            "sigma": 50,
+            "returncode": null,
+            "revision": "32",
+            "sigma": null,
             "state": "completed_candidate_base"
           },
           "swinv2base": {
@@ -7981,13 +8003,13 @@
             "candidate_checkpoint": "tanganke/flan-t5-base_glue-sst2",
             "candidate_rows": 5000,
             "error_type": null,
-            "gpu": 1,
+            "gpu": null,
             "online_attempts": 0,
-            "parallel_rows": 3000,
+            "parallel_rows": 0,
             "previous_error": "ConnectionError",
-            "returncode": 0,
-            "revision": "30R1",
-            "sigma": 50,
+            "returncode": null,
+            "revision": "32",
+            "sigma": null,
             "state": "completed_candidate_base"
           },
           "twins": {
@@ -8023,13 +8045,13 @@
             "candidate_checkpoint": "facebook/wav2vec2-base-960h",
             "candidate_rows": 5000,
             "error_type": null,
-            "gpu": 1,
+            "gpu": null,
             "online_attempts": 0,
             "parallel_rows": 0,
             "previous_error": "ConnectionError",
-            "returncode": 0,
-            "revision": "30R1",
-            "sigma": 50,
+            "returncode": null,
+            "revision": "32",
+            "sigma": null,
             "state": "completed_candidate_base"
           },
           "whisperlarge": {
@@ -8045,16 +8067,18 @@
             "state": "completed_candidate_base"
           },
           "whispermedium": {
-            "cache_only": false,
+            "cache_only": true,
             "candidate_checkpoint": "openai/whisper-medium",
-            "candidate_rows": 4938,
+            "candidate_rows": 4939,
             "error_type": null,
             "gpu": 0,
             "online_attempts": 1,
+            "parallel_rows": 0,
             "previous_error": "SIGKILL",
-            "returncode": 0,
+            "returncode": null,
+            "revision": "32",
             "sigma": 50,
-            "state": "interrupted_or_budget"
+            "state": "running"
           },
           "whispertiny": {
             "cache_only": false,
@@ -8080,14 +8104,14 @@
             "state": "completed_extension"
           }
         },
-        "timestamp": 1798354658.4559095,
+        "timestamp": 1798354894.636899,
         "transport_recovery": {
           "rest_health": {
-            "error_type": null,
+            "error_type": "URLError",
             "live_pending": 3,
-            "non_live_pending": 6,
-            "observed_at": 1798354631.3963592,
-            "transport": "git_ack",
+            "non_live_pending": 1603,
+            "observed_at": 1798354843.3857443,
+            "transport": "rest_fallback",
             "version": "0.6.3-git-primary"
           },
           "stage": "delegated_to_bridge_service"
@@ -8097,25 +8121,34 @@
     }
   },
   "loadavg": [
-    0.7880859375,
-    0.998046875,
-    1.21533203125
+    1.87744140625,
+    1.29248046875,
+    1.2587890625
   ],
   "local_receipt_present": true,
-  "local_supervisor_started_at": 1798354078.5028167,
+  "local_supervisor_started_at": 1798354735.8165872,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1798354654.482416,
+  "local_supervisor_updated_at": 1798354888.525673,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 12,
+  "outbox_count": 4081,
   "recent_jobs": [
     {
       "exit_time": null,
-      "job_id": "nice-error-tolerance-plan-b-20261225-v12-adaptive-shard31",
+      "job_id": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard32",
       "kind": "formal_shard",
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798354654.482416
+      "timestamp": 1798354888.525673
+    },
+    {
+      "exit_time": 1798354734.158386,
+      "job_id": "nice-error-tolerance-plan-b-20261225-v12-adaptive-shard31",
+      "kind": "formal_shard",
+      "live": false,
+      "returncode": 1,
+      "state": "exited",
+      "timestamp": 1798354734.158386
     },
     {
       "exit_time": 1798354076.0152824,
@@ -8170,15 +8203,6 @@
       "returncode": 1,
       "state": "exited",
       "timestamp": 1798100883.5738006
-    },
-    {
-      "exit_time": 1798039508.740877,
-      "job_id": "nice-et-whisper-diagnostic-20261223-28",
-      "kind": "other",
-      "live": false,
-      "returncode": 0,
-      "state": "exited",
-      "timestamp": 1798039508.740877
     }
   ],
   "repair": {
@@ -8392,26 +8416,27 @@
     }
   },
   "rest_publisher_health": {
-    "acknowledged": 4,
+    "acknowledged": 1,
     "archive_error": null,
-    "audit_checked_at": 1798354590.9430068,
+    "audit_checked_at": 1798354839.2534096,
     "audit_error": null,
     "audit_pending": {
       "nice-error-tolerance-plan-b-20261225-v12-adaptive-shard30r1": 3,
       "nice-error-tolerance-plan-b-20261225-v12-adaptive-shard30r1p": 2,
+      "nice-error-tolerance-plan-b-20261225-v12-adaptive-shard31": 2863,
       "nice-et-whisper-diagnostic-20261223-28": 1
     },
-    "error_type": null,
-    "git_ack_total": 53326,
+    "error_type": "URLError",
+    "git_ack_total": 53327,
     "initial_paths_remaining": 0,
     "live_pending": 3,
-    "non_live_pending": 6,
-    "observed_at": 1798354631.3963592,
-    "oldest_non_live_sec": 48828.2,
-    "outbox_count": 9,
+    "non_live_pending": 1603,
+    "observed_at": 1798354843.3857443,
+    "oldest_non_live_sec": 48979.3,
+    "outbox_count": 4068,
     "rest_ack_total": 371,
     "startup_pending": false,
-    "transport": "git_ack",
+    "transport": "rest_fallback",
     "verified_jobs": 14,
     "version": "0.6.3-git-primary"
   },
@@ -8440,16 +8465,24 @@
       "spec_hash": "4b29d2da109a009533a7d338f801c411ce9face0df02d5e5e2d71bbc0a17edbf"
     },
     "inherited_candidate_rows": 334938,
-    "previous_shard": "nice-error-tolerance-plan-b-20261225-v12-adaptive-shard30r1",
-    "priority_policy": "B1.2-gated-C",
-    "timestamp": 1798354090.1168873
+    "previous_shard": "nice-error-tolerance-plan-b-20261225-v12-adaptive-shard31",
+    "priority_policy": "B1.2-verified-base-resume",
+    "timestamp": 1798354747.074592
   },
-  "running_job": "nice-error-tolerance-plan-b-20261225-v12-adaptive-shard31",
+  "running_job": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard32",
   "scheduler": {
-    "deadline": 1798525078.7566106,
+    "deadline": 1798525736.0740893,
     "formal_ledger_read_only": true,
     "formal_rows_published": 293117,
-    "gpu": {},
+    "gpu": {
+      "0": {
+        "model": "whispermedium",
+        "rows": 939,
+        "sigma": 50,
+        "started": 1798354796.4124682,
+        "task_kind": "compute"
+      }
+    },
     "levels": {
       "albert": {},
       "alexnet": {
@@ -10103,7 +10136,7 @@
       },
       "yolov9c": {}
     },
-    "priority_policy": "B1.2-gated-C",
+    "priority_policy": "B1.2-verified-base-resume",
     "states": {
       "albert": {
         "attempts": 3,
@@ -10808,7 +10841,7 @@
         "state": "held_detection"
       }
     },
-    "timestamp": 1798354658.4559095,
+    "timestamp": 1798354894.636899,
     "validation": {
       "attempt_history": {
         "albert": {
@@ -10952,10 +10985,9 @@
           "state": "blocked_prepare"
         },
         "gemma3_12b": {
-          "attempts": 1,
-          "error_type": "GatedRepoError",
+          "error_type": "ReadTimeout",
           "returncode": 1,
-          "shard": 20,
+          "shard": 31,
           "stage": "prepare",
           "state": "blocked_prepare"
         },
@@ -11231,7 +11263,7 @@
           "state": "ready"
         }
       },
-      "campaign_shard": 31,
+      "campaign_shard": 32,
       "candidate_base_complete": 39,
       "candidate_levels": {
         "albert": {
@@ -14430,7 +14462,7 @@
           "50": {
             "complete": false,
             "minimum_retention": 0.0,
-            "n": 938,
+            "n": 939,
             "summary_n": 938
           },
           "60": {
@@ -14583,8 +14615,8 @@
           }
         }
       },
-      "candidate_rows": 334938,
-      "cpu_prepare": "gemma3_12b",
+      "candidate_rows": 334939,
+      "cpu_prepare": null,
       "deferred_detection": [
         "yolov8",
         "yolov10",
@@ -14818,43 +14850,58 @@
       },
       "formal_rows_added": 0,
       "formal_rows_preserved": 293117,
-      "gpu": {},
+      "gpu": {
+        "0": {
+          "model": "whispermedium",
+          "rows": 939,
+          "sigma": 50,
+          "started": 1798354796.4124682,
+          "task_kind": "compute"
+        }
+      },
       "held_review": [
+        "llama32_1b",
+        "llama32_3b",
+        "llama31_8b",
+        "gemma2_2b",
+        "gemma2_9b",
         "gemma3_1b",
         "mamba2",
         "vmamba",
         "qwen35_4b",
         "qwen35_9b",
+        "gemma3_4b",
+        "gemma3_12b",
         "deepseekmoe",
-        "dinov3",
-        "whispermedium"
+        "dinov3"
       ],
       "inherited_candidate_rows": 334938,
       "network": {
-        "mode": "pinned CPU preparation; GPU offline",
-        "online_admission": true
+        "mode": "Offline scoring, separate config-only preflight in 32",
+        "online_admission": false
       },
-      "new_candidate_rows": 0,
+      "new_candidate_rows": 1,
       "nms_paired_trials": 0,
       "non_detection_pending_adapter": 36,
       "note": "Formal extension copied separately; do not count inherited formal base data twice; no detection or formal promotion.",
       "parallel_rows_included": 0,
       "phase": "non_detection",
-      "planned_candidate_rows": 35000,
-      "priority_policy": "B1.2-gated-C",
-      "remaining_candidate_rows": 35000,
-      "resumed_candidates": [],
-      "revision": "31",
-      "scheduled_candidate_extensions": [],
-      "scheduled_preparations": [
-        "llama32_1b",
-        "llama32_3b",
-        "gemma2_2b",
-        "gemma3_4b",
-        "llama31_8b",
-        "gemma2_9b",
-        "gemma3_12b"
+      "planned_candidate_rows": 62,
+      "priority_policy": "B1.2-verified-base-resume",
+      "remaining_candidate_rows": 61,
+      "resumed_candidates": [
+        "whispermedium",
+        "levit",
+        "ast",
+        "modernbert",
+        "t5",
+        "mask2former",
+        "siglip2",
+        "wav2vec2"
       ],
+      "revision": "32",
+      "scheduled_candidate_extensions": [],
+      "scheduled_preparations": [],
       "tasks": {
         "albert": {
           "candidate_checkpoint": "textattack/albert-base-v2-SST-2",
@@ -14870,13 +14917,13 @@
           "candidate_checkpoint": "MIT/ast-finetuned-speech-commands-v2",
           "candidate_rows": 5000,
           "error_type": null,
-          "gpu": 1,
+          "gpu": null,
           "online_attempts": 0,
-          "parallel_rows": 4000,
+          "parallel_rows": 0,
           "previous_error": "ConnectionError",
-          "returncode": 0,
-          "revision": "30R1",
-          "sigma": 50,
+          "returncode": null,
+          "revision": "32",
+          "sigma": null,
           "state": "completed_candidate_base"
         },
         "bart": {
@@ -15028,14 +15075,14 @@
           "cache_only": false,
           "candidate_checkpoint": "google/gemma-3-12b-pt",
           "candidate_rows": 0,
-          "error_type": null,
+          "error_type": "ReadTimeout",
           "gpu": null,
           "parallel_rows": 0,
           "previous_error": "GatedRepoError",
-          "returncode": null,
+          "returncode": 1,
           "revision": "31",
           "sigma": null,
-          "state": "preparing"
+          "state": "blocked_prepare"
         },
         "gemma3_1b": {
           "candidate_checkpoint": "google/gemma-3-1b-pt",
@@ -15083,13 +15130,13 @@
           "candidate_checkpoint": "levit_128.fb_dist_in1k",
           "candidate_rows": 5000,
           "error_type": null,
-          "gpu": 1,
+          "gpu": null,
           "online_attempts": 0,
-          "parallel_rows": 4000,
+          "parallel_rows": 0,
           "previous_error": "ConnectionError",
-          "returncode": 0,
-          "revision": "30R1",
-          "sigma": 50,
+          "returncode": null,
+          "revision": "32",
+          "sigma": null,
           "state": "completed_candidate_base"
         },
         "llama31_8b": {
@@ -15142,13 +15189,13 @@
           "candidate_checkpoint": "facebook/mask2former-swin-base-ade-semantic",
           "candidate_rows": 5000,
           "error_type": null,
-          "gpu": 1,
+          "gpu": null,
           "online_attempts": 0,
-          "parallel_rows": 3582,
+          "parallel_rows": 0,
           "previous_error": "ConnectionError",
-          "returncode": 0,
-          "revision": "30R1",
-          "sigma": 50,
+          "returncode": null,
+          "revision": "32",
+          "sigma": null,
           "state": "completed_candidate_base"
         },
         "mistral7b": {
@@ -15172,13 +15219,13 @@
           "candidate_checkpoint": "AnkitAI/Sensible-ModernBERT-Sentiment-Analysis",
           "candidate_rows": 5000,
           "error_type": null,
-          "gpu": 1,
+          "gpu": null,
           "online_attempts": 0,
-          "parallel_rows": 3000,
+          "parallel_rows": 0,
           "previous_error": "ConnectionError",
-          "returncode": 0,
-          "revision": "30R1",
-          "sigma": 50,
+          "returncode": null,
+          "revision": "32",
+          "sigma": null,
           "state": "completed_candidate_base"
         },
         "nfnet": {
@@ -15306,13 +15353,13 @@
           "candidate_checkpoint": "google/siglip2-base-patch16-224",
           "candidate_rows": 5000,
           "error_type": null,
-          "gpu": 0,
+          "gpu": null,
           "online_attempts": 0,
-          "parallel_rows": 3000,
+          "parallel_rows": 0,
           "previous_error": "ConnectionError",
-          "returncode": 0,
-          "revision": "30R1",
-          "sigma": 50,
+          "returncode": null,
+          "revision": "32",
+          "sigma": null,
           "state": "completed_candidate_base"
         },
         "swinv2base": {
@@ -15329,13 +15376,13 @@
           "candidate_checkpoint": "tanganke/flan-t5-base_glue-sst2",
           "candidate_rows": 5000,
           "error_type": null,
-          "gpu": 1,
+          "gpu": null,
           "online_attempts": 0,
-          "parallel_rows": 3000,
+          "parallel_rows": 0,
           "previous_error": "ConnectionError",
-          "returncode": 0,
-          "revision": "30R1",
-          "sigma": 50,
+          "returncode": null,
+          "revision": "32",
+          "sigma": null,
           "state": "completed_candidate_base"
         },
         "twins": {
@@ -15371,13 +15418,13 @@
           "candidate_checkpoint": "facebook/wav2vec2-base-960h",
           "candidate_rows": 5000,
           "error_type": null,
-          "gpu": 1,
+          "gpu": null,
           "online_attempts": 0,
           "parallel_rows": 0,
           "previous_error": "ConnectionError",
-          "returncode": 0,
-          "revision": "30R1",
-          "sigma": 50,
+          "returncode": null,
+          "revision": "32",
+          "sigma": null,
           "state": "completed_candidate_base"
         },
         "whisperlarge": {
@@ -15393,16 +15440,18 @@
           "state": "completed_candidate_base"
         },
         "whispermedium": {
-          "cache_only": false,
+          "cache_only": true,
           "candidate_checkpoint": "openai/whisper-medium",
-          "candidate_rows": 4938,
+          "candidate_rows": 4939,
           "error_type": null,
           "gpu": 0,
           "online_attempts": 1,
+          "parallel_rows": 0,
           "previous_error": "SIGKILL",
-          "returncode": 0,
+          "returncode": null,
+          "revision": "32",
           "sigma": 50,
-          "state": "interrupted_or_budget"
+          "state": "running"
         },
         "whispertiny": {
           "cache_only": false,
@@ -15428,14 +15477,14 @@
           "state": "completed_extension"
         }
       },
-      "timestamp": 1798354658.4559095,
+      "timestamp": 1798354894.636899,
       "transport_recovery": {
         "rest_health": {
-          "error_type": null,
+          "error_type": "URLError",
           "live_pending": 3,
-          "non_live_pending": 6,
-          "observed_at": 1798354631.3963592,
-          "transport": "git_ack",
+          "non_live_pending": 1603,
+          "observed_at": 1798354843.3857443,
+          "transport": "rest_fallback",
           "version": "0.6.3-git-primary"
         },
         "stage": "delegated_to_bridge_service"
@@ -15446,7 +15495,7 @@
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798354667.4924626,
+  "timestamp": 1798354913.377986,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
