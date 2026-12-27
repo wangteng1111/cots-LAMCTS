@@ -1,7 +1,7 @@
 {
-  "timestamp": 1798359754.0594492,
+  "timestamp": 1798359813.397258,
   "campaign_shard": 32,
-  "phase": "non_detection",
+  "phase": "finished",
   "priority_policy": "B1.2-verified-base-resume",
   "tasks": {
     "repvit": {
@@ -294,14 +294,14 @@
       "sigma": 50
     },
     "whispermedium": {
-      "state": "running",
+      "state": "completed_candidate_base",
       "candidate_checkpoint": "openai/whisper-medium",
       "previous_error": "SIGKILL",
-      "candidate_rows": 4999,
+      "candidate_rows": 5000,
       "cache_only": true,
       "online_attempts": 1,
       "error_type": null,
-      "returncode": null,
+      "returncode": 0,
       "gpu": 0,
       "sigma": 50,
       "revision": "32",
@@ -717,9 +717,11 @@
     },
     "whispermedium": {
       "stage": "compute",
-      "state": "interrupted_or_budget",
-      "error_type": "TimeoutError",
-      "shard": 30
+      "state": "ready",
+      "error_type": null,
+      "returncode": 0,
+      "sigma": 50,
+      "shard": 32
     },
     "whisperlarge": {
       "stage": "compute",
@@ -2903,9 +2905,9 @@
         "minimum_retention": 0.0
       },
       "50": {
-        "n": 999,
-        "complete": false,
-        "summary_n": 975,
+        "n": 1000,
+        "complete": true,
+        "summary_n": 1000,
         "minimum_retention": 0.0
       },
       "60": {
@@ -4366,10 +4368,10 @@
       }
     }
   },
-  "candidate_rows": 334999,
+  "candidate_rows": 335000,
   "inherited_candidate_rows": 334938,
-  "new_candidate_rows": 61,
-  "candidate_base_complete": 39,
+  "new_candidate_rows": 62,
+  "candidate_base_complete": 40,
   "formal_rows_preserved": 293117,
   "formal_rows_added": 0,
   "formal_extension_rows": 15000,
@@ -4588,15 +4590,7 @@
       "error_type": null
     }
   },
-  "gpu": {
-    "0": {
-      "model": "whispermedium",
-      "sigma": 50,
-      "rows": 999,
-      "started": 1798354796.4124682,
-      "task_kind": "compute"
-    }
-  },
+  "gpu": {},
   "deferred_detection": [
     "yolov8",
     "yolov10",
@@ -4635,12 +4629,12 @@
       "error_type": "URLError",
       "non_live_pending": 9,
       "live_pending": 3,
-      "observed_at": 1798359706.6214044,
+      "observed_at": 1798359776.940142,
       "transport": "rest_fallback"
     }
   },
   "planned_candidate_rows": 62,
-  "remaining_candidate_rows": 1,
+  "remaining_candidate_rows": 0,
   "cpu_prepare": null,
   "network": {
     "online_admission": false,
