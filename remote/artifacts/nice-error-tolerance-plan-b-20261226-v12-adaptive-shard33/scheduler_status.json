@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798361521.8002782,
+  "timestamp": 1798361717.5257432,
   "deadline": 1798530816.071185,
   "priority_policy": "B1.2-verified-base-before-extension",
   "states": {
@@ -2364,20 +2364,20 @@
     "0": {
       "model": "t5",
       "sigma": 70,
-      "rows": 491,
+      "rows": 726,
       "started": 1798361089.6581404,
       "task_kind": "compute"
     },
     "1": {
-      "model": "ast",
+      "model": "modernbert",
       "sigma": 80,
-      "rows": 960,
-      "started": 1798361114.2366643,
+      "rows": 515,
+      "started": 1798361541.859379,
       "task_kind": "compute"
     }
   },
   "validation": {
-    "timestamp": 1798361521.8002782,
+    "timestamp": 1798361717.5257432,
     "campaign_shard": 33,
     "phase": "non_detection",
     "priority_policy": "B1.2-verified-base-before-extension",
@@ -2565,16 +2565,16 @@
         "sigma": 100
       },
       "modernbert": {
-        "state": "ready",
+        "state": "running",
         "candidate_checkpoint": "AnkitAI/Sensible-ModernBERT-Sentiment-Analysis",
         "previous_error": "ConnectionError",
-        "candidate_rows": 7000,
+        "candidate_rows": 7514,
         "cache_only": true,
         "online_attempts": 0,
         "error_type": null,
         "returncode": 0,
         "gpu": 1,
-        "sigma": 70,
+        "sigma": 80,
         "revision": "33",
         "parallel_rows": 0
       },
@@ -2725,7 +2725,7 @@
       "t5": {
         "state": "running",
         "candidate_checkpoint": "tanganke/flan-t5-base_glue-sst2",
-        "candidate_rows": 6490,
+        "candidate_rows": 6726,
         "cache_only": true,
         "online_attempts": 0,
         "error_type": null,
@@ -2906,9 +2906,9 @@
         "sigma": 100
       },
       "ast": {
-        "state": "running",
+        "state": "ready",
         "candidate_checkpoint": "MIT/ast-finetuned-speech-commands-v2",
-        "candidate_rows": 7960,
+        "candidate_rows": 8000,
         "error_type": null,
         "returncode": 0,
         "cache_only": true,
@@ -3310,7 +3310,7 @@
         "state": "ready",
         "error_type": null,
         "returncode": 0,
-        "sigma": 70,
+        "sigma": 80,
         "shard": 33
       },
       "sam": {
@@ -4686,10 +4686,10 @@
           "minimum_retention": 0.0
         },
         "80": {
-          "n": 0,
+          "n": 514,
           "complete": false,
-          "summary_n": 0,
-          "minimum_retention": null
+          "summary_n": 500,
+          "minimum_retention": 0.46181818181818185
         },
         "90": {
           "n": 0,
@@ -5548,10 +5548,10 @@
           "minimum_retention": 0.5587828492392808
         },
         "70": {
-          "n": 490,
+          "n": 726,
           "complete": false,
-          "summary_n": 475,
-          "minimum_retention": 0.5601659751037344
+          "summary_n": 725,
+          "minimum_retention": 0.5518672199170124
         },
         "80": {
           "n": 0,
@@ -6546,9 +6546,9 @@
           "minimum_retention": 0.00970873786407767
         },
         "80": {
-          "n": 960,
-          "complete": false,
-          "summary_n": 950,
+          "n": 1000,
+          "complete": true,
+          "summary_n": 1000,
           "minimum_retention": 0.0
         },
         "90": {
@@ -6751,9 +6751,9 @@
         }
       }
     },
-    "candidate_rows": 344450,
+    "candidate_rows": 345240,
     "inherited_candidate_rows": 335000,
-    "new_candidate_rows": 9450,
+    "new_candidate_rows": 10240,
     "candidate_base_complete": 40,
     "formal_rows_preserved": 293117,
     "formal_rows_added": 0,
@@ -6977,15 +6977,15 @@
       "0": {
         "model": "t5",
         "sigma": 70,
-        "rows": 491,
+        "rows": 726,
         "started": 1798361089.6581404,
         "task_kind": "compute"
       },
       "1": {
-        "model": "ast",
+        "model": "modernbert",
         "sigma": 80,
-        "rows": 960,
-        "started": 1798361114.2366643,
+        "rows": 515,
+        "started": 1798361541.859379,
         "task_kind": "compute"
       }
     },
@@ -7023,12 +7023,12 @@
         "error_type": null,
         "non_live_pending": 24,
         "live_pending": 3,
-        "observed_at": 1798361511.1898923,
+        "observed_at": 1798361715.3314123,
         "transport": "git_ack"
       }
     },
     "planned_candidate_rows": 20000,
-    "remaining_candidate_rows": 10550,
+    "remaining_candidate_rows": 9760,
     "cpu_prepare": null,
     "network": {
       "online_admission": false,
