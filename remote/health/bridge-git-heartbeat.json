@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798484957.4868586
+      "timestamp": 1798485078.7692313
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798484968.9277284
+    "last_success_unix": 1798485093.2607484
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1047,7 +1047,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "60",
+      "temperature_c": "58",
       "utilization_pct": "100"
     },
     {
@@ -1082,13 +1082,13 @@
         },
         "1": {
           "model": "repvit",
-          "rows": 7500,
+          "rows": 7550,
           "sigma": 100,
           "started": 1798474881.6202538,
           "task_kind": "paired"
         }
       },
-      "timestamp": 1798484974.4551804,
+      "timestamp": 1798485094.4897783,
       "validation": {
         "audit": "pending",
         "campaign_shard": 35,
@@ -1240,71 +1240,71 @@
             "fp16_disagreement": [],
             "levels": {
               "10": {
-                "all_finite": 210,
-                "both_finite_after_fp16_failure": 540
+                "all_finite": 211,
+                "both_finite_after_fp16_failure": 544
               },
               "100": {
                 "bf16_nonfinite": 3,
-                "both_finite_after_fp16_failure": 732,
+                "both_finite_after_fp16_failure": 737,
                 "both_nonfinite": 15
               },
               "20": {
-                "both_finite_after_fp16_failure": 750
+                "both_finite_after_fp16_failure": 755
               },
               "30": {
-                "both_finite_after_fp16_failure": 750
+                "both_finite_after_fp16_failure": 755
               },
               "40": {
-                "both_finite_after_fp16_failure": 750
+                "both_finite_after_fp16_failure": 755
               },
               "50": {
-                "both_finite_after_fp16_failure": 750
+                "both_finite_after_fp16_failure": 755
               },
               "60": {
-                "both_finite_after_fp16_failure": 750
+                "both_finite_after_fp16_failure": 755
               },
               "70": {
-                "both_finite_after_fp16_failure": 750
+                "both_finite_after_fp16_failure": 755
               },
               "80": {
-                "both_finite_after_fp16_failure": 750
+                "both_finite_after_fp16_failure": 755
               },
               "90": {
-                "both_finite_after_fp16_failure": 750
+                "both_finite_after_fp16_failure": 755
               }
             },
             "model": "repvit",
             "phase": "sweep",
             "probe_count": 11,
-            "rows": 7500,
+            "rows": 7550,
             "sigma": 100,
-            "timestamp": 1798484904.1619675,
+            "timestamp": 1798485047.1070411,
             "trace_disagreement": []
           }
         },
-        "paired_rows": 20600,
+        "paired_rows": 20650,
         "phase": "sweep",
-        "precision_evaluations": 41200,
+        "precision_evaluations": 41300,
         "review": [],
         "revision": "35",
         "source": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard33",
         "target_pairs": 40000,
         "tier": 1000,
-        "timestamp": 1798484974.4551804
+        "timestamp": 1798485094.4897783
       }
     }
   },
   "loadavg": [
-    2.10595703125,
-    2.19287109375,
-    2.26953125
+    2.203125,
+    2.18603515625,
+    2.2578125
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1798438251.0048938,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1798484957.4868586,
+  "local_supervisor_updated_at": 1798485078.7692313,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 6,
+  "outbox_count": 8,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -1313,7 +1313,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798484957.4868586
+      "timestamp": 1798485078.7692313
     },
     {
       "exit_time": 1798434148.496368,
@@ -1592,24 +1592,30 @@
   "rest_publisher_health": {
     "acknowledged": 0,
     "archive_error": null,
-    "audit_checked_at": 1798484924.2054594,
+    "audit_checked_at": 1798485059.231883,
     "audit_error": null,
     "audit_pending": {},
-    "error_type": null,
-    "git_ack_total": 7493,
+    "error_type": "rest_connection",
+    "git_ack_total": 7501,
     "git_recovery_error": null,
     "initial_paths_remaining": 0,
     "live_pending": 3,
-    "non_live_pending": 3,
-    "observed_at": 1798484965.413991,
-    "oldest_non_live_sec": 7.6,
-    "outbox_count": 6,
+    "non_live_pending": 5,
+    "observed_at": 1798485089.0743134,
+    "oldest_non_live_sec": 40.2,
+    "outbox_count": 8,
     "rest_ack_total": 0,
     "rest_detail": {
-      "observed_at": 1798483273.06009,
+      "consecutive_failures": 1,
+      "detail": {
+        "errno": 104,
+        "exception": "ConnectionResetError",
+        "kind": "connection"
+      },
+      "observed_at": 1798485087.2832415,
       "operation": "read_probe",
-      "retry_after_sec": 25,
-      "state": "read_verified"
+      "retry_after_sec": 30,
+      "state": "error"
     },
     "startup_pending": false,
     "transport": "git_ack",
@@ -1631,13 +1637,13 @@
       },
       "1": {
         "model": "repvit",
-        "rows": 7500,
+        "rows": 7550,
         "sigma": 100,
         "started": 1798474881.6202538,
         "task_kind": "paired"
       }
     },
-    "timestamp": 1798484974.4551804,
+    "timestamp": 1798485094.4897783,
     "validation": {
       "audit": "pending",
       "campaign_shard": 35,
@@ -1789,63 +1795,63 @@
           "fp16_disagreement": [],
           "levels": {
             "10": {
-              "all_finite": 210,
-              "both_finite_after_fp16_failure": 540
+              "all_finite": 211,
+              "both_finite_after_fp16_failure": 544
             },
             "100": {
               "bf16_nonfinite": 3,
-              "both_finite_after_fp16_failure": 732,
+              "both_finite_after_fp16_failure": 737,
               "both_nonfinite": 15
             },
             "20": {
-              "both_finite_after_fp16_failure": 750
+              "both_finite_after_fp16_failure": 755
             },
             "30": {
-              "both_finite_after_fp16_failure": 750
+              "both_finite_after_fp16_failure": 755
             },
             "40": {
-              "both_finite_after_fp16_failure": 750
+              "both_finite_after_fp16_failure": 755
             },
             "50": {
-              "both_finite_after_fp16_failure": 750
+              "both_finite_after_fp16_failure": 755
             },
             "60": {
-              "both_finite_after_fp16_failure": 750
+              "both_finite_after_fp16_failure": 755
             },
             "70": {
-              "both_finite_after_fp16_failure": 750
+              "both_finite_after_fp16_failure": 755
             },
             "80": {
-              "both_finite_after_fp16_failure": 750
+              "both_finite_after_fp16_failure": 755
             },
             "90": {
-              "both_finite_after_fp16_failure": 750
+              "both_finite_after_fp16_failure": 755
             }
           },
           "model": "repvit",
           "phase": "sweep",
           "probe_count": 11,
-          "rows": 7500,
+          "rows": 7550,
           "sigma": 100,
-          "timestamp": 1798484904.1619675,
+          "timestamp": 1798485047.1070411,
           "trace_disagreement": []
         }
       },
-      "paired_rows": 20600,
+      "paired_rows": 20650,
       "phase": "sweep",
-      "precision_evaluations": 41200,
+      "precision_evaluations": 41300,
       "review": [],
       "revision": "35",
       "source": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard33",
       "target_pairs": 40000,
       "tier": 1000,
-      "timestamp": 1798484974.4551804
+      "timestamp": 1798485094.4897783
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798484975.1691206,
+  "timestamp": 1798485098.3016405,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
