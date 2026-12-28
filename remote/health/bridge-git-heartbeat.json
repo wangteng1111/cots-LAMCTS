@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798441285.3768337
+      "timestamp": 1798441406.8697822
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798441296.6908276
+    "last_success_unix": 1798441421.2379088
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1047,7 +1047,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "55",
+      "temperature_c": "57",
       "utilization_pct": "100"
     },
     {
@@ -1056,8 +1056,8 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "68",
-      "utilization_pct": "36"
+      "temperature_c": "62",
+      "utilization_pct": "39"
     }
   ],
   "gpu_error": null,
@@ -1075,20 +1075,20 @@
       "gpu": {
         "0": {
           "model": "efficientformerv2",
-          "rows": 300,
-          "sigma": 100,
+          "rows": 325,
+          "sigma": 50,
           "started": 1798438431.2745116,
           "task_kind": "paired"
         },
         "1": {
           "model": "deeplab",
-          "rows": 15,
-          "sigma": null,
+          "rows": 100,
+          "sigma": 70,
           "started": 1798441292.1047695,
           "task_kind": "paired"
         }
       },
-      "timestamp": 1798441292.1054945,
+      "timestamp": 1798441422.1447113,
       "validation": {
         "audit": "pending",
         "campaign_shard": 35,
@@ -1103,90 +1103,90 @@
             "fp16_disagreement": [],
             "levels": {
               "10": {
-                "all_finite": 1
+                "all_finite": 10
               },
               "100": {
-                "both_finite_after_fp16_failure": 1
+                "both_finite_after_fp16_failure": 9
               },
               "20": {
-                "all_finite": 1,
+                "all_finite": 10,
                 "both_finite_after_fp16_failure": 1
               },
               "30": {
-                "all_finite": 1,
+                "all_finite": 10,
                 "both_finite_after_fp16_failure": 1
               },
               "40": {
-                "all_finite": 1,
-                "both_finite_after_fp16_failure": 1
+                "all_finite": 8,
+                "both_finite_after_fp16_failure": 2
               },
               "50": {
-                "all_finite": 1,
-                "both_finite_after_fp16_failure": 1
+                "all_finite": 5,
+                "both_finite_after_fp16_failure": 5
               },
               "60": {
                 "all_finite": 1,
-                "both_finite_after_fp16_failure": 1
+                "both_finite_after_fp16_failure": 10
               },
               "70": {
-                "both_finite_after_fp16_failure": 1
+                "both_finite_after_fp16_failure": 10
               },
               "80": {
-                "both_finite_after_fp16_failure": 1
+                "both_finite_after_fp16_failure": 9
               },
               "90": {
-                "both_finite_after_fp16_failure": 1
+                "both_finite_after_fp16_failure": 9
               }
             },
             "model": "deeplab",
-            "phase": "probe",
+            "phase": "sweep",
             "probe_count": 15,
-            "rows": 15,
-            "sigma": null,
-            "timestamp": 1798438380.0893023,
+            "rows": 100,
+            "sigma": 70,
+            "timestamp": 1798441401.3289099,
             "trace_disagreement": []
           },
           "efficientformerv2": {
             "fp16_disagreement": [],
             "levels": {
               "10": {
-                "both_finite_after_fp16_failure": 30
+                "both_finite_after_fp16_failure": 33
               },
               "100": {
-                "both_finite_after_fp16_failure": 20,
-                "both_nonfinite": 10
+                "both_finite_after_fp16_failure": 21,
+                "both_nonfinite": 11
               },
               "20": {
-                "both_finite_after_fp16_failure": 30
+                "both_finite_after_fp16_failure": 33
               },
               "30": {
-                "both_finite_after_fp16_failure": 30
+                "both_finite_after_fp16_failure": 33
               },
               "40": {
-                "both_finite_after_fp16_failure": 30
+                "both_finite_after_fp16_failure": 33
               },
               "50": {
-                "both_finite_after_fp16_failure": 30
+                "both_finite_after_fp16_failure": 33
               },
               "60": {
-                "both_finite_after_fp16_failure": 30
+                "both_finite_after_fp16_failure": 32
               },
               "70": {
-                "both_finite_after_fp16_failure": 30
+                "both_finite_after_fp16_failure": 32
               },
               "80": {
-                "both_finite_after_fp16_failure": 30
+                "both_finite_after_fp16_failure": 32
               },
               "90": {
-                "both_finite_after_fp16_failure": 30
+                "both_finite_after_fp16_failure": 32
               }
             },
             "model": "efficientformerv2",
             "phase": "sweep",
             "probe_count": 10,
-            "rows": 300,
-            "sigma": 100,
-            "timestamp": 1798441144.7513812,
+            "rows": 325,
+            "sigma": 50,
+            "timestamp": 1798441372.9108074,
             "trace_disagreement": []
           },
           "levit": {
@@ -1278,29 +1278,29 @@
             "trace_disagreement": []
           }
         },
-        "paired_rows": 1327,
+        "paired_rows": 1437,
         "phase": "sweep",
-        "precision_evaluations": 2654,
+        "precision_evaluations": 2874,
         "review": [],
         "revision": "35",
         "source": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard33",
         "target_pairs": 40000,
         "tier": 100,
-        "timestamp": 1798441292.1054945
+        "timestamp": 1798441422.1447113
       }
     }
   },
   "loadavg": [
-    2.1640625,
-    2.16943359375,
-    2.12255859375
+    2.06298828125,
+    2.13525390625,
+    2.11083984375
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1798438251.0048938,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1798441285.3768337,
+  "local_supervisor_updated_at": 1798441406.8697822,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 6,
+  "outbox_count": 10,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -1309,7 +1309,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798441285.3768337
+      "timestamp": 1798441406.8697822
     },
     {
       "exit_time": 1798434148.496368,
@@ -1588,18 +1588,18 @@
   "rest_publisher_health": {
     "acknowledged": 0,
     "archive_error": null,
-    "audit_checked_at": 1798441257.4330158,
+    "audit_checked_at": 1798441392.459269,
     "audit_error": null,
     "audit_pending": {},
     "error_type": "rest_connection",
-    "git_ack_total": 4433,
+    "git_ack_total": 4444,
     "git_recovery_error": null,
     "initial_paths_remaining": 0,
     "live_pending": 3,
-    "non_live_pending": 3,
-    "observed_at": 1798441291.316076,
-    "oldest_non_live_sec": 5.6,
-    "outbox_count": 6,
+    "non_live_pending": 7,
+    "observed_at": 1798441414.7255044,
+    "oldest_non_live_sec": 37.7,
+    "outbox_count": 10,
     "rest_ack_total": 0,
     "rest_detail": {
       "consecutive_failures": 8,
@@ -1626,20 +1626,20 @@
     "gpu": {
       "0": {
         "model": "efficientformerv2",
-        "rows": 300,
-        "sigma": 100,
+        "rows": 325,
+        "sigma": 50,
         "started": 1798438431.2745116,
         "task_kind": "paired"
       },
       "1": {
         "model": "deeplab",
-        "rows": 15,
-        "sigma": null,
+        "rows": 100,
+        "sigma": 70,
         "started": 1798441292.1047695,
         "task_kind": "paired"
       }
     },
-    "timestamp": 1798441292.1054945,
+    "timestamp": 1798441422.1447113,
     "validation": {
       "audit": "pending",
       "campaign_shard": 35,
@@ -1654,90 +1654,90 @@
           "fp16_disagreement": [],
           "levels": {
             "10": {
-              "all_finite": 1
+              "all_finite": 10
             },
             "100": {
-              "both_finite_after_fp16_failure": 1
+              "both_finite_after_fp16_failure": 9
             },
             "20": {
-              "all_finite": 1,
+              "all_finite": 10,
               "both_finite_after_fp16_failure": 1
             },
             "30": {
-              "all_finite": 1,
+              "all_finite": 10,
               "both_finite_after_fp16_failure": 1
             },
             "40": {
-              "all_finite": 1,
-              "both_finite_after_fp16_failure": 1
+              "all_finite": 8,
+              "both_finite_after_fp16_failure": 2
             },
             "50": {
-              "all_finite": 1,
-              "both_finite_after_fp16_failure": 1
+              "all_finite": 5,
+              "both_finite_after_fp16_failure": 5
             },
             "60": {
               "all_finite": 1,
-              "both_finite_after_fp16_failure": 1
+              "both_finite_after_fp16_failure": 10
             },
             "70": {
-              "both_finite_after_fp16_failure": 1
+              "both_finite_after_fp16_failure": 10
             },
             "80": {
-              "both_finite_after_fp16_failure": 1
+              "both_finite_after_fp16_failure": 9
             },
             "90": {
-              "both_finite_after_fp16_failure": 1
+              "both_finite_after_fp16_failure": 9
             }
           },
           "model": "deeplab",
-          "phase": "probe",
+          "phase": "sweep",
           "probe_count": 15,
-          "rows": 15,
-          "sigma": null,
-          "timestamp": 1798438380.0893023,
+          "rows": 100,
+          "sigma": 70,
+          "timestamp": 1798441401.3289099,
           "trace_disagreement": []
         },
         "efficientformerv2": {
           "fp16_disagreement": [],
           "levels": {
             "10": {
-              "both_finite_after_fp16_failure": 30
+              "both_finite_after_fp16_failure": 33
             },
             "100": {
-              "both_finite_after_fp16_failure": 20,
-              "both_nonfinite": 10
+              "both_finite_after_fp16_failure": 21,
+              "both_nonfinite": 11
             },
             "20": {
-              "both_finite_after_fp16_failure": 30
+              "both_finite_after_fp16_failure": 33
             },
             "30": {
-              "both_finite_after_fp16_failure": 30
+              "both_finite_after_fp16_failure": 33
             },
             "40": {
-              "both_finite_after_fp16_failure": 30
+              "both_finite_after_fp16_failure": 33
             },
             "50": {
-              "both_finite_after_fp16_failure": 30
+              "both_finite_after_fp16_failure": 33
             },
             "60": {
-              "both_finite_after_fp16_failure": 30
+              "both_finite_after_fp16_failure": 32
             },
             "70": {
-              "both_finite_after_fp16_failure": 30
+              "both_finite_after_fp16_failure": 32
             },
             "80": {
-              "both_finite_after_fp16_failure": 30
+              "both_finite_after_fp16_failure": 32
             },
             "90": {
-              "both_finite_after_fp16_failure": 30
+              "both_finite_after_fp16_failure": 32
             }
           },
           "model": "efficientformerv2",
           "phase": "sweep",
           "probe_count": 10,
-          "rows": 300,
-          "sigma": 100,
-          "timestamp": 1798441144.7513812,
+          "rows": 325,
+          "sigma": 50,
+          "timestamp": 1798441372.9108074,
           "trace_disagreement": []
         },
         "levit": {
@@ -1829,21 +1829,21 @@
           "trace_disagreement": []
         }
       },
-      "paired_rows": 1327,
+      "paired_rows": 1437,
       "phase": "sweep",
-      "precision_evaluations": 2654,
+      "precision_evaluations": 2874,
       "review": [],
       "revision": "35",
       "source": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard33",
       "target_pairs": 40000,
       "tier": 100,
-      "timestamp": 1798441292.1054945
+      "timestamp": 1798441422.1447113
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798441301.109244,
+  "timestamp": 1798441424.3261774,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
