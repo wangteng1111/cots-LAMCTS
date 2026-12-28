@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798438403.1717932,
+  "timestamp": 1798438414.668733,
   "model": "efficientformerv2",
   "probes": [
     {
@@ -433,6 +433,57 @@
       "batch": 0,
       "file": "efficientformerv2_trace_s090_k0000_i000.json",
       "sha256": "eff517b593442cb79c243a8005d7a860a95aa056eb7765bf6f4286fb0dfbb868",
+      "fp16_onset": {
+        "boundary": "stages.1.blocks.1.mlp.fc2.bn",
+        "side": "out",
+        "op": "aten.batch_norm.default",
+        "scope": "stages.1.blocks.1.mlp.fc2.bn",
+        "inputs_finite": true,
+        "local_fp32_over_half": true,
+        "over_half_range": null
+      },
+      "fp32_onset": {
+        "boundary": null,
+        "side": null,
+        "op": null,
+        "scope": null,
+        "inputs_finite": null,
+        "local_fp32_over_half": null,
+        "over_half_range": "aten.batch_norm.default"
+      },
+      "bf16_onset": {
+        "boundary": null,
+        "side": null,
+        "op": null,
+        "scope": null,
+        "inputs_finite": null,
+        "local_fp32_over_half": null,
+        "over_half_range": "aten.batch_norm.default"
+      }
+    },
+    {
+      "sigma_pct": 100,
+      "trial_id": 0,
+      "matches_fp16": true,
+      "fp16": {
+        "status": "numeric_failure",
+        "score": 0.0,
+        "retention": 0.0,
+        "reason": "nonfinite model output"
+      },
+      "fp32": {
+        "status": "ok",
+        "score": 0.001,
+        "retention": 0.00120598166907863
+      },
+      "bf16": {
+        "status": "ok",
+        "score": 0.001,
+        "retention": 0.0012376237623762376
+      },
+      "batch": 0,
+      "file": "efficientformerv2_trace_s100_k0000_i000.json",
+      "sha256": "5f96d3a488eb98bd96ec5316eed151e56e4be2536e6750cd3d9cf84d97eadd27",
       "fp16_onset": {
         "boundary": "stages.1.blocks.1.mlp.fc2.bn",
         "side": "out",
