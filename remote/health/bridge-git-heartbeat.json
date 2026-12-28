@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798474861.7612755
+      "timestamp": 1798475104.3442197
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798474867.0051236
+    "last_success_unix": 1798475117.158534
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1043,21 +1043,21 @@
   "gpu": [
     {
       "index": 0,
-      "memory_free_mb": 32110,
+      "memory_free_mb": 26972,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "50",
-      "utilization_pct": "0"
+      "temperature_c": "58",
+      "utilization_pct": "100"
     },
     {
       "index": 1,
-      "memory_free_mb": 32110,
+      "memory_free_mb": 27158,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "39",
-      "utilization_pct": "0"
+      "temperature_c": "76",
+      "utilization_pct": "100"
     }
   ],
   "gpu_error": null,
@@ -1075,13 +1075,20 @@
       "gpu": {
         "0": {
           "model": "efficientformerv2",
-          "rows": 3975,
-          "sigma": 50,
-          "started": 1798447493.82674,
+          "rows": 4000,
+          "sigma": null,
+          "started": 1798474881.6194525,
+          "task_kind": "paired"
+        },
+        "1": {
+          "model": "repvit",
+          "rows": 4050,
+          "sigma": 100,
+          "started": 1798474881.6202538,
           "task_kind": "paired"
         }
       },
-      "timestamp": 1798474871.6151185,
+      "timestamp": 1798475111.6782575,
       "validation": {
         "audit": "pending",
         "campaign_shard": 35,
@@ -1143,46 +1150,46 @@
             "fp16_disagreement": [],
             "levels": {
               "10": {
-                "both_finite_after_fp16_failure": 398
+                "both_finite_after_fp16_failure": 400
               },
               "100": {
                 "bf16_nonfinite": 2,
                 "both_finite_after_fp16_failure": 198,
-                "both_nonfinite": 194,
+                "both_nonfinite": 197,
                 "fp32_nonfinite": 3
               },
               "20": {
-                "both_finite_after_fp16_failure": 398
+                "both_finite_after_fp16_failure": 400
               },
               "30": {
-                "both_finite_after_fp16_failure": 398
+                "both_finite_after_fp16_failure": 400
               },
               "40": {
-                "both_finite_after_fp16_failure": 398
+                "both_finite_after_fp16_failure": 400
               },
               "50": {
-                "both_finite_after_fp16_failure": 398
+                "both_finite_after_fp16_failure": 400
               },
               "60": {
-                "both_finite_after_fp16_failure": 397
+                "both_finite_after_fp16_failure": 400
               },
               "70": {
-                "both_finite_after_fp16_failure": 397
+                "both_finite_after_fp16_failure": 400
               },
               "80": {
-                "both_finite_after_fp16_failure": 397
+                "both_finite_after_fp16_failure": 400
               },
               "90": {
                 "bf16_nonfinite": 1,
-                "both_finite_after_fp16_failure": 396
+                "both_finite_after_fp16_failure": 399
               }
             },
             "model": "efficientformerv2",
             "phase": "sweep",
             "probe_count": 10,
-            "rows": 3975,
-            "sigma": 50,
-            "timestamp": 1798474664.2663631,
+            "rows": 4000,
+            "sigma": null,
+            "timestamp": 1798474929.9866133,
             "trace_disagreement": []
           },
           "levit": {
@@ -1233,70 +1240,70 @@
             "fp16_disagreement": [],
             "levels": {
               "10": {
-                "all_finite": 112,
-                "both_finite_after_fp16_failure": 288
+                "all_finite": 114,
+                "both_finite_after_fp16_failure": 291
               },
               "100": {
-                "both_finite_after_fp16_failure": 393,
+                "both_finite_after_fp16_failure": 398,
                 "both_nonfinite": 7
               },
               "20": {
-                "both_finite_after_fp16_failure": 400
+                "both_finite_after_fp16_failure": 405
               },
               "30": {
-                "both_finite_after_fp16_failure": 400
+                "both_finite_after_fp16_failure": 405
               },
               "40": {
-                "both_finite_after_fp16_failure": 400
+                "both_finite_after_fp16_failure": 405
               },
               "50": {
-                "both_finite_after_fp16_failure": 400
+                "both_finite_after_fp16_failure": 405
               },
               "60": {
-                "both_finite_after_fp16_failure": 400
+                "both_finite_after_fp16_failure": 405
               },
               "70": {
-                "both_finite_after_fp16_failure": 400
+                "both_finite_after_fp16_failure": 405
               },
               "80": {
-                "both_finite_after_fp16_failure": 400
+                "both_finite_after_fp16_failure": 405
               },
               "90": {
-                "both_finite_after_fp16_failure": 400
+                "both_finite_after_fp16_failure": 405
               }
             },
             "model": "repvit",
             "phase": "sweep",
             "probe_count": 11,
-            "rows": 4000,
-            "sigma": null,
-            "timestamp": 1798456211.1718874,
+            "rows": 4050,
+            "sigma": 100,
+            "timestamp": 1798475060.4912548,
             "trace_disagreement": []
           }
         },
-        "paired_rows": 15975,
+        "paired_rows": 16050,
         "phase": "sweep",
-        "precision_evaluations": 31950,
+        "precision_evaluations": 32100,
         "review": [],
         "revision": "35",
         "source": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard33",
         "target_pairs": 40000,
-        "tier": 400,
-        "timestamp": 1798474871.6151185
+        "tier": 1000,
+        "timestamp": 1798475111.6782575
       }
     }
   },
   "loadavg": [
-    1.10205078125,
-    1.16162109375,
-    1.17138671875
+    2.28759765625,
+    2.07470703125,
+    1.591796875
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1798438251.0048938,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1798474861.7612755,
+  "local_supervisor_updated_at": 1798475104.3442197,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 6,
+  "outbox_count": 8,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -1305,7 +1312,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798474861.7612755
+      "timestamp": 1798475104.3442197
     },
     {
       "exit_time": 1798434148.496368,
@@ -1584,18 +1591,18 @@
   "rest_publisher_health": {
     "acknowledged": 0,
     "archive_error": null,
-    "audit_checked_at": 1798474860.5563903,
+    "audit_checked_at": 1798475085.6021082,
     "audit_error": null,
     "audit_pending": {},
     "error_type": null,
-    "git_ack_total": 6722,
+    "git_ack_total": 6737,
     "git_recovery_error": null,
     "initial_paths_remaining": 0,
     "live_pending": 3,
-    "non_live_pending": 3,
-    "observed_at": 1798474866.836428,
-    "oldest_non_live_sec": 4.8,
-    "outbox_count": 6,
+    "non_live_pending": 5,
+    "observed_at": 1798475114.55619,
+    "oldest_non_live_sec": 40.1,
+    "outbox_count": 8,
     "rest_ack_total": 0,
     "rest_detail": {
       "observed_at": 1798474693.1747024,
@@ -1616,13 +1623,20 @@
     "gpu": {
       "0": {
         "model": "efficientformerv2",
-        "rows": 3975,
-        "sigma": 50,
-        "started": 1798447493.82674,
+        "rows": 4000,
+        "sigma": null,
+        "started": 1798474881.6194525,
+        "task_kind": "paired"
+      },
+      "1": {
+        "model": "repvit",
+        "rows": 4050,
+        "sigma": 100,
+        "started": 1798474881.6202538,
         "task_kind": "paired"
       }
     },
-    "timestamp": 1798474871.6151185,
+    "timestamp": 1798475111.6782575,
     "validation": {
       "audit": "pending",
       "campaign_shard": 35,
@@ -1684,46 +1698,46 @@
           "fp16_disagreement": [],
           "levels": {
             "10": {
-              "both_finite_after_fp16_failure": 398
+              "both_finite_after_fp16_failure": 400
             },
             "100": {
               "bf16_nonfinite": 2,
               "both_finite_after_fp16_failure": 198,
-              "both_nonfinite": 194,
+              "both_nonfinite": 197,
               "fp32_nonfinite": 3
             },
             "20": {
-              "both_finite_after_fp16_failure": 398
+              "both_finite_after_fp16_failure": 400
             },
             "30": {
-              "both_finite_after_fp16_failure": 398
+              "both_finite_after_fp16_failure": 400
             },
             "40": {
-              "both_finite_after_fp16_failure": 398
+              "both_finite_after_fp16_failure": 400
             },
             "50": {
-              "both_finite_after_fp16_failure": 398
+              "both_finite_after_fp16_failure": 400
             },
             "60": {
-              "both_finite_after_fp16_failure": 397
+              "both_finite_after_fp16_failure": 400
             },
             "70": {
-              "both_finite_after_fp16_failure": 397
+              "both_finite_after_fp16_failure": 400
             },
             "80": {
-              "both_finite_after_fp16_failure": 397
+              "both_finite_after_fp16_failure": 400
             },
             "90": {
               "bf16_nonfinite": 1,
-              "both_finite_after_fp16_failure": 396
+              "both_finite_after_fp16_failure": 399
             }
           },
           "model": "efficientformerv2",
           "phase": "sweep",
           "probe_count": 10,
-          "rows": 3975,
-          "sigma": 50,
-          "timestamp": 1798474664.2663631,
+          "rows": 4000,
+          "sigma": null,
+          "timestamp": 1798474929.9866133,
           "trace_disagreement": []
         },
         "levit": {
@@ -1774,62 +1788,62 @@
           "fp16_disagreement": [],
           "levels": {
             "10": {
-              "all_finite": 112,
-              "both_finite_after_fp16_failure": 288
+              "all_finite": 114,
+              "both_finite_after_fp16_failure": 291
             },
             "100": {
-              "both_finite_after_fp16_failure": 393,
+              "both_finite_after_fp16_failure": 398,
               "both_nonfinite": 7
             },
             "20": {
-              "both_finite_after_fp16_failure": 400
+              "both_finite_after_fp16_failure": 405
             },
             "30": {
-              "both_finite_after_fp16_failure": 400
+              "both_finite_after_fp16_failure": 405
             },
             "40": {
-              "both_finite_after_fp16_failure": 400
+              "both_finite_after_fp16_failure": 405
             },
             "50": {
-              "both_finite_after_fp16_failure": 400
+              "both_finite_after_fp16_failure": 405
             },
             "60": {
-              "both_finite_after_fp16_failure": 400
+              "both_finite_after_fp16_failure": 405
             },
             "70": {
-              "both_finite_after_fp16_failure": 400
+              "both_finite_after_fp16_failure": 405
             },
             "80": {
-              "both_finite_after_fp16_failure": 400
+              "both_finite_after_fp16_failure": 405
             },
             "90": {
-              "both_finite_after_fp16_failure": 400
+              "both_finite_after_fp16_failure": 405
             }
           },
           "model": "repvit",
           "phase": "sweep",
           "probe_count": 11,
-          "rows": 4000,
-          "sigma": null,
-          "timestamp": 1798456211.1718874,
+          "rows": 4050,
+          "sigma": 100,
+          "timestamp": 1798475060.4912548,
           "trace_disagreement": []
         }
       },
-      "paired_rows": 15975,
+      "paired_rows": 16050,
       "phase": "sweep",
-      "precision_evaluations": 31950,
+      "precision_evaluations": 32100,
       "review": [],
       "revision": "35",
       "source": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard33",
       "target_pairs": 40000,
-      "tier": 400,
-      "timestamp": 1798474871.6151185
+      "tier": 1000,
+      "timestamp": 1798475111.6782575
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798474875.0951753,
+  "timestamp": 1798475119.0867777,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
