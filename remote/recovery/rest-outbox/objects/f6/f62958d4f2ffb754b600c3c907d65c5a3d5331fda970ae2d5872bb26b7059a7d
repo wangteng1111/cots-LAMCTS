@@ -1,0 +1,115 @@
+{
+  "job_id": "nice-error-tolerance-plan-b-20261227-v12-adaptive-shard35",
+  "predecessor": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard34",
+  "source": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard33",
+  "models": {
+    "efficientformerv2": {
+      "checkpoint": "efficientformerv2_s2.snap_dist_in1k",
+      "model_state_sha256": "1d5979ccf3e69af64e64ab1ff29b7b919dcf5cad5933362d734b263b0bcc0f6a",
+      "mask_sha256": "f092943ac313a366e14e186dfd6ce72d6ea66eca6120c7631354a6a2c81b16d7",
+      "manifest_sha256": "5e19981caaf488ecf608da068116b60ca1b8deeef10ea68606b4ac539c0c1898",
+      "subset": 0.8282,
+      "torch": "2.14.0+cu130",
+      "spec_hash": "4b29d2da109a009533a7d338f801c411ce9face0df02d5e5e2d71bbc0a17edbf",
+      "failures": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ]
+    },
+    "repvit": {
+      "checkpoint": "repvit_m1_5.dist_450e_in1k",
+      "model_state_sha256": "40529c52f976a91f09a63391a83a64f6e07df3aab981a8aaec61be72d184cd57",
+      "mask_sha256": "204a26f2e688159dbd08bba097e5519e3decfbe50462518cce0fa79f68e6cf94",
+      "manifest_sha256": "5e19981caaf488ecf608da068116b60ca1b8deeef10ea68606b4ac539c0c1898",
+      "subset": 0.8376,
+      "torch": "2.14.0+cu130",
+      "spec_hash": "4b29d2da109a009533a7d338f801c411ce9face0df02d5e5e2d71bbc0a17edbf",
+      "failures": [
+        730,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ]
+    },
+    "deeplab": {
+      "checkpoint": "deeplabv3_mobilenet_v3_large",
+      "model_state_sha256": "b563e47619532e565c5d85b937ad44ccec194f0c3c58d767a7e3504c65b36558",
+      "mask_sha256": "6a9b3e6f140269aa4c6fecaebfa8a46b7aa81c1537aad1ee82bc3dc2bdd2d436",
+      "manifest_sha256": "296a0b31849a23e662f2410633fdca955c734cbd6fbe3dc61544ce3a753df683",
+      "subset": 0.6896401643753052,
+      "torch": "2.14.0+cu130",
+      "spec_hash": "4b29d2da109a009533a7d338f801c411ce9face0df02d5e5e2d71bbc0a17edbf",
+      "failures": [
+        0,
+        2,
+        23,
+        167,
+        681,
+        990,
+        1000,
+        1000,
+        1000,
+        1000
+      ]
+    },
+    "levit": {
+      "checkpoint": "levit_128.fb_dist_in1k",
+      "model_state_sha256": "896186c3d576589318553e5fd226a4604eaaaa208e616473f8ec6e4f17e1753f",
+      "mask_sha256": "de456b7ac82577bd3bf33a89bf41492aeda435a968e8a5491079a5f23d8b64a4",
+      "manifest_sha256": "5e19981caaf488ecf608da068116b60ca1b8deeef10ea68606b4ac539c0c1898",
+      "subset": 0.7902,
+      "torch": "2.14.0+cu130",
+      "spec_hash": "4b29d2da109a009533a7d338f801c411ce9face0df02d5e5e2d71bbc0a17edbf",
+      "failures": [
+        0,
+        85,
+        521,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ]
+    }
+  },
+  "levels": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+  ],
+  "tiers": [
+    0,
+    100,
+    400,
+    1000
+  ],
+  "deadline": 1798609251.2286859,
+  "paired_rows": 40000,
+  "profiles": "first historical failure and first finite trial where available at every level",
+  "design": "one B1.2 draw in FP32, copy to BF16 and replay subset in FP16, TF32 disabled",
+  "score": "clean denominator per dtype, null for nonfinite, original FP16 zeros preserved",
+  "formal_ledger_read_only": true
+}
