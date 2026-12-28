@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798451618.6779184
+      "timestamp": 1798451739.9367058
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798451641.5494788
+    "last_success_unix": 1798451766.343239
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1043,21 +1043,21 @@
   "gpu": [
     {
       "index": 0,
-      "memory_free_mb": 26143,
+      "memory_free_mb": 26031,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
       "temperature_c": "54",
-      "utilization_pct": "100"
+      "utilization_pct": "99"
     },
     {
       "index": 1,
-      "memory_free_mb": 27158,
+      "memory_free_mb": 26217,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "78",
-      "utilization_pct": "98"
+      "temperature_c": "75",
+      "utilization_pct": "99"
     }
   ],
   "gpu_error": null,
@@ -1075,20 +1075,20 @@
       "gpu": {
         "0": {
           "model": "efficientformerv2",
-          "rows": 1425,
-          "sigma": 50,
+          "rows": 1450,
+          "sigma": 100,
           "started": 1798447493.82674,
           "task_kind": "paired"
         },
         "1": {
           "model": "repvit",
-          "rows": 2425,
-          "sigma": 50,
+          "rows": 2450,
+          "sigma": 100,
           "started": 1798447493.82754,
           "task_kind": "paired"
         }
       },
-      "timestamp": 1798451634.9826868,
+      "timestamp": 1798451765.015257,
       "validation": {
         "audit": "pending",
         "campaign_shard": 35,
@@ -1150,44 +1150,45 @@
             "fp16_disagreement": [],
             "levels": {
               "10": {
-                "both_finite_after_fp16_failure": 143
+                "both_finite_after_fp16_failure": 145
               },
               "100": {
                 "bf16_nonfinite": 1,
-                "both_finite_after_fp16_failure": 80,
-                "both_nonfinite": 61
+                "both_finite_after_fp16_failure": 81,
+                "both_nonfinite": 62,
+                "fp32_nonfinite": 1
               },
               "20": {
-                "both_finite_after_fp16_failure": 143
+                "both_finite_after_fp16_failure": 145
               },
               "30": {
-                "both_finite_after_fp16_failure": 143
+                "both_finite_after_fp16_failure": 145
               },
               "40": {
-                "both_finite_after_fp16_failure": 143
+                "both_finite_after_fp16_failure": 145
               },
               "50": {
-                "both_finite_after_fp16_failure": 143
+                "both_finite_after_fp16_failure": 145
               },
               "60": {
-                "both_finite_after_fp16_failure": 142
+                "both_finite_after_fp16_failure": 145
               },
               "70": {
-                "both_finite_after_fp16_failure": 142
+                "both_finite_after_fp16_failure": 145
               },
               "80": {
-                "both_finite_after_fp16_failure": 142
+                "both_finite_after_fp16_failure": 145
               },
               "90": {
-                "both_finite_after_fp16_failure": 142
+                "both_finite_after_fp16_failure": 145
               }
             },
             "model": "efficientformerv2",
             "phase": "sweep",
             "probe_count": 10,
-            "rows": 1425,
-            "sigma": 50,
-            "timestamp": 1798451414.853375,
+            "rows": 1450,
+            "sigma": 100,
+            "timestamp": 1798451662.4277487,
             "trace_disagreement": []
           },
           "levit": {
@@ -1238,70 +1239,70 @@
             "fp16_disagreement": [],
             "levels": {
               "10": {
-                "all_finite": 70,
-                "both_finite_after_fp16_failure": 173
+                "all_finite": 71,
+                "both_finite_after_fp16_failure": 174
               },
               "100": {
-                "both_finite_after_fp16_failure": 237,
+                "both_finite_after_fp16_failure": 240,
                 "both_nonfinite": 5
               },
               "20": {
-                "both_finite_after_fp16_failure": 243
+                "both_finite_after_fp16_failure": 245
               },
               "30": {
-                "both_finite_after_fp16_failure": 243
+                "both_finite_after_fp16_failure": 245
               },
               "40": {
-                "both_finite_after_fp16_failure": 243
+                "both_finite_after_fp16_failure": 245
               },
               "50": {
-                "both_finite_after_fp16_failure": 243
+                "both_finite_after_fp16_failure": 245
               },
               "60": {
-                "both_finite_after_fp16_failure": 242
+                "both_finite_after_fp16_failure": 245
               },
               "70": {
-                "both_finite_after_fp16_failure": 242
+                "both_finite_after_fp16_failure": 245
               },
               "80": {
-                "both_finite_after_fp16_failure": 242
+                "both_finite_after_fp16_failure": 245
               },
               "90": {
-                "both_finite_after_fp16_failure": 242
+                "both_finite_after_fp16_failure": 245
               }
             },
             "model": "repvit",
             "phase": "sweep",
             "probe_count": 11,
-            "rows": 2425,
-            "sigma": 50,
-            "timestamp": 1798451592.0411777,
+            "rows": 2450,
+            "sigma": 100,
+            "timestamp": 1798451665.4631007,
             "trace_disagreement": []
           }
         },
-        "paired_rows": 5851,
+        "paired_rows": 5901,
         "phase": "sweep",
-        "precision_evaluations": 11702,
+        "precision_evaluations": 11802,
         "review": [],
         "revision": "35",
         "source": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard33",
         "target_pairs": 40000,
         "tier": 400,
-        "timestamp": 1798451634.9826868
+        "timestamp": 1798451765.015257
       }
     }
   },
   "loadavg": [
-    3.6904296875,
-    2.9130859375,
-    2.51611328125
+    4.01025390625,
+    3.2626953125,
+    2.6962890625
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1798438251.0048938,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1798451618.6779184,
+  "local_supervisor_updated_at": 1798451739.9367058,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 8,
+  "outbox_count": 2,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -1310,7 +1311,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798451618.6779184
+      "timestamp": 1798451739.9367058
     },
     {
       "exit_time": 1798434148.496368,
@@ -1589,18 +1590,18 @@
   "rest_publisher_health": {
     "acknowledged": 0,
     "archive_error": null,
-    "audit_checked_at": 1798451610.30289,
+    "audit_checked_at": 1798451745.4156106,
     "audit_error": null,
     "audit_pending": {},
     "error_type": null,
-    "git_ack_total": 5197,
+    "git_ack_total": 5215,
     "git_recovery_error": null,
     "initial_paths_remaining": 0,
-    "live_pending": 3,
-    "non_live_pending": 5,
-    "observed_at": 1798451642.610177,
-    "oldest_non_live_sec": 23.6,
-    "outbox_count": 8,
+    "live_pending": 2,
+    "non_live_pending": 0,
+    "observed_at": 1798451766.0641887,
+    "oldest_non_live_sec": 0,
+    "outbox_count": 2,
     "rest_ack_total": 0,
     "rest_detail": {
       "observed_at": 1798450901.8385966,
@@ -1621,20 +1622,20 @@
     "gpu": {
       "0": {
         "model": "efficientformerv2",
-        "rows": 1425,
-        "sigma": 50,
+        "rows": 1450,
+        "sigma": 100,
         "started": 1798447493.82674,
         "task_kind": "paired"
       },
       "1": {
         "model": "repvit",
-        "rows": 2425,
-        "sigma": 50,
+        "rows": 2450,
+        "sigma": 100,
         "started": 1798447493.82754,
         "task_kind": "paired"
       }
     },
-    "timestamp": 1798451634.9826868,
+    "timestamp": 1798451765.015257,
     "validation": {
       "audit": "pending",
       "campaign_shard": 35,
@@ -1696,44 +1697,45 @@
           "fp16_disagreement": [],
           "levels": {
             "10": {
-              "both_finite_after_fp16_failure": 143
+              "both_finite_after_fp16_failure": 145
             },
             "100": {
               "bf16_nonfinite": 1,
-              "both_finite_after_fp16_failure": 80,
-              "both_nonfinite": 61
+              "both_finite_after_fp16_failure": 81,
+              "both_nonfinite": 62,
+              "fp32_nonfinite": 1
             },
             "20": {
-              "both_finite_after_fp16_failure": 143
+              "both_finite_after_fp16_failure": 145
             },
             "30": {
-              "both_finite_after_fp16_failure": 143
+              "both_finite_after_fp16_failure": 145
             },
             "40": {
-              "both_finite_after_fp16_failure": 143
+              "both_finite_after_fp16_failure": 145
             },
             "50": {
-              "both_finite_after_fp16_failure": 143
+              "both_finite_after_fp16_failure": 145
             },
             "60": {
-              "both_finite_after_fp16_failure": 142
+              "both_finite_after_fp16_failure": 145
             },
             "70": {
-              "both_finite_after_fp16_failure": 142
+              "both_finite_after_fp16_failure": 145
             },
             "80": {
-              "both_finite_after_fp16_failure": 142
+              "both_finite_after_fp16_failure": 145
             },
             "90": {
-              "both_finite_after_fp16_failure": 142
+              "both_finite_after_fp16_failure": 145
             }
           },
           "model": "efficientformerv2",
           "phase": "sweep",
           "probe_count": 10,
-          "rows": 1425,
-          "sigma": 50,
-          "timestamp": 1798451414.853375,
+          "rows": 1450,
+          "sigma": 100,
+          "timestamp": 1798451662.4277487,
           "trace_disagreement": []
         },
         "levit": {
@@ -1784,62 +1786,62 @@
           "fp16_disagreement": [],
           "levels": {
             "10": {
-              "all_finite": 70,
-              "both_finite_after_fp16_failure": 173
+              "all_finite": 71,
+              "both_finite_after_fp16_failure": 174
             },
             "100": {
-              "both_finite_after_fp16_failure": 237,
+              "both_finite_after_fp16_failure": 240,
               "both_nonfinite": 5
             },
             "20": {
-              "both_finite_after_fp16_failure": 243
+              "both_finite_after_fp16_failure": 245
             },
             "30": {
-              "both_finite_after_fp16_failure": 243
+              "both_finite_after_fp16_failure": 245
             },
             "40": {
-              "both_finite_after_fp16_failure": 243
+              "both_finite_after_fp16_failure": 245
             },
             "50": {
-              "both_finite_after_fp16_failure": 243
+              "both_finite_after_fp16_failure": 245
             },
             "60": {
-              "both_finite_after_fp16_failure": 242
+              "both_finite_after_fp16_failure": 245
             },
             "70": {
-              "both_finite_after_fp16_failure": 242
+              "both_finite_after_fp16_failure": 245
             },
             "80": {
-              "both_finite_after_fp16_failure": 242
+              "both_finite_after_fp16_failure": 245
             },
             "90": {
-              "both_finite_after_fp16_failure": 242
+              "both_finite_after_fp16_failure": 245
             }
           },
           "model": "repvit",
           "phase": "sweep",
           "probe_count": 11,
-          "rows": 2425,
-          "sigma": 50,
-          "timestamp": 1798451592.0411777,
+          "rows": 2450,
+          "sigma": 100,
+          "timestamp": 1798451665.4631007,
           "trace_disagreement": []
         }
       },
-      "paired_rows": 5851,
+      "paired_rows": 5901,
       "phase": "sweep",
-      "precision_evaluations": 11702,
+      "precision_evaluations": 11802,
       "review": [],
       "revision": "35",
       "source": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard33",
       "target_pairs": 40000,
       "tier": 400,
-      "timestamp": 1798451634.9826868
+      "timestamp": 1798451765.015257
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798451644.72999,
+  "timestamp": 1798451768.0901084,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
