@@ -4,7 +4,7 @@
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798434509.8782778
+    "last_success_unix": 1798434634.3553824
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1046,7 +1046,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "36",
+      "temperature_c": "35",
       "utilization_pct": "0"
     }
   ],
@@ -10298,16 +10298,16 @@
     }
   },
   "loadavg": [
-    1.64501953125,
-    1.35107421875,
-    1.4326171875
+    1.90576171875,
+    1.646484375,
+    1.53955078125
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1798364623.7456553,
   "local_supervisor_state": "finished",
   "local_supervisor_updated_at": 1798434125.6397023,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 4051,
+  "outbox_count": 3,
   "recent_jobs": [
     {
       "exit_time": 1798434148.496368,
@@ -10595,33 +10595,34 @@
   "rest_publisher_health": {
     "acknowledged": 0,
     "archive_error": null,
-    "audit_checked_at": 1798434480.8711324,
+    "audit_checked_at": 1798434640.766772,
     "audit_error": null,
-    "audit_pending": {
-      "nice-error-tolerance-plan-b-20261225-v12-adaptive-shard30r1": 1,
-      "nice-error-tolerance-plan-b-20261225-v12-adaptive-shard30r1p": 1,
-      "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard33": 1,
-      "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard34": 1888
-    },
-    "error_type": null,
-    "git_ack_total": 1,
+    "audit_pending": {},
+    "error_type": "rest_timeout",
+    "git_ack_total": 4051,
     "git_recovery_error": null,
-    "initial_paths_remaining": 4046,
+    "initial_paths_remaining": 2,
     "live_pending": 3,
-    "non_live_pending": 4048,
-    "observed_at": 1798434512.569501,
-    "oldest_non_live_sec": 13439.4,
-    "outbox_count": 4051,
+    "non_live_pending": 0,
+    "observed_at": 1798434645.1825633,
+    "oldest_non_live_sec": 0,
+    "outbox_count": 3,
     "rest_ack_total": 0,
     "rest_detail": {
-      "observed_at": 1798434452.3022785,
-      "operation": "read_probe",
-      "retry_after_sec": 25,
-      "state": "read_verified"
+      "consecutive_failures": 1,
+      "detail": {
+        "errno": null,
+        "exception": "TimeoutError",
+        "kind": "timeout"
+      },
+      "observed_at": 1798434548.417974,
+      "operation": "read_compare_write",
+      "retry_after_sec": 30,
+      "state": "error"
     },
-    "startup_pending": true,
-    "transport": "git_with_rest_fallback",
-    "verified_jobs": 17,
+    "startup_pending": false,
+    "transport": "git_ack",
+    "verified_jobs": 21,
     "version": "0.6.4-git-primary"
   },
   "resume_audit": {
@@ -17664,7 +17665,7 @@
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798434523.0966957,
+  "timestamp": 1798434646.269185,
   "transport": "git",
   "worker_exit": {
     "finished_at": 1798434148.496368,
