@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798525088.9991522
+      "timestamp": 1798525210.081408
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798525102.3567212
+    "last_success_unix": 1798525226.924459
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1075,13 +1075,13 @@
       "gpu": {
         "0": {
           "model": "efficientformerv2",
-          "rows": 9425,
-          "sigma": 50,
+          "rows": 9450,
+          "sigma": 100,
           "started": 1798474881.6194525,
           "task_kind": "paired"
         }
       },
-      "timestamp": 1798525105.6987464,
+      "timestamp": 1798525235.7333965,
       "validation": {
         "audit": "pending",
         "campaign_shard": 35,
@@ -1147,46 +1147,46 @@
             "fp16_disagreement": [],
             "levels": {
               "10": {
-                "both_finite_after_fp16_failure": 943
+                "both_finite_after_fp16_failure": 945
               },
               "100": {
                 "bf16_nonfinite": 6,
-                "both_finite_after_fp16_failure": 458,
-                "both_nonfinite": 466,
+                "both_finite_after_fp16_failure": 459,
+                "both_nonfinite": 468,
                 "fp32_nonfinite": 12
               },
               "20": {
-                "both_finite_after_fp16_failure": 943
+                "both_finite_after_fp16_failure": 945
               },
               "30": {
-                "both_finite_after_fp16_failure": 943
+                "both_finite_after_fp16_failure": 945
               },
               "40": {
-                "both_finite_after_fp16_failure": 943
+                "both_finite_after_fp16_failure": 945
               },
               "50": {
-                "both_finite_after_fp16_failure": 943
+                "both_finite_after_fp16_failure": 945
               },
               "60": {
-                "both_finite_after_fp16_failure": 942
+                "both_finite_after_fp16_failure": 945
               },
               "70": {
-                "both_finite_after_fp16_failure": 942
+                "both_finite_after_fp16_failure": 945
               },
               "80": {
-                "both_finite_after_fp16_failure": 942
+                "both_finite_after_fp16_failure": 945
               },
               "90": {
                 "bf16_nonfinite": 1,
-                "both_finite_after_fp16_failure": 941
+                "both_finite_after_fp16_failure": 944
               }
             },
             "model": "efficientformerv2",
             "phase": "sweep",
             "probe_count": 10,
-            "rows": 9425,
-            "sigma": 50,
-            "timestamp": 1798525001.3629944,
+            "rows": 9450,
+            "sigma": 100,
+            "timestamp": 1798525220.7833812,
             "trace_disagreement": []
           },
           "levit": {
@@ -1279,29 +1279,29 @@
             "trace_disagreement": []
           }
         },
-        "paired_rows": 39425,
+        "paired_rows": 39450,
         "phase": "sweep",
-        "precision_evaluations": 78850,
+        "precision_evaluations": 78900,
         "review": [],
         "revision": "35",
         "source": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard33",
         "target_pairs": 40000,
         "tier": 1000,
-        "timestamp": 1798525105.6987464
+        "timestamp": 1798525235.7333965
       }
     }
   },
   "loadavg": [
-    1.14599609375,
-    1.17919921875,
-    1.1767578125
+    1.03271484375,
+    1.12744140625,
+    1.1591796875
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1798438251.0048938,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1798525088.9991522,
+  "local_supervisor_updated_at": 1798525210.081408,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 0,
+  "outbox_count": 6,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -1310,7 +1310,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798525088.9991522
+      "timestamp": 1798525210.081408
     },
     {
       "exit_time": 1798434148.496368,
@@ -1587,35 +1587,29 @@
     }
   },
   "rest_publisher_health": {
-    "acknowledged": 8,
+    "acknowledged": 0,
     "archive_error": null,
-    "audit_checked_at": 1798525079.19276,
+    "audit_checked_at": 1798525214.2197213,
     "audit_error": null,
     "audit_pending": {},
-    "error_type": "rest_timeout",
-    "git_ack_total": 10269,
+    "error_type": null,
+    "git_ack_total": 10275,
     "git_recovery_error": null,
     "initial_paths_remaining": 0,
-    "live_pending": 0,
-    "non_live_pending": 0,
-    "observed_at": 1798525111.69116,
-    "oldest_non_live_sec": 0,
-    "outbox_count": 0,
+    "live_pending": 3,
+    "non_live_pending": 3,
+    "observed_at": 1798525235.5659842,
+    "oldest_non_live_sec": 25.1,
+    "outbox_count": 6,
     "rest_ack_total": 0,
     "rest_detail": {
-      "consecutive_failures": 18,
-      "detail": {
-        "errno": null,
-        "exception": "TimeoutError",
-        "kind": "timeout"
-      },
-      "observed_at": 1798523302.032067,
+      "observed_at": 1798525112.9478724,
       "operation": "read_probe",
-      "retry_after_sec": 1800,
-      "state": "error"
+      "retry_after_sec": 25,
+      "state": "read_verified"
     },
     "startup_pending": false,
-    "transport": "git_with_rest_probe",
+    "transport": "git_ack",
     "verified_jobs": 21,
     "version": "0.6.4-git-primary"
   },
@@ -1627,13 +1621,13 @@
     "gpu": {
       "0": {
         "model": "efficientformerv2",
-        "rows": 9425,
-        "sigma": 50,
+        "rows": 9450,
+        "sigma": 100,
         "started": 1798474881.6194525,
         "task_kind": "paired"
       }
     },
-    "timestamp": 1798525105.6987464,
+    "timestamp": 1798525235.7333965,
     "validation": {
       "audit": "pending",
       "campaign_shard": 35,
@@ -1699,46 +1693,46 @@
           "fp16_disagreement": [],
           "levels": {
             "10": {
-              "both_finite_after_fp16_failure": 943
+              "both_finite_after_fp16_failure": 945
             },
             "100": {
               "bf16_nonfinite": 6,
-              "both_finite_after_fp16_failure": 458,
-              "both_nonfinite": 466,
+              "both_finite_after_fp16_failure": 459,
+              "both_nonfinite": 468,
               "fp32_nonfinite": 12
             },
             "20": {
-              "both_finite_after_fp16_failure": 943
+              "both_finite_after_fp16_failure": 945
             },
             "30": {
-              "both_finite_after_fp16_failure": 943
+              "both_finite_after_fp16_failure": 945
             },
             "40": {
-              "both_finite_after_fp16_failure": 943
+              "both_finite_after_fp16_failure": 945
             },
             "50": {
-              "both_finite_after_fp16_failure": 943
+              "both_finite_after_fp16_failure": 945
             },
             "60": {
-              "both_finite_after_fp16_failure": 942
+              "both_finite_after_fp16_failure": 945
             },
             "70": {
-              "both_finite_after_fp16_failure": 942
+              "both_finite_after_fp16_failure": 945
             },
             "80": {
-              "both_finite_after_fp16_failure": 942
+              "both_finite_after_fp16_failure": 945
             },
             "90": {
               "bf16_nonfinite": 1,
-              "both_finite_after_fp16_failure": 941
+              "both_finite_after_fp16_failure": 944
             }
           },
           "model": "efficientformerv2",
           "phase": "sweep",
           "probe_count": 10,
-          "rows": 9425,
-          "sigma": 50,
-          "timestamp": 1798525001.3629944,
+          "rows": 9450,
+          "sigma": 100,
+          "timestamp": 1798525220.7833812,
           "trace_disagreement": []
         },
         "levit": {
@@ -1831,21 +1825,21 @@
           "trace_disagreement": []
         }
       },
-      "paired_rows": 39425,
+      "paired_rows": 39450,
       "phase": "sweep",
-      "precision_evaluations": 78850,
+      "precision_evaluations": 78900,
       "review": [],
       "revision": "35",
       "source": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard33",
       "target_pairs": 40000,
       "tier": 1000,
-      "timestamp": 1798525105.6987464
+      "timestamp": 1798525235.7333965
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798525113.894551,
+  "timestamp": 1798525237.0409343,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
