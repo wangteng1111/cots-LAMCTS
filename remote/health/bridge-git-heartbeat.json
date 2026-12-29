@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798530530.4213462
+      "timestamp": 1798530652.0860875
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798530529.6685243
+    "last_success_unix": 1798530633.2909682
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1047,7 +1047,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "37",
+      "temperature_c": "34",
       "utilization_pct": "0"
     },
     {
@@ -1056,7 +1056,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "42",
+      "temperature_c": "39",
       "utilization_pct": "0"
     }
   ],
@@ -1079,7 +1079,7 @@
       "formal_ledger_read_only": true,
       "formal_rows_published": 293117,
       "gpu": {},
-      "timestamp": 1798530530.5836713,
+      "timestamp": 1798530650.620947,
       "validation": {
         "anchor": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard34",
         "architecture_rows": 0,
@@ -1089,7 +1089,7 @@
         "candidate_rows": 370000,
         "code_commit": "987d6d2ee2cdbfc4cc798549048746b40f4d45bb",
         "completed": [],
-        "cpu_prepare": "llama32_1b",
+        "cpu_prepare": "wavlm",
         "formal_extension_rows": 15000,
         "formal_promotion": "none",
         "formal_rows": 293117,
@@ -1152,10 +1152,9 @@
             "state": "diagnosed"
           },
           "gemma2_2b": {
-            "bytes": 10479239529,
-            "revision": "c5ebcd40d208330abc697524c919956e692655cf",
-            "shard": 36,
-            "state": "metadata_only"
+            "http": 401,
+            "shard": 37,
+            "state": "access_denied"
           },
           "gemma2_9b": {
             "bytes": 36988731516,
@@ -1169,9 +1168,61 @@
             "state": "access_denied"
           },
           "gemma3_1b": {
-            "revision": "fcf18a2a879aab110ca39f8bffbccd5d49d8eb29",
-            "shard": 36,
-            "state": "prepared"
+            "error": "NumericFailure",
+            "frames": [
+              [
+                "nice_et36_worker.py",
+                "score",
+                300
+              ],
+              [
+                "module.py",
+                "_wrapped_call_impl",
+                1783
+              ],
+              [
+                "module.py",
+                "_call_impl",
+                1794
+              ],
+              [
+                "nice_et36_worker.py",
+                "forward",
+                296
+              ],
+              [
+                "module.py",
+                "_wrapped_call_impl",
+                1783
+              ],
+              [
+                "module.py",
+                "_call_impl",
+                1889
+              ],
+              [
+                "module.py",
+                "inner",
+                1850
+              ],
+              [
+                "nice_plan_b_v12.py",
+                "finite_hook",
+                320
+              ],
+              [
+                "nice_plan_b_v12.py",
+                "walk",
+                317
+              ],
+              [
+                "nice_plan_b_v12.py",
+                "walk",
+                314
+              ]
+            ],
+            "shard": 37,
+            "state": "blocked"
           },
           "gemma3_4b": {
             "http": 401,
@@ -1190,12 +1241,13 @@
             "state": "access_denied"
           },
           "llama32_1b": {
+            "http": 401,
             "shard": 37,
-            "state": "prepare"
+            "state": "access_denied"
           },
           "llama32_3b": {
-            "http": 401,
-            "shard": 36,
+            "reason": "no newly verified local snapshot",
+            "shard": 37,
             "state": "access_denied"
           },
           "mamba2": {
@@ -1262,27 +1314,25 @@
             "state": "blocked"
           },
           "wavlm": {
-            "bytes": 378046430,
-            "revision": "02c289c4471cd1ba4b0ff3e7c304afe395c5026a",
-            "shard": 36,
-            "state": "metadata_only"
+            "shard": 37,
+            "state": "prepare"
           }
         },
-        "timestamp": 1798530530.5836713
+        "timestamp": 1798530650.620947
       }
     }
   },
   "loadavg": [
-    1.93896484375,
-    2.39892578125,
-    2.005859375
+    12.1484375,
+    5.55810546875,
+    3.15771484375
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1798530530.3822954,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1798530530.387456,
+  "local_supervisor_updated_at": 1798530652.0860875,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 55,
+  "outbox_count": 9,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -1291,7 +1341,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798530530.4213462
+      "timestamp": 1798530652.0860875
     },
     {
       "exit_time": 1798530528.373856,
@@ -1570,24 +1620,26 @@
   "rest_publisher_health": {
     "acknowledged": 0,
     "archive_error": null,
-    "audit_checked_at": 1798530482.9753044,
+    "audit_checked_at": 1798530618.9324338,
     "audit_error": null,
-    "audit_pending": {},
-    "error_type": "exit_1",
-    "git_ack_total": 10629,
-    "git_recovery_error": "exit_1",
+    "audit_pending": {
+      "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36": 5
+    },
+    "error_type": null,
+    "git_ack_total": 10705,
+    "git_recovery_error": null,
     "initial_paths_remaining": 0,
-    "live_pending": 3,
-    "non_live_pending": 48,
-    "observed_at": 1798530521.0581114,
-    "oldest_non_live_sec": 189.0,
-    "outbox_count": 51,
-    "rest_ack_total": 0,
+    "live_pending": 0,
+    "non_live_pending": 3,
+    "observed_at": 1798530646.7348504,
+    "oldest_non_live_sec": 314.9,
+    "outbox_count": 3,
+    "rest_ack_total": 1,
     "rest_detail": {
-      "observed_at": 1798530517.6744645,
+      "observed_at": 1798530553.9236631,
       "operation": "read_compare_write",
       "retry_after_sec": 25,
-      "state": "superseded"
+      "state": "acknowledged"
     },
     "startup_pending": false,
     "transport": "git_ack",
@@ -1606,7 +1658,7 @@
     "formal_ledger_read_only": true,
     "formal_rows_published": 293117,
     "gpu": {},
-    "timestamp": 1798530530.5836713,
+    "timestamp": 1798530650.620947,
     "validation": {
       "anchor": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard34",
       "architecture_rows": 0,
@@ -1616,7 +1668,7 @@
       "candidate_rows": 370000,
       "code_commit": "987d6d2ee2cdbfc4cc798549048746b40f4d45bb",
       "completed": [],
-      "cpu_prepare": "llama32_1b",
+      "cpu_prepare": "wavlm",
       "formal_extension_rows": 15000,
       "formal_promotion": "none",
       "formal_rows": 293117,
@@ -1679,10 +1731,9 @@
           "state": "diagnosed"
         },
         "gemma2_2b": {
-          "bytes": 10479239529,
-          "revision": "c5ebcd40d208330abc697524c919956e692655cf",
-          "shard": 36,
-          "state": "metadata_only"
+          "http": 401,
+          "shard": 37,
+          "state": "access_denied"
         },
         "gemma2_9b": {
           "bytes": 36988731516,
@@ -1696,9 +1747,61 @@
           "state": "access_denied"
         },
         "gemma3_1b": {
-          "revision": "fcf18a2a879aab110ca39f8bffbccd5d49d8eb29",
-          "shard": 36,
-          "state": "prepared"
+          "error": "NumericFailure",
+          "frames": [
+            [
+              "nice_et36_worker.py",
+              "score",
+              300
+            ],
+            [
+              "module.py",
+              "_wrapped_call_impl",
+              1783
+            ],
+            [
+              "module.py",
+              "_call_impl",
+              1794
+            ],
+            [
+              "nice_et36_worker.py",
+              "forward",
+              296
+            ],
+            [
+              "module.py",
+              "_wrapped_call_impl",
+              1783
+            ],
+            [
+              "module.py",
+              "_call_impl",
+              1889
+            ],
+            [
+              "module.py",
+              "inner",
+              1850
+            ],
+            [
+              "nice_plan_b_v12.py",
+              "finite_hook",
+              320
+            ],
+            [
+              "nice_plan_b_v12.py",
+              "walk",
+              317
+            ],
+            [
+              "nice_plan_b_v12.py",
+              "walk",
+              314
+            ]
+          ],
+          "shard": 37,
+          "state": "blocked"
         },
         "gemma3_4b": {
           "http": 401,
@@ -1717,12 +1820,13 @@
           "state": "access_denied"
         },
         "llama32_1b": {
+          "http": 401,
           "shard": 37,
-          "state": "prepare"
+          "state": "access_denied"
         },
         "llama32_3b": {
-          "http": 401,
-          "shard": 36,
+          "reason": "no newly verified local snapshot",
+          "shard": 37,
           "state": "access_denied"
         },
         "mamba2": {
@@ -1789,19 +1893,17 @@
           "state": "blocked"
         },
         "wavlm": {
-          "bytes": 378046430,
-          "revision": "02c289c4471cd1ba4b0ff3e7c304afe395c5026a",
-          "shard": 36,
-          "state": "metadata_only"
+          "shard": 37,
+          "state": "prepare"
         }
       },
-      "timestamp": 1798530530.5836713
+      "timestamp": 1798530650.620947
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798530530.6817513,
+  "timestamp": 1798530653.770163,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
