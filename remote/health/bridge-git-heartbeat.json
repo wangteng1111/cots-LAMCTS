@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798531611.6082125
+      "timestamp": 1798531763.6723294
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798531635.8758047
+    "last_success_unix": 1798531761.0503247
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1047,7 +1047,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "63",
+      "temperature_c": "71",
       "utilization_pct": "100"
     },
     {
@@ -1056,7 +1056,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "37",
+      "temperature_c": "39",
       "utilization_pct": "0"
     }
   ],
@@ -1087,7 +1087,7 @@
           "task_kind": "compute"
         }
       },
-      "timestamp": 1798531637.3963234,
+      "timestamp": 1798531757.4400222,
       "validation": {
         "anchor": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard34",
         "architecture_rows": 0,
@@ -1097,7 +1097,7 @@
         "candidate_rows": 370000,
         "code_commit": "987d6d2ee2cdbfc4cc798549048746b40f4d45bb",
         "completed": [],
-        "cpu_prepare": "qwen35_4b",
+        "cpu_prepare": null,
         "formal_extension_rows": 15000,
         "formal_promotion": "none",
         "formal_rows": 293117,
@@ -1277,14 +1277,58 @@
             "state": "diagnosed"
           },
           "qwen35_4b": {
+            "error": "RuntimeError",
+            "frames": [
+              [
+                "nice_et36_worker.py",
+                "<module>",
+                410
+              ],
+              [
+                "nice_et36_worker.py",
+                "run",
+                393
+              ],
+              [
+                "nice_et36_worker.py",
+                "prepare",
+                86
+              ],
+              [
+                "nice_plan_b_repair_shard24_worker_v01.py",
+                "snapshot",
+                102
+              ]
+            ],
             "shard": 38,
-            "state": "prepare"
+            "state": "blocked"
           },
           "qwen35_9b": {
-            "bytes": 22983486,
-            "revision": "68c46c4b3498877f3ef123c856ecfde50c39f404",
-            "shard": 36,
-            "state": "metadata_only"
+            "error": "RuntimeError",
+            "frames": [
+              [
+                "nice_et36_worker.py",
+                "<module>",
+                410
+              ],
+              [
+                "nice_et36_worker.py",
+                "run",
+                393
+              ],
+              [
+                "nice_et36_worker.py",
+                "prepare",
+                86
+              ],
+              [
+                "nice_plan_b_repair_shard24_worker_v01.py",
+                "snapshot",
+                102
+              ]
+            ],
+            "shard": 38,
+            "state": "blocked"
           },
           "repvit": {
             "formal_rows_added": 0,
@@ -1420,21 +1464,21 @@
             "state": "blocked"
           }
         },
-        "timestamp": 1798531637.3963234
+        "timestamp": 1798531757.4400222
       }
     }
   },
   "loadavg": [
-    13.61962890625,
-    12.4755859375,
-    10.8876953125
+    16.9248046875,
+    13.7412109375,
+    11.52783203125
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1798531581.1664793,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1798531611.6082125,
+  "local_supervisor_updated_at": 1798531763.6723294,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 3,
+  "outbox_count": 11,
   "recent_jobs": [
     {
       "exit_time": null,
@@ -1443,7 +1487,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798531611.6082125
+      "timestamp": 1798531763.6723294
     },
     {
       "exit_time": 1798531579.1660328,
@@ -1720,39 +1764,38 @@
     }
   },
   "rest_publisher_health": {
-    "acknowledged": 20,
+    "acknowledged": 0,
     "archive_error": null,
-    "audit_checked_at": 1798531617.5869415,
+    "audit_checked_at": 1798531754.5273054,
     "audit_error": null,
     "audit_pending": {
-      "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36": 3,
-      "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard37": 7
+      "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36": 3
     },
     "error_type": "rest_timeout",
-    "git_ack_total": 10816,
+    "git_ack_total": 10826,
     "git_recovery_error": null,
     "initial_paths_remaining": 0,
-    "live_pending": 0,
-    "non_live_pending": 3,
-    "observed_at": 1798531636.3520901,
-    "oldest_non_live_sec": 1304.3,
-    "outbox_count": 3,
+    "live_pending": 3,
+    "non_live_pending": 6,
+    "observed_at": 1798531760.1541214,
+    "oldest_non_live_sec": 1428.3,
+    "outbox_count": 9,
     "rest_ack_total": 2,
     "rest_detail": {
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "detail": {
         "errno": null,
         "exception": "TimeoutError",
         "kind": "timeout"
       },
-      "observed_at": 1798531498.872008,
+      "observed_at": 1798531685.9143903,
       "operation": "read_compare_write",
-      "retry_after_sec": 120,
+      "retry_after_sec": 240,
       "state": "error"
     },
     "startup_pending": false,
-    "transport": "git_with_rest_fallback",
-    "verified_jobs": 22,
+    "transport": "git_ack",
+    "verified_jobs": 23,
     "version": "0.6.4-git-primary"
   },
   "resume_audit": {
@@ -1775,7 +1818,7 @@
         "task_kind": "compute"
       }
     },
-    "timestamp": 1798531637.3963234,
+    "timestamp": 1798531757.4400222,
     "validation": {
       "anchor": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard34",
       "architecture_rows": 0,
@@ -1785,7 +1828,7 @@
       "candidate_rows": 370000,
       "code_commit": "987d6d2ee2cdbfc4cc798549048746b40f4d45bb",
       "completed": [],
-      "cpu_prepare": "qwen35_4b",
+      "cpu_prepare": null,
       "formal_extension_rows": 15000,
       "formal_promotion": "none",
       "formal_rows": 293117,
@@ -1965,14 +2008,58 @@
           "state": "diagnosed"
         },
         "qwen35_4b": {
+          "error": "RuntimeError",
+          "frames": [
+            [
+              "nice_et36_worker.py",
+              "<module>",
+              410
+            ],
+            [
+              "nice_et36_worker.py",
+              "run",
+              393
+            ],
+            [
+              "nice_et36_worker.py",
+              "prepare",
+              86
+            ],
+            [
+              "nice_plan_b_repair_shard24_worker_v01.py",
+              "snapshot",
+              102
+            ]
+          ],
           "shard": 38,
-          "state": "prepare"
+          "state": "blocked"
         },
         "qwen35_9b": {
-          "bytes": 22983486,
-          "revision": "68c46c4b3498877f3ef123c856ecfde50c39f404",
-          "shard": 36,
-          "state": "metadata_only"
+          "error": "RuntimeError",
+          "frames": [
+            [
+              "nice_et36_worker.py",
+              "<module>",
+              410
+            ],
+            [
+              "nice_et36_worker.py",
+              "run",
+              393
+            ],
+            [
+              "nice_et36_worker.py",
+              "prepare",
+              86
+            ],
+            [
+              "nice_plan_b_repair_shard24_worker_v01.py",
+              "snapshot",
+              102
+            ]
+          ],
+          "shard": 38,
+          "state": "blocked"
         },
         "repvit": {
           "formal_rows_added": 0,
@@ -2108,13 +2195,13 @@
           "state": "blocked"
         }
       },
-      "timestamp": 1798531637.3963234
+      "timestamp": 1798531757.4400222
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798531640.9881024,
+  "timestamp": 1798531764.221746,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
