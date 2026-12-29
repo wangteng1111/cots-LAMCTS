@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798575988.330385
+      "timestamp": 1798576109.4846895
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798575997.2035239
+    "last_success_unix": 1798576122.0731018
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1047,7 +1047,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "70",
+      "temperature_c": "69",
       "utilization_pct": "100"
     },
     {
@@ -1081,16 +1081,16 @@
       "gpu": {
         "0": {
           "model": "mamba2",
-          "rows": 2000,
-          "sigma": 50,
+          "rows": 2010,
+          "sigma": 10,
           "started": 1798531589.3792253,
           "task_kind": "compute"
         }
       },
-      "timestamp": 1798576004.22415,
+      "timestamp": 1798576124.263588,
       "validation": {
         "anchor": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard34",
-        "architecture_rows": 2000,
+        "architecture_rows": 2010,
         "base_models_complete": 98,
         "campaign_shard": 38,
         "candidate_base_complete": 40,
@@ -1105,8 +1105,8 @@
         "gpu": {
           "0": {
             "model": "mamba2",
-            "rows": 2000,
-            "sigma": 50,
+            "rows": 2010,
+            "sigma": 10,
             "started": 1798531589.3792253,
             "task_kind": "compute"
           }
@@ -1464,19 +1464,19 @@
             "state": "blocked"
           }
         },
-        "timestamp": 1798576004.22415
+        "timestamp": 1798576124.263588
       }
     }
   },
   "loadavg": [
-    1.4375,
-    1.55908203125,
-    1.59912109375
+    1.50634765625,
+    1.53125,
+    1.58154296875
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1798531581.1664793,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1798575988.330385,
+  "local_supervisor_updated_at": 1798576109.4846895,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
   "outbox_count": 9,
   "recent_jobs": [
@@ -1487,7 +1487,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798575988.330385
+      "timestamp": 1798576109.4846895
     },
     {
       "exit_time": 1798531579.1660328,
@@ -1766,26 +1766,32 @@
   "rest_publisher_health": {
     "acknowledged": 0,
     "archive_error": null,
-    "audit_checked_at": 1798575963.8580446,
+    "audit_checked_at": 1798576099.8373976,
     "audit_error": null,
     "audit_pending": {
       "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36": 3
     },
-    "error_type": "rest_unconfirmed",
-    "git_ack_total": 14953,
+    "error_type": "rest_timeout",
+    "git_ack_total": 14960,
     "git_recovery_error": null,
     "initial_paths_remaining": 0,
     "live_pending": 3,
     "non_live_pending": 6,
-    "observed_at": 1798575997.0630991,
-    "oldest_non_live_sec": 45665.2,
+    "observed_at": 1798576121.283478,
+    "oldest_non_live_sec": 45789.4,
     "outbox_count": 9,
     "rest_ack_total": 6,
     "rest_detail": {
-      "observed_at": 1798575926.729908,
+      "consecutive_failures": 19,
+      "detail": {
+        "errno": null,
+        "exception": "TimeoutError",
+        "kind": "timeout"
+      },
+      "observed_at": 1798576077.7895522,
       "operation": "read_compare_write",
-      "retry_after_sec": 90,
-      "state": "unconfirmed"
+      "retry_after_sec": 1800,
+      "state": "error"
     },
     "startup_pending": false,
     "transport": "git_ack",
@@ -1806,16 +1812,16 @@
     "gpu": {
       "0": {
         "model": "mamba2",
-        "rows": 2000,
-        "sigma": 50,
+        "rows": 2010,
+        "sigma": 10,
         "started": 1798531589.3792253,
         "task_kind": "compute"
       }
     },
-    "timestamp": 1798576004.22415,
+    "timestamp": 1798576124.263588,
     "validation": {
       "anchor": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard34",
-      "architecture_rows": 2000,
+      "architecture_rows": 2010,
       "base_models_complete": 98,
       "campaign_shard": 38,
       "candidate_base_complete": 40,
@@ -1830,8 +1836,8 @@
       "gpu": {
         "0": {
           "model": "mamba2",
-          "rows": 2000,
-          "sigma": 50,
+          "rows": 2010,
+          "sigma": 10,
           "started": 1798531589.3792253,
           "task_kind": "compute"
         }
@@ -2189,13 +2195,13 @@
           "state": "blocked"
         }
       },
-      "timestamp": 1798576004.22415
+      "timestamp": 1798576124.263588
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798576006.2374668,
+  "timestamp": 1798576129.3462017,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
