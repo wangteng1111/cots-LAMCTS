@@ -2,7 +2,7 @@
   "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard37",
   "campaign_shard": 37,
   "revision": "37",
-  "timestamp": 1798530554.59312,
+  "timestamp": 1798530618.6111114,
   "code_commit": "987d6d2ee2cdbfc4cc798549048746b40f4d45bb",
   "anchor": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard34",
   "phase": "non_detection",
@@ -47,7 +47,60 @@
       "shard": 37
     },
     "gemma3_1b": {
-      "state": "prepare",
+      "state": "blocked",
+      "error": "NumericFailure",
+      "frames": [
+        [
+          "nice_et36_worker.py",
+          "score",
+          300
+        ],
+        [
+          "module.py",
+          "_wrapped_call_impl",
+          1783
+        ],
+        [
+          "module.py",
+          "_call_impl",
+          1794
+        ],
+        [
+          "nice_et36_worker.py",
+          "forward",
+          296
+        ],
+        [
+          "module.py",
+          "_wrapped_call_impl",
+          1783
+        ],
+        [
+          "module.py",
+          "_call_impl",
+          1889
+        ],
+        [
+          "module.py",
+          "inner",
+          1850
+        ],
+        [
+          "nice_plan_b_v12.py",
+          "finite_hook",
+          320
+        ],
+        [
+          "nice_plan_b_v12.py",
+          "walk",
+          317
+        ],
+        [
+          "nice_plan_b_v12.py",
+          "walk",
+          314
+        ]
+      ],
       "shard": 37
     },
     "mamba2": {
@@ -96,10 +149,8 @@
       "shard": 36
     },
     "wavlm": {
-      "state": "metadata_only",
-      "revision": "02c289c4471cd1ba4b0ff3e7c304afe395c5026a",
-      "bytes": 378046430,
-      "shard": 36
+      "state": "prepare",
+      "shard": 37
     },
     "levit": {
       "state": "diagnosed",
@@ -185,5 +236,5 @@
   "formal_promotion": "none",
   "planned_candidate_rows": 35000,
   "gpu": {},
-  "cpu_prepare": "gemma3_1b"
+  "cpu_prepare": "wavlm"
 }
