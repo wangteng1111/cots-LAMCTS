@@ -2,7 +2,7 @@
   "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard38",
   "campaign_shard": 38,
   "revision": "38",
-  "timestamp": 1798531733.4283345,
+  "timestamp": 1798531789.449827,
   "code_commit": "987d6d2ee2cdbfc4cc798549048746b40f4d45bb",
   "anchor": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard34",
   "phase": "non_detection",
@@ -136,14 +136,58 @@
       "shard": 38
     },
     "qwen35_4b": {
-      "state": "prepare",
+      "state": "blocked",
+      "error": "RuntimeError",
+      "frames": [
+        [
+          "nice_et36_worker.py",
+          "<module>",
+          410
+        ],
+        [
+          "nice_et36_worker.py",
+          "run",
+          393
+        ],
+        [
+          "nice_et36_worker.py",
+          "prepare",
+          86
+        ],
+        [
+          "nice_plan_b_repair_shard24_worker_v01.py",
+          "snapshot",
+          102
+        ]
+      ],
       "shard": 38
     },
     "qwen35_9b": {
-      "state": "metadata_only",
-      "revision": "68c46c4b3498877f3ef123c856ecfde50c39f404",
-      "bytes": 22983486,
-      "shard": 36
+      "state": "blocked",
+      "error": "RuntimeError",
+      "frames": [
+        [
+          "nice_et36_worker.py",
+          "<module>",
+          410
+        ],
+        [
+          "nice_et36_worker.py",
+          "run",
+          393
+        ],
+        [
+          "nice_et36_worker.py",
+          "prepare",
+          86
+        ],
+        [
+          "nice_plan_b_repair_shard24_worker_v01.py",
+          "snapshot",
+          102
+        ]
+      ],
+      "shard": 38
     },
     "wavlm": {
       "state": "blocked",
@@ -330,5 +374,5 @@
       "rows": 0
     }
   },
-  "cpu_prepare": "qwen35_4b"
+  "cpu_prepare": null
 }
