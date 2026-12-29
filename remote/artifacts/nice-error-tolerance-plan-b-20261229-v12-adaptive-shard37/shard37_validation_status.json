@@ -2,10 +2,10 @@
   "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard37",
   "campaign_shard": 37,
   "revision": "37",
-  "timestamp": 1798531562.9351315,
+  "timestamp": 1798531578.9434273,
   "code_commit": "987d6d2ee2cdbfc4cc798549048746b40f4d45bb",
   "anchor": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard34",
-  "phase": "non_detection",
+  "phase": "finished",
   "states": {
     "llama32_1b": {
       "state": "access_denied",
@@ -203,7 +203,60 @@
       "shard": 36
     },
     "sam2": {
-      "state": "prepare",
+      "state": "blocked",
+      "error": "ProxyError",
+      "frames": [
+        [
+          "nice_et36_worker.py",
+          "run",
+          393
+        ],
+        [
+          "nice_et36_worker.py",
+          "prepare",
+          86
+        ],
+        [
+          "nice_plan_b_repair_shard24_worker_v01.py",
+          "snapshot",
+          96
+        ],
+        [
+          "_validators.py",
+          "_inner_fn",
+          114
+        ],
+        [
+          "hf_api.py",
+          "model_info",
+          2660
+        ],
+        [
+          "sessions.py",
+          "get",
+          671
+        ],
+        [
+          "sessions.py",
+          "request",
+          651
+        ],
+        [
+          "sessions.py",
+          "send",
+          784
+        ],
+        [
+          "_http.py",
+          "send",
+          96
+        ],
+        [
+          "adapters.py",
+          "send",
+          723
+        ]
+      ],
       "shard": 37
     },
     "dinov3": {
@@ -232,7 +285,7 @@
         ]
       ],
       "reason": "no verified trained ImageNet head in timm",
-      "shard": 36
+      "shard": 37
     },
     "gemma3_4b": {
       "state": "access_denied",
@@ -257,7 +310,7 @@
     }
   },
   "ledger": {},
-  "ledger_verified": false,
+  "ledger_verified": true,
   "formal_rows_added": 0,
   "formal_rows": 293117,
   "formal_extension_rows": 15000,
@@ -272,5 +325,5 @@
   "formal_promotion": "none",
   "planned_candidate_rows": 35000,
   "gpu": {},
-  "cpu_prepare": "sam2"
+  "cpu_prepare": null
 }

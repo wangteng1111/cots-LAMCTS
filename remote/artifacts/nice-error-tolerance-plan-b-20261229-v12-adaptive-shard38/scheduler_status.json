@@ -1,14 +1,22 @@
 {
-  "timestamp": 1798531581.3758261,
+  "timestamp": 1798531605.3853004,
   "deadline": 1798702581.3742416,
   "formal_rows_published": 293117,
   "formal_ledger_read_only": true,
-  "gpu": {},
+  "gpu": {
+    "0": {
+      "model": "mamba2",
+      "started": 1798531589.3792253,
+      "task_kind": "compute",
+      "sigma": null,
+      "rows": 0
+    }
+  },
   "validation": {
     "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard38",
     "campaign_shard": 38,
     "revision": "38",
-    "timestamp": 1798531581.3758261,
+    "timestamp": 1798531605.3853004,
     "code_commit": "987d6d2ee2cdbfc4cc798549048746b40f4d45bb",
     "anchor": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard34",
     "phase": "non_detection",
@@ -110,7 +118,7 @@
         "shard": 37
       },
       "mamba2": {
-        "state": "prepare",
+        "state": "compute",
         "shard": 38
       },
       "vmamba": {
@@ -139,13 +147,11 @@
           ]
         ],
         "reason": "no verified trained ImageNet head in timm",
-        "shard": 36
+        "shard": 38
       },
       "qwen35_4b": {
-        "state": "metadata_only",
-        "revision": "1001bb4d826a52d1f399e183466143f4da7b741b",
-        "bytes": 22980060,
-        "shard": 36
+        "state": "prepare",
+        "shard": 38
       },
       "qwen35_9b": {
         "state": "metadata_only",
@@ -329,7 +335,15 @@
     "remaining_base_rows": 171883,
     "formal_promotion": "none",
     "planned_candidate_rows": 15000,
-    "gpu": {},
-    "cpu_prepare": "mamba2"
+    "gpu": {
+      "0": {
+        "model": "mamba2",
+        "started": 1798531589.3792253,
+        "task_kind": "compute",
+        "sigma": null,
+        "rows": 0
+      }
+    },
+    "cpu_prepare": "qwen35_4b"
   }
 }
