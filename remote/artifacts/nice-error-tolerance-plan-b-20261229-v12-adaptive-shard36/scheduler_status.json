@@ -1,19 +1,19 @@
 {
-  "timestamp": 1798530296.0056446,
+  "timestamp": 1798530360.0264075,
   "deadline": 1798543739.9883845,
   "formal_rows_published": 293117,
   "formal_ledger_read_only": true,
   "gpu": {
-    "1": {
-      "model": "coat",
-      "started": 1798530239.990782,
-      "task_kind": "diagnose",
-      "sigma": 90,
-      "rows": 1
-    },
     "0": {
       "model": "efficientformerv2",
       "started": 1798530280.0000563,
+      "task_kind": "diagnose",
+      "sigma": 90,
+      "rows": 2
+    },
+    "1": {
+      "model": "repvit",
+      "started": 1798530336.0161543,
       "task_kind": "diagnose",
       "sigma": null,
       "rows": 0
@@ -23,13 +23,15 @@
     "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36",
     "campaign_shard": 36,
     "revision": "36",
-    "timestamp": 1798530296.0056446,
+    "timestamp": 1798530360.0264075,
     "code_commit": "987d6d2ee2cdbfc4cc798549048746b40f4d45bb",
     "anchor": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard34",
     "phase": "diagnostics",
     "states": {
       "llama32_1b": {
-        "state": "prepare",
+        "state": "network_pending",
+        "error": "ReadTimeout",
+        "http": null,
         "shard": 36
       },
       "modernbert": {
@@ -39,11 +41,26 @@
         "shard": 36
       },
       "coat": {
-        "state": "diagnose",
+        "state": "diagnosed",
+        "samples": 6,
+        "formal_rows_added": 0,
         "shard": 36
       },
       "efficientformerv2": {
         "state": "diagnose",
+        "shard": 36
+      },
+      "repvit": {
+        "state": "diagnose",
+        "shard": 36
+      },
+      "llama32_3b": {
+        "state": "access_denied",
+        "http": 401,
+        "shard": 36
+      },
+      "gemma2_2b": {
+        "state": "prepare",
         "shard": 36
       }
     },
@@ -63,21 +80,21 @@
     "formal_promotion": "none",
     "planned_candidate_rows": 0,
     "gpu": {
-      "1": {
-        "model": "coat",
-        "started": 1798530239.990782,
-        "task_kind": "diagnose",
-        "sigma": 90,
-        "rows": 1
-      },
       "0": {
         "model": "efficientformerv2",
         "started": 1798530280.0000563,
+        "task_kind": "diagnose",
+        "sigma": 90,
+        "rows": 2
+      },
+      "1": {
+        "model": "repvit",
+        "started": 1798530336.0161543,
         "task_kind": "diagnose",
         "sigma": null,
         "rows": 0
       }
     },
-    "cpu_prepare": "llama32_1b"
+    "cpu_prepare": "gemma2_2b"
   }
 }
