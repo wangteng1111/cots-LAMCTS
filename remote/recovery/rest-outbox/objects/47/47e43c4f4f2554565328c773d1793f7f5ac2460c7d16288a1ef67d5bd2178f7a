@@ -1,0 +1,393 @@
+{
+  "timestamp": 1798537303.2623057,
+  "deadline": 1798702581.3742416,
+  "formal_rows_published": 293117,
+  "formal_ledger_read_only": true,
+  "gpu": {
+    "0": {
+      "model": "mamba2",
+      "started": 1798531589.3792253,
+      "task_kind": "compute",
+      "sigma": 30,
+      "rows": 210
+    }
+  },
+  "validation": {
+    "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard38",
+    "campaign_shard": 38,
+    "revision": "38",
+    "timestamp": 1798537303.2623057,
+    "code_commit": "987d6d2ee2cdbfc4cc798549048746b40f4d45bb",
+    "anchor": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard34",
+    "phase": "non_detection",
+    "states": {
+      "llama32_1b": {
+        "state": "access_denied",
+        "http": 401,
+        "shard": 37
+      },
+      "modernbert": {
+        "state": "diagnosed",
+        "samples": 16,
+        "formal_rows_added": 0,
+        "shard": 36
+      },
+      "coat": {
+        "state": "diagnosed",
+        "samples": 6,
+        "formal_rows_added": 0,
+        "shard": 36
+      },
+      "efficientformerv2": {
+        "state": "diagnosed",
+        "samples": 12,
+        "formal_rows_added": 0,
+        "shard": 36
+      },
+      "repvit": {
+        "state": "diagnosed",
+        "samples": 7,
+        "formal_rows_added": 0,
+        "shard": 36
+      },
+      "llama32_3b": {
+        "state": "access_denied",
+        "reason": "no newly verified local snapshot",
+        "shard": 37
+      },
+      "gemma2_2b": {
+        "state": "access_denied",
+        "http": 401,
+        "shard": 37
+      },
+      "gemma3_1b": {
+        "state": "blocked",
+        "error": "NumericFailure",
+        "frames": [
+          [
+            "nice_et36_worker.py",
+            "score",
+            300
+          ],
+          [
+            "module.py",
+            "_wrapped_call_impl",
+            1783
+          ],
+          [
+            "module.py",
+            "_call_impl",
+            1794
+          ],
+          [
+            "nice_et36_worker.py",
+            "forward",
+            296
+          ],
+          [
+            "module.py",
+            "_wrapped_call_impl",
+            1783
+          ],
+          [
+            "module.py",
+            "_call_impl",
+            1889
+          ],
+          [
+            "module.py",
+            "inner",
+            1850
+          ],
+          [
+            "nice_plan_b_v12.py",
+            "finite_hook",
+            320
+          ],
+          [
+            "nice_plan_b_v12.py",
+            "walk",
+            317
+          ],
+          [
+            "nice_plan_b_v12.py",
+            "walk",
+            314
+          ]
+        ],
+        "shard": 37
+      },
+      "mamba2": {
+        "state": "compute",
+        "shard": 38
+      },
+      "vmamba": {
+        "state": "blocked",
+        "error": "ValueError",
+        "frames": [
+          [
+            "nice_et36_worker.py",
+            "<module>",
+            410
+          ],
+          [
+            "nice_et36_worker.py",
+            "run",
+            393
+          ],
+          [
+            "nice_et36_worker.py",
+            "prepare",
+            62
+          ],
+          [
+            "nice_plan_b_v12_shards36_40.py",
+            "require",
+            52
+          ]
+        ],
+        "reason": "no verified trained ImageNet head in timm",
+        "shard": 38
+      },
+      "qwen35_4b": {
+        "state": "blocked",
+        "error": "RuntimeError",
+        "frames": [
+          [
+            "nice_et36_worker.py",
+            "<module>",
+            410
+          ],
+          [
+            "nice_et36_worker.py",
+            "run",
+            393
+          ],
+          [
+            "nice_et36_worker.py",
+            "prepare",
+            86
+          ],
+          [
+            "nice_plan_b_repair_shard24_worker_v01.py",
+            "snapshot",
+            102
+          ]
+        ],
+        "shard": 38
+      },
+      "qwen35_9b": {
+        "state": "blocked",
+        "error": "RuntimeError",
+        "frames": [
+          [
+            "nice_et36_worker.py",
+            "<module>",
+            410
+          ],
+          [
+            "nice_et36_worker.py",
+            "run",
+            393
+          ],
+          [
+            "nice_et36_worker.py",
+            "prepare",
+            86
+          ],
+          [
+            "nice_plan_b_repair_shard24_worker_v01.py",
+            "snapshot",
+            102
+          ]
+        ],
+        "shard": 38
+      },
+      "wavlm": {
+        "state": "blocked",
+        "error": "RuntimeError",
+        "frames": [
+          [
+            "nice_et36_worker.py",
+            "<module>",
+            410
+          ],
+          [
+            "nice_et36_worker.py",
+            "run",
+            389
+          ],
+          [
+            "nice_et36_worker.py",
+            "score",
+            278
+          ],
+          [
+            "nice_et36_worker.py",
+            "audio",
+            138
+          ],
+          [
+            "nice_plan_b_v12.py",
+            "__init__",
+            108
+          ],
+          [
+            "nice_plan_b_v12.py",
+            "masks",
+            76
+          ],
+          [
+            "nice_plan_b_v12.py",
+            "add",
+            67
+          ]
+        ],
+        "shard": 37
+      },
+      "levit": {
+        "state": "diagnosed",
+        "samples": 0,
+        "formal_rows_added": 0,
+        "shard": 36
+      },
+      "deeplab": {
+        "state": "diagnosed",
+        "samples": 0,
+        "formal_rows_added": 0,
+        "shard": 36
+      },
+      "sam2": {
+        "state": "blocked",
+        "error": "ProxyError",
+        "frames": [
+          [
+            "nice_et36_worker.py",
+            "run",
+            393
+          ],
+          [
+            "nice_et36_worker.py",
+            "prepare",
+            86
+          ],
+          [
+            "nice_plan_b_repair_shard24_worker_v01.py",
+            "snapshot",
+            96
+          ],
+          [
+            "_validators.py",
+            "_inner_fn",
+            114
+          ],
+          [
+            "hf_api.py",
+            "model_info",
+            2660
+          ],
+          [
+            "sessions.py",
+            "get",
+            671
+          ],
+          [
+            "sessions.py",
+            "request",
+            651
+          ],
+          [
+            "sessions.py",
+            "send",
+            784
+          ],
+          [
+            "_http.py",
+            "send",
+            96
+          ],
+          [
+            "adapters.py",
+            "send",
+            723
+          ]
+        ],
+        "shard": 37
+      },
+      "dinov3": {
+        "state": "blocked",
+        "error": "ValueError",
+        "frames": [
+          [
+            "nice_et36_worker.py",
+            "<module>",
+            410
+          ],
+          [
+            "nice_et36_worker.py",
+            "run",
+            393
+          ],
+          [
+            "nice_et36_worker.py",
+            "prepare",
+            62
+          ],
+          [
+            "nice_plan_b_v12_shards36_40.py",
+            "require",
+            52
+          ]
+        ],
+        "reason": "no verified trained ImageNet head in timm",
+        "shard": 37
+      },
+      "gemma3_4b": {
+        "state": "access_denied",
+        "http": 401,
+        "shard": 36
+      },
+      "llama31_8b": {
+        "state": "access_denied",
+        "http": 401,
+        "shard": 36
+      },
+      "gemma2_9b": {
+        "state": "metadata_only",
+        "revision": "33c193028431c2fde6c6e51f29e6f17b60cbfac6",
+        "bytes": 36988731516,
+        "shard": 36
+      },
+      "gemma3_12b": {
+        "state": "access_denied",
+        "http": 401,
+        "shard": 36
+      }
+    },
+    "ledger": {},
+    "ledger_verified": false,
+    "formal_rows_added": 0,
+    "formal_rows": 293117,
+    "formal_extension_rows": 15000,
+    "candidate_rows": 370000,
+    "inherited_candidate_rows": 370000,
+    "new_candidate_rows": 0,
+    "candidate_base_complete": 40,
+    "completed": [],
+    "architecture_rows": 210,
+    "base_models_complete": 98,
+    "remaining_base_rows": 171883,
+    "formal_promotion": "none",
+    "planned_candidate_rows": 15000,
+    "gpu": {
+      "0": {
+        "model": "mamba2",
+        "started": 1798531589.3792253,
+        "task_kind": "compute",
+        "sigma": 30,
+        "rows": 210
+      }
+    },
+    "cpu_prepare": null
+  }
+}
