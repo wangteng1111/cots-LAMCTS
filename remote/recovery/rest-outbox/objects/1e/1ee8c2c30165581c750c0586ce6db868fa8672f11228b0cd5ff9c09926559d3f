@@ -1,0 +1,4727 @@
+{
+  "clean": {
+    "fp16": 0.8376,
+    "fp32": 0.8378,
+    "bf16": 0.8348
+  },
+  "results": [
+    {
+      "sigma": 100,
+      "trial_id": 0,
+      "original": "numeric_failure",
+      "matches": true,
+      "scores": {
+        "fp16": {
+          "status": "numeric_failure",
+          "batch": 0,
+          "score": null,
+          "retention": null
+        },
+        "fp32": {
+          "status": "ok",
+          "score": 0.0008,
+          "retention": 0.0009548818333731202
+        },
+        "bf16": {
+          "status": "ok",
+          "score": 0.001,
+          "retention": 0.0011978917105893627
+        }
+      },
+      "traces": [
+        {
+          "batch": 0,
+          "file": "repvit_trace_s100_k0_i000.json",
+          "sha256": "b490cbcf6100ead78827841cddb7c8a78778de8e9029cb27bf2af666d186de6d",
+          "summary": {
+            "fp16": {
+              "first_bad": {
+                "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 144,
+                "tensors": [
+                  {
+                    "dtype": "torch.float16",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 65504.0,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 6636
+                  }
+                ]
+              },
+              "first_above_half_range": null,
+              "output_nonfinite": true,
+              "ops": {
+                "first_nonfinite": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 20368.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 15.7890625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 4.2890625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 6.6484375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 8.15625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 65504.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 6636
+                    }
+                  ],
+                  "same_inputs_fp32": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 185660.265625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "exceeds_fp16_range": true
+                },
+                "output_nonfinite": true
+              }
+            },
+            "fp32": {
+              "first_bad": null,
+              "first_above_half_range": {
+                "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 144,
+                "tensors": [
+                  {
+                    "dtype": "torch.float32",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 185527.25,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "output_nonfinite": false,
+              "ops": {
+                "first_above_half_range": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 20374.083984375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 15.789857864379883,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 4.290834903717041,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 6.6469244956970215,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 8.152532577514648,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 185527.25,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ]
+                },
+                "output_nonfinite": false
+              }
+            },
+            "bf16": {
+              "first_bad": null,
+              "first_above_half_range": {
+                "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 144,
+                "tensors": [
+                  {
+                    "dtype": "torch.bfloat16",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 187392.0,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "output_nonfinite": false,
+              "ops": {
+                "first_above_half_range": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 20480.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 15.8125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 4.28125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 6.65625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 8.125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 187392.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ]
+                },
+                "output_nonfinite": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sigma": 100,
+      "trial_id": 21,
+      "original": "numeric_failure",
+      "matches": true,
+      "scores": {
+        "fp16": {
+          "status": "numeric_failure",
+          "batch": 0,
+          "score": null,
+          "retention": null
+        },
+        "fp32": {
+          "status": "numeric_failure",
+          "batch": 18,
+          "score": null,
+          "retention": null
+        },
+        "bf16": {
+          "status": "numeric_failure",
+          "batch": 24,
+          "score": null,
+          "retention": null
+        }
+      },
+      "traces": [
+        {
+          "batch": 0,
+          "file": "repvit_trace_s100_k21_i000.json",
+          "sha256": "2f18dce306e39e81b1a19a46c5eb96f2b4b557215e4a4273ef91b039a1f578ea",
+          "summary": {
+            "fp16": {
+              "first_bad": {
+                "path": "stages.0.blocks.1.channel_mixer.conv2.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 92,
+                "tensors": [
+                  {
+                    "dtype": "torch.float16",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 65504.0,
+                    "nan": 0,
+                    "posinf": 245,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "first_above_half_range": null,
+              "output_nonfinite": true,
+              "ops": {
+                "first_nonfinite": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.1.channel_mixer.conv2.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 15184.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 10.203125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 15.375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 2.404296875,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 4.37890625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 65504.0,
+                      "nan": 0,
+                      "posinf": 245,
+                      "neginf": 0
+                    }
+                  ],
+                  "same_inputs_fp32": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 106816.046875,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "exceeds_fp16_range": true
+                },
+                "output_nonfinite": true
+              }
+            },
+            "fp32": {
+              "first_bad": null,
+              "first_above_half_range": {
+                "path": "stages.0.blocks.1.channel_mixer.conv2.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 92,
+                "tensors": [
+                  {
+                    "dtype": "torch.float32",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 106701.3359375,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "output_nonfinite": false,
+              "ops": {
+                "first_above_half_range": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.1.channel_mixer.conv2.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 15166.6884765625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 10.20551586151123,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 15.37662410736084,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 2.4038937091827393,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 4.3783440589904785,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 106701.3359375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ]
+                },
+                "output_nonfinite": false
+              }
+            },
+            "bf16": {
+              "first_bad": null,
+              "first_above_half_range": {
+                "path": "stages.0.blocks.1.channel_mixer.conv2.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 92,
+                "tensors": [
+                  {
+                    "dtype": "torch.bfloat16",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 106496.0,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "output_nonfinite": false,
+              "ops": {
+                "first_above_half_range": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.1.channel_mixer.conv2.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 15168.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 10.1875,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 15.375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 2.40625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 4.375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 106496.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ]
+                },
+                "output_nonfinite": false
+              }
+            }
+          }
+        },
+        {
+          "batch": 18,
+          "file": "repvit_trace_s100_k21_i018.json",
+          "sha256": "bf23d4848f96485fe27ac6bfe0695b4079879abdb11806e0282c102df5b29071",
+          "summary": {
+            "fp16": {
+              "first_bad": {
+                "path": "stages.0.blocks.1.channel_mixer.conv2.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 92,
+                "tensors": [
+                  {
+                    "dtype": "torch.float16",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 65504.0,
+                    "nan": 0,
+                    "posinf": 656,
+                    "neginf": 3
+                  }
+                ]
+              },
+              "first_above_half_range": null,
+              "output_nonfinite": true,
+              "ops": {
+                "first_nonfinite": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.1.channel_mixer.conv2.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 20352.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 10.203125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 15.375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 2.404296875,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 4.37890625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 65504.0,
+                      "nan": 0,
+                      "posinf": 656,
+                      "neginf": 3
+                    }
+                  ],
+                  "same_inputs_fp32": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 143172.53125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "exceeds_fp16_range": true
+                },
+                "output_nonfinite": true
+              }
+            },
+            "fp32": {
+              "first_bad": {
+                "path": "head_drop",
+                "module": "Dropout",
+                "side": "in",
+                "index": 1555,
+                "tensors": [
+                  {
+                    "dtype": "torch.float32",
+                    "shape": [
+                      128,
+                      512
+                    ],
+                    "finite_absmax": 4.904303121620777e+36,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 1
+                  }
+                ]
+              },
+              "first_above_half_range": {
+                "path": "stages.0.blocks.1.channel_mixer.conv2.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 92,
+                "tensors": [
+                  {
+                    "dtype": "torch.float32",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 143147.546875,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "output_nonfinite": true,
+              "ops": {
+                "first_above_half_range": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.1.channel_mixer.conv2.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 20347.09765625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 10.20551586151123,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 15.37662410736084,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 2.4038937091827393,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 4.3783440589904785,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 143147.546875,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ]
+                },
+                "first_nonfinite": {
+                  "op": "aten.mean.dim",
+                  "path": "",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        512,
+                        7,
+                        7
+                      ],
+                      "finite_absmax": 1.5509863550117415e+37,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        512
+                      ],
+                      "finite_absmax": 4.904303121620777e+36,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 1
+                    }
+                  ]
+                },
+                "output_nonfinite": true
+              }
+            },
+            "bf16": {
+              "first_bad": null,
+              "first_above_half_range": {
+                "path": "stages.0.blocks.1.channel_mixer.conv2.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 92,
+                "tensors": [
+                  {
+                    "dtype": "torch.bfloat16",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 141312.0,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "output_nonfinite": false,
+              "ops": {
+                "first_above_half_range": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.1.channel_mixer.conv2.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 20096.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 10.1875,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 15.375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 2.40625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 4.375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 141312.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ]
+                },
+                "output_nonfinite": false
+              }
+            }
+          }
+        },
+        {
+          "batch": 24,
+          "file": "repvit_trace_s100_k21_i024.json",
+          "sha256": "5065ea5e84b5cc691b2cf77a0bb55a7f3c331d12e1acd390e07df8dc323f1733",
+          "summary": {
+            "fp16": {
+              "first_bad": {
+                "path": "stages.0.blocks.1.channel_mixer.conv2.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 92,
+                "tensors": [
+                  {
+                    "dtype": "torch.float16",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 65504.0,
+                    "nan": 0,
+                    "posinf": 461,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "first_above_half_range": null,
+              "output_nonfinite": true,
+              "ops": {
+                "first_nonfinite": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.1.channel_mixer.conv2.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 18176.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 10.203125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 15.375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 2.404296875,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 4.37890625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 65504.0,
+                      "nan": 0,
+                      "posinf": 461,
+                      "neginf": 0
+                    }
+                  ],
+                  "same_inputs_fp32": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 127864.546875,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "exceeds_fp16_range": true
+                },
+                "output_nonfinite": true
+              }
+            },
+            "fp32": {
+              "first_bad": null,
+              "first_above_half_range": {
+                "path": "stages.0.blocks.1.channel_mixer.conv2.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 92,
+                "tensors": [
+                  {
+                    "dtype": "torch.float32",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 128092.2734375,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "output_nonfinite": false,
+              "ops": {
+                "first_above_half_range": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.1.channel_mixer.conv2.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 18207.1640625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 10.20551586151123,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 15.37662410736084,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 2.4038937091827393,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 4.3783440589904785,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 128092.2734375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ]
+                },
+                "output_nonfinite": false
+              }
+            },
+            "bf16": {
+              "first_bad": {
+                "path": "head_drop",
+                "module": "Dropout",
+                "side": "in",
+                "index": 1555,
+                "tensors": [
+                  {
+                    "dtype": "torch.bfloat16",
+                    "shape": [
+                      128,
+                      512
+                    ],
+                    "finite_absmax": 5.815372481559007e+36,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 1
+                  }
+                ]
+              },
+              "first_above_half_range": {
+                "path": "stages.0.blocks.1.channel_mixer.conv2.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 92,
+                "tensors": [
+                  {
+                    "dtype": "torch.bfloat16",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 128512.0,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "output_nonfinite": true,
+              "ops": {
+                "first_above_half_range": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.1.channel_mixer.conv2.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 18304.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 10.1875,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 15.375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 2.40625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 4.375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 128512.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ]
+                },
+                "first_nonfinite": {
+                  "op": "aten.mean.dim",
+                  "path": "",
+                  "inputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        512,
+                        7,
+                        7
+                      ],
+                      "finite_absmax": 1.4870738202843746e+37,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        512
+                      ],
+                      "finite_absmax": 5.815372481559007e+36,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 1
+                    }
+                  ],
+                  "same_inputs_fp32": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        512
+                      ],
+                      "finite_absmax": 5.825968772926315e+36,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 1
+                    }
+                  ],
+                  "exceeds_fp16_range": true
+                },
+                "output_nonfinite": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sigma": 100,
+      "trial_id": 138,
+      "original": "numeric_failure",
+      "matches": true,
+      "scores": {
+        "fp16": {
+          "status": "numeric_failure",
+          "batch": 0,
+          "score": null,
+          "retention": null
+        },
+        "fp32": {
+          "status": "numeric_failure",
+          "batch": 0,
+          "score": null,
+          "retention": null
+        },
+        "bf16": {
+          "status": "numeric_failure",
+          "batch": 0,
+          "score": null,
+          "retention": null
+        }
+      },
+      "traces": [
+        {
+          "batch": 0,
+          "file": "repvit_trace_s100_k138_i000.json",
+          "sha256": "22157e96b85350bd2ad1dae02bb0847009d1c66c891e46908198820e39355234",
+          "summary": {
+            "fp16": {
+              "first_bad": {
+                "path": "stages.0.blocks.1.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 70,
+                "tensors": [
+                  {
+                    "dtype": "torch.float16",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 65504.0,
+                    "nan": 0,
+                    "posinf": 386359,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "first_above_half_range": null,
+              "output_nonfinite": true,
+              "ops": {
+                "first_nonfinite": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.1.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 53088.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 13.1484375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 7.6953125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 5.796875,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 35.0625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 65504.0,
+                      "nan": 0,
+                      "posinf": 386359,
+                      "neginf": 0
+                    }
+                  ],
+                  "same_inputs_fp32": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 333386.75,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "exceeds_fp16_range": true
+                },
+                "output_nonfinite": true
+              }
+            },
+            "fp32": {
+              "first_bad": {
+                "path": "head_drop",
+                "module": "Dropout",
+                "side": "in",
+                "index": 1555,
+                "tensors": [
+                  {
+                    "dtype": "torch.float32",
+                    "shape": [
+                      128,
+                      512
+                    ],
+                    "finite_absmax": 6.868433286704701e+36,
+                    "nan": 0,
+                    "posinf": 60,
+                    "neginf": 53
+                  }
+                ]
+              },
+              "first_above_half_range": {
+                "path": "stages.0.blocks.1.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 70,
+                "tensors": [
+                  {
+                    "dtype": "torch.float32",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 333461.25,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "output_nonfinite": true,
+              "ops": {
+                "first_above_half_range": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.1.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 53041.43359375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 13.15180492401123,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 7.695481300354004,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 5.7950544357299805,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 35.059295654296875,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 333461.25,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ]
+                },
+                "first_nonfinite": {
+                  "op": "aten.mean.dim",
+                  "path": "",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        512,
+                        7,
+                        7
+                      ],
+                      "finite_absmax": 7.342463495991386e+37,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        512
+                      ],
+                      "finite_absmax": 6.868433286704701e+36,
+                      "nan": 0,
+                      "posinf": 60,
+                      "neginf": 53
+                    }
+                  ]
+                },
+                "output_nonfinite": true
+              }
+            },
+            "bf16": {
+              "first_bad": {
+                "path": "head_drop",
+                "module": "Dropout",
+                "side": "in",
+                "index": 1555,
+                "tensors": [
+                  {
+                    "dtype": "torch.bfloat16",
+                    "shape": [
+                      128,
+                      512
+                    ],
+                    "finite_absmax": 6.93690860300253e+36,
+                    "nan": 0,
+                    "posinf": 37,
+                    "neginf": 27
+                  }
+                ]
+              },
+              "first_above_half_range": {
+                "path": "stages.0.blocks.1.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 70,
+                "tensors": [
+                  {
+                    "dtype": "torch.bfloat16",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 333824.0,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "output_nonfinite": true,
+              "ops": {
+                "first_above_half_range": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.1.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 52992.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 13.125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 7.6875,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 5.78125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 35.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 333824.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ]
+                },
+                "first_nonfinite": {
+                  "op": "aten.mean.dim",
+                  "path": "",
+                  "inputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        512,
+                        7,
+                        7
+                      ],
+                      "finite_absmax": 4.58583658545796e+37,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        512
+                      ],
+                      "finite_absmax": 6.93690860300253e+36,
+                      "nan": 0,
+                      "posinf": 37,
+                      "neginf": 27
+                    }
+                  ],
+                  "same_inputs_fp32": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        512
+                      ],
+                      "finite_absmax": 6.929172765214637e+36,
+                      "nan": 0,
+                      "posinf": 37,
+                      "neginf": 27
+                    }
+                  ],
+                  "exceeds_fp16_range": true
+                },
+                "output_nonfinite": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sigma": 100,
+      "trial_id": 147,
+      "original": "numeric_failure",
+      "matches": true,
+      "scores": {
+        "fp16": {
+          "status": "numeric_failure",
+          "batch": 0,
+          "score": null,
+          "retention": null
+        },
+        "fp32": {
+          "status": "numeric_failure",
+          "batch": 0,
+          "score": null,
+          "retention": null
+        },
+        "bf16": {
+          "status": "numeric_failure",
+          "batch": 0,
+          "score": null,
+          "retention": null
+        }
+      },
+      "traces": [
+        {
+          "batch": 0,
+          "file": "repvit_trace_s100_k147_i000.json",
+          "sha256": "247d0e4a72badb8f26968f3d6fc76358578653432e89e87a1486e236c92e5cb3",
+          "summary": {
+            "fp16": {
+              "first_bad": {
+                "path": "stages.0.blocks.1.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 70,
+                "tensors": [
+                  {
+                    "dtype": "torch.float16",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 65504.0,
+                    "nan": 0,
+                    "posinf": 4188,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "first_above_half_range": null,
+              "output_nonfinite": true,
+              "ops": {
+                "first_nonfinite": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.1.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 12760.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 13.1484375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 7.5234375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 5.796875,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 35.0625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 65504.0,
+                      "nan": 0,
+                      "posinf": 4188,
+                      "neginf": 0
+                    }
+                  ],
+                  "same_inputs_fp32": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 108214.8046875,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "exceeds_fp16_range": true
+                },
+                "output_nonfinite": true
+              }
+            },
+            "fp32": {
+              "first_bad": {
+                "path": "head_drop",
+                "module": "Dropout",
+                "side": "in",
+                "index": 1555,
+                "tensors": [
+                  {
+                    "dtype": "torch.float32",
+                    "shape": [
+                      128,
+                      512
+                    ],
+                    "finite_absmax": 6.574757305975128e+36,
+                    "nan": 0,
+                    "posinf": 12,
+                    "neginf": 4
+                  }
+                ]
+              },
+              "first_above_half_range": {
+                "path": "stages.0.blocks.1.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 70,
+                "tensors": [
+                  {
+                    "dtype": "torch.float32",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 108239.640625,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "output_nonfinite": true,
+              "ops": {
+                "first_above_half_range": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.1.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 12764.8447265625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 13.15180492401123,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 7.524198055267334,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 5.7950544357299805,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 35.059295654296875,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 108239.640625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ]
+                },
+                "first_nonfinite": {
+                  "op": "aten.mean.dim",
+                  "path": "",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        512,
+                        7,
+                        7
+                      ],
+                      "finite_absmax": 3.0688150268034333e+37,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        512
+                      ],
+                      "finite_absmax": 6.574757305975128e+36,
+                      "nan": 0,
+                      "posinf": 12,
+                      "neginf": 4
+                    }
+                  ]
+                },
+                "output_nonfinite": true
+              }
+            },
+            "bf16": {
+              "first_bad": {
+                "path": "head_drop",
+                "module": "Dropout",
+                "side": "in",
+                "index": 1555,
+                "tensors": [
+                  {
+                    "dtype": "torch.bfloat16",
+                    "shape": [
+                      128,
+                      512
+                    ],
+                    "finite_absmax": 6.853831853265972e+36,
+                    "nan": 0,
+                    "posinf": 13,
+                    "neginf": 4
+                  }
+                ]
+              },
+              "first_above_half_range": {
+                "path": "stages.0.blocks.1.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 70,
+                "tensors": [
+                  {
+                    "dtype": "torch.bfloat16",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 108544.0,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "output_nonfinite": true,
+              "ops": {
+                "first_above_half_range": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.1.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 12800.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 13.125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 7.53125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 5.78125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 35.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 108544.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ]
+                },
+                "first_nonfinite": {
+                  "op": "aten.mean.dim",
+                  "path": "",
+                  "inputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        512,
+                        7,
+                        7
+                      ],
+                      "finite_absmax": 2.891070890832192e+37,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        512
+                      ],
+                      "finite_absmax": 6.853831853265972e+36,
+                      "nan": 0,
+                      "posinf": 13,
+                      "neginf": 4
+                    }
+                  ],
+                  "same_inputs_fp32": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        512
+                      ],
+                      "finite_absmax": 6.836241299711905e+36,
+                      "nan": 0,
+                      "posinf": 13,
+                      "neginf": 4
+                    }
+                  ],
+                  "exceeds_fp16_range": true
+                },
+                "output_nonfinite": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sigma": 100,
+      "trial_id": 569,
+      "original": "numeric_failure",
+      "matches": true,
+      "scores": {
+        "fp16": {
+          "status": "numeric_failure",
+          "batch": 0,
+          "score": null,
+          "retention": null
+        },
+        "fp32": {
+          "status": "ok",
+          "score": 0.0004,
+          "retention": 0.0004774409166865601
+        },
+        "bf16": {
+          "status": "numeric_failure",
+          "batch": 4,
+          "score": null,
+          "retention": null
+        }
+      },
+      "traces": [
+        {
+          "batch": 0,
+          "file": "repvit_trace_s100_k569_i000.json",
+          "sha256": "6bec3420425fc277d0abf7a92ca5cc79b67c9ee88cbecf3aaac067603511b236",
+          "summary": {
+            "fp16": {
+              "first_bad": {
+                "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 144,
+                "tensors": [
+                  {
+                    "dtype": "torch.float16",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 65504.0,
+                    "nan": 0,
+                    "posinf": 7728,
+                    "neginf": 1742
+                  }
+                ]
+              },
+              "first_above_half_range": null,
+              "output_nonfinite": true,
+              "ops": {
+                "first_nonfinite": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 30576.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 15.7890625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 7.19140625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 6.6484375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 8.15625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 65504.0,
+                      "nan": 0,
+                      "posinf": 7728,
+                      "neginf": 1742
+                    }
+                  ],
+                  "same_inputs_fp32": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 83745.125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "exceeds_fp16_range": true
+                },
+                "output_nonfinite": true
+              }
+            },
+            "fp32": {
+              "first_bad": null,
+              "first_above_half_range": {
+                "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 144,
+                "tensors": [
+                  {
+                    "dtype": "torch.float32",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 83775.4296875,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "output_nonfinite": false,
+              "ops": {
+                "first_above_half_range": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 30535.376953125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 15.789857864379883,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 7.189565181732178,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 6.6469244956970215,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 8.152532577514648,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 83775.4296875,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ]
+                },
+                "output_nonfinite": false
+              }
+            },
+            "bf16": {
+              "first_bad": null,
+              "first_above_half_range": {
+                "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 144,
+                "tensors": [
+                  {
+                    "dtype": "torch.bfloat16",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 83968.0,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "output_nonfinite": false,
+              "ops": {
+                "first_above_half_range": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 30592.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 15.8125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 7.1875,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 6.65625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 8.125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 83968.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ]
+                },
+                "output_nonfinite": false
+              }
+            }
+          }
+        },
+        {
+          "batch": 4,
+          "file": "repvit_trace_s100_k569_i004.json",
+          "sha256": "1f909f102f50b1a4faaa3ecf598239e0ce3318e620506692d725b6890f599a30",
+          "summary": {
+            "fp16": {
+              "first_bad": {
+                "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 144,
+                "tensors": [
+                  {
+                    "dtype": "torch.float16",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 65504.0,
+                    "nan": 0,
+                    "posinf": 9677,
+                    "neginf": 1263
+                  }
+                ]
+              },
+              "first_above_half_range": null,
+              "output_nonfinite": true,
+              "ops": {
+                "first_nonfinite": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 33088.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 15.7890625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 7.19140625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 6.6484375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 8.15625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 65504.0,
+                      "nan": 0,
+                      "posinf": 9677,
+                      "neginf": 1263
+                    }
+                  ],
+                  "same_inputs_fp32": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 83213.96875,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "exceeds_fp16_range": true
+                },
+                "output_nonfinite": true
+              }
+            },
+            "fp32": {
+              "first_bad": null,
+              "first_above_half_range": {
+                "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 144,
+                "tensors": [
+                  {
+                    "dtype": "torch.float32",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 83201.34375,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "output_nonfinite": false,
+              "ops": {
+                "first_above_half_range": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 33060.7421875,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 15.789857864379883,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 7.189565181732178,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 6.6469244956970215,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 8.152532577514648,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 83201.34375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ]
+                },
+                "output_nonfinite": false
+              }
+            },
+            "bf16": {
+              "first_bad": {
+                "path": "head_drop",
+                "module": "Dropout",
+                "side": "in",
+                "index": 1555,
+                "tensors": [
+                  {
+                    "dtype": "torch.bfloat16",
+                    "shape": [
+                      128,
+                      512
+                    ],
+                    "finite_absmax": 4.2576834239985587e+36,
+                    "nan": 0,
+                    "posinf": 2,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "first_above_half_range": {
+                "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 144,
+                "tensors": [
+                  {
+                    "dtype": "torch.bfloat16",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 83968.0,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "output_nonfinite": true,
+              "ops": {
+                "first_above_half_range": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 33024.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 15.8125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 7.1875,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 6.65625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 8.125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 83968.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ]
+                },
+                "first_nonfinite": {
+                  "op": "aten.mean.dim",
+                  "path": "",
+                  "inputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        512,
+                        7,
+                        7
+                      ],
+                      "finite_absmax": 2.5421485419386516e+37,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        512
+                      ],
+                      "finite_absmax": 4.2576834239985587e+36,
+                      "nan": 0,
+                      "posinf": 2,
+                      "neginf": 0
+                    }
+                  ],
+                  "same_inputs_fp32": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        512
+                      ],
+                      "finite_absmax": 4.253597152288723e+36,
+                      "nan": 0,
+                      "posinf": 2,
+                      "neginf": 0
+                    }
+                  ],
+                  "exceeds_fp16_range": true
+                },
+                "output_nonfinite": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sigma": 100,
+      "trial_id": 704,
+      "original": "numeric_failure",
+      "matches": true,
+      "scores": {
+        "fp16": {
+          "status": "numeric_failure",
+          "batch": 0,
+          "score": null,
+          "retention": null
+        },
+        "fp32": {
+          "status": "ok",
+          "score": 0.0008,
+          "retention": 0.0009548818333731202
+        },
+        "bf16": {
+          "status": "numeric_failure",
+          "batch": 23,
+          "score": null,
+          "retention": null
+        }
+      },
+      "traces": [
+        {
+          "batch": 0,
+          "file": "repvit_trace_s100_k704_i000.json",
+          "sha256": "c68f97c57d394377ac5b49e2d14afda8bf2b31e558582c8ed56c772a565ebc0f",
+          "summary": {
+            "fp16": {
+              "first_bad": {
+                "path": "stages.0.blocks.2.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 102,
+                "tensors": [
+                  {
+                    "dtype": "torch.float16",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 65504.0,
+                    "nan": 0,
+                    "posinf": 31,
+                    "neginf": 2825
+                  }
+                ]
+              },
+              "first_above_half_range": null,
+              "output_nonfinite": true,
+              "ops": {
+                "first_nonfinite": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.2.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 23856.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 11.5390625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 7.22265625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 9.7578125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 14.0859375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 65504.0,
+                      "nan": 0,
+                      "posinf": 31,
+                      "neginf": 2825
+                    }
+                  ],
+                  "same_inputs_fp32": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 133221.484375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "exceeds_fp16_range": true
+                },
+                "output_nonfinite": true
+              }
+            },
+            "fp32": {
+              "first_bad": null,
+              "first_above_half_range": {
+                "path": "stages.0.blocks.2.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 102,
+                "tensors": [
+                  {
+                    "dtype": "torch.float32",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 133204.3125,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "output_nonfinite": false,
+              "ops": {
+                "first_above_half_range": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.2.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 23851.177734375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 11.541431427001953,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 7.2211432456970215,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 9.757745742797852,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 14.086816787719727,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 133204.3125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ]
+                },
+                "output_nonfinite": false
+              }
+            },
+            "bf16": {
+              "first_bad": null,
+              "first_above_half_range": {
+                "path": "stages.0.blocks.2.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 102,
+                "tensors": [
+                  {
+                    "dtype": "torch.bfloat16",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 134144.0,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "output_nonfinite": false,
+              "ops": {
+                "first_above_half_range": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.2.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 23680.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 11.5625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 7.21875,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 9.75,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 14.0625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 134144.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ]
+                },
+                "output_nonfinite": false
+              }
+            }
+          }
+        },
+        {
+          "batch": 23,
+          "file": "repvit_trace_s100_k704_i023.json",
+          "sha256": "8f1f6b41b659aeb5f3146e4cc6031c14d65defa2c093b60f71720cce1656e694",
+          "summary": {
+            "fp16": {
+              "first_bad": {
+                "path": "stages.0.blocks.2.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 102,
+                "tensors": [
+                  {
+                    "dtype": "torch.float16",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 65504.0,
+                    "nan": 0,
+                    "posinf": 26,
+                    "neginf": 4388
+                  }
+                ]
+              },
+              "first_above_half_range": null,
+              "output_nonfinite": true,
+              "ops": {
+                "first_nonfinite": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.2.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 22912.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 11.5390625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 7.22265625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 9.7578125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 14.0859375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 65504.0,
+                      "nan": 0,
+                      "posinf": 26,
+                      "neginf": 4388
+                    }
+                  ],
+                  "same_inputs_fp32": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 154524.203125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "exceeds_fp16_range": true
+                },
+                "output_nonfinite": true
+              }
+            },
+            "fp32": {
+              "first_bad": null,
+              "first_above_half_range": {
+                "path": "stages.0.blocks.2.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 102,
+                "tensors": [
+                  {
+                    "dtype": "torch.float32",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 154788.1875,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "output_nonfinite": false,
+              "ops": {
+                "first_above_half_range": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.2.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 22909.84375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 11.541431427001953,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 7.2211432456970215,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 9.757745742797852,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 14.086816787719727,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 154788.1875,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ]
+                },
+                "output_nonfinite": false
+              }
+            },
+            "bf16": {
+              "first_bad": {
+                "path": "head_drop",
+                "module": "Dropout",
+                "side": "in",
+                "index": 1555,
+                "tensors": [
+                  {
+                    "dtype": "torch.bfloat16",
+                    "shape": [
+                      128,
+                      512
+                    ],
+                    "finite_absmax": 4.756143922417902e+36,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 1
+                  }
+                ]
+              },
+              "first_above_half_range": {
+                "path": "stages.0.blocks.2.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 102,
+                "tensors": [
+                  {
+                    "dtype": "torch.bfloat16",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 157696.0,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "output_nonfinite": true,
+              "ops": {
+                "first_above_half_range": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.2.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 23040.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 11.5625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 7.21875,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 9.75,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 14.0625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 157696.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ]
+                },
+                "first_nonfinite": {
+                  "op": "aten.mean.dim",
+                  "path": "",
+                  "inputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        512,
+                        7,
+                        7
+                      ],
+                      "finite_absmax": 2.0852264183875868e+37,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        512
+                      ],
+                      "finite_absmax": 4.756143922417902e+36,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 1
+                    }
+                  ],
+                  "same_inputs_fp32": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        512
+                      ],
+                      "finite_absmax": 4.766157411421755e+36,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 1
+                    }
+                  ],
+                  "exceeds_fp16_range": true
+                },
+                "output_nonfinite": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sigma": 100,
+      "trial_id": 727,
+      "original": "numeric_failure",
+      "matches": true,
+      "scores": {
+        "fp16": {
+          "status": "numeric_failure",
+          "batch": 0,
+          "score": null,
+          "retention": null
+        },
+        "fp32": {
+          "status": "ok",
+          "score": 0.0014,
+          "retention": 0.0016710432084029601
+        },
+        "bf16": {
+          "status": "numeric_failure",
+          "batch": 17,
+          "score": null,
+          "retention": null
+        }
+      },
+      "traces": [
+        {
+          "batch": 0,
+          "file": "repvit_trace_s100_k727_i000.json",
+          "sha256": "b8f75347403282b7fa91e1fcaceb094061e6af968a32cbd43f47b2078db97cbc",
+          "summary": {
+            "fp16": {
+              "first_bad": {
+                "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 144,
+                "tensors": [
+                  {
+                    "dtype": "torch.float16",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 65504.0,
+                    "nan": 0,
+                    "posinf": 138,
+                    "neginf": 2463
+                  }
+                ]
+              },
+              "first_above_half_range": null,
+              "output_nonfinite": true,
+              "ops": {
+                "first_nonfinite": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 26976.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 15.7890625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 4.76171875,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 6.6484375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 8.15625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 65504.0,
+                      "nan": 0,
+                      "posinf": 138,
+                      "neginf": 2463
+                    }
+                  ],
+                  "same_inputs_fp32": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 279498.34375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "exceeds_fp16_range": true
+                },
+                "output_nonfinite": true
+              }
+            },
+            "fp32": {
+              "first_bad": null,
+              "first_above_half_range": {
+                "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 144,
+                "tensors": [
+                  {
+                    "dtype": "torch.float32",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 279526.78125,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "output_nonfinite": false,
+              "ops": {
+                "first_above_half_range": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 26953.271484375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 15.789857864379883,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 4.761284351348877,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 6.6469244956970215,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 8.152532577514648,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 279526.78125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ]
+                },
+                "output_nonfinite": false
+              }
+            },
+            "bf16": {
+              "first_bad": null,
+              "first_above_half_range": {
+                "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 144,
+                "tensors": [
+                  {
+                    "dtype": "torch.bfloat16",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 282624.0,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "output_nonfinite": false,
+              "ops": {
+                "first_above_half_range": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 27008.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 15.8125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 4.75,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 6.65625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 8.125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 282624.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ]
+                },
+                "output_nonfinite": false
+              }
+            }
+          }
+        },
+        {
+          "batch": 17,
+          "file": "repvit_trace_s100_k727_i017.json",
+          "sha256": "e162bac34a39bdd1f9995a00127760e02ce3e3ab6230f55a5f7d503d1f7e0557",
+          "summary": {
+            "fp16": {
+              "first_bad": {
+                "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 144,
+                "tensors": [
+                  {
+                    "dtype": "torch.float16",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 65504.0,
+                    "nan": 0,
+                    "posinf": 282,
+                    "neginf": 78
+                  }
+                ]
+              },
+              "first_above_half_range": null,
+              "output_nonfinite": true,
+              "ops": {
+                "first_nonfinite": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 26512.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 15.7890625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 4.76171875,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 6.6484375,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 8.15625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 65504.0,
+                      "nan": 0,
+                      "posinf": 282,
+                      "neginf": 78
+                    }
+                  ],
+                  "same_inputs_fp32": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 107336.3828125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "exceeds_fp16_range": true
+                },
+                "output_nonfinite": true
+              }
+            },
+            "fp32": {
+              "first_bad": null,
+              "first_above_half_range": {
+                "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 144,
+                "tensors": [
+                  {
+                    "dtype": "torch.float32",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 107256.7578125,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "output_nonfinite": false,
+              "ops": {
+                "first_above_half_range": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 26475.7265625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 15.789857864379883,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 4.761284351348877,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 6.6469244956970215,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 8.152532577514648,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 107256.7578125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ]
+                },
+                "output_nonfinite": false
+              }
+            },
+            "bf16": {
+              "first_bad": {
+                "path": "head_drop",
+                "module": "Dropout",
+                "side": "in",
+                "index": 1555,
+                "tensors": [
+                  {
+                    "dtype": "torch.bfloat16",
+                    "shape": [
+                      128,
+                      512
+                    ],
+                    "finite_absmax": 6.064602730768679e+36,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 2
+                  }
+                ]
+              },
+              "first_above_half_range": {
+                "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                "module": "BatchNorm2d",
+                "side": "out",
+                "index": 144,
+                "tensors": [
+                  {
+                    "dtype": "torch.bfloat16",
+                    "shape": [
+                      128,
+                      64,
+                      56,
+                      56
+                    ],
+                    "finite_absmax": 105984.0,
+                    "nan": 0,
+                    "posinf": 0,
+                    "neginf": 0
+                  }
+                ]
+              },
+              "output_nonfinite": true,
+              "ops": {
+                "first_above_half_range": {
+                  "op": "aten.batch_norm.default",
+                  "path": "stages.0.blocks.3.token_mixer.conv.bn",
+                  "inputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 26624.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 15.8125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 4.75,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 6.65625,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    },
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        64
+                      ],
+                      "finite_absmax": 8.125,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        64,
+                        56,
+                        56
+                      ],
+                      "finite_absmax": 105984.0,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ]
+                },
+                "first_nonfinite": {
+                  "op": "aten.mean.dim",
+                  "path": "",
+                  "inputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        512,
+                        7,
+                        7
+                      ],
+                      "finite_absmax": 3.0572243903053065e+37,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 0
+                    }
+                  ],
+                  "inputs_finite": true,
+                  "outputs": [
+                    {
+                      "dtype": "torch.bfloat16",
+                      "shape": [
+                        128,
+                        512
+                      ],
+                      "finite_absmax": 6.064602730768679e+36,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 2
+                    }
+                  ],
+                  "same_inputs_fp32": [
+                    {
+                      "dtype": "torch.float32",
+                      "shape": [
+                        128,
+                        512
+                      ],
+                      "finite_absmax": 6.071913905605495e+36,
+                      "nan": 0,
+                      "posinf": 0,
+                      "neginf": 2
+                    }
+                  ],
+                  "exceeds_fp16_range": true
+                },
+                "output_nonfinite": true
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
