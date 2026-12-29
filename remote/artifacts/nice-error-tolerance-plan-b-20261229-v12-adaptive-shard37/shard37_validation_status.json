@@ -2,7 +2,7 @@
   "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard37",
   "campaign_shard": 37,
   "revision": "37",
-  "timestamp": 1798531498.9127572,
+  "timestamp": 1798531562.9351315,
   "code_commit": "987d6d2ee2cdbfc4cc798549048746b40f4d45bb",
   "anchor": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard34",
   "phase": "non_detection",
@@ -149,7 +149,45 @@
       "shard": 36
     },
     "wavlm": {
-      "state": "prepare",
+      "state": "blocked",
+      "error": "RuntimeError",
+      "frames": [
+        [
+          "nice_et36_worker.py",
+          "<module>",
+          410
+        ],
+        [
+          "nice_et36_worker.py",
+          "run",
+          389
+        ],
+        [
+          "nice_et36_worker.py",
+          "score",
+          278
+        ],
+        [
+          "nice_et36_worker.py",
+          "audio",
+          138
+        ],
+        [
+          "nice_plan_b_v12.py",
+          "__init__",
+          108
+        ],
+        [
+          "nice_plan_b_v12.py",
+          "masks",
+          76
+        ],
+        [
+          "nice_plan_b_v12.py",
+          "add",
+          67
+        ]
+      ],
       "shard": 37
     },
     "levit": {
@@ -165,10 +203,8 @@
       "shard": 36
     },
     "sam2": {
-      "state": "metadata_only",
-      "revision": "ee5bba1d82bb8749febdf90f45e84b687142ba03",
-      "bytes": 184312461,
-      "shard": 36
+      "state": "prepare",
+      "shard": 37
     },
     "dinov3": {
       "state": "blocked",
@@ -236,5 +272,5 @@
   "formal_promotion": "none",
   "planned_candidate_rows": 35000,
   "gpu": {},
-  "cpu_prepare": "wavlm"
+  "cpu_prepare": "sam2"
 }
