@@ -2,7 +2,7 @@
   "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36",
   "campaign_shard": 36,
   "revision": "36",
-  "timestamp": 1798530480.0680652,
+  "timestamp": 1798530512.0825374,
   "code_commit": "987d6d2ee2cdbfc4cc798549048746b40f4d45bb",
   "anchor": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard34",
   "phase": "diagnostics",
@@ -117,6 +117,50 @@
       "shard": 36
     },
     "sam2": {
+      "state": "metadata_only",
+      "revision": "ee5bba1d82bb8749febdf90f45e84b687142ba03",
+      "bytes": 184312461,
+      "shard": 36
+    },
+    "dinov3": {
+      "state": "blocked",
+      "error": "ValueError",
+      "frames": [
+        [
+          "nice_et36_worker.py",
+          "<module>",
+          410
+        ],
+        [
+          "nice_et36_worker.py",
+          "run",
+          393
+        ],
+        [
+          "nice_et36_worker.py",
+          "prepare",
+          62
+        ],
+        [
+          "nice_plan_b_v12_shards36_40.py",
+          "require",
+          52
+        ]
+      ],
+      "reason": "no verified trained ImageNet head in timm",
+      "shard": 36
+    },
+    "gemma3_4b": {
+      "state": "access_denied",
+      "http": 401,
+      "shard": 36
+    },
+    "llama31_8b": {
+      "state": "access_denied",
+      "http": 401,
+      "shard": 36
+    },
+    "gemma2_9b": {
       "state": "prepare",
       "shard": 36
     }
@@ -137,5 +181,5 @@
   "formal_promotion": "none",
   "planned_candidate_rows": 0,
   "gpu": {},
-  "cpu_prepare": "sam2"
+  "cpu_prepare": "gemma2_9b"
 }
