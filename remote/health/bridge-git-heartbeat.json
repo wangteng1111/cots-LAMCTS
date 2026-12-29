@@ -3,18 +3,18 @@
   "active_jobs": [
     {
       "exit_time": null,
-      "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36",
+      "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard37",
       "kind": "formal_shard",
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798530269.9713936
+      "timestamp": 1798530530.4213462
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798530279.6844547
+    "last_success_unix": 1798530529.6685243
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1043,63 +1043,48 @@
   "gpu": [
     {
       "index": 0,
-      "memory_free_mb": 31410,
+      "memory_free_mb": 32110,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "46",
+      "temperature_c": "37",
       "utilization_pct": "0"
     },
     {
       "index": 1,
-      "memory_free_mb": 23622,
+      "memory_free_mb": 32110,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "62",
-      "utilization_pct": "100"
+      "temperature_c": "42",
+      "utilization_pct": "0"
     }
   ],
   "gpu_error": null,
   "hostname": "aipss-Rack-Server",
-  "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36",
+  "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard37",
   "job_kind": "formal_shard",
   "latest_formal": {
     "completion": null,
-    "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36",
+    "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard37",
     "live": true,
     "resume_audit": {
       "existing_rows": 293117,
       "formal_ledger_read_only": true,
       "inherited_candidate_rows": 370000,
-      "previous_shard": "nice-error-tolerance-plan-b-20261227-v12-adaptive-shard35"
+      "previous_shard": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36"
     },
     "scheduler": {
-      "deadline": 1798543739.9883845,
+      "deadline": 1798701530.5821533,
       "formal_ledger_read_only": true,
       "formal_rows_published": 293117,
-      "gpu": {
-        "0": {
-          "model": "efficientformerv2",
-          "rows": 0,
-          "sigma": null,
-          "started": 1798530280.0000563,
-          "task_kind": "diagnose"
-        },
-        "1": {
-          "model": "coat",
-          "rows": 0,
-          "sigma": null,
-          "started": 1798530239.990782,
-          "task_kind": "diagnose"
-        }
-      },
-      "timestamp": 1798530280.0018826,
+      "gpu": {},
+      "timestamp": 1798530530.5836713,
       "validation": {
         "anchor": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard34",
         "architecture_rows": 0,
         "base_models_complete": 98,
-        "campaign_shard": 36,
+        "campaign_shard": 37,
         "candidate_base_complete": 40,
         "candidate_rows": 370000,
         "code_commit": "987d6d2ee2cdbfc4cc798549048746b40f4d45bb",
@@ -1109,75 +1094,213 @@
         "formal_promotion": "none",
         "formal_rows": 293117,
         "formal_rows_added": 0,
-        "gpu": {
-          "0": {
-            "model": "efficientformerv2",
-            "rows": 0,
-            "sigma": null,
-            "started": 1798530280.0000563,
-            "task_kind": "diagnose"
-          },
-          "1": {
-            "model": "coat",
-            "rows": 0,
-            "sigma": null,
-            "started": 1798530239.990782,
-            "task_kind": "diagnose"
-          }
-        },
+        "gpu": {},
         "inherited_candidate_rows": 370000,
-        "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36",
+        "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard37",
         "ledger": {},
         "ledger_verified": false,
         "new_candidate_rows": 0,
-        "phase": "diagnostics",
-        "planned_candidate_rows": 0,
+        "phase": "non_detection",
+        "planned_candidate_rows": 35000,
         "remaining_base_rows": 171883,
-        "revision": "36",
+        "revision": "37",
         "states": {
           "coat": {
+            "formal_rows_added": 0,
+            "samples": 6,
             "shard": 36,
-            "state": "diagnose"
+            "state": "diagnosed"
+          },
+          "deeplab": {
+            "formal_rows_added": 0,
+            "samples": 0,
+            "shard": 36,
+            "state": "diagnosed"
+          },
+          "dinov3": {
+            "error": "ValueError",
+            "frames": [
+              [
+                "nice_et36_worker.py",
+                "<module>",
+                410
+              ],
+              [
+                "nice_et36_worker.py",
+                "run",
+                393
+              ],
+              [
+                "nice_et36_worker.py",
+                "prepare",
+                62
+              ],
+              [
+                "nice_plan_b_v12_shards36_40.py",
+                "require",
+                52
+              ]
+            ],
+            "reason": "no verified trained ImageNet head in timm",
+            "shard": 36,
+            "state": "blocked"
           },
           "efficientformerv2": {
+            "formal_rows_added": 0,
+            "samples": 12,
             "shard": 36,
-            "state": "diagnose"
+            "state": "diagnosed"
+          },
+          "gemma2_2b": {
+            "bytes": 10479239529,
+            "revision": "c5ebcd40d208330abc697524c919956e692655cf",
+            "shard": 36,
+            "state": "metadata_only"
+          },
+          "gemma2_9b": {
+            "bytes": 36988731516,
+            "revision": "33c193028431c2fde6c6e51f29e6f17b60cbfac6",
+            "shard": 36,
+            "state": "metadata_only"
+          },
+          "gemma3_12b": {
+            "http": 401,
+            "shard": 36,
+            "state": "access_denied"
+          },
+          "gemma3_1b": {
+            "revision": "fcf18a2a879aab110ca39f8bffbccd5d49d8eb29",
+            "shard": 36,
+            "state": "prepared"
+          },
+          "gemma3_4b": {
+            "http": 401,
+            "shard": 36,
+            "state": "access_denied"
+          },
+          "levit": {
+            "formal_rows_added": 0,
+            "samples": 0,
+            "shard": 36,
+            "state": "diagnosed"
+          },
+          "llama31_8b": {
+            "http": 401,
+            "shard": 36,
+            "state": "access_denied"
           },
           "llama32_1b": {
-            "shard": 36,
+            "shard": 37,
             "state": "prepare"
+          },
+          "llama32_3b": {
+            "http": 401,
+            "shard": 36,
+            "state": "access_denied"
+          },
+          "mamba2": {
+            "revision": "ef542707386fa9ec86bbf8a35ed2952af84bf566",
+            "shard": 36,
+            "state": "prepared"
           },
           "modernbert": {
             "formal_rows_added": 0,
             "samples": 16,
             "shard": 36,
             "state": "diagnosed"
+          },
+          "qwen35_4b": {
+            "bytes": 22980060,
+            "revision": "1001bb4d826a52d1f399e183466143f4da7b741b",
+            "shard": 36,
+            "state": "metadata_only"
+          },
+          "qwen35_9b": {
+            "bytes": 22983486,
+            "revision": "68c46c4b3498877f3ef123c856ecfde50c39f404",
+            "shard": 36,
+            "state": "metadata_only"
+          },
+          "repvit": {
+            "formal_rows_added": 0,
+            "samples": 7,
+            "shard": 36,
+            "state": "diagnosed"
+          },
+          "sam2": {
+            "bytes": 184312461,
+            "revision": "ee5bba1d82bb8749febdf90f45e84b687142ba03",
+            "shard": 36,
+            "state": "metadata_only"
+          },
+          "vmamba": {
+            "error": "ValueError",
+            "frames": [
+              [
+                "nice_et36_worker.py",
+                "<module>",
+                410
+              ],
+              [
+                "nice_et36_worker.py",
+                "run",
+                393
+              ],
+              [
+                "nice_et36_worker.py",
+                "prepare",
+                62
+              ],
+              [
+                "nice_plan_b_v12_shards36_40.py",
+                "require",
+                52
+              ]
+            ],
+            "reason": "no verified trained ImageNet head in timm",
+            "shard": 36,
+            "state": "blocked"
+          },
+          "wavlm": {
+            "bytes": 378046430,
+            "revision": "02c289c4471cd1ba4b0ff3e7c304afe395c5026a",
+            "shard": 36,
+            "state": "metadata_only"
           }
         },
-        "timestamp": 1798530280.0018826
+        "timestamp": 1798530530.5836713
       }
     }
   },
   "loadavg": [
-    2.76806640625,
-    2.0166015625,
-    1.7470703125
+    1.93896484375,
+    2.39892578125,
+    2.005859375
   ],
   "local_receipt_present": true,
-  "local_supervisor_started_at": 1798530239.7833014,
+  "local_supervisor_started_at": 1798530530.3822954,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1798530269.9713936,
+  "local_supervisor_updated_at": 1798530530.387456,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 9,
+  "outbox_count": 55,
   "recent_jobs": [
     {
       "exit_time": null,
-      "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36",
+      "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard37",
       "kind": "formal_shard",
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798530269.9713936
+      "timestamp": 1798530530.4213462
+    },
+    {
+      "exit_time": 1798530528.373856,
+      "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36",
+      "kind": "formal_shard",
+      "live": false,
+      "returncode": 1,
+      "state": "exited",
+      "timestamp": 1798530528.373856
     },
     {
       "exit_time": 1798530237.4443846,
@@ -1232,15 +1355,6 @@
       "returncode": 0,
       "state": "exited",
       "timestamp": 1798354076.0152824
-    },
-    {
-      "exit_time": 1798325262.6215544,
-      "job_id": "nice-error-tolerance-plan-b-20261225-v12-adaptive-shard30",
-      "kind": "formal_shard",
-      "live": false,
-      "returncode": 1,
-      "state": "exited",
-      "timestamp": 1798325262.6215544
     }
   ],
   "repair": {
@@ -1454,67 +1568,50 @@
     }
   },
   "rest_publisher_health": {
-    "acknowledged": 8,
+    "acknowledged": 0,
     "archive_error": null,
-    "audit_checked_at": 1798530255.944203,
+    "audit_checked_at": 1798530482.9753044,
     "audit_error": null,
-    "audit_pending": {
-      "nice-error-tolerance-plan-b-20261227-v12-adaptive-shard35": 6
-    },
-    "error_type": null,
-    "git_ack_total": 10590,
-    "git_recovery_error": null,
+    "audit_pending": {},
+    "error_type": "exit_1",
+    "git_ack_total": 10629,
+    "git_recovery_error": "exit_1",
     "initial_paths_remaining": 0,
-    "live_pending": 1,
-    "non_live_pending": 8,
-    "observed_at": 1798530279.890523,
-    "oldest_non_live_sec": 9.3,
-    "outbox_count": 9,
+    "live_pending": 3,
+    "non_live_pending": 48,
+    "observed_at": 1798530521.0581114,
+    "oldest_non_live_sec": 189.0,
+    "outbox_count": 51,
     "rest_ack_total": 0,
     "rest_detail": {
-      "observed_at": 1798528946.609879,
-      "operation": "read_probe",
+      "observed_at": 1798530517.6744645,
+      "operation": "read_compare_write",
       "retry_after_sec": 25,
-      "state": "read_verified"
+      "state": "superseded"
     },
     "startup_pending": false,
     "transport": "git_ack",
-    "verified_jobs": 21,
+    "verified_jobs": 22,
     "version": "0.6.4-git-primary"
   },
   "resume_audit": {
     "existing_rows": 293117,
     "formal_ledger_read_only": true,
     "inherited_candidate_rows": 370000,
-    "previous_shard": "nice-error-tolerance-plan-b-20261227-v12-adaptive-shard35"
+    "previous_shard": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36"
   },
-  "running_job": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36",
+  "running_job": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard37",
   "scheduler": {
-    "deadline": 1798543739.9883845,
+    "deadline": 1798701530.5821533,
     "formal_ledger_read_only": true,
     "formal_rows_published": 293117,
-    "gpu": {
-      "0": {
-        "model": "efficientformerv2",
-        "rows": 0,
-        "sigma": null,
-        "started": 1798530280.0000563,
-        "task_kind": "diagnose"
-      },
-      "1": {
-        "model": "coat",
-        "rows": 0,
-        "sigma": null,
-        "started": 1798530239.990782,
-        "task_kind": "diagnose"
-      }
-    },
-    "timestamp": 1798530280.0018826,
+    "gpu": {},
+    "timestamp": 1798530530.5836713,
     "validation": {
       "anchor": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard34",
       "architecture_rows": 0,
       "base_models_complete": 98,
-      "campaign_shard": 36,
+      "campaign_shard": 37,
       "candidate_base_complete": 40,
       "candidate_rows": 370000,
       "code_commit": "987d6d2ee2cdbfc4cc798549048746b40f4d45bb",
@@ -1524,58 +1621,187 @@
       "formal_promotion": "none",
       "formal_rows": 293117,
       "formal_rows_added": 0,
-      "gpu": {
-        "0": {
-          "model": "efficientformerv2",
-          "rows": 0,
-          "sigma": null,
-          "started": 1798530280.0000563,
-          "task_kind": "diagnose"
-        },
-        "1": {
-          "model": "coat",
-          "rows": 0,
-          "sigma": null,
-          "started": 1798530239.990782,
-          "task_kind": "diagnose"
-        }
-      },
+      "gpu": {},
       "inherited_candidate_rows": 370000,
-      "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36",
+      "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard37",
       "ledger": {},
       "ledger_verified": false,
       "new_candidate_rows": 0,
-      "phase": "diagnostics",
-      "planned_candidate_rows": 0,
+      "phase": "non_detection",
+      "planned_candidate_rows": 35000,
       "remaining_base_rows": 171883,
-      "revision": "36",
+      "revision": "37",
       "states": {
         "coat": {
+          "formal_rows_added": 0,
+          "samples": 6,
           "shard": 36,
-          "state": "diagnose"
+          "state": "diagnosed"
+        },
+        "deeplab": {
+          "formal_rows_added": 0,
+          "samples": 0,
+          "shard": 36,
+          "state": "diagnosed"
+        },
+        "dinov3": {
+          "error": "ValueError",
+          "frames": [
+            [
+              "nice_et36_worker.py",
+              "<module>",
+              410
+            ],
+            [
+              "nice_et36_worker.py",
+              "run",
+              393
+            ],
+            [
+              "nice_et36_worker.py",
+              "prepare",
+              62
+            ],
+            [
+              "nice_plan_b_v12_shards36_40.py",
+              "require",
+              52
+            ]
+          ],
+          "reason": "no verified trained ImageNet head in timm",
+          "shard": 36,
+          "state": "blocked"
         },
         "efficientformerv2": {
+          "formal_rows_added": 0,
+          "samples": 12,
           "shard": 36,
-          "state": "diagnose"
+          "state": "diagnosed"
+        },
+        "gemma2_2b": {
+          "bytes": 10479239529,
+          "revision": "c5ebcd40d208330abc697524c919956e692655cf",
+          "shard": 36,
+          "state": "metadata_only"
+        },
+        "gemma2_9b": {
+          "bytes": 36988731516,
+          "revision": "33c193028431c2fde6c6e51f29e6f17b60cbfac6",
+          "shard": 36,
+          "state": "metadata_only"
+        },
+        "gemma3_12b": {
+          "http": 401,
+          "shard": 36,
+          "state": "access_denied"
+        },
+        "gemma3_1b": {
+          "revision": "fcf18a2a879aab110ca39f8bffbccd5d49d8eb29",
+          "shard": 36,
+          "state": "prepared"
+        },
+        "gemma3_4b": {
+          "http": 401,
+          "shard": 36,
+          "state": "access_denied"
+        },
+        "levit": {
+          "formal_rows_added": 0,
+          "samples": 0,
+          "shard": 36,
+          "state": "diagnosed"
+        },
+        "llama31_8b": {
+          "http": 401,
+          "shard": 36,
+          "state": "access_denied"
         },
         "llama32_1b": {
-          "shard": 36,
+          "shard": 37,
           "state": "prepare"
+        },
+        "llama32_3b": {
+          "http": 401,
+          "shard": 36,
+          "state": "access_denied"
+        },
+        "mamba2": {
+          "revision": "ef542707386fa9ec86bbf8a35ed2952af84bf566",
+          "shard": 36,
+          "state": "prepared"
         },
         "modernbert": {
           "formal_rows_added": 0,
           "samples": 16,
           "shard": 36,
           "state": "diagnosed"
+        },
+        "qwen35_4b": {
+          "bytes": 22980060,
+          "revision": "1001bb4d826a52d1f399e183466143f4da7b741b",
+          "shard": 36,
+          "state": "metadata_only"
+        },
+        "qwen35_9b": {
+          "bytes": 22983486,
+          "revision": "68c46c4b3498877f3ef123c856ecfde50c39f404",
+          "shard": 36,
+          "state": "metadata_only"
+        },
+        "repvit": {
+          "formal_rows_added": 0,
+          "samples": 7,
+          "shard": 36,
+          "state": "diagnosed"
+        },
+        "sam2": {
+          "bytes": 184312461,
+          "revision": "ee5bba1d82bb8749febdf90f45e84b687142ba03",
+          "shard": 36,
+          "state": "metadata_only"
+        },
+        "vmamba": {
+          "error": "ValueError",
+          "frames": [
+            [
+              "nice_et36_worker.py",
+              "<module>",
+              410
+            ],
+            [
+              "nice_et36_worker.py",
+              "run",
+              393
+            ],
+            [
+              "nice_et36_worker.py",
+              "prepare",
+              62
+            ],
+            [
+              "nice_plan_b_v12_shards36_40.py",
+              "require",
+              52
+            ]
+          ],
+          "reason": "no verified trained ImageNet head in timm",
+          "shard": 36,
+          "state": "blocked"
+        },
+        "wavlm": {
+          "bytes": 378046430,
+          "revision": "02c289c4471cd1ba4b0ff3e7c304afe395c5026a",
+          "shard": 36,
+          "state": "metadata_only"
         }
       },
-      "timestamp": 1798530280.0018826
+      "timestamp": 1798530530.5836713
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798530284.4466515,
+  "timestamp": 1798530530.6817513,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
