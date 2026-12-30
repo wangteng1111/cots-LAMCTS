@@ -1,25 +1,17 @@
 {
-  "timestamp": 1798640682.2527585,
+  "timestamp": 1798640714.4026344,
   "deadline": 1798702581.3742416,
   "formal_rows_published": 293117,
   "formal_ledger_read_only": true,
-  "gpu": {
-    "0": {
-      "model": "mamba2",
-      "started": 1798531589.3792253,
-      "task_kind": "compute",
-      "sigma": 50,
-      "rows": 4990
-    }
-  },
+  "gpu": {},
   "validation": {
     "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard38",
     "campaign_shard": 38,
     "revision": "38",
-    "timestamp": 1798640682.2527585,
+    "timestamp": 1798640714.4026344,
     "code_commit": "987d6d2ee2cdbfc4cc798549048746b40f4d45bb",
     "anchor": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard34",
-    "phase": "non_detection",
+    "phase": "finished",
     "states": {
       "llama32_1b": {
         "state": "access_denied",
@@ -118,7 +110,8 @@
         "shard": 37
       },
       "mamba2": {
-        "state": "compute",
+        "state": "complete",
+        "rows": 5000,
         "shard": 38
       },
       "vmamba": {
@@ -364,8 +357,62 @@
         "shard": 36
       }
     },
-    "ledger": {},
-    "ledger_verified": false,
+    "ledger": {
+      "mamba2": {
+        "rows": 5000,
+        "numeric_failures": 0,
+        "levels": {
+          "10": {
+            "n": 1000,
+            "numeric_failures": 0,
+            "score_sum": 26.72697647330442,
+            "retention_sum": 370.85147337367306,
+            "finite": 1000,
+            "finite_mean_retention": 0.3708514733736731,
+            "mean_retention": 0.3708514733736731
+          },
+          "20": {
+            "n": 1000,
+            "numeric_failures": 0,
+            "score_sum": 0.04442178584795837,
+            "retention_sum": 0.6163766690205207,
+            "finite": 1000,
+            "finite_mean_retention": 0.0006163766690205207,
+            "mean_retention": 0.0006163766690205207
+          },
+          "30": {
+            "n": 1000,
+            "numeric_failures": 0,
+            "score_sum": 1.2996755756804563e-05,
+            "retention_sum": 0.00018033712216954085,
+            "finite": 1000,
+            "finite_mean_retention": 1.8033712216954085e-07,
+            "mean_retention": 1.8033712216954085e-07
+          },
+          "40": {
+            "n": 1000,
+            "numeric_failures": 0,
+            "score_sum": 8.14366301588429e-07,
+            "retention_sum": 1.129977957333081e-05,
+            "finite": 1000,
+            "finite_mean_retention": 1.129977957333081e-08,
+            "mean_retention": 1.129977957333081e-08
+          },
+          "50": {
+            "n": 1000,
+            "numeric_failures": 0,
+            "score_sum": 1.6482429097609114e-06,
+            "retention_sum": 2.287027536291208e-05,
+            "finite": 1000,
+            "finite_mean_retention": 2.287027536291208e-08,
+            "mean_retention": 2.287027536291208e-08
+          }
+        },
+        "protocol": "ET38-fixed-recurrence",
+        "digest": "3fcc6cc948de16fa8ef52a48d2ace7fd0bda32e9398361abefc2e4b1975c1c94"
+      }
+    },
+    "ledger_verified": true,
     "formal_rows_added": 0,
     "formal_rows": 293117,
     "formal_extension_rows": 15000,
@@ -373,21 +420,15 @@
     "inherited_candidate_rows": 370000,
     "new_candidate_rows": 0,
     "candidate_base_complete": 40,
-    "completed": [],
-    "architecture_rows": 4990,
+    "completed": [
+      "mamba2"
+    ],
+    "architecture_rows": 5000,
     "base_models_complete": 98,
     "remaining_base_rows": 171883,
     "formal_promotion": "none",
     "planned_candidate_rows": 15000,
-    "gpu": {
-      "0": {
-        "model": "mamba2",
-        "started": 1798531589.3792253,
-        "task_kind": "compute",
-        "sigma": 50,
-        "rows": 4990
-      }
-    },
+    "gpu": {},
     "cpu_prepare": null
   }
 }
