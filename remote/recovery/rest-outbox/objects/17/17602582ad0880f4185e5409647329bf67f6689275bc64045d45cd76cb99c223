@@ -1,0 +1,174 @@
+{
+  "job_id": "nice-error-tolerance-plan-b-20261230-v12-repair-pilot-r1",
+  "request_sha256": "f18e3c7e23245616a7637224d6d31d4071c49830054abba7877e643e1b0866c7",
+  "code_commit": "52588a4c609b659f53fcf713e0dccf62da365ba1",
+  "prepare_job": "nice-error-tolerance-plan-b-20261230-v12-repair-prepare-r1",
+  "planned": [
+    "wavlm",
+    "sam2",
+    "gemma3_1b"
+  ],
+  "attempted": [
+    "wavlm",
+    "sam2",
+    "gemma3_1b"
+  ],
+  "stages": {
+    "wavlm": {
+      "state": "eligible",
+      "baseline": {
+        "score": 0.8258559622195986,
+        "wer": 0.1741440377804014,
+        "word_errors": 295,
+        "reference_words": 1694
+      },
+      "full": {
+        "score": 0.8258559622195986,
+        "wer": 0.1741440377804014,
+        "word_errors": 295,
+        "reference_words": 1694
+      },
+      "count": 50,
+      "levels": {
+        "10": {
+          "count": 10,
+          "numeric_failures": 0,
+          "mean_retention": 0.9847033595425303,
+          "finite_mean_retention": 0.9847033595425303
+        },
+        "20": {
+          "count": 10,
+          "numeric_failures": 0,
+          "mean_retention": 0.7977126518942101,
+          "finite_mean_retention": 0.7977126518942101
+        },
+        "30": {
+          "count": 10,
+          "numeric_failures": 0,
+          "mean_retention": 0.10064331665475341,
+          "finite_mean_retention": 0.10064331665475341
+        },
+        "40": {
+          "count": 10,
+          "numeric_failures": 0,
+          "mean_retention": 0.0,
+          "finite_mean_retention": 0.0
+        },
+        "50": {
+          "count": 10,
+          "numeric_failures": 0,
+          "mean_retention": 0.0,
+          "finite_mean_retention": 0.0
+        }
+      },
+      "all_numeric_failure": false,
+      "runtime_sha256": "7243287401ae538980f3ad559b22ca8b21884c21505bdfa74fc58cf440df35f3",
+      "rows_digest": "66d1cb221fe87fd96e857a7ed21527f2bf34fb26e939fd80fd4b1477d0683431",
+      "seconds": 37.26316814869642,
+      "peak_bytes": 2419042304,
+      "restored": true,
+      "model": "wavlm",
+      "job_id": "nice-error-tolerance-plan-b-20261230-v12-repair-pilot-r1",
+      "revision": "02c289c4471cd1ba4b0ff3e7c304afe395c5026a",
+      "checkpoint": "patrickvonplaten/wavlm-libri-clean-100h-base-plus",
+      "manifest_sha256": "d72f37a4a7445aee1f4e9066add659a8359afb07875eed3fbc29842a44021fb6",
+      "model_state_sha256": "80d7f584b0ea3af6b4d24ddd73ee73786fa19c8c7fb35c68353087486cc0d389",
+      "mask_sha256": "4b19e10192c473895fb9b29589f2ae5ec642905c4303c2a51d6bc7dae094a653",
+      "spec_hash": "4b29d2da109a009533a7d338f801c411ce9face0df02d5e5e2d71bbc0a17edbf",
+      "baseline_score": 0.8258559622195986
+    },
+    "sam2": {
+      "state": "blocked",
+      "error": "ValueError",
+      "frames": [
+        [
+          "nice_et40_pilot.py",
+          "run",
+          175
+        ],
+        [
+          "nice_et40_pilot.py",
+          "compute",
+          154
+        ],
+        [
+          "nice_et40_pilot.py",
+          "sam2",
+          133
+        ],
+        [
+          "nice_et36_worker.py",
+          "segment",
+          146
+        ],
+        [
+          "nice_et36_worker.py",
+          "strict_load",
+          105
+        ],
+        [
+          "nice_plan_b_v12_shards36_40.py",
+          "require",
+          52
+        ]
+      ],
+      "reason": "inexact task head"
+    },
+    "gemma3_1b": {
+      "state": "diagnostic_only",
+      "modes": {
+        "fp16": {
+          "status": "numeric_failure",
+          "error": "NumericFailure",
+          "offset": 0,
+          "windows": 1
+        },
+        "bf16": {
+          "status": "ok",
+          "windows": 16,
+          "metrics": {
+            "score": 0.02371942570760087,
+            "nll_sum": 29946.653175354004,
+            "mean_nll": 3.74146091646102,
+            "scored_tokens": 8004,
+            "perplexity": 42.15953675807382,
+            "bits_per_source_byte": 1.2006082541977199
+          }
+        },
+        "fp32": {
+          "status": "ok",
+          "windows": 16,
+          "metrics": {
+            "score": 0.02371724491454547,
+            "nll_sum": 29947.38910675049,
+            "mean_nll": 3.7415528619128544,
+            "scored_tokens": 8004,
+            "perplexity": 42.16341331394328,
+            "bits_per_source_byte": 1.2006377588406585
+          }
+        }
+      }
+    }
+  },
+  "passed": true,
+  "formal_rows_added": 0,
+  "new_candidate_rows": 0,
+  "inherited_blocked": [
+    "llama32_1b",
+    "llama32_3b",
+    "gemma2_2b",
+    "vmamba",
+    "qwen35_4b",
+    "qwen35_9b",
+    "dinov3",
+    "gemma3_4b",
+    "llama31_8b",
+    "gemma2_9b",
+    "gemma3_12b"
+  ],
+  "previous_shard": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard40",
+  "timestamp": 1798643627.2604976,
+  "eligible": [
+    "wavlm"
+  ]
+}
