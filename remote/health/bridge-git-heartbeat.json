@@ -8,13 +8,13 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798610427.4001398
+      "timestamp": 1798610548.617823
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798610425.7876089
+    "last_success_unix": 1798610550.298882
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1087,7 +1087,7 @@
           "task_kind": "compute"
         }
       },
-      "timestamp": 1798610439.946997,
+      "timestamp": 1798610559.988968,
       "validation": {
         "anchor": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard34",
         "architecture_rows": 3600,
@@ -1464,19 +1464,19 @@
             "state": "blocked"
           }
         },
-        "timestamp": 1798610439.946997
+        "timestamp": 1798610559.988968
       }
     }
   },
   "loadavg": [
-    1.8916015625,
-    1.70263671875,
-    1.6455078125
+    1.70458984375,
+    1.67919921875,
+    1.64013671875
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1798531581.1664793,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1798610427.4001398,
+  "local_supervisor_updated_at": 1798610548.617823,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
   "outbox_count": 9,
   "recent_jobs": [
@@ -1487,7 +1487,7 @@
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798610427.4001398
+      "timestamp": 1798610548.617823
     },
     {
       "exit_time": 1798531579.1660328,
@@ -1766,29 +1766,35 @@
   "rest_publisher_health": {
     "acknowledged": 0,
     "archive_error": null,
-    "audit_checked_at": 1798610402.5164688,
+    "audit_checked_at": 1798610538.5332265,
     "audit_error": null,
     "audit_pending": {
       "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36": 3
     },
-    "error_type": "rest_unconfirmed",
-    "git_ack_total": 18163,
-    "git_recovery_error": null,
+    "error_type": "rest_connection",
+    "git_ack_total": 18172,
+    "git_recovery_error": "exit_1",
     "initial_paths_remaining": 0,
     "live_pending": 3,
     "non_live_pending": 6,
-    "observed_at": 1798610430.6822782,
-    "oldest_non_live_sec": 80098.8,
+    "observed_at": 1798610555.0855036,
+    "oldest_non_live_sec": 80223.2,
     "outbox_count": 9,
     "rest_ack_total": 9,
     "rest_detail": {
-      "observed_at": 1798610338.5880125,
+      "consecutive_failures": 13,
+      "detail": {
+        "errno": null,
+        "exception": "RemoteDisconnected",
+        "kind": "connection"
+      },
+      "observed_at": 1798610534.5498161,
       "operation": "read_compare_write",
-      "retry_after_sec": 90,
-      "state": "unconfirmed"
+      "retry_after_sec": 1800,
+      "state": "error"
     },
     "startup_pending": false,
-    "transport": "git_with_rest_fallback",
+    "transport": "git_ack",
     "verified_jobs": 23,
     "version": "0.6.4-git-primary"
   },
@@ -1812,7 +1818,7 @@
         "task_kind": "compute"
       }
     },
-    "timestamp": 1798610439.946997,
+    "timestamp": 1798610559.988968,
     "validation": {
       "anchor": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard34",
       "architecture_rows": 3600,
@@ -2189,13 +2195,13 @@
           "state": "blocked"
         }
       },
-      "timestamp": 1798610439.946997
+      "timestamp": 1798610559.988968
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798610440.1799486,
+  "timestamp": 1798610563.3641062,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
