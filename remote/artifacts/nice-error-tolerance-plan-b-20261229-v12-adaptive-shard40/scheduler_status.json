@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798640744.0333302,
+  "timestamp": 1798640776.0484807,
   "deadline": 1798811719.7121944,
   "formal_rows_published": 293117,
   "formal_ledger_read_only": true,
@@ -8,15 +8,15 @@
     "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard40",
     "campaign_shard": 40,
     "revision": "40",
-    "timestamp": 1798640744.0333302,
+    "timestamp": 1798640776.0484807,
     "code_commit": "987d6d2ee2cdbfc4cc798549048746b40f4d45bb",
     "anchor": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard34",
-    "phase": "non_detection",
+    "phase": "finished",
     "states": {
       "llama32_1b": {
         "state": "access_denied",
         "http": 401,
-        "shard": 37
+        "shard": 40
       },
       "modernbert": {
         "state": "diagnosed",
@@ -45,12 +45,12 @@
       "llama32_3b": {
         "state": "access_denied",
         "reason": "no newly verified local snapshot",
-        "shard": 37
+        "shard": 40
       },
       "gemma2_2b": {
         "state": "access_denied",
         "http": 401,
-        "shard": 37
+        "shard": 40
       },
       "gemma3_1b": {
         "state": "blocked",
@@ -351,7 +351,8 @@
         "shard": 40
       },
       "gemma3_12b": {
-        "state": "prepare",
+        "state": "access_denied",
+        "reason": "no newly verified local snapshot",
         "shard": 40
       }
     },
@@ -410,7 +411,7 @@
         "digest": "3fcc6cc948de16fa8ef52a48d2ace7fd0bda32e9398361abefc2e4b1975c1c94"
       }
     },
-    "ledger_verified": false,
+    "ledger_verified": true,
     "formal_rows_added": 0,
     "formal_rows": 293117,
     "formal_extension_rows": 15000,
@@ -427,6 +428,6 @@
     "formal_promotion": "none",
     "planned_candidate_rows": 55000,
     "gpu": {},
-    "cpu_prepare": "gemma3_12b"
+    "cpu_prepare": null
   }
 }
