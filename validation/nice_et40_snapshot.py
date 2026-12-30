@@ -1,7 +1,7 @@
 """ET repair window. Read existing snapshots first and pin every download.
 
-The small inventory is read only. It neither downloads gated weights nor
-repeats access attempts. Only prepare() may populate an HF cache.
+The inventory may cache public indexes under this job. Only prepare()
+may populate the shared weight cache. No remote code is loaded.
 """
 import hashlib
 import json
@@ -10,7 +10,6 @@ from pathlib import Path
 import re
 import shutil
 import time
-import urllib.request
 
 GATED = ("llama32_1b", "llama32_3b", "llama31_8b", "gemma2_2b",
          "gemma2_9b", "gemma3_4b", "gemma3_12b")
@@ -134,7 +133,7 @@ def _local(w, n, base, repo, rev, receipts, expected=None, probe=False):
 
 
 def _remote(w, n, repo, rev, probe):
-    from huggingface_hub import HfApi, hf_hub_url, hf_hub_download
+    from huggingface_hub import HfApi, hf_hub_download
     info = HfApi().model_info(repo, revision=rev, timeout=12 if probe else 25, files_metadata=True)
     if info.sha != rev:
         raise ValueError("revision mismatch")
@@ -144,6 +143,8 @@ def _remote(w, n, repo, rev, probe):
     def download(k):
         return Path(hf_hub_download(repo, k, revision=rev, etag_timeout=15))
 
+    details = {}
+
     def get_index():
         f = files[INDEX]
         if not f.size or f.size > 8*1024**2:
@@ -152,13 +153,21 @@ def _remote(w, n, repo, rev, probe):
             idx = download(INDEX)
             _verify(w, base, idx)
             return idx.read_bytes()
-        # Public Qwen indexes only. No login, no token, no disk write.
+        # Use the same Hub transport as the verified preparation worker.
+        # A separate, job-local cache holds only pinned metadata, never weights.
         if n not in QWEN:
             raise ValueError("not a public probe")
-        with urllib.request.urlopen(hf_hub_url(repo, INDEX, revision=rev), timeout=12) as response:
-            data = response.read(f.size+1)
-        if len(data) != f.size or hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest() != f.blob_id:
+        index_cache = w.JOB/"index-cache"
+        path = Path(hf_hub_download(repo, INDEX, revision=rev, cache_dir=str(index_cache),
+                                    token=False, etag_timeout=15))
+        if path.stat().st_size != f.size or w.cache.sha1git(path) != f.blob_id:
             raise ValueError("index hash mismatch")
+        data = path.read_bytes()
+        keys = json.loads(data,object_pairs_hook=_unique)["weight_map"]
+        details.update(index_sha256=hashlib.sha256(data).hexdigest(), tensor_count=len(keys),
+                       recurrence={k:sum(name.endswith("."+k) for name in keys)
+                                   for k in ("A_log","dt_bias")},
+                       visual_keys=sum("visual." in k or "vision_tower." in k for k in keys))
         return data
 
     names = _manifest(n, files, get_index)
@@ -167,7 +176,8 @@ def _remote(w, n, repo, rev, probe):
         raise ValueError("unknown file size")
     if probe:
         return dict(state="index_verified", revision=rev, bytes=sum(sizes.values()),
-                    shards=sum(k.endswith(".safetensors") for k in names))
+                    shards=sum(k.endswith(".safetensors") for k in names),
+                    filenames=sorted(k for k in names if k.endswith(".safetensors")), **details)
     # Resolve exact filenames one by one. hf_hub_download reuses valid local files.
     base.parent.mkdir(exist_ok=True, parents=True)
     missing = sum(v for k, v in sizes.items() if not (base/"snapshots"/rev/k).is_file())
@@ -251,7 +261,7 @@ def _review_access(n, repo, rev):
 
 
 def inventory(authorized_changes=()):
-    """No weight downloads. Only check for cached files and public Qwen indexes."""
+    """No weight downloads. Check for cached files and public Qwen indexes only."""
     import nice_et36_worker as w
     from huggingface_hub import get_token
     if not set(authorized_changes).issubset(GATED):
