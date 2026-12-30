@@ -10,7 +10,8 @@
   ],
   "attempted": [
     "wavlm",
-    "sam2"
+    "sam2",
+    "gemma3_1b"
   ],
   "stages": {
     "wavlm": {
@@ -75,6 +76,43 @@
       "mask_sha256": "4b19e10192c473895fb9b29589f2ae5ec642905c4303c2a51d6bc7dae094a653",
       "spec_hash": "4b29d2da109a009533a7d338f801c411ce9face0df02d5e5e2d71bbc0a17edbf",
       "baseline_score": 0.8258559622195986
+    },
+    "sam2": {
+      "state": "blocked",
+      "error": "ValueError",
+      "frames": [
+        [
+          "nice_et40_pilot.py",
+          "run",
+          175
+        ],
+        [
+          "nice_et40_pilot.py",
+          "compute",
+          154
+        ],
+        [
+          "nice_et40_pilot.py",
+          "sam2",
+          133
+        ],
+        [
+          "nice_et36_worker.py",
+          "segment",
+          146
+        ],
+        [
+          "nice_et36_worker.py",
+          "strict_load",
+          105
+        ],
+        [
+          "nice_plan_b_v12_shards36_40.py",
+          "require",
+          52
+        ]
+      ],
+      "reason": "inexact task head"
     }
   },
   "passed": false,
@@ -94,5 +132,5 @@
     "gemma3_12b"
   ],
   "previous_shard": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard40",
-  "timestamp": 1798643584.9165003
+  "timestamp": 1798643590.4920044
 }
