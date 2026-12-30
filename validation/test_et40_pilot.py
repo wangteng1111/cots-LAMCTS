@@ -71,6 +71,28 @@ class HandoffTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 p.verify([dict(row,**{key:val})],base,seed)
 
+    def test_single_standalone_token(self):
+        from types import SimpleNamespace
+        key="no_memory_embedding"
+        token=SimpleNamespace(shape=(1,1,256))
+        model=SimpleNamespace(named_parameters=lambda **kw:[(key,token)])
+        def masks(net):
+            return ([("other",None)]*302,{id(token):[key]},
+                    [dict(name=key,numel=256,reason="unmapped")],[key])
+        info={}
+        r=p.classify_sam2_embedding(model,masks,info)
+        self.assertTrue(info["protocol_review_required"])
+        self.assertFalse(r[-1])
+        token.shape=(256,1)
+        with self.assertRaises(ValueError):
+            p.classify_sam2_embedding(model,masks,{})
+        token.shape=(1,1,256)
+        def extra(net):
+            entries,aliases,excluded,unknown=masks(net)
+            return entries,aliases,excluded,unknown+["other"]
+        with self.assertRaises(ValueError):
+            p.classify_sam2_embedding(model,extra,{})
+
     def test_rows(self):
         base=dict.fromkeys(p.FIELDS,"test")
         base.update(model="toy",baseline_score=.5)

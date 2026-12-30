@@ -51,10 +51,18 @@ def main():
         prior=prep.gate(job.parent)
         report=dict(job_id=job.name, request_sha256=token, code_commit=os.environ["COTS_GIT_COMMIT"],
                     formal_rows_added=0,new_candidate_rows=0,stages={},passed=False)
+        import nice_et40_release as release
+        try:
+            report["mamba2_digest"]=audit.check_ledger(job.parent,prior)["digest"]
+            report["release"]=release.check(job.parent,"wavlm",audit.PREFIX+"pilot-r1",
+                "17602582ad0880f4185e5409647329bf67f6689275bc64045d45cd76cb99c223")
+        except Exception as e:
+            report["release"]=prep.diagnostics(e)
+        b.atom(art/"wavlm_release.json",report["release"])
         for n in names:
             require(n in prior["outstanding"],"prior target missing")
             report["stages"][n]=prep.run_child(Path(__file__),n,tmp,240,True)
-        report["passed"]=all(v["state"]=="index_verified" for v in report["stages"].values())
+        report["passed"]=report["release"].get("passed",False) and all(v["state"]=="index_verified" for v in report["stages"].values())
         report["timestamp"]=time.time()
         b.atom(art/"index_report.json",report)
         return int(not report["passed"])

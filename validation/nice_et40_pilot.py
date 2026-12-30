@@ -122,12 +122,31 @@ def check_sam2(meta):
             "wrong SAM2.1 image snapshot")
 
 
+def classify_sam2_embedding(model, masks, report):
+    # The one standalone no-memory token is not a matrix of affine weights.
+    # Record the exact exception. Keep this pilot separate for protocol review.
+    entries, aliases, excluded, unknown = masks(model)
+    names = dict(model.named_parameters(remove_duplicate=False))
+    token = names.get("no_memory_embedding")
+    require(unknown==["no_memory_embedding"] and len(entries)==302 and token is not None
+            and list(token.shape)==[1,1,256] and aliases[id(token)]==unknown
+            and not any(p is token for _,p,*_ in entries), "unrecognized SAM2 layout")
+    items=[x for x in excluded if x["name"]=="no_memory_embedding"]
+    require(len(items)==1 and items[0]["reason"]=="unmapped" and items[0]["numel"]==256,
+            "unknown SAM2 exclusion")
+    items[0]["reason"]="independent_no_memory_embedding_pending_review"
+    report["constant_token"]=items[0]
+    report["protocol_review_required"]=True
+    return entries,aliases,excluded,[]
+
+
 def sam2(meta, dev, w):
     """Keep strict loading and the original cohort. Explain incompatible heads."""
     from unittest.mock import patch
     from transformers import Sam2Model
     original = Sam2Model.from_pretrained
     original_strict = w.strict_load
+    original_masks = w.b.masks
     check_sam2(meta)
     def pinned_image_loader(cls, snapshot, expected):
         require(cls is Sam2Model and snapshot is meta and expected=="sam2", "unexpected segmentation class")
@@ -136,7 +155,10 @@ def sam2(meta, dev, w):
         model = original_strict(cls,snapshot,"sam2_video")
         require(type(model) is Sam2Model and all(hasattr(model,x) for x in
                 ("vision_encoder","prompt_encoder","mask_decoder")), "missing SAM2 image components")
-        entries,_,_,unknown = w.b.masks(model)
+        import inspect
+        entries,_,_,unknown = original_masks(model)
+        report["token_usage"]=[line.strip()[:250] for line in inspect.getsource(cls).splitlines()
+                               if "no_memory_embedding" in line and not line.strip().startswith("#")][:12]
         report["unmapped"] = {k:list(v.shape) for k,v in model.named_parameters() if k in unknown}
         report["affine_count"] = len(entries)
         return model
@@ -155,7 +177,8 @@ def sam2(meta, dev, w):
 
     try:
         with patch.object(Sam2Model,"from_pretrained",staticmethod(load)), patch.object(
-                w,"strict_load",pinned_image_loader):
+                w,"strict_load",pinned_image_loader), patch.object(
+                w.b,"masks",lambda model:classify_sam2_embedding(model,original_masks,report)):
             return w.segment(meta,dev)
     finally:
         w.b.emit("sam2","load_review",report)
@@ -187,6 +210,13 @@ def compute(n, prepare_job, expected):
         m = w.language(n,meta,dev)
     else:
         raise ValueError("unknown model")
+    if n=="sam2":
+        import torch
+        token=m.model.no_memory_embedding.detach().clone()
+        result=admit(n,m,meta,w)
+        require(torch.equal(m.model.no_memory_embedding,token),"SAM2 token drift")
+        result.update(state="protocol_review", constant_embedding_unchanged=True, protocol_review_required=True)
+        return result
     return admit(n,m,meta,w)
 
 
@@ -232,7 +262,8 @@ def run():
             report["stages"][n] = prep.run_child(Path(__file__),n,tmp,2400,False,(prepare_job,sha))
             b.atom(art/"pilot_status.json",report)
         report["eligible"] = [n for n,v in report["stages"].items() if v["state"]=="eligible"]
-        report["passed"] = bool(report["eligible"])
+        report["protocol_review"] = [n for n,v in report["stages"].items() if v["state"]=="protocol_review"]
+        report["passed"] = bool(report["eligible"] or report["protocol_review"])
         report["timestamp"] = time.time()
         b.atom(art/"pilot_report.json",report)
         return int(not report["passed"])
