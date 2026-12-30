@@ -1,0 +1,5759 @@
+{
+  "model": "sam2",
+  "job_id": "nice-error-tolerance-plan-b-20261230-v12-repair-pilot-r3",
+  "revision": "ee5bba1d82bb8749febdf90f45e84b687142ba03",
+  "checkpoint": "facebook/sam2.1-hiera-small",
+  "manifest_sha256": "89e7ab6c6910ed1bffc1af2f1ca1d6e13dfbb5fea1709a314e53e5074a531dc1",
+  "model_state_sha256": "4fc5d0ea6c0ab44d0ee230298fa7a9c8d38f75dc82b5482c6f6a749ee8e10fa8",
+  "mask_sha256": "009446e5c8a49b2bdb0c09dc6e03033f56156d0181113926c0723be7d6fb364a",
+  "spec_hash": "4b29d2da109a009533a7d338f801c411ce9face0df02d5e5e2d71bbc0a17edbf",
+  "baseline_score": 0.861204876231487,
+  "runtime_model_sha256": "b1d6636f49d8edb6050e072998decbfcf89a090fa16a77844010ffae0733d90c",
+  "subset": {
+    "score": 0.861204876231487,
+    "images": 100
+  },
+  "full": {
+    "score": 0.861204876231487,
+    "images": 100
+  },
+  "precision": "FP16 inference; FP32 noise arithmetic; native pristine CPU",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "files": {
+    "config.json": "97ff9f65b76d107acda4247885f0a5555d0048850ae3c5f97183df289aaecde9",
+    "model.safetensors": "0a4067b11ce1e23d5229203f11c718a823060d15a4b23fa2372a7d4b77cbbc60",
+    "preprocessor_config.json": "6ebf229ee259368ce4a8d4f2fe893a72b053023710853e257253939e601f583d",
+    "processor_config.json": "f8a68e865cfad115c1c2763f3d93eca7b1c622da06da2a9273eb437fb2389b6d",
+    "video_preprocessor_config.json": "9fccfe5f464ec38c2f236d0e6a68e95511c80c22132fc2fa4b9f7b65f24fad95"
+  },
+  "mask": [
+    {
+      "name": "vision_encoder.backbone.patch_embed.projection.weight",
+      "kind": "weight",
+      "shape": [
+        96,
+        3,
+        7,
+        7
+      ],
+      "numel": 14112,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.13941720128059387,
+      "reference_bits": 10,
+      "reference_lsb": 0.000272565398398033,
+      "uniform_half_width": 2.72565398398033e-05,
+      "reference": "vision_encoder.backbone.patch_embed.projection.weight",
+      "aliases": [
+        "vision_encoder.backbone.patch_embed.projection.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.patch_embed.projection.bias",
+      "kind": "bias",
+      "shape": [
+        96
+      ],
+      "numel": 96,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.13941720128059387,
+      "reference_bits": 10,
+      "reference_lsb": 0.000272565398398033,
+      "uniform_half_width": 2.72565398398033e-05,
+      "reference": "vision_encoder.backbone.patch_embed.projection.weight",
+      "aliases": [
+        "vision_encoder.backbone.patch_embed.projection.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.0.layer_norm1.bias",
+      "kind": "bias",
+      "shape": [
+        96
+      ],
+      "numel": 96,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.8280186653137207,
+      "reference_bits": 10,
+      "reference_lsb": 0.0035738390328713993,
+      "uniform_half_width": 0.00035738390328713993,
+      "reference": "vision_encoder.backbone.blocks.0.layer_norm1.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.0.layer_norm1.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.0.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        288,
+        96
+      ],
+      "numel": 27648,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5277157425880432,
+      "reference_bits": 10,
+      "reference_lsb": 0.0010317023315504267,
+      "uniform_half_width": 0.00010317023315504267,
+      "reference": "vision_encoder.backbone.blocks.0.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.0.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.0.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        288
+      ],
+      "numel": 288,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5277157425880432,
+      "reference_bits": 10,
+      "reference_lsb": 0.0010317023315504267,
+      "uniform_half_width": 0.00010317023315504267,
+      "reference": "vision_encoder.backbone.blocks.0.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.0.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.0.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        96,
+        96
+      ],
+      "numel": 9216,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4665692150592804,
+      "reference_bits": 10,
+      "reference_lsb": 0.000912158778219512,
+      "uniform_half_width": 9.12158778219512e-05,
+      "reference": "vision_encoder.backbone.blocks.0.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.0.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.0.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        96
+      ],
+      "numel": 96,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4665692150592804,
+      "reference_bits": 10,
+      "reference_lsb": 0.000912158778219512,
+      "uniform_half_width": 9.12158778219512e-05,
+      "reference": "vision_encoder.backbone.blocks.0.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.0.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.0.layer_norm2.bias",
+      "kind": "bias",
+      "shape": [
+        96
+      ],
+      "numel": 96,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 7.122934818267822,
+      "reference_bits": 10,
+      "reference_lsb": 0.013925581267385773,
+      "uniform_half_width": 0.0013925581267385772,
+      "reference": "vision_encoder.backbone.blocks.0.layer_norm2.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.0.layer_norm2.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.0.mlp.proj_in.weight",
+      "kind": "weight",
+      "shape": [
+        384,
+        96
+      ],
+      "numel": 36864,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6669224500656128,
+      "reference_bits": 10,
+      "reference_lsb": 0.001303856207361902,
+      "uniform_half_width": 0.00013038562073619018,
+      "reference": "vision_encoder.backbone.blocks.0.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.0.mlp.proj_in.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.0.mlp.proj_in.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6669224500656128,
+      "reference_bits": 10,
+      "reference_lsb": 0.001303856207361902,
+      "uniform_half_width": 0.00013038562073619018,
+      "reference": "vision_encoder.backbone.blocks.0.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.0.mlp.proj_in.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.0.mlp.proj_out.weight",
+      "kind": "weight",
+      "shape": [
+        96,
+        384
+      ],
+      "numel": 36864,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.8052381277084351,
+      "reference_bits": 10,
+      "reference_lsb": 0.0015742680893615544,
+      "uniform_half_width": 0.00015742680893615543,
+      "reference": "vision_encoder.backbone.blocks.0.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.0.mlp.proj_out.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.0.mlp.proj_out.bias",
+      "kind": "bias",
+      "shape": [
+        96
+      ],
+      "numel": 96,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.8052381277084351,
+      "reference_bits": 10,
+      "reference_lsb": 0.0015742680893615544,
+      "uniform_half_width": 0.00015742680893615543,
+      "reference": "vision_encoder.backbone.blocks.0.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.0.mlp.proj_out.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.1.layer_norm1.bias",
+      "kind": "bias",
+      "shape": [
+        96
+      ],
+      "numel": 96,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.5557072162628174,
+      "reference_bits": 10,
+      "reference_lsb": 0.004996495046457121,
+      "uniform_half_width": 0.0004996495046457121,
+      "reference": "vision_encoder.backbone.blocks.1.layer_norm1.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.1.layer_norm1.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.1.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        576,
+        96
+      ],
+      "numel": 55296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5569635033607483,
+      "reference_bits": 10,
+      "reference_lsb": 0.001088882704517592,
+      "uniform_half_width": 0.00010888827045175919,
+      "reference": "vision_encoder.backbone.blocks.1.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.1.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.1.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        576
+      ],
+      "numel": 576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5569635033607483,
+      "reference_bits": 10,
+      "reference_lsb": 0.001088882704517592,
+      "uniform_half_width": 0.00010888827045175919,
+      "reference": "vision_encoder.backbone.blocks.1.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.1.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.1.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        192,
+        192
+      ],
+      "numel": 36864,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3484322726726532,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006811970140227824,
+      "uniform_half_width": 6.811970140227823e-05,
+      "reference": "vision_encoder.backbone.blocks.1.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.1.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.1.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        192
+      ],
+      "numel": 192,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3484322726726532,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006811970140227824,
+      "uniform_half_width": 6.811970140227823e-05,
+      "reference": "vision_encoder.backbone.blocks.1.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.1.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.1.layer_norm2.bias",
+      "kind": "bias",
+      "shape": [
+        192
+      ],
+      "numel": 192,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 5.8118391036987305,
+      "reference_bits": 10,
+      "reference_lsb": 0.011362344288756071,
+      "uniform_half_width": 0.0011362344288756072,
+      "reference": "vision_encoder.backbone.blocks.1.layer_norm2.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.1.layer_norm2.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.1.mlp.proj_in.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        192
+      ],
+      "numel": 147456,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.8793600797653198,
+      "reference_bits": 10,
+      "reference_lsb": 0.0017191790415744279,
+      "uniform_half_width": 0.0001719179041574428,
+      "reference": "vision_encoder.backbone.blocks.1.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.1.mlp.proj_in.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.1.mlp.proj_in.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.8793600797653198,
+      "reference_bits": 10,
+      "reference_lsb": 0.0017191790415744279,
+      "uniform_half_width": 0.0001719179041574428,
+      "reference": "vision_encoder.backbone.blocks.1.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.1.mlp.proj_in.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.1.mlp.proj_out.weight",
+      "kind": "weight",
+      "shape": [
+        192,
+        768
+      ],
+      "numel": 147456,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3321794271469116,
+      "reference_bits": 10,
+      "reference_lsb": 0.000649422144959749,
+      "uniform_half_width": 6.49422144959749e-05,
+      "reference": "vision_encoder.backbone.blocks.1.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.1.mlp.proj_out.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.1.mlp.proj_out.bias",
+      "kind": "bias",
+      "shape": [
+        192
+      ],
+      "numel": 192,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3321794271469116,
+      "reference_bits": 10,
+      "reference_lsb": 0.000649422144959749,
+      "uniform_half_width": 6.49422144959749e-05,
+      "reference": "vision_encoder.backbone.blocks.1.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.1.mlp.proj_out.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.1.proj.weight",
+      "kind": "weight",
+      "shape": [
+        192,
+        96
+      ],
+      "numel": 18432,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.46700382232666016,
+      "reference_bits": 10,
+      "reference_lsb": 0.0009130084502965008,
+      "uniform_half_width": 9.130084502965008e-05,
+      "reference": "vision_encoder.backbone.blocks.1.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.1.proj.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.1.proj.bias",
+      "kind": "bias",
+      "shape": [
+        192
+      ],
+      "numel": 192,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.46700382232666016,
+      "reference_bits": 10,
+      "reference_lsb": 0.0009130084502965008,
+      "uniform_half_width": 9.130084502965008e-05,
+      "reference": "vision_encoder.backbone.blocks.1.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.1.proj.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.2.layer_norm1.bias",
+      "kind": "bias",
+      "shape": [
+        192
+      ],
+      "numel": 192,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.3344508409500122,
+      "reference_bits": 10,
+      "reference_lsb": 0.0026088970497556447,
+      "uniform_half_width": 0.00026088970497556446,
+      "reference": "vision_encoder.backbone.blocks.2.layer_norm1.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.2.layer_norm1.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.2.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        576,
+        192
+      ],
+      "numel": 110592,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3895038664340973,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007614933850128979,
+      "uniform_half_width": 7.614933850128979e-05,
+      "reference": "vision_encoder.backbone.blocks.2.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.2.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.2.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        576
+      ],
+      "numel": 576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3895038664340973,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007614933850128979,
+      "uniform_half_width": 7.614933850128979e-05,
+      "reference": "vision_encoder.backbone.blocks.2.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.2.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.2.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        192,
+        192
+      ],
+      "numel": 36864,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.1683417409658432,
+      "reference_bits": 10,
+      "reference_lsb": 0.00032911386308082737,
+      "uniform_half_width": 3.2911386308082735e-05,
+      "reference": "vision_encoder.backbone.blocks.2.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.2.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.2.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        192
+      ],
+      "numel": 192,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.1683417409658432,
+      "reference_bits": 10,
+      "reference_lsb": 0.00032911386308082737,
+      "uniform_half_width": 3.2911386308082735e-05,
+      "reference": "vision_encoder.backbone.blocks.2.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.2.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.2.layer_norm2.bias",
+      "kind": "bias",
+      "shape": [
+        192
+      ],
+      "numel": 192,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.1882238388061523,
+      "reference_bits": 10,
+      "reference_lsb": 0.004278052470784267,
+      "uniform_half_width": 0.00042780524707842664,
+      "reference": "vision_encoder.backbone.blocks.2.layer_norm2.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.2.layer_norm2.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.2.mlp.proj_in.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        192
+      ],
+      "numel": 147456,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6285451054573059,
+      "reference_bits": 10,
+      "reference_lsb": 0.001228827185644782,
+      "uniform_half_width": 0.00012288271856447818,
+      "reference": "vision_encoder.backbone.blocks.2.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.2.mlp.proj_in.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.2.mlp.proj_in.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6285451054573059,
+      "reference_bits": 10,
+      "reference_lsb": 0.001228827185644782,
+      "uniform_half_width": 0.00012288271856447818,
+      "reference": "vision_encoder.backbone.blocks.2.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.2.mlp.proj_in.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.2.mlp.proj_out.weight",
+      "kind": "weight",
+      "shape": [
+        192,
+        768
+      ],
+      "numel": 147456,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5415672659873962,
+      "reference_bits": 10,
+      "reference_lsb": 0.0010587825336996993,
+      "uniform_half_width": 0.00010587825336996993,
+      "reference": "vision_encoder.backbone.blocks.2.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.2.mlp.proj_out.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.2.mlp.proj_out.bias",
+      "kind": "bias",
+      "shape": [
+        192
+      ],
+      "numel": 192,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5415672659873962,
+      "reference_bits": 10,
+      "reference_lsb": 0.0010587825336996993,
+      "uniform_half_width": 0.00010587825336996993,
+      "reference": "vision_encoder.backbone.blocks.2.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.2.mlp.proj_out.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.3.layer_norm1.bias",
+      "kind": "bias",
+      "shape": [
+        192
+      ],
+      "numel": 192,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.154561996459961,
+      "reference_bits": 10,
+      "reference_lsb": 0.004212242417321527,
+      "uniform_half_width": 0.0004212242417321527,
+      "reference": "vision_encoder.backbone.blocks.3.layer_norm1.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.3.layer_norm1.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.3.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        1152,
+        192
+      ],
+      "numel": 221184,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4302397072315216,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008411333474712054,
+      "uniform_half_width": 8.411333474712055e-05,
+      "reference": "vision_encoder.backbone.blocks.3.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.3.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.3.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        1152
+      ],
+      "numel": 1152,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4302397072315216,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008411333474712054,
+      "uniform_half_width": 8.411333474712055e-05,
+      "reference": "vision_encoder.backbone.blocks.3.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.3.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.3.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        384,
+        384
+      ],
+      "numel": 147456,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.416675329208374,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008146145243565474,
+      "uniform_half_width": 8.146145243565475e-05,
+      "reference": "vision_encoder.backbone.blocks.3.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.3.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.3.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.416675329208374,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008146145243565474,
+      "uniform_half_width": 8.146145243565475e-05,
+      "reference": "vision_encoder.backbone.blocks.3.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.3.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.3.layer_norm2.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.8160293102264404,
+      "reference_bits": 10,
+      "reference_lsb": 0.003550399433482777,
+      "uniform_half_width": 0.0003550399433482777,
+      "reference": "vision_encoder.backbone.blocks.3.layer_norm2.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.3.layer_norm2.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.3.mlp.proj_in.weight",
+      "kind": "weight",
+      "shape": [
+        1536,
+        384
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4883510172367096,
+      "reference_bits": 10,
+      "reference_lsb": 0.0009547429466993344,
+      "uniform_half_width": 9.547429466993345e-05,
+      "reference": "vision_encoder.backbone.blocks.3.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.3.mlp.proj_in.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.3.mlp.proj_in.bias",
+      "kind": "bias",
+      "shape": [
+        1536
+      ],
+      "numel": 1536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4883510172367096,
+      "reference_bits": 10,
+      "reference_lsb": 0.0009547429466993344,
+      "uniform_half_width": 9.547429466993345e-05,
+      "reference": "vision_encoder.backbone.blocks.3.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.3.mlp.proj_in.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.3.mlp.proj_out.weight",
+      "kind": "weight",
+      "shape": [
+        384,
+        1536
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5788150429725647,
+      "reference_bits": 10,
+      "reference_lsb": 0.0011316032120675752,
+      "uniform_half_width": 0.00011316032120675752,
+      "reference": "vision_encoder.backbone.blocks.3.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.3.mlp.proj_out.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.3.mlp.proj_out.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5788150429725647,
+      "reference_bits": 10,
+      "reference_lsb": 0.0011316032120675752,
+      "uniform_half_width": 0.00011316032120675752,
+      "reference": "vision_encoder.backbone.blocks.3.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.3.mlp.proj_out.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.3.proj.weight",
+      "kind": "weight",
+      "shape": [
+        384,
+        192
+      ],
+      "numel": 73728,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3074621558189392,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006010990338591186,
+      "uniform_half_width": 6.010990338591187e-05,
+      "reference": "vision_encoder.backbone.blocks.3.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.3.proj.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.3.proj.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3074621558189392,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006010990338591186,
+      "uniform_half_width": 6.010990338591187e-05,
+      "reference": "vision_encoder.backbone.blocks.3.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.3.proj.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.4.layer_norm1.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.811035394668579,
+      "reference_bits": 10,
+      "reference_lsb": 0.003540636157709832,
+      "uniform_half_width": 0.0003540636157709832,
+      "reference": "vision_encoder.backbone.blocks.4.layer_norm1.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.4.layer_norm1.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.4.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        1152,
+        384
+      ],
+      "numel": 442368,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3806051015853882,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007440959952793513,
+      "uniform_half_width": 7.440959952793513e-05,
+      "reference": "vision_encoder.backbone.blocks.4.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.4.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.4.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        1152
+      ],
+      "numel": 1152,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3806051015853882,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007440959952793513,
+      "uniform_half_width": 7.440959952793513e-05,
+      "reference": "vision_encoder.backbone.blocks.4.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.4.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.4.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        384,
+        384
+      ],
+      "numel": 147456,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.25292065739631653,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004944685384092209,
+      "uniform_half_width": 4.94468538409221e-05,
+      "reference": "vision_encoder.backbone.blocks.4.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.4.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.4.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.25292065739631653,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004944685384092209,
+      "uniform_half_width": 4.94468538409221e-05,
+      "reference": "vision_encoder.backbone.blocks.4.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.4.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.4.layer_norm2.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.7683030366897583,
+      "reference_bits": 10,
+      "reference_lsb": 0.003457092935854855,
+      "uniform_half_width": 0.0003457092935854855,
+      "reference": "vision_encoder.backbone.blocks.4.layer_norm2.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.4.layer_norm2.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.4.mlp.proj_in.weight",
+      "kind": "weight",
+      "shape": [
+        1536,
+        384
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4132567048072815,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008079309966906774,
+      "uniform_half_width": 8.079309966906774e-05,
+      "reference": "vision_encoder.backbone.blocks.4.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.4.mlp.proj_in.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.4.mlp.proj_in.bias",
+      "kind": "bias",
+      "shape": [
+        1536
+      ],
+      "numel": 1536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4132567048072815,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008079309966906774,
+      "uniform_half_width": 8.079309966906774e-05,
+      "reference": "vision_encoder.backbone.blocks.4.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.4.mlp.proj_in.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.4.mlp.proj_out.weight",
+      "kind": "weight",
+      "shape": [
+        384,
+        1536
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5053859353065491,
+      "reference_bits": 10,
+      "reference_lsb": 0.0009880467943432045,
+      "uniform_half_width": 9.880467943432045e-05,
+      "reference": "vision_encoder.backbone.blocks.4.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.4.mlp.proj_out.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.4.mlp.proj_out.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5053859353065491,
+      "reference_bits": 10,
+      "reference_lsb": 0.0009880467943432045,
+      "uniform_half_width": 9.880467943432045e-05,
+      "reference": "vision_encoder.backbone.blocks.4.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.4.mlp.proj_out.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.5.layer_norm1.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.4134809970855713,
+      "reference_bits": 10,
+      "reference_lsb": 0.002763403708867197,
+      "uniform_half_width": 0.0002763403708867197,
+      "reference": "vision_encoder.backbone.blocks.5.layer_norm1.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.5.layer_norm1.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.5.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        1152,
+        384
+      ],
+      "numel": 442368,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.30587464570999146,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005979953972824857,
+      "uniform_half_width": 5.979953972824857e-05,
+      "reference": "vision_encoder.backbone.blocks.5.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.5.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.5.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        1152
+      ],
+      "numel": 1152,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.30587464570999146,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005979953972824857,
+      "uniform_half_width": 5.979953972824857e-05,
+      "reference": "vision_encoder.backbone.blocks.5.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.5.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.5.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        384,
+        384
+      ],
+      "numel": 147456,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3145361840724945,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006149290011192464,
+      "uniform_half_width": 6.149290011192464e-05,
+      "reference": "vision_encoder.backbone.blocks.5.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.5.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.5.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3145361840724945,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006149290011192464,
+      "uniform_half_width": 6.149290011192464e-05,
+      "reference": "vision_encoder.backbone.blocks.5.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.5.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.5.layer_norm2.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.6325492858886719,
+      "reference_bits": 10,
+      "reference_lsb": 0.0031916897084822518,
+      "uniform_half_width": 0.0003191689708482252,
+      "reference": "vision_encoder.backbone.blocks.5.layer_norm2.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.5.layer_norm2.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.5.mlp.proj_in.weight",
+      "kind": "weight",
+      "shape": [
+        1536,
+        384
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.34634459018707275,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006771155233373856,
+      "uniform_half_width": 6.771155233373856e-05,
+      "reference": "vision_encoder.backbone.blocks.5.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.5.mlp.proj_in.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.5.mlp.proj_in.bias",
+      "kind": "bias",
+      "shape": [
+        1536
+      ],
+      "numel": 1536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.34634459018707275,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006771155233373856,
+      "uniform_half_width": 6.771155233373856e-05,
+      "reference": "vision_encoder.backbone.blocks.5.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.5.mlp.proj_in.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.5.mlp.proj_out.weight",
+      "kind": "weight",
+      "shape": [
+        384,
+        1536
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.694962739944458,
+      "reference_bits": 10,
+      "reference_lsb": 0.0013586759334202503,
+      "uniform_half_width": 0.00013586759334202503,
+      "reference": "vision_encoder.backbone.blocks.5.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.5.mlp.proj_out.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.5.mlp.proj_out.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.694962739944458,
+      "reference_bits": 10,
+      "reference_lsb": 0.0013586759334202503,
+      "uniform_half_width": 0.00013586759334202503,
+      "reference": "vision_encoder.backbone.blocks.5.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.5.mlp.proj_out.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.6.layer_norm1.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.2173832654953003,
+      "reference_bits": 10,
+      "reference_lsb": 0.002380025934497166,
+      "uniform_half_width": 0.00023800259344971658,
+      "reference": "vision_encoder.backbone.blocks.6.layer_norm1.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.6.layer_norm1.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.6.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        1152,
+        384
+      ],
+      "numel": 442368,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3725025951862335,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007282553180571526,
+      "uniform_half_width": 7.282553180571525e-05,
+      "reference": "vision_encoder.backbone.blocks.6.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.6.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.6.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        1152
+      ],
+      "numel": 1152,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3725025951862335,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007282553180571526,
+      "uniform_half_width": 7.282553180571525e-05,
+      "reference": "vision_encoder.backbone.blocks.6.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.6.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.6.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        384,
+        384
+      ],
+      "numel": 147456,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.19007113575935364,
+      "reference_bits": 10,
+      "reference_lsb": 0.00037159557333206965,
+      "uniform_half_width": 3.7159557333206964e-05,
+      "reference": "vision_encoder.backbone.blocks.6.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.6.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.6.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.19007113575935364,
+      "reference_bits": 10,
+      "reference_lsb": 0.00037159557333206965,
+      "uniform_half_width": 3.7159557333206964e-05,
+      "reference": "vision_encoder.backbone.blocks.6.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.6.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.6.layer_norm2.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.4310450553894043,
+      "reference_bits": 10,
+      "reference_lsb": 0.0027977420437720513,
+      "uniform_half_width": 0.00027977420437720515,
+      "reference": "vision_encoder.backbone.blocks.6.layer_norm2.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.6.layer_norm2.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.6.mlp.proj_in.weight",
+      "kind": "weight",
+      "shape": [
+        1536,
+        384
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3530209958553314,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006901681248393576,
+      "uniform_half_width": 6.901681248393577e-05,
+      "reference": "vision_encoder.backbone.blocks.6.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.6.mlp.proj_in.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.6.mlp.proj_in.bias",
+      "kind": "bias",
+      "shape": [
+        1536
+      ],
+      "numel": 1536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3530209958553314,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006901681248393576,
+      "uniform_half_width": 6.901681248393577e-05,
+      "reference": "vision_encoder.backbone.blocks.6.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.6.mlp.proj_in.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.6.mlp.proj_out.weight",
+      "kind": "weight",
+      "shape": [
+        384,
+        1536
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.48878970742225647,
+      "reference_bits": 10,
+      "reference_lsb": 0.0009556006010210293,
+      "uniform_half_width": 9.556006010210293e-05,
+      "reference": "vision_encoder.backbone.blocks.6.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.6.mlp.proj_out.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.6.mlp.proj_out.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.48878970742225647,
+      "reference_bits": 10,
+      "reference_lsb": 0.0009556006010210293,
+      "uniform_half_width": 9.556006010210293e-05,
+      "reference": "vision_encoder.backbone.blocks.6.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.6.mlp.proj_out.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.7.layer_norm1.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.5112991333007812,
+      "reference_bits": 10,
+      "reference_lsb": 0.002954641511829484,
+      "uniform_half_width": 0.00029546415118294843,
+      "reference": "vision_encoder.backbone.blocks.7.layer_norm1.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.7.layer_norm1.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.7.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        1152,
+        384
+      ],
+      "numel": 442368,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3402000367641449,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006651027111713488,
+      "uniform_half_width": 6.651027111713487e-05,
+      "reference": "vision_encoder.backbone.blocks.7.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.7.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.7.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        1152
+      ],
+      "numel": 1152,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3402000367641449,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006651027111713488,
+      "uniform_half_width": 6.651027111713487e-05,
+      "reference": "vision_encoder.backbone.blocks.7.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.7.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.7.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        384,
+        384
+      ],
+      "numel": 147456,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.18470096588134766,
+      "reference_bits": 10,
+      "reference_lsb": 0.00036109670749041574,
+      "uniform_half_width": 3.610967074904158e-05,
+      "reference": "vision_encoder.backbone.blocks.7.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.7.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.7.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.18470096588134766,
+      "reference_bits": 10,
+      "reference_lsb": 0.00036109670749041574,
+      "uniform_half_width": 3.610967074904158e-05,
+      "reference": "vision_encoder.backbone.blocks.7.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.7.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.7.layer_norm2.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.3252588510513306,
+      "reference_bits": 10,
+      "reference_lsb": 0.002590926395017264,
+      "uniform_half_width": 0.0002590926395017264,
+      "reference": "vision_encoder.backbone.blocks.7.layer_norm2.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.7.layer_norm2.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.7.mlp.proj_in.weight",
+      "kind": "weight",
+      "shape": [
+        1536,
+        384
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.25707852840423584,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005025973184833545,
+      "uniform_half_width": 5.0259731848335454e-05,
+      "reference": "vision_encoder.backbone.blocks.7.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.7.mlp.proj_in.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.7.mlp.proj_in.bias",
+      "kind": "bias",
+      "shape": [
+        1536
+      ],
+      "numel": 1536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.25707852840423584,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005025973184833545,
+      "uniform_half_width": 5.0259731848335454e-05,
+      "reference": "vision_encoder.backbone.blocks.7.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.7.mlp.proj_in.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.7.mlp.proj_out.weight",
+      "kind": "weight",
+      "shape": [
+        384,
+        1536
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3765632212162018,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007361939808723397,
+      "uniform_half_width": 7.361939808723398e-05,
+      "reference": "vision_encoder.backbone.blocks.7.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.7.mlp.proj_out.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.7.mlp.proj_out.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3765632212162018,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007361939808723397,
+      "uniform_half_width": 7.361939808723398e-05,
+      "reference": "vision_encoder.backbone.blocks.7.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.7.mlp.proj_out.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.8.layer_norm1.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.4977152347564697,
+      "reference_bits": 10,
+      "reference_lsb": 0.0029280845254280935,
+      "uniform_half_width": 0.00029280845254280936,
+      "reference": "vision_encoder.backbone.blocks.8.layer_norm1.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.8.layer_norm1.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.8.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        1152,
+        384
+      ],
+      "numel": 442368,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.29501232504844666,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005767591887555165,
+      "uniform_half_width": 5.767591887555164e-05,
+      "reference": "vision_encoder.backbone.blocks.8.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.8.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.8.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        1152
+      ],
+      "numel": 1152,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.29501232504844666,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005767591887555165,
+      "uniform_half_width": 5.767591887555164e-05,
+      "reference": "vision_encoder.backbone.blocks.8.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.8.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.8.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        384,
+        384
+      ],
+      "numel": 147456,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.18068352341651917,
+      "reference_bits": 10,
+      "reference_lsb": 0.00035324247002252034,
+      "uniform_half_width": 3.5324247002252035e-05,
+      "reference": "vision_encoder.backbone.blocks.8.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.8.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.8.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.18068352341651917,
+      "reference_bits": 10,
+      "reference_lsb": 0.00035324247002252034,
+      "uniform_half_width": 3.5324247002252035e-05,
+      "reference": "vision_encoder.backbone.blocks.8.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.8.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.8.layer_norm2.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.3845525979995728,
+      "reference_bits": 10,
+      "reference_lsb": 0.002706847698923896,
+      "uniform_half_width": 0.00027068476989238957,
+      "reference": "vision_encoder.backbone.blocks.8.layer_norm2.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.8.layer_norm2.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.8.mlp.proj_in.weight",
+      "kind": "weight",
+      "shape": [
+        1536,
+        384
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2585625946521759,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005054987187725824,
+      "uniform_half_width": 5.054987187725824e-05,
+      "reference": "vision_encoder.backbone.blocks.8.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.8.mlp.proj_in.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.8.mlp.proj_in.bias",
+      "kind": "bias",
+      "shape": [
+        1536
+      ],
+      "numel": 1536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2585625946521759,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005054987187725824,
+      "uniform_half_width": 5.054987187725824e-05,
+      "reference": "vision_encoder.backbone.blocks.8.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.8.mlp.proj_in.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.8.mlp.proj_out.weight",
+      "kind": "weight",
+      "shape": [
+        384,
+        1536
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.38407447934150696,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007508787474907272,
+      "uniform_half_width": 7.508787474907272e-05,
+      "reference": "vision_encoder.backbone.blocks.8.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.8.mlp.proj_out.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.8.mlp.proj_out.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.38407447934150696,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007508787474907272,
+      "uniform_half_width": 7.508787474907272e-05,
+      "reference": "vision_encoder.backbone.blocks.8.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.8.mlp.proj_out.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.9.layer_norm1.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.4517885446548462,
+      "reference_bits": 10,
+      "reference_lsb": 0.0028382962749850366,
+      "uniform_half_width": 0.00028382962749850366,
+      "reference": "vision_encoder.backbone.blocks.9.layer_norm1.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.9.layer_norm1.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.9.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        1152,
+        384
+      ],
+      "numel": 442368,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.22817492485046387,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004460897846538883,
+      "uniform_half_width": 4.460897846538883e-05,
+      "reference": "vision_encoder.backbone.blocks.9.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.9.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.9.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        1152
+      ],
+      "numel": 1152,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.22817492485046387,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004460897846538883,
+      "uniform_half_width": 4.460897846538883e-05,
+      "reference": "vision_encoder.backbone.blocks.9.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.9.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.9.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        384,
+        384
+      ],
+      "numel": 147456,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2828361690044403,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005529543871054551,
+      "uniform_half_width": 5.529543871054552e-05,
+      "reference": "vision_encoder.backbone.blocks.9.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.9.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.9.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2828361690044403,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005529543871054551,
+      "uniform_half_width": 5.529543871054552e-05,
+      "reference": "vision_encoder.backbone.blocks.9.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.9.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.9.layer_norm2.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.5102345943450928,
+      "reference_bits": 10,
+      "reference_lsb": 0.002952560301749937,
+      "uniform_half_width": 0.0002952560301749937,
+      "reference": "vision_encoder.backbone.blocks.9.layer_norm2.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.9.layer_norm2.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.9.mlp.proj_in.weight",
+      "kind": "weight",
+      "shape": [
+        1536,
+        384
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.28778916597366333,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005626376656376605,
+      "uniform_half_width": 5.626376656376605e-05,
+      "reference": "vision_encoder.backbone.blocks.9.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.9.mlp.proj_in.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.9.mlp.proj_in.bias",
+      "kind": "bias",
+      "shape": [
+        1536
+      ],
+      "numel": 1536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.28778916597366333,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005626376656376605,
+      "uniform_half_width": 5.626376656376605e-05,
+      "reference": "vision_encoder.backbone.blocks.9.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.9.mlp.proj_in.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.9.mlp.proj_out.weight",
+      "kind": "weight",
+      "shape": [
+        384,
+        1536
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.444208562374115,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008684429371927957,
+      "uniform_half_width": 8.684429371927957e-05,
+      "reference": "vision_encoder.backbone.blocks.9.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.9.mlp.proj_out.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.9.mlp.proj_out.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.444208562374115,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008684429371927957,
+      "uniform_half_width": 8.684429371927957e-05,
+      "reference": "vision_encoder.backbone.blocks.9.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.9.mlp.proj_out.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.10.layer_norm1.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.58365797996521,
+      "reference_bits": 10,
+      "reference_lsb": 0.0030961055326788074,
+      "uniform_half_width": 0.0003096105532678807,
+      "reference": "vision_encoder.backbone.blocks.10.layer_norm1.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.10.layer_norm1.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.10.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        1152,
+        384
+      ],
+      "numel": 442368,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.30878719687461853,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006036895344567323,
+      "uniform_half_width": 6.0368953445673225e-05,
+      "reference": "vision_encoder.backbone.blocks.10.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.10.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.10.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        1152
+      ],
+      "numel": 1152,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.30878719687461853,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006036895344567323,
+      "uniform_half_width": 6.0368953445673225e-05,
+      "reference": "vision_encoder.backbone.blocks.10.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.10.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.10.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        384,
+        384
+      ],
+      "numel": 147456,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.13645707070827484,
+      "reference_bits": 10,
+      "reference_lsb": 0.00026677824185390974,
+      "uniform_half_width": 2.6677824185390975e-05,
+      "reference": "vision_encoder.backbone.blocks.10.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.10.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.10.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.13645707070827484,
+      "reference_bits": 10,
+      "reference_lsb": 0.00026677824185390974,
+      "uniform_half_width": 2.6677824185390975e-05,
+      "reference": "vision_encoder.backbone.blocks.10.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.10.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.10.layer_norm2.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.7521204948425293,
+      "reference_bits": 10,
+      "reference_lsb": 0.0034254555128886205,
+      "uniform_half_width": 0.00034254555128886203,
+      "reference": "vision_encoder.backbone.blocks.10.layer_norm2.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.10.layer_norm2.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.10.mlp.proj_in.weight",
+      "kind": "weight",
+      "shape": [
+        1536,
+        384
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2896292507648468,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005662350943594267,
+      "uniform_half_width": 5.662350943594268e-05,
+      "reference": "vision_encoder.backbone.blocks.10.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.10.mlp.proj_in.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.10.mlp.proj_in.bias",
+      "kind": "bias",
+      "shape": [
+        1536
+      ],
+      "numel": 1536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2896292507648468,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005662350943594267,
+      "uniform_half_width": 5.662350943594268e-05,
+      "reference": "vision_encoder.backbone.blocks.10.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.10.mlp.proj_in.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.10.mlp.proj_out.weight",
+      "kind": "weight",
+      "shape": [
+        384,
+        1536
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2332005649805069,
+      "reference_bits": 10,
+      "reference_lsb": 0.00045591508305084435,
+      "uniform_half_width": 4.5591508305084436e-05,
+      "reference": "vision_encoder.backbone.blocks.10.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.10.mlp.proj_out.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.10.mlp.proj_out.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2332005649805069,
+      "reference_bits": 10,
+      "reference_lsb": 0.00045591508305084435,
+      "uniform_half_width": 4.5591508305084436e-05,
+      "reference": "vision_encoder.backbone.blocks.10.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.10.mlp.proj_out.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.11.layer_norm1.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.6865183115005493,
+      "reference_bits": 10,
+      "reference_lsb": 0.003297201000001074,
+      "uniform_half_width": 0.0003297201000001074,
+      "reference": "vision_encoder.backbone.blocks.11.layer_norm1.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.11.layer_norm1.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.11.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        1152,
+        384
+      ],
+      "numel": 442368,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2306816726922989,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004509905624482872,
+      "uniform_half_width": 4.509905624482872e-05,
+      "reference": "vision_encoder.backbone.blocks.11.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.11.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.11.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        1152
+      ],
+      "numel": 1152,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2306816726922989,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004509905624482872,
+      "uniform_half_width": 4.509905624482872e-05,
+      "reference": "vision_encoder.backbone.blocks.11.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.11.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.11.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        384,
+        384
+      ],
+      "numel": 147456,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.15169258415699005,
+      "reference_bits": 10,
+      "reference_lsb": 0.0002965641919002738,
+      "uniform_half_width": 2.965641919002738e-05,
+      "reference": "vision_encoder.backbone.blocks.11.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.11.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.11.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.15169258415699005,
+      "reference_bits": 10,
+      "reference_lsb": 0.0002965641919002738,
+      "uniform_half_width": 2.965641919002738e-05,
+      "reference": "vision_encoder.backbone.blocks.11.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.11.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.11.layer_norm2.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.8330293893814087,
+      "reference_bits": 10,
+      "reference_lsb": 0.0035836351698561265,
+      "uniform_half_width": 0.00035836351698561263,
+      "reference": "vision_encoder.backbone.blocks.11.layer_norm2.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.11.layer_norm2.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.11.mlp.proj_in.weight",
+      "kind": "weight",
+      "shape": [
+        1536,
+        384
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.24603821337223053,
+      "reference_bits": 10,
+      "reference_lsb": 0.000481013124872396,
+      "uniform_half_width": 4.8101312487239595e-05,
+      "reference": "vision_encoder.backbone.blocks.11.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.11.mlp.proj_in.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.11.mlp.proj_in.bias",
+      "kind": "bias",
+      "shape": [
+        1536
+      ],
+      "numel": 1536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.24603821337223053,
+      "reference_bits": 10,
+      "reference_lsb": 0.000481013124872396,
+      "uniform_half_width": 4.8101312487239595e-05,
+      "reference": "vision_encoder.backbone.blocks.11.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.11.mlp.proj_in.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.11.mlp.proj_out.weight",
+      "kind": "weight",
+      "shape": [
+        384,
+        1536
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.35967740416526794,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007031816308216382,
+      "uniform_half_width": 7.031816308216382e-05,
+      "reference": "vision_encoder.backbone.blocks.11.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.11.mlp.proj_out.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.11.mlp.proj_out.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.35967740416526794,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007031816308216382,
+      "uniform_half_width": 7.031816308216382e-05,
+      "reference": "vision_encoder.backbone.blocks.11.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.11.mlp.proj_out.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.12.layer_norm1.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.7202006578445435,
+      "reference_bits": 10,
+      "reference_lsb": 0.0033630511394810232,
+      "uniform_half_width": 0.0003363051139481023,
+      "reference": "vision_encoder.backbone.blocks.12.layer_norm1.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.12.layer_norm1.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.12.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        1152,
+        384
+      ],
+      "numel": 442368,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.26342496275901794,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005150048147781387,
+      "uniform_half_width": 5.150048147781387e-05,
+      "reference": "vision_encoder.backbone.blocks.12.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.12.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.12.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        1152
+      ],
+      "numel": 1152,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.26342496275901794,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005150048147781387,
+      "uniform_half_width": 5.150048147781387e-05,
+      "reference": "vision_encoder.backbone.blocks.12.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.12.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.12.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        384,
+        384
+      ],
+      "numel": 147456,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.16883713006973267,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003300823657277276,
+      "uniform_half_width": 3.300823657277276e-05,
+      "reference": "vision_encoder.backbone.blocks.12.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.12.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.12.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.16883713006973267,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003300823657277276,
+      "uniform_half_width": 3.300823657277276e-05,
+      "reference": "vision_encoder.backbone.blocks.12.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.12.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.12.layer_norm2.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.021549940109253,
+      "reference_bits": 10,
+      "reference_lsb": 0.003952199296401277,
+      "uniform_half_width": 0.00039521992964012767,
+      "reference": "vision_encoder.backbone.blocks.12.layer_norm2.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.12.layer_norm2.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.12.mlp.proj_in.weight",
+      "kind": "weight",
+      "shape": [
+        1536,
+        384
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2218782901763916,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004337796484386933,
+      "uniform_half_width": 4.3377964843869325e-05,
+      "reference": "vision_encoder.backbone.blocks.12.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.12.mlp.proj_in.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.12.mlp.proj_in.bias",
+      "kind": "bias",
+      "shape": [
+        1536
+      ],
+      "numel": 1536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2218782901763916,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004337796484386933,
+      "uniform_half_width": 4.3377964843869325e-05,
+      "reference": "vision_encoder.backbone.blocks.12.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.12.mlp.proj_in.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.12.mlp.proj_out.weight",
+      "kind": "weight",
+      "shape": [
+        384,
+        1536
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.26231473684310913,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005128342851282681,
+      "uniform_half_width": 5.128342851282681e-05,
+      "reference": "vision_encoder.backbone.blocks.12.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.12.mlp.proj_out.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.12.mlp.proj_out.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.26231473684310913,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005128342851282681,
+      "uniform_half_width": 5.128342851282681e-05,
+      "reference": "vision_encoder.backbone.blocks.12.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.12.mlp.proj_out.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.13.layer_norm1.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.0707509517669678,
+      "reference_bits": 10,
+      "reference_lsb": 0.004048388957511179,
+      "uniform_half_width": 0.00040483889575111784,
+      "reference": "vision_encoder.backbone.blocks.13.layer_norm1.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.13.layer_norm1.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.13.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        1152,
+        384
+      ],
+      "numel": 442368,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.22258983552455902,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004351707439385318,
+      "uniform_half_width": 4.351707439385318e-05,
+      "reference": "vision_encoder.backbone.blocks.13.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.13.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.13.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        1152
+      ],
+      "numel": 1152,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.22258983552455902,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004351707439385318,
+      "uniform_half_width": 4.351707439385318e-05,
+      "reference": "vision_encoder.backbone.blocks.13.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.13.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.13.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        384,
+        384
+      ],
+      "numel": 147456,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.17327307164669037,
+      "reference_bits": 10,
+      "reference_lsb": 0.00033875478327798704,
+      "uniform_half_width": 3.3875478327798706e-05,
+      "reference": "vision_encoder.backbone.blocks.13.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.13.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.13.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.17327307164669037,
+      "reference_bits": 10,
+      "reference_lsb": 0.00033875478327798704,
+      "uniform_half_width": 3.3875478327798706e-05,
+      "reference": "vision_encoder.backbone.blocks.13.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.13.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.13.layer_norm2.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.919536828994751,
+      "reference_bits": 10,
+      "reference_lsb": 0.003752760173987783,
+      "uniform_half_width": 0.0003752760173987783,
+      "reference": "vision_encoder.backbone.blocks.13.layer_norm2.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.13.layer_norm2.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.13.mlp.proj_in.weight",
+      "kind": "weight",
+      "shape": [
+        1536,
+        384
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.16923832893371582,
+      "reference_bits": 10,
+      "reference_lsb": 0.000330866723233071,
+      "uniform_half_width": 3.30866723233071e-05,
+      "reference": "vision_encoder.backbone.blocks.13.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.13.mlp.proj_in.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.13.mlp.proj_in.bias",
+      "kind": "bias",
+      "shape": [
+        1536
+      ],
+      "numel": 1536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.16923832893371582,
+      "reference_bits": 10,
+      "reference_lsb": 0.000330866723233071,
+      "uniform_half_width": 3.30866723233071e-05,
+      "reference": "vision_encoder.backbone.blocks.13.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.13.mlp.proj_in.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.13.mlp.proj_out.weight",
+      "kind": "weight",
+      "shape": [
+        384,
+        1536
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.19622233510017395,
+      "reference_bits": 10,
+      "reference_lsb": 0.00038362137849496373,
+      "uniform_half_width": 3.8362137849496374e-05,
+      "reference": "vision_encoder.backbone.blocks.13.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.13.mlp.proj_out.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.13.mlp.proj_out.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.19622233510017395,
+      "reference_bits": 10,
+      "reference_lsb": 0.00038362137849496373,
+      "uniform_half_width": 3.8362137849496374e-05,
+      "reference": "vision_encoder.backbone.blocks.13.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.13.mlp.proj_out.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.14.layer_norm1.bias",
+      "kind": "bias",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.0961709022521973,
+      "reference_bits": 10,
+      "reference_lsb": 0.0021430516173063484,
+      "uniform_half_width": 0.00021430516173063485,
+      "reference": "vision_encoder.backbone.blocks.14.layer_norm1.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.14.layer_norm1.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.14.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        2304,
+        384
+      ],
+      "numel": 884736,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.30039724707603455,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005872868955543197,
+      "uniform_half_width": 5.872868955543197e-05,
+      "reference": "vision_encoder.backbone.blocks.14.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.14.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.14.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        2304
+      ],
+      "numel": 2304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.30039724707603455,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005872868955543197,
+      "uniform_half_width": 5.872868955543197e-05,
+      "reference": "vision_encoder.backbone.blocks.14.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.14.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.14.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4304106831550598,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008414676112513389,
+      "uniform_half_width": 8.414676112513388e-05,
+      "reference": "vision_encoder.backbone.blocks.14.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.14.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.14.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4304106831550598,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008414676112513389,
+      "uniform_half_width": 8.414676112513388e-05,
+      "reference": "vision_encoder.backbone.blocks.14.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.14.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.14.layer_norm2.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.2938138246536255,
+      "reference_bits": 10,
+      "reference_lsb": 0.002529450292577958,
+      "uniform_half_width": 0.0002529450292577958,
+      "reference": "vision_encoder.backbone.blocks.14.layer_norm2.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.14.layer_norm2.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.14.mlp.proj_in.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.20886531472206116,
+      "reference_bits": 10,
+      "reference_lsb": 0.00040833883621126327,
+      "uniform_half_width": 4.083388362112633e-05,
+      "reference": "vision_encoder.backbone.blocks.14.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.14.mlp.proj_in.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.14.mlp.proj_in.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.20886531472206116,
+      "reference_bits": 10,
+      "reference_lsb": 0.00040833883621126327,
+      "uniform_half_width": 4.083388362112633e-05,
+      "reference": "vision_encoder.backbone.blocks.14.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.14.mlp.proj_in.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.14.mlp.proj_out.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.36415350437164307,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007119325598663598,
+      "uniform_half_width": 7.119325598663599e-05,
+      "reference": "vision_encoder.backbone.blocks.14.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.14.mlp.proj_out.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.14.mlp.proj_out.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.36415350437164307,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007119325598663598,
+      "uniform_half_width": 7.119325598663599e-05,
+      "reference": "vision_encoder.backbone.blocks.14.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.14.mlp.proj_out.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.14.proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        384
+      ],
+      "numel": 294912,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5531241297721863,
+      "reference_bits": 10,
+      "reference_lsb": 0.0010813765977950856,
+      "uniform_half_width": 0.00010813765977950856,
+      "reference": "vision_encoder.backbone.blocks.14.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.14.proj.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.14.proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5531241297721863,
+      "reference_bits": 10,
+      "reference_lsb": 0.0010813765977950856,
+      "uniform_half_width": 0.00010813765977950856,
+      "reference": "vision_encoder.backbone.blocks.14.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.14.proj.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.15.layer_norm1.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6399106979370117,
+      "reference_bits": 10,
+      "reference_lsb": 0.0012510473077947443,
+      "uniform_half_width": 0.00012510473077947444,
+      "reference": "vision_encoder.backbone.blocks.15.layer_norm1.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.15.layer_norm1.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.15.attn.qkv.weight",
+      "kind": "weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "numel": 1769472,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.23561669886112213,
+      "reference_bits": 10,
+      "reference_lsb": 0.00046063870745087417,
+      "uniform_half_width": 4.606387074508742e-05,
+      "reference": "vision_encoder.backbone.blocks.15.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.15.attn.qkv.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.15.attn.qkv.bias",
+      "kind": "bias",
+      "shape": [
+        2304
+      ],
+      "numel": 2304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.23561669886112213,
+      "reference_bits": 10,
+      "reference_lsb": 0.00046063870745087417,
+      "uniform_half_width": 4.606387074508742e-05,
+      "reference": "vision_encoder.backbone.blocks.15.attn.qkv.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.15.attn.qkv.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.15.attn.proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.37307536602020264,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007293751046338272,
+      "uniform_half_width": 7.293751046338273e-05,
+      "reference": "vision_encoder.backbone.blocks.15.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.15.attn.proj.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.15.attn.proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.37307536602020264,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007293751046338272,
+      "uniform_half_width": 7.293751046338273e-05,
+      "reference": "vision_encoder.backbone.blocks.15.attn.proj.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.15.attn.proj.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.15.layer_norm2.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.5927354097366333,
+      "reference_bits": 10,
+      "reference_lsb": 0.003113852218448941,
+      "uniform_half_width": 0.0003113852218448941,
+      "reference": "vision_encoder.backbone.blocks.15.layer_norm2.weight (norm gamma)",
+      "aliases": [
+        "vision_encoder.backbone.blocks.15.layer_norm2.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.15.mlp.proj_in.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.22542208433151245,
+      "reference_bits": 10,
+      "reference_lsb": 0.00044070788725613383,
+      "uniform_half_width": 4.407078872561338e-05,
+      "reference": "vision_encoder.backbone.blocks.15.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.15.mlp.proj_in.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.15.mlp.proj_in.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.22542208433151245,
+      "reference_bits": 10,
+      "reference_lsb": 0.00044070788725613383,
+      "uniform_half_width": 4.407078872561338e-05,
+      "reference": "vision_encoder.backbone.blocks.15.mlp.proj_in.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.15.mlp.proj_in.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.15.mlp.proj_out.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.25101494789123535,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004907428111265599,
+      "uniform_half_width": 4.9074281112655985e-05,
+      "reference": "vision_encoder.backbone.blocks.15.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.15.mlp.proj_out.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.15.mlp.proj_out.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.25101494789123535,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004907428111265599,
+      "uniform_half_width": 4.9074281112655985e-05,
+      "reference": "vision_encoder.backbone.blocks.15.mlp.proj_out.weight",
+      "aliases": [
+        "vision_encoder.backbone.blocks.15.mlp.proj_out.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.neck.convs.0.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        768,
+        1,
+        1
+      ],
+      "numel": 196608,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.11148359626531601,
+      "reference_bits": 10,
+      "reference_lsb": 0.00021795424489797852,
+      "uniform_half_width": 2.1795424489797852e-05,
+      "reference": "vision_encoder.neck.convs.0.weight",
+      "aliases": [
+        "vision_encoder.neck.convs.0.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.neck.convs.0.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.11148359626531601,
+      "reference_bits": 10,
+      "reference_lsb": 0.00021795424489797852,
+      "uniform_half_width": 2.1795424489797852e-05,
+      "reference": "vision_encoder.neck.convs.0.weight",
+      "aliases": [
+        "vision_encoder.neck.convs.0.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.neck.convs.1.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        384,
+        1,
+        1
+      ],
+      "numel": 98304,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.14969287812709808,
+      "reference_bits": 10,
+      "reference_lsb": 0.00029265469819569515,
+      "uniform_half_width": 2.9265469819569518e-05,
+      "reference": "vision_encoder.neck.convs.1.weight",
+      "aliases": [
+        "vision_encoder.neck.convs.1.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.neck.convs.1.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.14969287812709808,
+      "reference_bits": 10,
+      "reference_lsb": 0.00029265469819569515,
+      "uniform_half_width": 2.9265469819569518e-05,
+      "reference": "vision_encoder.neck.convs.1.weight",
+      "aliases": [
+        "vision_encoder.neck.convs.1.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.neck.convs.2.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        192,
+        1,
+        1
+      ],
+      "numel": 49152,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.14884637296199799,
+      "reference_bits": 10,
+      "reference_lsb": 0.0002909997516363597,
+      "uniform_half_width": 2.9099975163635968e-05,
+      "reference": "vision_encoder.neck.convs.2.weight",
+      "aliases": [
+        "vision_encoder.neck.convs.2.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.neck.convs.2.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.14884637296199799,
+      "reference_bits": 10,
+      "reference_lsb": 0.0002909997516363597,
+      "uniform_half_width": 2.9099975163635968e-05,
+      "reference": "vision_encoder.neck.convs.2.weight",
+      "aliases": [
+        "vision_encoder.neck.convs.2.bias"
+      ]
+    },
+    {
+      "name": "vision_encoder.neck.convs.3.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        96,
+        1,
+        1
+      ],
+      "numel": 24576,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.09835308790206909,
+      "reference_bits": 10,
+      "reference_lsb": 0.0001922836518124518,
+      "uniform_half_width": 1.922836518124518e-05,
+      "reference": "vision_encoder.neck.convs.3.weight",
+      "aliases": [
+        "vision_encoder.neck.convs.3.weight"
+      ]
+    },
+    {
+      "name": "vision_encoder.neck.convs.3.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.09835308790206909,
+      "reference_bits": 10,
+      "reference_lsb": 0.0001922836518124518,
+      "uniform_half_width": 1.922836518124518e-05,
+      "reference": "vision_encoder.neck.convs.3.weight",
+      "aliases": [
+        "vision_encoder.neck.convs.3.bias"
+      ]
+    },
+    {
+      "name": "prompt_encoder.mask_embed.conv1.weight",
+      "kind": "weight",
+      "shape": [
+        4,
+        1,
+        2,
+        2
+      ],
+      "numel": 16,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.08347886055707932,
+      "reference_bits": 10,
+      "reference_lsb": 0.0001632040284595881,
+      "uniform_half_width": 1.632040284595881e-05,
+      "reference": "prompt_encoder.mask_embed.conv1.weight",
+      "aliases": [
+        "prompt_encoder.mask_embed.conv1.weight"
+      ]
+    },
+    {
+      "name": "prompt_encoder.mask_embed.conv1.bias",
+      "kind": "bias",
+      "shape": [
+        4
+      ],
+      "numel": 4,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.08347886055707932,
+      "reference_bits": 10,
+      "reference_lsb": 0.0001632040284595881,
+      "uniform_half_width": 1.632040284595881e-05,
+      "reference": "prompt_encoder.mask_embed.conv1.weight",
+      "aliases": [
+        "prompt_encoder.mask_embed.conv1.bias"
+      ]
+    },
+    {
+      "name": "prompt_encoder.mask_embed.conv2.weight",
+      "kind": "weight",
+      "shape": [
+        16,
+        4,
+        2,
+        2
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.10400804877281189,
+      "reference_bits": 10,
+      "reference_lsb": 0.00020333929378848854,
+      "uniform_half_width": 2.0333929378848853e-05,
+      "reference": "prompt_encoder.mask_embed.conv2.weight",
+      "aliases": [
+        "prompt_encoder.mask_embed.conv2.weight"
+      ]
+    },
+    {
+      "name": "prompt_encoder.mask_embed.conv2.bias",
+      "kind": "bias",
+      "shape": [
+        16
+      ],
+      "numel": 16,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.10400804877281189,
+      "reference_bits": 10,
+      "reference_lsb": 0.00020333929378848854,
+      "uniform_half_width": 2.0333929378848853e-05,
+      "reference": "prompt_encoder.mask_embed.conv2.weight",
+      "aliases": [
+        "prompt_encoder.mask_embed.conv2.bias"
+      ]
+    },
+    {
+      "name": "prompt_encoder.mask_embed.conv3.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        16,
+        1,
+        1
+      ],
+      "numel": 4096,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3134917616844177,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006128871196176299,
+      "uniform_half_width": 6.1288711961763e-05,
+      "reference": "prompt_encoder.mask_embed.conv3.weight",
+      "aliases": [
+        "prompt_encoder.mask_embed.conv3.weight"
+      ]
+    },
+    {
+      "name": "prompt_encoder.mask_embed.conv3.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3134917616844177,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006128871196176299,
+      "uniform_half_width": 6.1288711961763e-05,
+      "reference": "prompt_encoder.mask_embed.conv3.weight",
+      "aliases": [
+        "prompt_encoder.mask_embed.conv3.bias"
+      ]
+    },
+    {
+      "name": "prompt_encoder.mask_embed.layer_norm1.bias",
+      "kind": "bias",
+      "shape": [
+        4
+      ],
+      "numel": 4,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.14907673001289368,
+      "reference_bits": 10,
+      "reference_lsb": 0.0002914501075520893,
+      "uniform_half_width": 2.914501075520893e-05,
+      "reference": "prompt_encoder.mask_embed.layer_norm1.weight (norm gamma)",
+      "aliases": [
+        "prompt_encoder.mask_embed.layer_norm1.bias"
+      ]
+    },
+    {
+      "name": "prompt_encoder.mask_embed.layer_norm2.bias",
+      "kind": "bias",
+      "shape": [
+        16
+      ],
+      "numel": 16,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.514140248298645,
+      "reference_bits": 10,
+      "reference_lsb": 0.0010051617757549267,
+      "uniform_half_width": 0.00010051617757549268,
+      "reference": "prompt_encoder.mask_embed.layer_norm2.weight (norm gamma)",
+      "aliases": [
+        "prompt_encoder.mask_embed.layer_norm2.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.self_attn.q_proj.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5522612929344177,
+      "reference_bits": 10,
+      "reference_lsb": 0.0010796897222569261,
+      "uniform_half_width": 0.00010796897222569262,
+      "reference": "mask_decoder.transformer.layers.0.self_attn.q_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.self_attn.q_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.self_attn.q_proj.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5522612929344177,
+      "reference_bits": 10,
+      "reference_lsb": 0.0010796897222569261,
+      "uniform_half_width": 0.00010796897222569262,
+      "reference": "mask_decoder.transformer.layers.0.self_attn.q_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.self_attn.q_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.self_attn.k_proj.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5989598631858826,
+      "reference_bits": 10,
+      "reference_lsb": 0.0011709870248013344,
+      "uniform_half_width": 0.00011709870248013344,
+      "reference": "mask_decoder.transformer.layers.0.self_attn.k_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.self_attn.k_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.self_attn.k_proj.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5989598631858826,
+      "reference_bits": 10,
+      "reference_lsb": 0.0011709870248013344,
+      "uniform_half_width": 0.00011709870248013344,
+      "reference": "mask_decoder.transformer.layers.0.self_attn.k_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.self_attn.k_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.self_attn.v_proj.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.21157442033290863,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004136352303673678,
+      "uniform_half_width": 4.136352303673678e-05,
+      "reference": "mask_decoder.transformer.layers.0.self_attn.v_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.self_attn.v_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.self_attn.v_proj.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.21157442033290863,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004136352303673678,
+      "uniform_half_width": 4.136352303673678e-05,
+      "reference": "mask_decoder.transformer.layers.0.self_attn.v_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.self_attn.v_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.self_attn.o_proj.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.20044882595539093,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003918843127182618,
+      "uniform_half_width": 3.9188431271826185e-05,
+      "reference": "mask_decoder.transformer.layers.0.self_attn.o_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.self_attn.o_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.self_attn.o_proj.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.20044882595539093,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003918843127182618,
+      "uniform_half_width": 3.9188431271826185e-05,
+      "reference": "mask_decoder.transformer.layers.0.self_attn.o_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.self_attn.o_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.layer_norm1.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.2508529424667358,
+      "reference_bits": 10,
+      "reference_lsb": 0.002445460298077685,
+      "uniform_half_width": 0.0002445460298077685,
+      "reference": "mask_decoder.transformer.layers.0.layer_norm1.weight (norm gamma)",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.layer_norm1.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.cross_attn_token_to_image.q_proj.weight",
+      "kind": "weight",
+      "shape": [
+        128,
+        256
+      ],
+      "numel": 32768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.37333953380584717,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007298915616927609,
+      "uniform_half_width": 7.298915616927608e-05,
+      "reference": "mask_decoder.transformer.layers.0.cross_attn_token_to_image.q_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.cross_attn_token_to_image.q_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.cross_attn_token_to_image.q_proj.bias",
+      "kind": "bias",
+      "shape": [
+        128
+      ],
+      "numel": 128,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.37333953380584717,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007298915616927609,
+      "uniform_half_width": 7.298915616927608e-05,
+      "reference": "mask_decoder.transformer.layers.0.cross_attn_token_to_image.q_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.cross_attn_token_to_image.q_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.cross_attn_token_to_image.k_proj.weight",
+      "kind": "weight",
+      "shape": [
+        128,
+        256
+      ],
+      "numel": 32768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.35639718174934387,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006967686837719332,
+      "uniform_half_width": 6.967686837719333e-05,
+      "reference": "mask_decoder.transformer.layers.0.cross_attn_token_to_image.k_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.cross_attn_token_to_image.k_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.cross_attn_token_to_image.k_proj.bias",
+      "kind": "bias",
+      "shape": [
+        128
+      ],
+      "numel": 128,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.35639718174934387,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006967686837719332,
+      "uniform_half_width": 6.967686837719333e-05,
+      "reference": "mask_decoder.transformer.layers.0.cross_attn_token_to_image.k_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.cross_attn_token_to_image.k_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.cross_attn_token_to_image.v_proj.weight",
+      "kind": "weight",
+      "shape": [
+        128,
+        256
+      ],
+      "numel": 32768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.28029096126556396,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005479784188965083,
+      "uniform_half_width": 5.4797841889650825e-05,
+      "reference": "mask_decoder.transformer.layers.0.cross_attn_token_to_image.v_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.cross_attn_token_to_image.v_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.cross_attn_token_to_image.v_proj.bias",
+      "kind": "bias",
+      "shape": [
+        128
+      ],
+      "numel": 128,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.28029096126556396,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005479784188965083,
+      "uniform_half_width": 5.4797841889650825e-05,
+      "reference": "mask_decoder.transformer.layers.0.cross_attn_token_to_image.v_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.cross_attn_token_to_image.v_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.cross_attn_token_to_image.o_proj.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        128
+      ],
+      "numel": 32768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2700408697128296,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005279391392235183,
+      "uniform_half_width": 5.279391392235183e-05,
+      "reference": "mask_decoder.transformer.layers.0.cross_attn_token_to_image.o_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.cross_attn_token_to_image.o_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.cross_attn_token_to_image.o_proj.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2700408697128296,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005279391392235183,
+      "uniform_half_width": 5.279391392235183e-05,
+      "reference": "mask_decoder.transformer.layers.0.cross_attn_token_to_image.o_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.cross_attn_token_to_image.o_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.layer_norm2.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.739976167678833,
+      "reference_bits": 10,
+      "reference_lsb": 0.00340171293778853,
+      "uniform_half_width": 0.000340171293778853,
+      "reference": "mask_decoder.transformer.layers.0.layer_norm2.weight (norm gamma)",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.layer_norm2.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.mlp.proj_in.weight",
+      "kind": "weight",
+      "shape": [
+        2048,
+        256
+      ],
+      "numel": 524288,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2198561728000641,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004298263397850715,
+      "uniform_half_width": 4.298263397850715e-05,
+      "reference": "mask_decoder.transformer.layers.0.mlp.proj_in.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.mlp.proj_in.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.mlp.proj_in.bias",
+      "kind": "bias",
+      "shape": [
+        2048
+      ],
+      "numel": 2048,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2198561728000641,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004298263397850715,
+      "uniform_half_width": 4.298263397850715e-05,
+      "reference": "mask_decoder.transformer.layers.0.mlp.proj_in.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.mlp.proj_in.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.mlp.proj_out.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        2048
+      ],
+      "numel": 524288,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2838917374610901,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005550180595524733,
+      "uniform_half_width": 5.550180595524733e-05,
+      "reference": "mask_decoder.transformer.layers.0.mlp.proj_out.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.mlp.proj_out.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.mlp.proj_out.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2838917374610901,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005550180595524733,
+      "uniform_half_width": 5.550180595524733e-05,
+      "reference": "mask_decoder.transformer.layers.0.mlp.proj_out.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.mlp.proj_out.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.layer_norm3.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.7829614877700806,
+      "reference_bits": 10,
+      "reference_lsb": 0.003485750709227919,
+      "uniform_half_width": 0.0003485750709227919,
+      "reference": "mask_decoder.transformer.layers.0.layer_norm3.weight (norm gamma)",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.layer_norm3.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.layer_norm4.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.8278874158859253,
+      "reference_bits": 10,
+      "reference_lsb": 0.0035735824357496096,
+      "uniform_half_width": 0.00035735824357496093,
+      "reference": "mask_decoder.transformer.layers.0.layer_norm4.weight (norm gamma)",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.layer_norm4.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.cross_attn_image_to_token.q_proj.weight",
+      "kind": "weight",
+      "shape": [
+        128,
+        256
+      ],
+      "numel": 32768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2684822380542755,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005248919610054263,
+      "uniform_half_width": 5.248919610054262e-05,
+      "reference": "mask_decoder.transformer.layers.0.cross_attn_image_to_token.q_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.cross_attn_image_to_token.q_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.cross_attn_image_to_token.q_proj.bias",
+      "kind": "bias",
+      "shape": [
+        128
+      ],
+      "numel": 128,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2684822380542755,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005248919610054263,
+      "uniform_half_width": 5.248919610054262e-05,
+      "reference": "mask_decoder.transformer.layers.0.cross_attn_image_to_token.q_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.cross_attn_image_to_token.q_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.cross_attn_image_to_token.k_proj.weight",
+      "kind": "weight",
+      "shape": [
+        128,
+        256
+      ],
+      "numel": 32768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.23494325578212738,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004593221031908649,
+      "uniform_half_width": 4.593221031908649e-05,
+      "reference": "mask_decoder.transformer.layers.0.cross_attn_image_to_token.k_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.cross_attn_image_to_token.k_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.cross_attn_image_to_token.k_proj.bias",
+      "kind": "bias",
+      "shape": [
+        128
+      ],
+      "numel": 128,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.23494325578212738,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004593221031908649,
+      "uniform_half_width": 4.593221031908649e-05,
+      "reference": "mask_decoder.transformer.layers.0.cross_attn_image_to_token.k_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.cross_attn_image_to_token.k_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.cross_attn_image_to_token.v_proj.weight",
+      "kind": "weight",
+      "shape": [
+        128,
+        256
+      ],
+      "numel": 32768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.20150983333587646,
+      "reference_bits": 10,
+      "reference_lsb": 0.00039395861844746134,
+      "uniform_half_width": 3.9395861844746134e-05,
+      "reference": "mask_decoder.transformer.layers.0.cross_attn_image_to_token.v_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.cross_attn_image_to_token.v_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.cross_attn_image_to_token.v_proj.bias",
+      "kind": "bias",
+      "shape": [
+        128
+      ],
+      "numel": 128,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.20150983333587646,
+      "reference_bits": 10,
+      "reference_lsb": 0.00039395861844746134,
+      "uniform_half_width": 3.9395861844746134e-05,
+      "reference": "mask_decoder.transformer.layers.0.cross_attn_image_to_token.v_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.cross_attn_image_to_token.v_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.cross_attn_image_to_token.o_proj.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        128
+      ],
+      "numel": 32768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.24797146022319794,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004847926886084026,
+      "uniform_half_width": 4.847926886084026e-05,
+      "reference": "mask_decoder.transformer.layers.0.cross_attn_image_to_token.o_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.cross_attn_image_to_token.o_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.cross_attn_image_to_token.o_proj.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.24797146022319794,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004847926886084026,
+      "uniform_half_width": 4.847926886084026e-05,
+      "reference": "mask_decoder.transformer.layers.0.cross_attn_image_to_token.o_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.0.cross_attn_image_to_token.o_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.self_attn.q_proj.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.15762458741664886,
+      "reference_bits": 10,
+      "reference_lsb": 0.00030816146122512,
+      "uniform_half_width": 3.0816146122511997e-05,
+      "reference": "mask_decoder.transformer.layers.1.self_attn.q_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.self_attn.q_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.self_attn.q_proj.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.15762458741664886,
+      "reference_bits": 10,
+      "reference_lsb": 0.00030816146122512,
+      "uniform_half_width": 3.0816146122511997e-05,
+      "reference": "mask_decoder.transformer.layers.1.self_attn.q_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.self_attn.q_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.self_attn.k_proj.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.14420099556446075,
+      "reference_bits": 10,
+      "reference_lsb": 0.00028191787989141886,
+      "uniform_half_width": 2.819178798914189e-05,
+      "reference": "mask_decoder.transformer.layers.1.self_attn.k_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.self_attn.k_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.self_attn.k_proj.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.14420099556446075,
+      "reference_bits": 10,
+      "reference_lsb": 0.00028191787989141886,
+      "uniform_half_width": 2.819178798914189e-05,
+      "reference": "mask_decoder.transformer.layers.1.self_attn.k_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.self_attn.k_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.self_attn.v_proj.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.14859704673290253,
+      "reference_bits": 10,
+      "reference_lsb": 0.00029051231032825516,
+      "uniform_half_width": 2.9051231032825517e-05,
+      "reference": "mask_decoder.transformer.layers.1.self_attn.v_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.self_attn.v_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.self_attn.v_proj.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.14859704673290253,
+      "reference_bits": 10,
+      "reference_lsb": 0.00029051231032825516,
+      "uniform_half_width": 2.9051231032825517e-05,
+      "reference": "mask_decoder.transformer.layers.1.self_attn.v_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.self_attn.v_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.self_attn.o_proj.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.38250452280044556,
+      "reference_bits": 10,
+      "reference_lsb": 0.000747809428739874,
+      "uniform_half_width": 7.47809428739874e-05,
+      "reference": "mask_decoder.transformer.layers.1.self_attn.o_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.self_attn.o_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.self_attn.o_proj.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.38250452280044556,
+      "reference_bits": 10,
+      "reference_lsb": 0.000747809428739874,
+      "uniform_half_width": 7.47809428739874e-05,
+      "reference": "mask_decoder.transformer.layers.1.self_attn.o_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.self_attn.o_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.layer_norm1.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.5121115446090698,
+      "reference_bits": 10,
+      "reference_lsb": 0.0029562298037322968,
+      "uniform_half_width": 0.0002956229803732297,
+      "reference": "mask_decoder.transformer.layers.1.layer_norm1.weight (norm gamma)",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.layer_norm1.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.cross_attn_token_to_image.q_proj.weight",
+      "kind": "weight",
+      "shape": [
+        128,
+        256
+      ],
+      "numel": 32768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.30204179883003235,
+      "reference_bits": 10,
+      "reference_lsb": 0.000590502050498597,
+      "uniform_half_width": 5.90502050498597e-05,
+      "reference": "mask_decoder.transformer.layers.1.cross_attn_token_to_image.q_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.cross_attn_token_to_image.q_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.cross_attn_token_to_image.q_proj.bias",
+      "kind": "bias",
+      "shape": [
+        128
+      ],
+      "numel": 128,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.30204179883003235,
+      "reference_bits": 10,
+      "reference_lsb": 0.000590502050498597,
+      "uniform_half_width": 5.90502050498597e-05,
+      "reference": "mask_decoder.transformer.layers.1.cross_attn_token_to_image.q_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.cross_attn_token_to_image.q_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.cross_attn_token_to_image.k_proj.weight",
+      "kind": "weight",
+      "shape": [
+        128,
+        256
+      ],
+      "numel": 32768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.49620386958122253,
+      "reference_bits": 10,
+      "reference_lsb": 0.0009700955417032698,
+      "uniform_half_width": 9.700955417032698e-05,
+      "reference": "mask_decoder.transformer.layers.1.cross_attn_token_to_image.k_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.cross_attn_token_to_image.k_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.cross_attn_token_to_image.k_proj.bias",
+      "kind": "bias",
+      "shape": [
+        128
+      ],
+      "numel": 128,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.49620386958122253,
+      "reference_bits": 10,
+      "reference_lsb": 0.0009700955417032698,
+      "uniform_half_width": 9.700955417032698e-05,
+      "reference": "mask_decoder.transformer.layers.1.cross_attn_token_to_image.k_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.cross_attn_token_to_image.k_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.cross_attn_token_to_image.v_proj.weight",
+      "kind": "weight",
+      "shape": [
+        128,
+        256
+      ],
+      "numel": 32768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.24854940176010132,
+      "reference_bits": 10,
+      "reference_lsb": 0.00048592258408621956,
+      "uniform_half_width": 4.859225840862196e-05,
+      "reference": "mask_decoder.transformer.layers.1.cross_attn_token_to_image.v_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.cross_attn_token_to_image.v_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.cross_attn_token_to_image.v_proj.bias",
+      "kind": "bias",
+      "shape": [
+        128
+      ],
+      "numel": 128,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.24854940176010132,
+      "reference_bits": 10,
+      "reference_lsb": 0.00048592258408621956,
+      "uniform_half_width": 4.859225840862196e-05,
+      "reference": "mask_decoder.transformer.layers.1.cross_attn_token_to_image.v_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.cross_attn_token_to_image.v_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.cross_attn_token_to_image.o_proj.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        128
+      ],
+      "numel": 32768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.19560618698596954,
+      "reference_bits": 10,
+      "reference_lsb": 0.00038241678785135784,
+      "uniform_half_width": 3.824167878513579e-05,
+      "reference": "mask_decoder.transformer.layers.1.cross_attn_token_to_image.o_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.cross_attn_token_to_image.o_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.cross_attn_token_to_image.o_proj.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.19560618698596954,
+      "reference_bits": 10,
+      "reference_lsb": 0.00038241678785135784,
+      "uniform_half_width": 3.824167878513579e-05,
+      "reference": "mask_decoder.transformer.layers.1.cross_attn_token_to_image.o_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.cross_attn_token_to_image.o_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.layer_norm2.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.116805076599121,
+      "reference_bits": 10,
+      "reference_lsb": 0.0041384263472123576,
+      "uniform_half_width": 0.0004138426347212358,
+      "reference": "mask_decoder.transformer.layers.1.layer_norm2.weight (norm gamma)",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.layer_norm2.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.mlp.proj_in.weight",
+      "kind": "weight",
+      "shape": [
+        2048,
+        256
+      ],
+      "numel": 524288,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.20327414572238922,
+      "reference_bits": 10,
+      "reference_lsb": 0.00039740790952568763,
+      "uniform_half_width": 3.974079095256876e-05,
+      "reference": "mask_decoder.transformer.layers.1.mlp.proj_in.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.mlp.proj_in.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.mlp.proj_in.bias",
+      "kind": "bias",
+      "shape": [
+        2048
+      ],
+      "numel": 2048,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.20327414572238922,
+      "reference_bits": 10,
+      "reference_lsb": 0.00039740790952568763,
+      "uniform_half_width": 3.974079095256876e-05,
+      "reference": "mask_decoder.transformer.layers.1.mlp.proj_in.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.mlp.proj_in.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.mlp.proj_out.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        2048
+      ],
+      "numel": 524288,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.40384823083877563,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007895371081891997,
+      "uniform_half_width": 7.895371081891996e-05,
+      "reference": "mask_decoder.transformer.layers.1.mlp.proj_out.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.mlp.proj_out.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.mlp.proj_out.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.40384823083877563,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007895371081891997,
+      "uniform_half_width": 7.895371081891996e-05,
+      "reference": "mask_decoder.transformer.layers.1.mlp.proj_out.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.mlp.proj_out.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.layer_norm3.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.246626377105713,
+      "reference_bits": 10,
+      "reference_lsb": 0.004392231431291717,
+      "uniform_half_width": 0.00043922314312917163,
+      "reference": "mask_decoder.transformer.layers.1.layer_norm3.weight (norm gamma)",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.layer_norm3.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.layer_norm4.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 3.39005970954895,
+      "reference_bits": 10,
+      "reference_lsb": 0.006627682716615738,
+      "uniform_half_width": 0.0006627682716615739,
+      "reference": "mask_decoder.transformer.layers.1.layer_norm4.weight (norm gamma)",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.layer_norm4.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.cross_attn_image_to_token.q_proj.weight",
+      "kind": "weight",
+      "shape": [
+        128,
+        256
+      ],
+      "numel": 32768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.34361204504966736,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006717733041049215,
+      "uniform_half_width": 6.717733041049215e-05,
+      "reference": "mask_decoder.transformer.layers.1.cross_attn_image_to_token.q_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.cross_attn_image_to_token.q_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.cross_attn_image_to_token.q_proj.bias",
+      "kind": "bias",
+      "shape": [
+        128
+      ],
+      "numel": 128,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.34361204504966736,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006717733041049215,
+      "uniform_half_width": 6.717733041049215e-05,
+      "reference": "mask_decoder.transformer.layers.1.cross_attn_image_to_token.q_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.cross_attn_image_to_token.q_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.cross_attn_image_to_token.k_proj.weight",
+      "kind": "weight",
+      "shape": [
+        128,
+        256
+      ],
+      "numel": 32768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2990235686302185,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005846013071949531,
+      "uniform_half_width": 5.8460130719495306e-05,
+      "reference": "mask_decoder.transformer.layers.1.cross_attn_image_to_token.k_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.cross_attn_image_to_token.k_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.cross_attn_image_to_token.k_proj.bias",
+      "kind": "bias",
+      "shape": [
+        128
+      ],
+      "numel": 128,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2990235686302185,
+      "reference_bits": 10,
+      "reference_lsb": 0.0005846013071949531,
+      "uniform_half_width": 5.8460130719495306e-05,
+      "reference": "mask_decoder.transformer.layers.1.cross_attn_image_to_token.k_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.cross_attn_image_to_token.k_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.cross_attn_image_to_token.v_proj.weight",
+      "kind": "weight",
+      "shape": [
+        128,
+        256
+      ],
+      "numel": 32768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2047300487756729,
+      "reference_bits": 10,
+      "reference_lsb": 0.00040025424980581216,
+      "uniform_half_width": 4.0025424980581214e-05,
+      "reference": "mask_decoder.transformer.layers.1.cross_attn_image_to_token.v_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.cross_attn_image_to_token.v_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.cross_attn_image_to_token.v_proj.bias",
+      "kind": "bias",
+      "shape": [
+        128
+      ],
+      "numel": 128,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2047300487756729,
+      "reference_bits": 10,
+      "reference_lsb": 0.00040025424980581216,
+      "uniform_half_width": 4.0025424980581214e-05,
+      "reference": "mask_decoder.transformer.layers.1.cross_attn_image_to_token.v_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.cross_attn_image_to_token.v_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.cross_attn_image_to_token.o_proj.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        128
+      ],
+      "numel": 32768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2848174571990967,
+      "reference_bits": 10,
+      "reference_lsb": 0.000556827873312017,
+      "uniform_half_width": 5.56827873312017e-05,
+      "reference": "mask_decoder.transformer.layers.1.cross_attn_image_to_token.o_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.cross_attn_image_to_token.o_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.cross_attn_image_to_token.o_proj.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2848174571990967,
+      "reference_bits": 10,
+      "reference_lsb": 0.000556827873312017,
+      "uniform_half_width": 5.56827873312017e-05,
+      "reference": "mask_decoder.transformer.layers.1.cross_attn_image_to_token.o_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.layers.1.cross_attn_image_to_token.o_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.final_attn_token_to_image.q_proj.weight",
+      "kind": "weight",
+      "shape": [
+        128,
+        256
+      ],
+      "numel": 32768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.18834850192070007,
+      "reference_bits": 10,
+      "reference_lsb": 0.00036822776524086037,
+      "uniform_half_width": 3.6822776524086034e-05,
+      "reference": "mask_decoder.transformer.final_attn_token_to_image.q_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.final_attn_token_to_image.q_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.final_attn_token_to_image.q_proj.bias",
+      "kind": "bias",
+      "shape": [
+        128
+      ],
+      "numel": 128,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.18834850192070007,
+      "reference_bits": 10,
+      "reference_lsb": 0.00036822776524086037,
+      "uniform_half_width": 3.6822776524086034e-05,
+      "reference": "mask_decoder.transformer.final_attn_token_to_image.q_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.final_attn_token_to_image.q_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.final_attn_token_to_image.k_proj.weight",
+      "kind": "weight",
+      "shape": [
+        128,
+        256
+      ],
+      "numel": 32768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.25119614601135254,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004910970596507381,
+      "uniform_half_width": 4.910970596507381e-05,
+      "reference": "mask_decoder.transformer.final_attn_token_to_image.k_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.final_attn_token_to_image.k_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.final_attn_token_to_image.k_proj.bias",
+      "kind": "bias",
+      "shape": [
+        128
+      ],
+      "numel": 128,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.25119614601135254,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004910970596507381,
+      "uniform_half_width": 4.910970596507381e-05,
+      "reference": "mask_decoder.transformer.final_attn_token_to_image.k_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.final_attn_token_to_image.k_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.final_attn_token_to_image.v_proj.weight",
+      "kind": "weight",
+      "shape": [
+        128,
+        256
+      ],
+      "numel": 32768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2025233805179596,
+      "reference_bits": 10,
+      "reference_lsb": 0.00039594013786502366,
+      "uniform_half_width": 3.959401378650236e-05,
+      "reference": "mask_decoder.transformer.final_attn_token_to_image.v_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.final_attn_token_to_image.v_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.final_attn_token_to_image.v_proj.bias",
+      "kind": "bias",
+      "shape": [
+        128
+      ],
+      "numel": 128,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2025233805179596,
+      "reference_bits": 10,
+      "reference_lsb": 0.00039594013786502366,
+      "uniform_half_width": 3.959401378650236e-05,
+      "reference": "mask_decoder.transformer.final_attn_token_to_image.v_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.final_attn_token_to_image.v_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.final_attn_token_to_image.o_proj.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        128
+      ],
+      "numel": 32768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.1835632026195526,
+      "reference_bits": 10,
+      "reference_lsb": 0.00035887234138719964,
+      "uniform_half_width": 3.5887234138719965e-05,
+      "reference": "mask_decoder.transformer.final_attn_token_to_image.o_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.final_attn_token_to_image.o_proj.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.final_attn_token_to_image.o_proj.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.1835632026195526,
+      "reference_bits": 10,
+      "reference_lsb": 0.00035887234138719964,
+      "uniform_half_width": 3.5887234138719965e-05,
+      "reference": "mask_decoder.transformer.final_attn_token_to_image.o_proj.weight",
+      "aliases": [
+        "mask_decoder.transformer.final_attn_token_to_image.o_proj.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.transformer.layer_norm_final_attn.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 3.8647518157958984,
+      "reference_bits": 10,
+      "reference_lsb": 0.0075557220250164195,
+      "uniform_half_width": 0.0007555722025016419,
+      "reference": "mask_decoder.transformer.layer_norm_final_attn.weight (norm gamma)",
+      "aliases": [
+        "mask_decoder.transformer.layer_norm_final_attn.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.upscale_conv1.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        64,
+        2,
+        2
+      ],
+      "numel": 65536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.16980977356433868,
+      "reference_bits": 10,
+      "reference_lsb": 0.00033198391703683026,
+      "uniform_half_width": 3.319839170368303e-05,
+      "reference": "mask_decoder.upscale_conv1.weight",
+      "aliases": [
+        "mask_decoder.upscale_conv1.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.upscale_conv1.bias",
+      "kind": "bias",
+      "shape": [
+        64
+      ],
+      "numel": 64,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.16980977356433868,
+      "reference_bits": 10,
+      "reference_lsb": 0.00033198391703683026,
+      "uniform_half_width": 3.319839170368303e-05,
+      "reference": "mask_decoder.upscale_conv1.weight",
+      "aliases": [
+        "mask_decoder.upscale_conv1.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.upscale_conv2.weight",
+      "kind": "weight",
+      "shape": [
+        64,
+        32,
+        2,
+        2
+      ],
+      "numel": 8192,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4116472601890564,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008047844773979597,
+      "uniform_half_width": 8.047844773979597e-05,
+      "reference": "mask_decoder.upscale_conv2.weight",
+      "aliases": [
+        "mask_decoder.upscale_conv2.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.upscale_conv2.bias",
+      "kind": "bias",
+      "shape": [
+        32
+      ],
+      "numel": 32,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4116472601890564,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008047844773979597,
+      "uniform_half_width": 8.047844773979597e-05,
+      "reference": "mask_decoder.upscale_conv2.weight",
+      "aliases": [
+        "mask_decoder.upscale_conv2.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.upscale_layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        64
+      ],
+      "numel": 64,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.8548374772071838,
+      "reference_bits": 10,
+      "reference_lsb": 0.0016712365145790495,
+      "uniform_half_width": 0.00016712365145790496,
+      "reference": "mask_decoder.upscale_layer_norm.weight (norm gamma)",
+      "aliases": [
+        "mask_decoder.upscale_layer_norm.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.output_hypernetworks_mlps.0.proj_in.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4737703800201416,
+      "reference_bits": 10,
+      "reference_lsb": 0.0009262373020921635,
+      "uniform_half_width": 9.262373020921635e-05,
+      "reference": "mask_decoder.output_hypernetworks_mlps.0.proj_in.weight",
+      "aliases": [
+        "mask_decoder.output_hypernetworks_mlps.0.proj_in.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.output_hypernetworks_mlps.0.proj_in.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4737703800201416,
+      "reference_bits": 10,
+      "reference_lsb": 0.0009262373020921635,
+      "uniform_half_width": 9.262373020921635e-05,
+      "reference": "mask_decoder.output_hypernetworks_mlps.0.proj_in.weight",
+      "aliases": [
+        "mask_decoder.output_hypernetworks_mlps.0.proj_in.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.output_hypernetworks_mlps.0.proj_out.weight",
+      "kind": "weight",
+      "shape": [
+        32,
+        256
+      ],
+      "numel": 8192,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.42298468947410583,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008269495395388188,
+      "uniform_half_width": 8.269495395388189e-05,
+      "reference": "mask_decoder.output_hypernetworks_mlps.0.proj_out.weight",
+      "aliases": [
+        "mask_decoder.output_hypernetworks_mlps.0.proj_out.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.output_hypernetworks_mlps.0.proj_out.bias",
+      "kind": "bias",
+      "shape": [
+        32
+      ],
+      "numel": 32,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.42298468947410583,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008269495395388188,
+      "uniform_half_width": 8.269495395388189e-05,
+      "reference": "mask_decoder.output_hypernetworks_mlps.0.proj_out.weight",
+      "aliases": [
+        "mask_decoder.output_hypernetworks_mlps.0.proj_out.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.output_hypernetworks_mlps.0.layers.0.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4947942793369293,
+      "reference_bits": 10,
+      "reference_lsb": 0.0009673397445492264,
+      "uniform_half_width": 9.673397445492265e-05,
+      "reference": "mask_decoder.output_hypernetworks_mlps.0.layers.0.weight",
+      "aliases": [
+        "mask_decoder.output_hypernetworks_mlps.0.layers.0.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.output_hypernetworks_mlps.0.layers.0.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4947942793369293,
+      "reference_bits": 10,
+      "reference_lsb": 0.0009673397445492264,
+      "uniform_half_width": 9.673397445492265e-05,
+      "reference": "mask_decoder.output_hypernetworks_mlps.0.layers.0.weight",
+      "aliases": [
+        "mask_decoder.output_hypernetworks_mlps.0.layers.0.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.output_hypernetworks_mlps.1.proj_in.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.24764448404312134,
+      "reference_bits": 10,
+      "reference_lsb": 0.00048415343898948455,
+      "uniform_half_width": 4.841534389894845e-05,
+      "reference": "mask_decoder.output_hypernetworks_mlps.1.proj_in.weight",
+      "aliases": [
+        "mask_decoder.output_hypernetworks_mlps.1.proj_in.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.output_hypernetworks_mlps.1.proj_in.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.24764448404312134,
+      "reference_bits": 10,
+      "reference_lsb": 0.00048415343898948455,
+      "uniform_half_width": 4.841534389894845e-05,
+      "reference": "mask_decoder.output_hypernetworks_mlps.1.proj_in.weight",
+      "aliases": [
+        "mask_decoder.output_hypernetworks_mlps.1.proj_in.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.output_hypernetworks_mlps.1.proj_out.weight",
+      "kind": "weight",
+      "shape": [
+        32,
+        256
+      ],
+      "numel": 8192,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5714163780212402,
+      "reference_bits": 10,
+      "reference_lsb": 0.0011171385689564815,
+      "uniform_half_width": 0.00011171385689564814,
+      "reference": "mask_decoder.output_hypernetworks_mlps.1.proj_out.weight",
+      "aliases": [
+        "mask_decoder.output_hypernetworks_mlps.1.proj_out.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.output_hypernetworks_mlps.1.proj_out.bias",
+      "kind": "bias",
+      "shape": [
+        32
+      ],
+      "numel": 32,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5714163780212402,
+      "reference_bits": 10,
+      "reference_lsb": 0.0011171385689564815,
+      "uniform_half_width": 0.00011171385689564814,
+      "reference": "mask_decoder.output_hypernetworks_mlps.1.proj_out.weight",
+      "aliases": [
+        "mask_decoder.output_hypernetworks_mlps.1.proj_out.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.output_hypernetworks_mlps.1.layers.0.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.41165420413017273,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008047980530404159,
+      "uniform_half_width": 8.047980530404159e-05,
+      "reference": "mask_decoder.output_hypernetworks_mlps.1.layers.0.weight",
+      "aliases": [
+        "mask_decoder.output_hypernetworks_mlps.1.layers.0.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.output_hypernetworks_mlps.1.layers.0.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.41165420413017273,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008047980530404159,
+      "uniform_half_width": 8.047980530404159e-05,
+      "reference": "mask_decoder.output_hypernetworks_mlps.1.layers.0.weight",
+      "aliases": [
+        "mask_decoder.output_hypernetworks_mlps.1.layers.0.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.output_hypernetworks_mlps.2.proj_in.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.22295543551445007,
+      "reference_bits": 10,
+      "reference_lsb": 0.00043588550442707737,
+      "uniform_half_width": 4.3588550442707734e-05,
+      "reference": "mask_decoder.output_hypernetworks_mlps.2.proj_in.weight",
+      "aliases": [
+        "mask_decoder.output_hypernetworks_mlps.2.proj_in.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.output_hypernetworks_mlps.2.proj_in.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.22295543551445007,
+      "reference_bits": 10,
+      "reference_lsb": 0.00043588550442707737,
+      "uniform_half_width": 4.3588550442707734e-05,
+      "reference": "mask_decoder.output_hypernetworks_mlps.2.proj_in.weight",
+      "aliases": [
+        "mask_decoder.output_hypernetworks_mlps.2.proj_in.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.output_hypernetworks_mlps.2.proj_out.weight",
+      "kind": "weight",
+      "shape": [
+        32,
+        256
+      ],
+      "numel": 8192,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.27697962522506714,
+      "reference_bits": 10,
+      "reference_lsb": 0.00054150464364627,
+      "uniform_half_width": 5.415046436462701e-05,
+      "reference": "mask_decoder.output_hypernetworks_mlps.2.proj_out.weight",
+      "aliases": [
+        "mask_decoder.output_hypernetworks_mlps.2.proj_out.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.output_hypernetworks_mlps.2.proj_out.bias",
+      "kind": "bias",
+      "shape": [
+        32
+      ],
+      "numel": 32,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.27697962522506714,
+      "reference_bits": 10,
+      "reference_lsb": 0.00054150464364627,
+      "uniform_half_width": 5.415046436462701e-05,
+      "reference": "mask_decoder.output_hypernetworks_mlps.2.proj_out.weight",
+      "aliases": [
+        "mask_decoder.output_hypernetworks_mlps.2.proj_out.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.output_hypernetworks_mlps.2.layers.0.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.35699954628944397,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006979463270565864,
+      "uniform_half_width": 6.979463270565865e-05,
+      "reference": "mask_decoder.output_hypernetworks_mlps.2.layers.0.weight",
+      "aliases": [
+        "mask_decoder.output_hypernetworks_mlps.2.layers.0.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.output_hypernetworks_mlps.2.layers.0.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.35699954628944397,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006979463270565864,
+      "uniform_half_width": 6.979463270565865e-05,
+      "reference": "mask_decoder.output_hypernetworks_mlps.2.layers.0.weight",
+      "aliases": [
+        "mask_decoder.output_hypernetworks_mlps.2.layers.0.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.output_hypernetworks_mlps.3.proj_in.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2182474434375763,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004266812188417914,
+      "uniform_half_width": 4.266812188417914e-05,
+      "reference": "mask_decoder.output_hypernetworks_mlps.3.proj_in.weight",
+      "aliases": [
+        "mask_decoder.output_hypernetworks_mlps.3.proj_in.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.output_hypernetworks_mlps.3.proj_in.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.2182474434375763,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004266812188417914,
+      "uniform_half_width": 4.266812188417914e-05,
+      "reference": "mask_decoder.output_hypernetworks_mlps.3.proj_in.weight",
+      "aliases": [
+        "mask_decoder.output_hypernetworks_mlps.3.proj_in.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.output_hypernetworks_mlps.3.proj_out.weight",
+      "kind": "weight",
+      "shape": [
+        32,
+        256
+      ],
+      "numel": 8192,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3123248219490051,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006106057125102739,
+      "uniform_half_width": 6.10605712510274e-05,
+      "reference": "mask_decoder.output_hypernetworks_mlps.3.proj_out.weight",
+      "aliases": [
+        "mask_decoder.output_hypernetworks_mlps.3.proj_out.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.output_hypernetworks_mlps.3.proj_out.bias",
+      "kind": "bias",
+      "shape": [
+        32
+      ],
+      "numel": 32,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3123248219490051,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006106057125102739,
+      "uniform_half_width": 6.10605712510274e-05,
+      "reference": "mask_decoder.output_hypernetworks_mlps.3.proj_out.weight",
+      "aliases": [
+        "mask_decoder.output_hypernetworks_mlps.3.proj_out.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.output_hypernetworks_mlps.3.layers.0.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.40644371509552,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007946113687106941,
+      "uniform_half_width": 7.946113687106941e-05,
+      "reference": "mask_decoder.output_hypernetworks_mlps.3.layers.0.weight",
+      "aliases": [
+        "mask_decoder.output_hypernetworks_mlps.3.layers.0.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.output_hypernetworks_mlps.3.layers.0.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.40644371509552,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007946113687106941,
+      "uniform_half_width": 7.946113687106941e-05,
+      "reference": "mask_decoder.output_hypernetworks_mlps.3.layers.0.weight",
+      "aliases": [
+        "mask_decoder.output_hypernetworks_mlps.3.layers.0.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.iou_prediction_head.proj_in.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.24385330080986023,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004767415460603328,
+      "uniform_half_width": 4.767415460603328e-05,
+      "reference": "mask_decoder.iou_prediction_head.proj_in.weight",
+      "aliases": [
+        "mask_decoder.iou_prediction_head.proj_in.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.iou_prediction_head.proj_in.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.24385330080986023,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004767415460603328,
+      "uniform_half_width": 4.767415460603328e-05,
+      "reference": "mask_decoder.iou_prediction_head.proj_in.weight",
+      "aliases": [
+        "mask_decoder.iou_prediction_head.proj_in.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.iou_prediction_head.proj_out.weight",
+      "kind": "weight",
+      "shape": [
+        4,
+        256
+      ],
+      "numel": 1024,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.1361867189407349,
+      "reference_bits": 10,
+      "reference_lsb": 0.0022212839079975267,
+      "uniform_half_width": 0.00022212839079975265,
+      "reference": "mask_decoder.iou_prediction_head.proj_out.weight",
+      "aliases": [
+        "mask_decoder.iou_prediction_head.proj_out.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.iou_prediction_head.proj_out.bias",
+      "kind": "bias",
+      "shape": [
+        4
+      ],
+      "numel": 4,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.1361867189407349,
+      "reference_bits": 10,
+      "reference_lsb": 0.0022212839079975267,
+      "uniform_half_width": 0.00022212839079975265,
+      "reference": "mask_decoder.iou_prediction_head.proj_out.weight",
+      "aliases": [
+        "mask_decoder.iou_prediction_head.proj_out.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.iou_prediction_head.layers.0.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6066113710403442,
+      "reference_bits": 10,
+      "reference_lsb": 0.0011859459844386006,
+      "uniform_half_width": 0.00011859459844386007,
+      "reference": "mask_decoder.iou_prediction_head.layers.0.weight",
+      "aliases": [
+        "mask_decoder.iou_prediction_head.layers.0.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.iou_prediction_head.layers.0.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6066113710403442,
+      "reference_bits": 10,
+      "reference_lsb": 0.0011859459844386006,
+      "uniform_half_width": 0.00011859459844386007,
+      "reference": "mask_decoder.iou_prediction_head.layers.0.weight",
+      "aliases": [
+        "mask_decoder.iou_prediction_head.layers.0.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.conv_s0.weight",
+      "kind": "weight",
+      "shape": [
+        32,
+        256,
+        1,
+        1
+      ],
+      "numel": 8192,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.1960897594690323,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003833621886002586,
+      "uniform_half_width": 3.833621886002586e-05,
+      "reference": "mask_decoder.conv_s0.weight",
+      "aliases": [
+        "mask_decoder.conv_s0.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.conv_s0.bias",
+      "kind": "bias",
+      "shape": [
+        32
+      ],
+      "numel": 32,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.1960897594690323,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003833621886002586,
+      "uniform_half_width": 3.833621886002586e-05,
+      "reference": "mask_decoder.conv_s0.weight",
+      "aliases": [
+        "mask_decoder.conv_s0.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.conv_s1.weight",
+      "kind": "weight",
+      "shape": [
+        64,
+        256,
+        1,
+        1
+      ],
+      "numel": 16384,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.21177004277706146,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004140176789385366,
+      "uniform_half_width": 4.140176789385366e-05,
+      "reference": "mask_decoder.conv_s1.weight",
+      "aliases": [
+        "mask_decoder.conv_s1.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.conv_s1.bias",
+      "kind": "bias",
+      "shape": [
+        64
+      ],
+      "numel": 64,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.21177004277706146,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004140176789385366,
+      "uniform_half_width": 4.140176789385366e-05,
+      "reference": "mask_decoder.conv_s1.weight",
+      "aliases": [
+        "mask_decoder.conv_s1.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.pred_obj_score_head.proj_in.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.14793899655342102,
+      "reference_bits": 10,
+      "reference_lsb": 0.00028922579971343306,
+      "uniform_half_width": 2.892257997134331e-05,
+      "reference": "mask_decoder.pred_obj_score_head.proj_in.weight",
+      "aliases": [
+        "mask_decoder.pred_obj_score_head.proj_in.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.pred_obj_score_head.proj_in.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.14793899655342102,
+      "reference_bits": 10,
+      "reference_lsb": 0.00028922579971343306,
+      "uniform_half_width": 2.892257997134331e-05,
+      "reference": "mask_decoder.pred_obj_score_head.proj_in.weight",
+      "aliases": [
+        "mask_decoder.pred_obj_score_head.proj_in.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.pred_obj_score_head.proj_out.weight",
+      "kind": "weight",
+      "shape": [
+        1,
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.15384888648986816,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003007798367348351,
+      "uniform_half_width": 3.0077983673483512e-05,
+      "reference": "mask_decoder.pred_obj_score_head.proj_out.weight",
+      "aliases": [
+        "mask_decoder.pred_obj_score_head.proj_out.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.pred_obj_score_head.proj_out.bias",
+      "kind": "bias",
+      "shape": [
+        1
+      ],
+      "numel": 1,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.15384888648986816,
+      "reference_bits": 10,
+      "reference_lsb": 0.0003007798367348351,
+      "uniform_half_width": 3.0077983673483512e-05,
+      "reference": "mask_decoder.pred_obj_score_head.proj_out.weight",
+      "aliases": [
+        "mask_decoder.pred_obj_score_head.proj_out.bias"
+      ]
+    },
+    {
+      "name": "mask_decoder.pred_obj_score_head.layers.0.weight",
+      "kind": "weight",
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.19418734312057495,
+      "reference_bits": 10,
+      "reference_lsb": 0.00037964289955146616,
+      "uniform_half_width": 3.7964289955146615e-05,
+      "reference": "mask_decoder.pred_obj_score_head.layers.0.weight",
+      "aliases": [
+        "mask_decoder.pred_obj_score_head.layers.0.weight"
+      ]
+    },
+    {
+      "name": "mask_decoder.pred_obj_score_head.layers.0.bias",
+      "kind": "bias",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.19418734312057495,
+      "reference_bits": 10,
+      "reference_lsb": 0.00037964289955146616,
+      "uniform_half_width": 3.7964289955146615e-05,
+      "reference": "mask_decoder.pred_obj_score_head.layers.0.weight",
+      "aliases": [
+        "mask_decoder.pred_obj_score_head.layers.0.bias"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "name": "no_memory_embedding",
+      "shape": [
+        1,
+        1,
+        256
+      ],
+      "numel": 256,
+      "reason": "independent_no_memory_embedding_pending_review"
+    },
+    {
+      "name": "vision_encoder.backbone.pos_embed",
+      "shape": [
+        1,
+        96,
+        7,
+        7
+      ],
+      "numel": 4704,
+      "reason": "excluded_positional_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.pos_embed_window",
+      "shape": [
+        1,
+        96,
+        8,
+        8
+      ],
+      "numel": 6144,
+      "reason": "excluded_positional_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.0.layer_norm1.weight",
+      "shape": [
+        96
+      ],
+      "numel": 96,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.0.layer_norm2.weight",
+      "shape": [
+        96
+      ],
+      "numel": 96,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.1.layer_norm1.weight",
+      "shape": [
+        96
+      ],
+      "numel": 96,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.1.layer_norm2.weight",
+      "shape": [
+        192
+      ],
+      "numel": 192,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.2.layer_norm1.weight",
+      "shape": [
+        192
+      ],
+      "numel": 192,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.2.layer_norm2.weight",
+      "shape": [
+        192
+      ],
+      "numel": 192,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.3.layer_norm1.weight",
+      "shape": [
+        192
+      ],
+      "numel": 192,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.3.layer_norm2.weight",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.4.layer_norm1.weight",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.4.layer_norm2.weight",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.5.layer_norm1.weight",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.5.layer_norm2.weight",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.6.layer_norm1.weight",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.6.layer_norm2.weight",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.7.layer_norm1.weight",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.7.layer_norm2.weight",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.8.layer_norm1.weight",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.8.layer_norm2.weight",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.9.layer_norm1.weight",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.9.layer_norm2.weight",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.10.layer_norm1.weight",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.10.layer_norm2.weight",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.11.layer_norm1.weight",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.11.layer_norm2.weight",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.12.layer_norm1.weight",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.12.layer_norm2.weight",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.13.layer_norm1.weight",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.13.layer_norm2.weight",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.14.layer_norm1.weight",
+      "shape": [
+        384
+      ],
+      "numel": 384,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.14.layer_norm2.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.15.layer_norm1.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "vision_encoder.backbone.blocks.15.layer_norm2.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "prompt_encoder.mask_embed.layer_norm1.weight",
+      "shape": [
+        4
+      ],
+      "numel": 4,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "prompt_encoder.mask_embed.layer_norm2.weight",
+      "shape": [
+        16
+      ],
+      "numel": 16,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "prompt_encoder.no_mask_embed.weight",
+      "shape": [
+        1,
+        256
+      ],
+      "numel": 256,
+      "reason": "independent_embedding"
+    },
+    {
+      "name": "prompt_encoder.point_embed.weight",
+      "shape": [
+        4,
+        256
+      ],
+      "numel": 1024,
+      "reason": "independent_embedding"
+    },
+    {
+      "name": "prompt_encoder.not_a_point_embed.weight",
+      "shape": [
+        1,
+        256
+      ],
+      "numel": 256,
+      "reason": "independent_embedding"
+    },
+    {
+      "name": "mask_decoder.iou_token.weight",
+      "shape": [
+        1,
+        256
+      ],
+      "numel": 256,
+      "reason": "independent_embedding"
+    },
+    {
+      "name": "mask_decoder.mask_tokens.weight",
+      "shape": [
+        4,
+        256
+      ],
+      "numel": 1024,
+      "reason": "independent_embedding"
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.layer_norm1.weight",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.layer_norm2.weight",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.layer_norm3.weight",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "mask_decoder.transformer.layers.0.layer_norm4.weight",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.layer_norm1.weight",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.layer_norm2.weight",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.layer_norm3.weight",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "mask_decoder.transformer.layers.1.layer_norm4.weight",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "mask_decoder.transformer.layer_norm_final_attn.weight",
+      "shape": [
+        256
+      ],
+      "numel": 256,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "mask_decoder.upscale_layer_norm.weight",
+      "shape": [
+        64
+      ],
+      "numel": 64,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "mask_decoder.obj_score_token.weight",
+      "shape": [
+        1,
+        256
+      ],
+      "numel": 256,
+      "reason": "independent_embedding"
+    }
+  ]
+}
