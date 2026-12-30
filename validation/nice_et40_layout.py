@@ -1,6 +1,7 @@
 """Verify text-only compatibility against the two real Qwen indexes before weight transfer."""
 import fcntl
 import json
+import subprocess
 import os
 import re
 import shutil
@@ -88,6 +89,30 @@ def check_layout(n, result):
     result["state"]="layout_verified"
 
 
+def prepare_dependencies(job, art):
+    # Only this job imports these two pinned wheels. No shared venv writes.
+    import nice_plan_b_v12_shards36_40 as old
+    import nice_plan_b_v12 as b
+    deps=job/"isolated-qwen-runtime"
+    requirements=job/"qwen-wheels.txt"
+    pins={"transformers==5.3.0":"50ac8c89c3c7033444fb3f9f53138096b997ebb70d4b5e50a2e810bf12d3d29a",
+          "huggingface-hub==1.5.0":"c9c0b3ab95a777fc91666111f3b3ede71c0cdced3614c553a64e98920585c4ee"}
+    requirements.write_text("".join(k+" --hash=sha256:"+v+"\n" for k,v in pins.items()))
+    env=os.environ.copy()
+    env.update(CUDA_VISIBLE_DEVICES="",PIP_DISABLE_PIP_VERSION_CHECK="1",PYTHONDONTWRITEBYTECODE="1")
+    cmd=[str(old.PY),"-m","pip","install","--target",str(deps),"--no-deps",
+         "--no-compile","--only-binary=:all:","--require-hashes","--no-input","--retries","2",
+         "--timeout","35","-r",str(requirements)]
+    done=subprocess.run(cmd,env=env,capture_output=True,text=True,timeout=300)
+    reasons=[x for x in ("ReadTimeout","ProxyError","SSLError","No module named pip","403","404",
+                         "No matching distribution","THESE PACKAGES DO NOT MATCH","ConnectionError")
+             if x in done.stderr]
+    b.atom(art/"qwen_environment.json",dict(isolated=True,wheels=pins,returncode=done.returncode,
+                                            failure_classes=reasons))
+    require(done.returncode==0,"isolated runtime install failed")
+    return deps
+
+
 def main():
     import nice_plan_b_v12 as b
     job,art,token=audit.identity("layout")
@@ -96,6 +121,12 @@ def main():
         require(n in snaps.QWEN,"layout target")
         report=dict(state="blocked",weight_data_loaded=False,formal_rows_added=0)
         try:
+            deps=job/"isolated-qwen-runtime"
+            sys.path.insert(0,str(deps))
+            import transformers, huggingface_hub
+            require(transformers.__version__=="5.3.0" and huggingface_hub.__version__=="1.5.0"
+                    and all(deps in Path(x.__file__).resolve().parents for x in (transformers,huggingface_hub)),
+                    "runtime mismatch")
             check_layout(n,report)
         except Exception as exc:
             report.update(prep.diagnostics(exc))
@@ -107,6 +138,7 @@ def main():
         index_evidence(job.parent)
         report=dict(job_id=job.name,request_sha256=token,code_commit=os.environ["COTS_GIT_COMMIT"],
                     formal_rows_added=0,new_candidate_rows=0,stages={})
+        prepare_dependencies(job,art)
         for n in snaps.QWEN:
             report["stages"][n]=prep.run_child(Path(__file__),n,tmp,180,True)
         report["passed"]=all(x["state"]=="layout_verified" for x in report["stages"].values())
