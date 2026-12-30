@@ -4,7 +4,7 @@
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798665408.361204
+    "last_success_unix": 1798665532.7289627
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1941,9 +1941,9 @@
     }
   },
   "loadavg": [
-    0.2998046875,
-    0.28271484375,
-    0.30419921875
+    0.47412109375,
+    0.33837890625,
+    0.3193359375
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1798644310.5601122,
@@ -2236,9 +2236,9 @@
     }
   },
   "rest_publisher_health": {
-    "acknowledged": 0,
+    "acknowledged": 1,
     "archive_error": null,
-    "audit_checked_at": 1798665397.5373943,
+    "audit_checked_at": 1798665534.172821,
     "audit_error": null,
     "audit_pending": {
       "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36": 3,
@@ -2246,30 +2246,24 @@
       "nice-error-tolerance-plan-b-20261230-v12-repair-pilot-r3": 1,
       "nice-error-tolerance-plan-b-20261230-v12-repair-prepare-r1": 1
     },
-    "error_type": "rest_timeout",
-    "git_ack_total": 21928,
+    "error_type": "rest_unconfirmed",
+    "git_ack_total": 21933,
     "git_recovery_error": null,
     "initial_paths_remaining": 0,
     "live_pending": 2,
     "non_live_pending": 4,
-    "observed_at": 1798665420.2657151,
-    "oldest_non_live_sec": 135088.3,
+    "observed_at": 1798665545.8458803,
+    "oldest_non_live_sec": 135213.6,
     "outbox_count": 6,
     "rest_ack_total": 13,
     "rest_detail": {
-      "consecutive_failures": 26,
-      "detail": {
-        "errno": null,
-        "exception": "TimeoutError",
-        "kind": "timeout"
-      },
-      "observed_at": 1798663621.651931,
+      "observed_at": 1798665432.5009964,
       "operation": "read_compare_write",
-      "retry_after_sec": 1800,
-      "state": "error"
+      "retry_after_sec": 90,
+      "state": "unconfirmed"
     },
     "startup_pending": false,
-    "transport": "git_ack",
+    "transport": "git_with_rest_fallback",
     "verified_jobs": 31,
     "version": "0.6.4-git-primary"
   },
@@ -2279,7 +2273,7 @@
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798665428.5577035,
+  "timestamp": 1798665552.0723605,
   "transport": "git",
   "worker_exit": {
     "finished_at": 1798644364.6192055,
