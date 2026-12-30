@@ -1,20 +1,10 @@
 {
-  "active_job_count": 1,
-  "active_jobs": [
-    {
-      "exit_time": null,
-      "job_id": "nice-error-tolerance-plan-b-20261230-v12-repair-prepare-r1",
-      "kind": "other",
-      "live": true,
-      "returncode": null,
-      "state": "running",
-      "timestamp": 1798643333.1953316
-    }
-  ],
+  "active_job_count": 0,
+  "active_jobs": [],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798643348.402011
+    "last_success_unix": 1798643473.2332509
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1951,25 +1941,25 @@
     }
   },
   "loadavg": [
-    1.08935546875,
-    0.63818359375,
-    0.57080078125
+    1.48193359375,
+    0.92333984375,
+    0.6865234375
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1798643303.0111148,
-  "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1798643333.1953316,
+  "local_supervisor_state": "finished",
+  "local_supervisor_updated_at": 1798643423.9636576,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 5,
+  "outbox_count": 9,
   "recent_jobs": [
     {
-      "exit_time": null,
+      "exit_time": 1798643437.0777764,
       "job_id": "nice-error-tolerance-plan-b-20261230-v12-repair-prepare-r1",
       "kind": "other",
-      "live": true,
-      "returncode": null,
-      "state": "running",
-      "timestamp": 1798643333.1953316
+      "live": false,
+      "returncode": 0,
+      "state": "exited",
+      "timestamp": 1798643437.0777764
     },
     {
       "exit_time": 1798643169.7518268,
@@ -2246,48 +2236,54 @@
     }
   },
   "rest_publisher_health": {
-    "acknowledged": 7,
+    "acknowledged": 0,
     "archive_error": null,
-    "audit_checked_at": 1798643328.4146755,
+    "audit_checked_at": 1798643464.4406052,
     "audit_error": null,
     "audit_pending": {
-      "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36": 3
+      "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36": 3,
+      "nice-error-tolerance-plan-b-20261230-v12-repair-prepare-r1": 3
     },
     "error_type": "rest_timeout",
-    "git_ack_total": 21095,
+    "git_ack_total": 21109,
     "git_recovery_error": null,
     "initial_paths_remaining": 0,
-    "live_pending": 2,
-    "non_live_pending": 3,
-    "observed_at": 1798643344.5375056,
-    "oldest_non_live_sec": 113012.4,
-    "outbox_count": 5,
+    "live_pending": 3,
+    "non_live_pending": 6,
+    "observed_at": 1798643469.6830766,
+    "oldest_non_live_sec": 113137.8,
+    "outbox_count": 9,
     "rest_ack_total": 13,
     "rest_detail": {
-      "consecutive_failures": 15,
+      "consecutive_failures": 16,
       "detail": {
         "errno": null,
         "exception": "TimeoutError",
         "kind": "timeout"
       },
-      "observed_at": 1798641503.3268704,
+      "observed_at": 1798643373.0871315,
       "operation": "read_compare_write",
       "retry_after_sec": 1800,
       "state": "error"
     },
     "startup_pending": false,
-    "transport": "git_with_rest_fallback",
+    "transport": "git_ack",
     "verified_jobs": 27,
     "version": "0.6.4-git-primary"
   },
   "resume_audit": null,
-  "running_job": "nice-error-tolerance-plan-b-20261230-v12-repair-prepare-r1",
+  "running_job": null,
   "scheduler": null,
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798643354.5282393,
+  "timestamp": 1798643477.905473,
   "transport": "git",
-  "worker_exit": null,
-  "wrapper_identity_verified": true
+  "worker_exit": {
+    "finished_at": 1798643437.0777764,
+    "returncode": 0,
+    "stopped": false,
+    "timed_out": false
+  },
+  "wrapper_identity_verified": false
 }
