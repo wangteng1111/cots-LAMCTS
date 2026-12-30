@@ -3,18 +3,18 @@
   "active_jobs": [
     {
       "exit_time": null,
-      "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard38",
+      "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard40",
       "kind": "formal_shard",
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798640625.1676123
+      "timestamp": 1798640749.7226017
     }
   ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798640624.0822096
+    "last_success_unix": 1798640748.4552681
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1043,12 +1043,12 @@
   "gpu": [
     {
       "index": 0,
-      "memory_free_mb": 15243,
+      "memory_free_mb": 31528,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "70",
-      "utilization_pct": "100"
+      "temperature_c": "41",
+      "utilization_pct": "0"
     },
     {
       "index": 1,
@@ -1062,64 +1062,104 @@
   ],
   "gpu_error": null,
   "hostname": "aipss-Rack-Server",
-  "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard38",
+  "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard40",
   "job_kind": "formal_shard",
   "latest_formal": {
     "completion": null,
-    "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard38",
+    "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard40",
     "live": true,
     "resume_audit": {
       "existing_rows": 293117,
       "formal_ledger_read_only": true,
       "inherited_candidate_rows": 370000,
-      "previous_shard": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard37"
+      "previous_shard": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard39"
     },
     "scheduler": {
-      "deadline": 1798702581.3742416,
+      "deadline": 1798811719.7121944,
       "formal_ledger_read_only": true,
       "formal_rows_published": 293117,
-      "gpu": {
-        "0": {
-          "model": "mamba2",
-          "rows": 4990,
-          "sigma": 50,
-          "started": 1798531589.3792253,
-          "task_kind": "compute"
-        }
-      },
-      "timestamp": 1798640634.235757,
+      "gpu": {},
+      "timestamp": 1798640760.040764,
       "validation": {
         "anchor": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard34",
-        "architecture_rows": 4990,
+        "architecture_rows": 5000,
         "base_models_complete": 98,
-        "campaign_shard": 38,
+        "campaign_shard": 40,
         "candidate_base_complete": 40,
         "candidate_rows": 370000,
         "code_commit": "987d6d2ee2cdbfc4cc798549048746b40f4d45bb",
-        "completed": [],
-        "cpu_prepare": null,
+        "completed": [
+          "mamba2"
+        ],
+        "cpu_prepare": "llama32_3b",
         "formal_extension_rows": 15000,
         "formal_promotion": "none",
         "formal_rows": 293117,
         "formal_rows_added": 0,
-        "gpu": {
-          "0": {
-            "model": "mamba2",
-            "rows": 4990,
-            "sigma": 50,
-            "started": 1798531589.3792253,
-            "task_kind": "compute"
+        "gpu": {},
+        "inherited_candidate_rows": 370000,
+        "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard40",
+        "ledger": {
+          "mamba2": {
+            "digest": "3fcc6cc948de16fa8ef52a48d2ace7fd0bda32e9398361abefc2e4b1975c1c94",
+            "levels": {
+              "10": {
+                "finite": 1000,
+                "finite_mean_retention": 0.3708514733736731,
+                "mean_retention": 0.3708514733736731,
+                "n": 1000,
+                "numeric_failures": 0,
+                "retention_sum": 370.85147337367306,
+                "score_sum": 26.72697647330442
+              },
+              "20": {
+                "finite": 1000,
+                "finite_mean_retention": 0.0006163766690205207,
+                "mean_retention": 0.0006163766690205207,
+                "n": 1000,
+                "numeric_failures": 0,
+                "retention_sum": 0.6163766690205207,
+                "score_sum": 0.04442178584795837
+              },
+              "30": {
+                "finite": 1000,
+                "finite_mean_retention": 1.8033712216954085e-07,
+                "mean_retention": 1.8033712216954085e-07,
+                "n": 1000,
+                "numeric_failures": 0,
+                "retention_sum": 0.00018033712216954085,
+                "score_sum": 1.2996755756804563e-05
+              },
+              "40": {
+                "finite": 1000,
+                "finite_mean_retention": 1.129977957333081e-08,
+                "mean_retention": 1.129977957333081e-08,
+                "n": 1000,
+                "numeric_failures": 0,
+                "retention_sum": 1.129977957333081e-05,
+                "score_sum": 8.14366301588429e-07
+              },
+              "50": {
+                "finite": 1000,
+                "finite_mean_retention": 2.287027536291208e-08,
+                "mean_retention": 2.287027536291208e-08,
+                "n": 1000,
+                "numeric_failures": 0,
+                "retention_sum": 2.287027536291208e-05,
+                "score_sum": 1.6482429097609114e-06
+              }
+            },
+            "numeric_failures": 0,
+            "protocol": "ET38-fixed-recurrence",
+            "rows": 5000
           }
         },
-        "inherited_candidate_rows": 370000,
-        "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard38",
-        "ledger": {},
         "ledger_verified": false,
         "new_candidate_rows": 0,
         "phase": "non_detection",
-        "planned_candidate_rows": 15000,
+        "planned_candidate_rows": 55000,
         "remaining_base_rows": 171883,
-        "revision": "38",
+        "revision": "40",
         "states": {
           "coat": {
             "formal_rows_added": 0,
@@ -1173,14 +1213,13 @@
             "state": "access_denied"
           },
           "gemma2_9b": {
-            "bytes": 36988731516,
-            "revision": "33c193028431c2fde6c6e51f29e6f17b60cbfac6",
-            "shard": 36,
-            "state": "metadata_only"
+            "http": 401,
+            "shard": 40,
+            "state": "access_denied"
           },
           "gemma3_12b": {
-            "http": 401,
-            "shard": 36,
+            "reason": "no newly verified local snapshot",
+            "shard": 40,
             "state": "access_denied"
           },
           "gemma3_1b": {
@@ -1241,8 +1280,8 @@
             "state": "blocked"
           },
           "gemma3_4b": {
-            "http": 401,
-            "shard": 36,
+            "reason": "no newly verified local snapshot",
+            "shard": 40,
             "state": "access_denied"
           },
           "levit": {
@@ -1252,23 +1291,23 @@
             "state": "diagnosed"
           },
           "llama31_8b": {
-            "http": 401,
-            "shard": 36,
+            "reason": "no newly verified local snapshot",
+            "shard": 40,
             "state": "access_denied"
           },
           "llama32_1b": {
             "http": 401,
-            "shard": 37,
+            "shard": 40,
             "state": "access_denied"
           },
           "llama32_3b": {
-            "reason": "no newly verified local snapshot",
-            "shard": 37,
-            "state": "access_denied"
+            "shard": 40,
+            "state": "prepare"
           },
           "mamba2": {
+            "rows": 5000,
             "shard": 38,
-            "state": "compute"
+            "state": "complete"
           },
           "modernbert": {
             "formal_rows_added": 0,
@@ -1464,30 +1503,48 @@
             "state": "blocked"
           }
         },
-        "timestamp": 1798640634.235757
+        "timestamp": 1798640760.040764
       }
     }
   },
   "loadavg": [
-    1.775390625,
-    1.6259765625,
-    1.56982421875
+    1.4873046875,
+    1.5478515625,
+    1.54541015625
   ],
   "local_receipt_present": true,
-  "local_supervisor_started_at": 1798531581.1664793,
+  "local_supervisor_started_at": 1798640719.5075657,
   "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1798640625.1676123,
+  "local_supervisor_updated_at": 1798640749.7226017,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 9,
+  "outbox_count": 29,
   "recent_jobs": [
     {
       "exit_time": null,
-      "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard38",
+      "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard40",
       "kind": "formal_shard",
       "live": true,
       "returncode": null,
       "state": "running",
-      "timestamp": 1798640625.1676123
+      "timestamp": 1798640749.7226017
+    },
+    {
+      "exit_time": 1798640717.2194097,
+      "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard39",
+      "kind": "formal_shard",
+      "live": false,
+      "returncode": 1,
+      "state": "exited",
+      "timestamp": 1798640717.2194097
+    },
+    {
+      "exit_time": 1798640714.7221212,
+      "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard38",
+      "kind": "formal_shard",
+      "live": false,
+      "returncode": 1,
+      "state": "exited",
+      "timestamp": 1798640714.7221212
     },
     {
       "exit_time": 1798531579.1660328,
@@ -1533,24 +1590,6 @@
       "returncode": 0,
       "state": "exited",
       "timestamp": 1798364621.0653222
-    },
-    {
-      "exit_time": 1798359813.6419885,
-      "job_id": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard32",
-      "kind": "formal_shard",
-      "live": false,
-      "returncode": 0,
-      "state": "exited",
-      "timestamp": 1798359813.6419885
-    },
-    {
-      "exit_time": 1798354734.158386,
-      "job_id": "nice-error-tolerance-plan-b-20261225-v12-adaptive-shard31",
-      "kind": "formal_shard",
-      "live": false,
-      "returncode": 1,
-      "state": "exited",
-      "timestamp": 1798354734.158386
     }
   ],
   "repair": {
@@ -1766,20 +1805,22 @@
   "rest_publisher_health": {
     "acknowledged": 0,
     "archive_error": null,
-    "audit_checked_at": 1798640602.1743326,
+    "audit_checked_at": 1798640738.223186,
     "audit_error": null,
     "audit_pending": {
-      "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36": 3
+      "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36": 3,
+      "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard38": 8,
+      "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard39": 6
     },
     "error_type": "rest_connection",
-    "git_ack_total": 20937,
+    "git_ack_total": 20951,
     "git_recovery_error": null,
     "initial_paths_remaining": 0,
     "live_pending": 3,
-    "non_live_pending": 6,
-    "observed_at": 1798640630.3865314,
-    "oldest_non_live_sec": 110298.5,
-    "outbox_count": 9,
+    "non_live_pending": 26,
+    "observed_at": 1798640755.0063322,
+    "oldest_non_live_sec": 110423.1,
+    "outbox_count": 29,
     "rest_ack_total": 13,
     "rest_detail": {
       "consecutive_failures": 14,
@@ -1802,55 +1843,95 @@
     "existing_rows": 293117,
     "formal_ledger_read_only": true,
     "inherited_candidate_rows": 370000,
-    "previous_shard": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard37"
+    "previous_shard": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard39"
   },
-  "running_job": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard38",
+  "running_job": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard40",
   "scheduler": {
-    "deadline": 1798702581.3742416,
+    "deadline": 1798811719.7121944,
     "formal_ledger_read_only": true,
     "formal_rows_published": 293117,
-    "gpu": {
-      "0": {
-        "model": "mamba2",
-        "rows": 4990,
-        "sigma": 50,
-        "started": 1798531589.3792253,
-        "task_kind": "compute"
-      }
-    },
-    "timestamp": 1798640634.235757,
+    "gpu": {},
+    "timestamp": 1798640760.040764,
     "validation": {
       "anchor": "nice-error-tolerance-plan-b-20261226-v12-adaptive-shard34",
-      "architecture_rows": 4990,
+      "architecture_rows": 5000,
       "base_models_complete": 98,
-      "campaign_shard": 38,
+      "campaign_shard": 40,
       "candidate_base_complete": 40,
       "candidate_rows": 370000,
       "code_commit": "987d6d2ee2cdbfc4cc798549048746b40f4d45bb",
-      "completed": [],
-      "cpu_prepare": null,
+      "completed": [
+        "mamba2"
+      ],
+      "cpu_prepare": "llama32_3b",
       "formal_extension_rows": 15000,
       "formal_promotion": "none",
       "formal_rows": 293117,
       "formal_rows_added": 0,
-      "gpu": {
-        "0": {
-          "model": "mamba2",
-          "rows": 4990,
-          "sigma": 50,
-          "started": 1798531589.3792253,
-          "task_kind": "compute"
+      "gpu": {},
+      "inherited_candidate_rows": 370000,
+      "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard40",
+      "ledger": {
+        "mamba2": {
+          "digest": "3fcc6cc948de16fa8ef52a48d2ace7fd0bda32e9398361abefc2e4b1975c1c94",
+          "levels": {
+            "10": {
+              "finite": 1000,
+              "finite_mean_retention": 0.3708514733736731,
+              "mean_retention": 0.3708514733736731,
+              "n": 1000,
+              "numeric_failures": 0,
+              "retention_sum": 370.85147337367306,
+              "score_sum": 26.72697647330442
+            },
+            "20": {
+              "finite": 1000,
+              "finite_mean_retention": 0.0006163766690205207,
+              "mean_retention": 0.0006163766690205207,
+              "n": 1000,
+              "numeric_failures": 0,
+              "retention_sum": 0.6163766690205207,
+              "score_sum": 0.04442178584795837
+            },
+            "30": {
+              "finite": 1000,
+              "finite_mean_retention": 1.8033712216954085e-07,
+              "mean_retention": 1.8033712216954085e-07,
+              "n": 1000,
+              "numeric_failures": 0,
+              "retention_sum": 0.00018033712216954085,
+              "score_sum": 1.2996755756804563e-05
+            },
+            "40": {
+              "finite": 1000,
+              "finite_mean_retention": 1.129977957333081e-08,
+              "mean_retention": 1.129977957333081e-08,
+              "n": 1000,
+              "numeric_failures": 0,
+              "retention_sum": 1.129977957333081e-05,
+              "score_sum": 8.14366301588429e-07
+            },
+            "50": {
+              "finite": 1000,
+              "finite_mean_retention": 2.287027536291208e-08,
+              "mean_retention": 2.287027536291208e-08,
+              "n": 1000,
+              "numeric_failures": 0,
+              "retention_sum": 2.287027536291208e-05,
+              "score_sum": 1.6482429097609114e-06
+            }
+          },
+          "numeric_failures": 0,
+          "protocol": "ET38-fixed-recurrence",
+          "rows": 5000
         }
       },
-      "inherited_candidate_rows": 370000,
-      "job_id": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard38",
-      "ledger": {},
       "ledger_verified": false,
       "new_candidate_rows": 0,
       "phase": "non_detection",
-      "planned_candidate_rows": 15000,
+      "planned_candidate_rows": 55000,
       "remaining_base_rows": 171883,
-      "revision": "38",
+      "revision": "40",
       "states": {
         "coat": {
           "formal_rows_added": 0,
@@ -1904,14 +1985,13 @@
           "state": "access_denied"
         },
         "gemma2_9b": {
-          "bytes": 36988731516,
-          "revision": "33c193028431c2fde6c6e51f29e6f17b60cbfac6",
-          "shard": 36,
-          "state": "metadata_only"
+          "http": 401,
+          "shard": 40,
+          "state": "access_denied"
         },
         "gemma3_12b": {
-          "http": 401,
-          "shard": 36,
+          "reason": "no newly verified local snapshot",
+          "shard": 40,
           "state": "access_denied"
         },
         "gemma3_1b": {
@@ -1972,8 +2052,8 @@
           "state": "blocked"
         },
         "gemma3_4b": {
-          "http": 401,
-          "shard": 36,
+          "reason": "no newly verified local snapshot",
+          "shard": 40,
           "state": "access_denied"
         },
         "levit": {
@@ -1983,23 +2063,23 @@
           "state": "diagnosed"
         },
         "llama31_8b": {
-          "http": 401,
-          "shard": 36,
+          "reason": "no newly verified local snapshot",
+          "shard": 40,
           "state": "access_denied"
         },
         "llama32_1b": {
           "http": 401,
-          "shard": 37,
+          "shard": 40,
           "state": "access_denied"
         },
         "llama32_3b": {
-          "reason": "no newly verified local snapshot",
-          "shard": 37,
-          "state": "access_denied"
+          "shard": 40,
+          "state": "prepare"
         },
         "mamba2": {
+          "rows": 5000,
           "shard": 38,
-          "state": "compute"
+          "state": "complete"
         },
         "modernbert": {
           "formal_rows_added": 0,
@@ -2195,13 +2275,13 @@
           "state": "blocked"
         }
       },
-      "timestamp": 1798640634.235757
+      "timestamp": 1798640760.040764
     }
   },
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798640640.0291414,
+  "timestamp": 1798640763.4431653,
   "transport": "git",
   "worker_exit": null,
   "wrapper_identity_verified": true
