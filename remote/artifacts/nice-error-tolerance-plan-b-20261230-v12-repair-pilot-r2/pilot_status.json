@@ -1,0 +1,66 @@
+{
+  "job_id": "nice-error-tolerance-plan-b-20261230-v12-repair-pilot-r2",
+  "request_sha256": "9c1bafd2c05cb37967cc890b90241d27d1e9e0e740ae77d76e11f6c1dc2415d4",
+  "code_commit": "16a614b9d439a4fc898d0ca082b6bcc559b84ce5",
+  "prepare_job": "nice-error-tolerance-plan-b-20261230-v12-repair-prepare-r1",
+  "planned": [
+    "sam2"
+  ],
+  "attempted": [
+    "sam2"
+  ],
+  "stages": {
+    "sam2": {
+      "state": "blocked",
+      "error": "RuntimeError",
+      "frames": [
+        [
+          "nice_et40_pilot.py",
+          "run",
+          201
+        ],
+        [
+          "nice_et40_pilot.py",
+          "compute",
+          180
+        ],
+        [
+          "nice_et40_pilot.py",
+          "sam2",
+          159
+        ],
+        [
+          "nice_et36_worker.py",
+          "segment",
+          174
+        ],
+        [
+          "nice_plan_b_v12.py",
+          "__init__",
+          109
+        ]
+      ],
+      "reason": "unmapped compute parameter(s), adapter review required: ['no_memory_embedding']"
+    }
+  },
+  "passed": false,
+  "formal_rows_added": 0,
+  "new_candidate_rows": 0,
+  "inherited_blocked": [
+    "llama32_1b",
+    "llama32_3b",
+    "gemma2_2b",
+    "gemma3_1b",
+    "vmamba",
+    "qwen35_4b",
+    "qwen35_9b",
+    "wavlm",
+    "dinov3",
+    "gemma3_4b",
+    "llama31_8b",
+    "gemma2_9b",
+    "gemma3_12b"
+  ],
+  "previous_shard": "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard40",
+  "timestamp": 1798643760.1274273
+}
