@@ -52,11 +52,30 @@ class HandoffTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 p.target_list(names,doc,prior)
 
-    def test_rows(self):
+    def test_sam2_identity(self):
+        snap=dict(repo="facebook/sam2.1-hiera-small",revision="ee5bba1d82bb8749febdf90f45e84b687142ba03",
+                  files={"config.json":"97ff9f65b76d107acda4247885f0a5555d0048850ae3c5f97183df289aaecde9"})
+        p.check_sam2(snap)
+        for key,val in [("repo","other"),("revision","main"),("files",{})]:
+            with self.assertRaises(ValueError):
+                p.check_sam2(dict(snap,**{key:val}))
+
+    def test_wer(self):
         base=dict.fromkeys(p.FIELDS,"test")
         base.update(model="wavlm",baseline_score=.5)
+        row=dict(**base,scope="diagnostic",protocol="B1.2",sigma_pct=10,trial_id=0,
+                 seed_weight=seed("wavlm",10,0,"w"),seed_bias=seed("wavlm",10,0,"b"),
+                 status="ok",score=0.,retention=0.,word_errors=1695,reference_words=1694,wer=1695/1694)
+        p.verify([row],base,seed)
+        for key,val in [("word_errors",0),("wer",0),("reference_words",1)]:
+            with self.assertRaises(ValueError):
+                p.verify([dict(row,**{key:val})],base,seed)
+
+    def test_rows(self):
+        base=dict.fromkeys(p.FIELDS,"test")
+        base.update(model="toy",baseline_score=.5)
         rows=[dict(**base,scope="diagnostic",protocol="B1.2",sigma_pct=s,trial_id=k,
-                   seed_weight=seed("wavlm",s,k,"w"),seed_bias=seed("wavlm",s,k,"b"),
+                   seed_weight=seed("toy",s,k,"w"),seed_bias=seed("toy",s,k,"b"),
                    status="ok",score=.4,retention=.8) for s,k in p.KEYS]
         rows[-1].update(status="numeric_failure",score=0.,retention=0.)
         p.verify(rows,base,seed)

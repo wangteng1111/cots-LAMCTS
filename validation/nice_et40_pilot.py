@@ -21,6 +21,10 @@ FIELDS = ("model", "job_id", "revision", "manifest_sha256", "mask_sha256",
 def verify(rows, base, seed):
     require(0 < len(rows) <= len(KEYS) and base["baseline_score"] > 0, "wrong pilot size")
     for r,(s,k) in zip(rows, KEYS):
+        if r["model"]=="wavlm" and r["status"]=="ok":
+            require(type(r["word_errors"]) is int and r["word_errors"]>=0
+                    and r["reference_words"]==1694 and r["wer"]==r["word_errors"]/r["reference_words"]
+                    and r["score"]==max(0.,1-r["wer"]), "invalid WavLM score")
         require(all(r[x] == base[x] for x in FIELDS)
                 and r["scope"] == "diagnostic" and r["protocol"] == "B1.2"
                 and type(r["sigma_pct"]) is int and r["sigma_pct"] == s
@@ -111,11 +115,32 @@ def admit(n, model, meta, w):
                 peak_bytes=torch.cuda.max_memory_allocated(), restored=True, **base)
 
 
+def check_sam2(meta):
+    require(meta["repo"]=="facebook/sam2.1-hiera-small" and
+            meta["revision"]=="ee5bba1d82bb8749febdf90f45e84b687142ba03" and
+            meta["files"].get("config.json")=="97ff9f65b76d107acda4247885f0a5555d0048850ae3c5f97183df289aaecde9",
+            "wrong SAM2.1 image snapshot")
+
+
 def sam2(meta, dev, w):
     """Keep strict loading and the original cohort. Explain incompatible heads."""
     from unittest.mock import patch
     from transformers import Sam2Model
     original = Sam2Model.from_pretrained
+    original_strict = w.strict_load
+    check_sam2(meta)
+    def pinned_image_loader(cls, snapshot, expected):
+        require(cls is Sam2Model and snapshot is meta and expected=="sam2", "unexpected segmentation class")
+        # The pinned SAM2.1 checkpoint declares sam2_video in config.json.
+        # Retain strict image-class loading, all four load checks and the original evaluator.
+        model = original_strict(cls,snapshot,"sam2_video")
+        require(type(model) is Sam2Model and all(hasattr(model,x) for x in
+                ("vision_encoder","prompt_encoder","mask_decoder")), "missing SAM2 image components")
+        entries,_,_,unknown = w.b.masks(model)
+        report["unmapped"] = {k:list(v.shape) for k,v in model.named_parameters() if k in unknown}
+        report["affine_count"] = len(entries)
+        return model
+
     report = {"source_type":w.b.read(Path(meta["path"])/"config.json").get("model_type")}
 
     def load(*args,**kw):
@@ -129,7 +154,8 @@ def sam2(meta, dev, w):
         return model,info
 
     try:
-        with patch.object(Sam2Model,"from_pretrained",staticmethod(load)):
+        with patch.object(Sam2Model,"from_pretrained",staticmethod(load)), patch.object(
+                w,"strict_load",pinned_image_loader):
             return w.segment(meta,dev)
     finally:
         w.b.emit("sam2","load_review",report)
