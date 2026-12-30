@@ -1,0 +1,4047 @@
+{
+  "model": "wavlm",
+  "job_id": "nice-error-tolerance-plan-b-20261230-v12-repair-pilot-r1",
+  "revision": "02c289c4471cd1ba4b0ff3e7c304afe395c5026a",
+  "checkpoint": "patrickvonplaten/wavlm-libri-clean-100h-base-plus",
+  "manifest_sha256": "d72f37a4a7445aee1f4e9066add659a8359afb07875eed3fbc29842a44021fb6",
+  "model_state_sha256": "80d7f584b0ea3af6b4d24ddd73ee73786fa19c8c7fb35c68353087486cc0d389",
+  "mask_sha256": "4b19e10192c473895fb9b29589f2ae5ec642905c4303c2a51d6bc7dae094a653",
+  "spec_hash": "4b29d2da109a009533a7d338f801c411ce9face0df02d5e5e2d71bbc0a17edbf",
+  "baseline_score": 0.8258559622195986,
+  "runtime_model_sha256": "7243287401ae538980f3ad559b22ca8b21884c21505bdfa74fc58cf440df35f3",
+  "subset": {
+    "score": 0.8258559622195986,
+    "wer": 0.1741440377804014,
+    "word_errors": 295,
+    "reference_words": 1694
+  },
+  "full": {
+    "score": 0.8258559622195986,
+    "wer": 0.1741440377804014,
+    "word_errors": 295,
+    "reference_words": 1694
+  },
+  "precision": "FP16 inference; FP32 noise arithmetic; native pristine CPU",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "files": {
+    "added_tokens.json": "a078eb364da8305a28070ed844edf5792449ef165d67ffdad3c128ec6a7fa422",
+    "all_results.json": "3f228928955ad8e6a367a9cc78545b739bc8f80713530485417e83dd67c5cfd3",
+    "config.json": "fb7a36c61f75ae4112968fc75352673747621b4519654c1547fceb06e893eec5",
+    "eval_results.json": "8aaec4d6b09f8e0d18973cb7775c61553bab2ac6f7a1afa6327d0b10c1fbe2a2",
+    "preprocessor_config.json": "99272fe8ccfab114b68b478681ea47ee3a1ce62bb788cb92dd6e4f69fb1f1da2",
+    "pytorch_model.bin": "31ead7cf6d5a3acd93e62971d177d16c2a702721e53ca10856c969abe633a89c",
+    "special_tokens_map.json": "a8d4108744f9b30c57365da221c760137c262a6ddfa4a71a9a68a561d7b842ee",
+    "tokenizer_config.json": "2aa4890d1520c777c510646b0a5e527c863ebd94cc38b1967470c4618c28a8de",
+    "train_results.json": "9bf550d80a8e9157f6b14d944910074b21dae72c78910023a35d51a1e57c9cd7",
+    "trainer_state.json": "3dcb64c81d84462ec72ac58df03ef9481e1247766874089f74dfb12032605c5e",
+    "vocab.json": "a935095e5968d3e329ff178c249515d06780ff76e2067a2434617106bd756330"
+  },
+  "mask": [
+    {
+      "name": "wavlm.feature_extractor.conv_layers.0.conv.weight",
+      "kind": "weight",
+      "shape": [
+        512,
+        1,
+        10
+      ],
+      "numel": 5120,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.435302734375,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008510317387585533,
+      "uniform_half_width": 8.510317387585533e-05,
+      "reference": "wavlm.feature_extractor.conv_layers.0.conv.weight",
+      "aliases": [
+        "wavlm.feature_extractor.conv_layers.0.conv.weight"
+      ]
+    },
+    {
+      "name": "wavlm.feature_extractor.conv_layers.0.layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        512
+      ],
+      "numel": 512,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 3.8046875,
+      "reference_bits": 10,
+      "reference_lsb": 0.007438294232649072,
+      "uniform_half_width": 0.0007438294232649072,
+      "reference": "wavlm.feature_extractor.conv_layers.0.layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.feature_extractor.conv_layers.0.layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.feature_extractor.conv_layers.1.conv.weight",
+      "kind": "weight",
+      "shape": [
+        512,
+        512,
+        3
+      ],
+      "numel": 786432,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 5.40234375,
+      "reference_bits": 10,
+      "reference_lsb": 0.010561766862170087,
+      "uniform_half_width": 0.0010561766862170088,
+      "reference": "wavlm.feature_extractor.conv_layers.1.conv.weight",
+      "aliases": [
+        "wavlm.feature_extractor.conv_layers.1.conv.weight"
+      ]
+    },
+    {
+      "name": "wavlm.feature_extractor.conv_layers.2.conv.weight",
+      "kind": "weight",
+      "shape": [
+        512,
+        512,
+        3
+      ],
+      "numel": 786432,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 3.7109375,
+      "reference_bits": 10,
+      "reference_lsb": 0.007255009775171065,
+      "uniform_half_width": 0.0007255009775171066,
+      "reference": "wavlm.feature_extractor.conv_layers.2.conv.weight",
+      "aliases": [
+        "wavlm.feature_extractor.conv_layers.2.conv.weight"
+      ]
+    },
+    {
+      "name": "wavlm.feature_extractor.conv_layers.3.conv.weight",
+      "kind": "weight",
+      "shape": [
+        512,
+        512,
+        3
+      ],
+      "numel": 786432,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.7958984375,
+      "reference_bits": 10,
+      "reference_lsb": 0.0035110428885630498,
+      "uniform_half_width": 0.000351104288856305,
+      "reference": "wavlm.feature_extractor.conv_layers.3.conv.weight",
+      "aliases": [
+        "wavlm.feature_extractor.conv_layers.3.conv.weight"
+      ]
+    },
+    {
+      "name": "wavlm.feature_extractor.conv_layers.4.conv.weight",
+      "kind": "weight",
+      "shape": [
+        512,
+        512,
+        3
+      ],
+      "numel": 786432,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 3.48828125,
+      "reference_bits": 10,
+      "reference_lsb": 0.006819709188660802,
+      "uniform_half_width": 0.0006819709188660802,
+      "reference": "wavlm.feature_extractor.conv_layers.4.conv.weight",
+      "aliases": [
+        "wavlm.feature_extractor.conv_layers.4.conv.weight"
+      ]
+    },
+    {
+      "name": "wavlm.feature_extractor.conv_layers.5.conv.weight",
+      "kind": "weight",
+      "shape": [
+        512,
+        512,
+        2
+      ],
+      "numel": 524288,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.421875,
+      "reference_bits": 10,
+      "reference_lsb": 0.004734848484848485,
+      "uniform_half_width": 0.0004734848484848485,
+      "reference": "wavlm.feature_extractor.conv_layers.5.conv.weight",
+      "aliases": [
+        "wavlm.feature_extractor.conv_layers.5.conv.weight"
+      ]
+    },
+    {
+      "name": "wavlm.feature_extractor.conv_layers.6.conv.weight",
+      "kind": "weight",
+      "shape": [
+        512,
+        512,
+        2
+      ],
+      "numel": 524288,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.45166015625,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008830110581622678,
+      "uniform_half_width": 8.830110581622679e-05,
+      "reference": "wavlm.feature_extractor.conv_layers.6.conv.weight",
+      "aliases": [
+        "wavlm.feature_extractor.conv_layers.6.conv.weight"
+      ]
+    },
+    {
+      "name": "wavlm.feature_projection.layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        512
+      ],
+      "numel": 512,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3117583394050598,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006094982197557377,
+      "uniform_half_width": 6.094982197557377e-05,
+      "reference": "wavlm.feature_projection.layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.feature_projection.layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.feature_projection.projection.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        512
+      ],
+      "numel": 393216,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.0797970294952393,
+      "reference_bits": 10,
+      "reference_lsb": 0.0021110401358655703,
+      "uniform_half_width": 0.00021110401358655703,
+      "reference": "wavlm.feature_projection.projection.weight",
+      "aliases": [
+        "wavlm.feature_projection.projection.weight"
+      ]
+    },
+    {
+      "name": "wavlm.feature_projection.projection.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.0797970294952393,
+      "reference_bits": 10,
+      "reference_lsb": 0.0021110401358655703,
+      "uniform_half_width": 0.00021110401358655703,
+      "reference": "wavlm.feature_projection.projection.weight",
+      "aliases": [
+        "wavlm.feature_projection.projection.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.pos_conv_embed.conv.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        48,
+        128
+      ],
+      "numel": 4718592,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.3113296031951904,
+      "reference_bits": 10,
+      "reference_lsb": 0.0025636942388957778,
+      "uniform_half_width": 0.0002563694238895778,
+      "reference": "wavlm.encoder.pos_conv_embed.conv.weight",
+      "aliases": [
+        "wavlm.encoder.pos_conv_embed.conv.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.pos_conv_embed.conv.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.3113296031951904,
+      "reference_bits": 10,
+      "reference_lsb": 0.0025636942388957778,
+      "uniform_half_width": 0.0002563694238895778,
+      "reference": "wavlm.encoder.pos_conv_embed.conv.weight",
+      "aliases": [
+        "wavlm.encoder.pos_conv_embed.conv.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6779921054840088,
+      "reference_bits": 10,
+      "reference_lsb": 0.0013254977624320798,
+      "uniform_half_width": 0.00013254977624320798,
+      "reference": "wavlm.encoder.layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.encoder.layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.0.attention.k_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.2086381912231445,
+      "reference_bits": 10,
+      "reference_lsb": 0.0023629290150990116,
+      "uniform_half_width": 0.0002362929015099012,
+      "reference": "wavlm.encoder.layers.0.attention.k_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.0.attention.k_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.0.attention.k_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.2086381912231445,
+      "reference_bits": 10,
+      "reference_lsb": 0.0023629290150990116,
+      "uniform_half_width": 0.0002362929015099012,
+      "reference": "wavlm.encoder.layers.0.attention.k_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.0.attention.k_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.0.attention.v_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.7624158263206482,
+      "reference_bits": 10,
+      "reference_lsb": 0.0014905490250648058,
+      "uniform_half_width": 0.00014905490250648057,
+      "reference": "wavlm.encoder.layers.0.attention.v_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.0.attention.v_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.0.attention.v_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.7624158263206482,
+      "reference_bits": 10,
+      "reference_lsb": 0.0014905490250648058,
+      "uniform_half_width": 0.00014905490250648057,
+      "reference": "wavlm.encoder.layers.0.attention.v_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.0.attention.v_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.0.attention.q_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.1907155513763428,
+      "reference_bits": 10,
+      "reference_lsb": 0.002327889641009468,
+      "uniform_half_width": 0.00023278896410094678,
+      "reference": "wavlm.encoder.layers.0.attention.q_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.0.attention.q_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.0.attention.q_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.1907155513763428,
+      "reference_bits": 10,
+      "reference_lsb": 0.002327889641009468,
+      "uniform_half_width": 0.00023278896410094678,
+      "reference": "wavlm.encoder.layers.0.attention.q_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.0.attention.q_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.0.attention.out_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.0439926385879517,
+      "reference_bits": 10,
+      "reference_lsb": 0.002041041326662662,
+      "uniform_half_width": 0.00020410413266626622,
+      "reference": "wavlm.encoder.layers.0.attention.out_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.0.attention.out_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.0.attention.out_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.0439926385879517,
+      "reference_bits": 10,
+      "reference_lsb": 0.002041041326662662,
+      "uniform_half_width": 0.00020410413266626622,
+      "reference": "wavlm.encoder.layers.0.attention.out_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.0.attention.out_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.0.attention.gru_rel_pos_linear.weight",
+      "kind": "weight",
+      "shape": [
+        8,
+        64
+      ],
+      "numel": 512,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.41764602065086365,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008165122593369768,
+      "uniform_half_width": 8.165122593369769e-05,
+      "reference": "wavlm.encoder.layers.0.attention.gru_rel_pos_linear.weight",
+      "aliases": [
+        "wavlm.encoder.layers.0.attention.gru_rel_pos_linear.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.0.attention.gru_rel_pos_linear.bias",
+      "kind": "bias",
+      "shape": [
+        8
+      ],
+      "numel": 8,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.41764602065086365,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008165122593369768,
+      "uniform_half_width": 8.165122593369769e-05,
+      "reference": "wavlm.encoder.layers.0.attention.gru_rel_pos_linear.weight",
+      "aliases": [
+        "wavlm.encoder.layers.0.attention.gru_rel_pos_linear.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.0.layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.8223438858985901,
+      "reference_bits": 10,
+      "reference_lsb": 0.0016077104318643013,
+      "uniform_half_width": 0.00016077104318643014,
+      "reference": "wavlm.encoder.layers.0.layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.encoder.layers.0.layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.0.feed_forward.intermediate_dense.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 4.107086658477783,
+      "reference_bits": 10,
+      "reference_lsb": 0.008029494933485402,
+      "uniform_half_width": 0.0008029494933485403,
+      "reference": "wavlm.encoder.layers.0.feed_forward.intermediate_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.0.feed_forward.intermediate_dense.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.0.feed_forward.intermediate_dense.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 4.107086658477783,
+      "reference_bits": 10,
+      "reference_lsb": 0.008029494933485402,
+      "uniform_half_width": 0.0008029494933485403,
+      "reference": "wavlm.encoder.layers.0.feed_forward.intermediate_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.0.feed_forward.intermediate_dense.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.0.feed_forward.output_dense.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 3.166066884994507,
+      "reference_bits": 10,
+      "reference_lsb": 0.006189769081123181,
+      "uniform_half_width": 0.000618976908112318,
+      "reference": "wavlm.encoder.layers.0.feed_forward.output_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.0.feed_forward.output_dense.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.0.feed_forward.output_dense.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 3.166066884994507,
+      "reference_bits": 10,
+      "reference_lsb": 0.006189769081123181,
+      "uniform_half_width": 0.000618976908112318,
+      "reference": "wavlm.encoder.layers.0.feed_forward.output_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.0.feed_forward.output_dense.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.0.final_layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6957272887229919,
+      "reference_bits": 10,
+      "reference_lsb": 0.0013601706524398668,
+      "uniform_half_width": 0.0001360170652439867,
+      "reference": "wavlm.encoder.layers.0.final_layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.encoder.layers.0.final_layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.1.attention.k_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.0712190866470337,
+      "reference_bits": 10,
+      "reference_lsb": 0.0020942699641193227,
+      "uniform_half_width": 0.0002094269964119323,
+      "reference": "wavlm.encoder.layers.1.attention.k_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.1.attention.k_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.1.attention.k_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.0712190866470337,
+      "reference_bits": 10,
+      "reference_lsb": 0.0020942699641193227,
+      "uniform_half_width": 0.0002094269964119323,
+      "reference": "wavlm.encoder.layers.1.attention.k_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.1.attention.k_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.1.attention.v_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6277325749397278,
+      "reference_bits": 10,
+      "reference_lsb": 0.0012272386606837298,
+      "uniform_half_width": 0.00012272386606837298,
+      "reference": "wavlm.encoder.layers.1.attention.v_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.1.attention.v_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.1.attention.v_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6277325749397278,
+      "reference_bits": 10,
+      "reference_lsb": 0.0012272386606837298,
+      "uniform_half_width": 0.00012272386606837298,
+      "reference": "wavlm.encoder.layers.1.attention.v_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.1.attention.v_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.1.attention.q_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.0573567152023315,
+      "reference_bits": 10,
+      "reference_lsb": 0.0020671685536702475,
+      "uniform_half_width": 0.00020671685536702473,
+      "reference": "wavlm.encoder.layers.1.attention.q_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.1.attention.q_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.1.attention.q_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.0573567152023315,
+      "reference_bits": 10,
+      "reference_lsb": 0.0020671685536702475,
+      "uniform_half_width": 0.00020671685536702473,
+      "reference": "wavlm.encoder.layers.1.attention.q_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.1.attention.q_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.1.attention.out_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.2947635650634766,
+      "reference_bits": 10,
+      "reference_lsb": 0.0025313070675727794,
+      "uniform_half_width": 0.00025313070675727793,
+      "reference": "wavlm.encoder.layers.1.attention.out_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.1.attention.out_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.1.attention.out_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.2947635650634766,
+      "reference_bits": 10,
+      "reference_lsb": 0.0025313070675727794,
+      "uniform_half_width": 0.00025313070675727793,
+      "reference": "wavlm.encoder.layers.1.attention.out_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.1.attention.out_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.1.attention.gru_rel_pos_linear.weight",
+      "kind": "weight",
+      "shape": [
+        8,
+        64
+      ],
+      "numel": 512,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.8744473457336426,
+      "reference_bits": 10,
+      "reference_lsb": 0.0017095744784626442,
+      "uniform_half_width": 0.00017095744784626442,
+      "reference": "wavlm.encoder.layers.1.attention.gru_rel_pos_linear.weight",
+      "aliases": [
+        "wavlm.encoder.layers.1.attention.gru_rel_pos_linear.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.1.attention.gru_rel_pos_linear.bias",
+      "kind": "bias",
+      "shape": [
+        8
+      ],
+      "numel": 8,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.8744473457336426,
+      "reference_bits": 10,
+      "reference_lsb": 0.0017095744784626442,
+      "uniform_half_width": 0.00017095744784626442,
+      "reference": "wavlm.encoder.layers.1.attention.gru_rel_pos_linear.weight",
+      "aliases": [
+        "wavlm.encoder.layers.1.attention.gru_rel_pos_linear.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.1.layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5689908862113953,
+      "reference_bits": 10,
+      "reference_lsb": 0.0011123966494846437,
+      "uniform_half_width": 0.00011123966494846437,
+      "reference": "wavlm.encoder.layers.1.layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.encoder.layers.1.layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.1.feed_forward.intermediate_dense.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.4987835884094238,
+      "reference_bits": 10,
+      "reference_lsb": 0.0029301731933713076,
+      "uniform_half_width": 0.00029301731933713076,
+      "reference": "wavlm.encoder.layers.1.feed_forward.intermediate_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.1.feed_forward.intermediate_dense.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.1.feed_forward.intermediate_dense.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.4987835884094238,
+      "reference_bits": 10,
+      "reference_lsb": 0.0029301731933713076,
+      "uniform_half_width": 0.00029301731933713076,
+      "reference": "wavlm.encoder.layers.1.feed_forward.intermediate_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.1.feed_forward.intermediate_dense.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.1.feed_forward.output_dense.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.618058919906616,
+      "reference_bits": 10,
+      "reference_lsb": 0.005118394760325741,
+      "uniform_half_width": 0.0005118394760325741,
+      "reference": "wavlm.encoder.layers.1.feed_forward.output_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.1.feed_forward.output_dense.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.1.feed_forward.output_dense.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.618058919906616,
+      "reference_bits": 10,
+      "reference_lsb": 0.005118394760325741,
+      "uniform_half_width": 0.0005118394760325741,
+      "reference": "wavlm.encoder.layers.1.feed_forward.output_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.1.feed_forward.output_dense.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.1.final_layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5772091150283813,
+      "reference_bits": 10,
+      "reference_lsb": 0.0011284635679929254,
+      "uniform_half_width": 0.00011284635679929254,
+      "reference": "wavlm.encoder.layers.1.final_layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.encoder.layers.1.final_layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.2.attention.k_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.7891494631767273,
+      "reference_bits": 10,
+      "reference_lsb": 0.0015428141997589977,
+      "uniform_half_width": 0.00015428141997589977,
+      "reference": "wavlm.encoder.layers.2.attention.k_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.2.attention.k_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.2.attention.k_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.7891494631767273,
+      "reference_bits": 10,
+      "reference_lsb": 0.0015428141997589977,
+      "uniform_half_width": 0.00015428141997589977,
+      "reference": "wavlm.encoder.layers.2.attention.k_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.2.attention.k_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.2.attention.v_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5672081112861633,
+      "reference_bits": 10,
+      "reference_lsb": 0.0011089112635115608,
+      "uniform_half_width": 0.00011089112635115608,
+      "reference": "wavlm.encoder.layers.2.attention.v_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.2.attention.v_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.2.attention.v_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5672081112861633,
+      "reference_bits": 10,
+      "reference_lsb": 0.0011089112635115608,
+      "uniform_half_width": 0.00011089112635115608,
+      "reference": "wavlm.encoder.layers.2.attention.v_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.2.attention.v_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.2.attention.q_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.887165904045105,
+      "reference_bits": 10,
+      "reference_lsb": 0.0017344396951028446,
+      "uniform_half_width": 0.00017344396951028446,
+      "reference": "wavlm.encoder.layers.2.attention.q_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.2.attention.q_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.2.attention.q_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.887165904045105,
+      "reference_bits": 10,
+      "reference_lsb": 0.0017344396951028446,
+      "uniform_half_width": 0.00017344396951028446,
+      "reference": "wavlm.encoder.layers.2.attention.q_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.2.attention.q_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.2.attention.out_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.9013435244560242,
+      "reference_bits": 10,
+      "reference_lsb": 0.0017621574280665185,
+      "uniform_half_width": 0.00017621574280665185,
+      "reference": "wavlm.encoder.layers.2.attention.out_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.2.attention.out_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.2.attention.out_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.9013435244560242,
+      "reference_bits": 10,
+      "reference_lsb": 0.0017621574280665185,
+      "uniform_half_width": 0.00017621574280665185,
+      "reference": "wavlm.encoder.layers.2.attention.out_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.2.attention.out_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.2.attention.gru_rel_pos_linear.weight",
+      "kind": "weight",
+      "shape": [
+        8,
+        64
+      ],
+      "numel": 512,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.9556045532226562,
+      "reference_bits": 10,
+      "reference_lsb": 0.0018682395957432185,
+      "uniform_half_width": 0.00018682395957432185,
+      "reference": "wavlm.encoder.layers.2.attention.gru_rel_pos_linear.weight",
+      "aliases": [
+        "wavlm.encoder.layers.2.attention.gru_rel_pos_linear.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.2.attention.gru_rel_pos_linear.bias",
+      "kind": "bias",
+      "shape": [
+        8
+      ],
+      "numel": 8,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.9556045532226562,
+      "reference_bits": 10,
+      "reference_lsb": 0.0018682395957432185,
+      "uniform_half_width": 0.00018682395957432185,
+      "reference": "wavlm.encoder.layers.2.attention.gru_rel_pos_linear.weight",
+      "aliases": [
+        "wavlm.encoder.layers.2.attention.gru_rel_pos_linear.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.2.layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6099273562431335,
+      "reference_bits": 10,
+      "reference_lsb": 0.001192428848960183,
+      "uniform_half_width": 0.00011924288489601828,
+      "reference": "wavlm.encoder.layers.2.layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.encoder.layers.2.layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.2.feed_forward.intermediate_dense.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.0490496158599854,
+      "reference_bits": 10,
+      "reference_lsb": 0.0020509278902443506,
+      "uniform_half_width": 0.00020509278902443507,
+      "reference": "wavlm.encoder.layers.2.feed_forward.intermediate_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.2.feed_forward.intermediate_dense.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.2.feed_forward.intermediate_dense.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.0490496158599854,
+      "reference_bits": 10,
+      "reference_lsb": 0.0020509278902443506,
+      "uniform_half_width": 0.00020509278902443507,
+      "reference": "wavlm.encoder.layers.2.feed_forward.intermediate_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.2.feed_forward.intermediate_dense.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.2.feed_forward.output_dense.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.30312180519104,
+      "reference_bits": 10,
+      "reference_lsb": 0.00450268192608219,
+      "uniform_half_width": 0.00045026819260821896,
+      "reference": "wavlm.encoder.layers.2.feed_forward.output_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.2.feed_forward.output_dense.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.2.feed_forward.output_dense.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.30312180519104,
+      "reference_bits": 10,
+      "reference_lsb": 0.00450268192608219,
+      "uniform_half_width": 0.00045026819260821896,
+      "reference": "wavlm.encoder.layers.2.feed_forward.output_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.2.feed_forward.output_dense.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.2.final_layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5942558646202087,
+      "reference_bits": 10,
+      "reference_lsb": 0.0011617905466670747,
+      "uniform_half_width": 0.00011617905466670748,
+      "reference": "wavlm.encoder.layers.2.final_layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.encoder.layers.2.final_layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.3.attention.k_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.0497839450836182,
+      "reference_bits": 10,
+      "reference_lsb": 0.002052363529000231,
+      "uniform_half_width": 0.0002052363529000231,
+      "reference": "wavlm.encoder.layers.3.attention.k_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.3.attention.k_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.3.attention.k_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.0497839450836182,
+      "reference_bits": 10,
+      "reference_lsb": 0.002052363529000231,
+      "uniform_half_width": 0.0002052363529000231,
+      "reference": "wavlm.encoder.layers.3.attention.k_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.3.attention.k_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.3.attention.v_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.47423696517944336,
+      "reference_bits": 10,
+      "reference_lsb": 0.0009271494920419224,
+      "uniform_half_width": 9.271494920419225e-05,
+      "reference": "wavlm.encoder.layers.3.attention.v_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.3.attention.v_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.3.attention.v_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.47423696517944336,
+      "reference_bits": 10,
+      "reference_lsb": 0.0009271494920419224,
+      "uniform_half_width": 9.271494920419225e-05,
+      "reference": "wavlm.encoder.layers.3.attention.v_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.3.attention.v_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.3.attention.q_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.7591456770896912,
+      "reference_bits": 10,
+      "reference_lsb": 0.0014841557714363462,
+      "uniform_half_width": 0.00014841557714363464,
+      "reference": "wavlm.encoder.layers.3.attention.q_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.3.attention.q_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.3.attention.q_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.7591456770896912,
+      "reference_bits": 10,
+      "reference_lsb": 0.0014841557714363462,
+      "uniform_half_width": 0.00014841557714363464,
+      "reference": "wavlm.encoder.layers.3.attention.q_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.3.attention.q_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.3.attention.out_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.144601583480835,
+      "reference_bits": 10,
+      "reference_lsb": 0.0022377352560720137,
+      "uniform_half_width": 0.00022377352560720137,
+      "reference": "wavlm.encoder.layers.3.attention.out_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.3.attention.out_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.3.attention.out_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.144601583480835,
+      "reference_bits": 10,
+      "reference_lsb": 0.0022377352560720137,
+      "uniform_half_width": 0.00022377352560720137,
+      "reference": "wavlm.encoder.layers.3.attention.out_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.3.attention.out_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.3.attention.gru_rel_pos_linear.weight",
+      "kind": "weight",
+      "shape": [
+        8,
+        64
+      ],
+      "numel": 512,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6656181216239929,
+      "reference_bits": 10,
+      "reference_lsb": 0.0013013062006334173,
+      "uniform_half_width": 0.0001301306200633417,
+      "reference": "wavlm.encoder.layers.3.attention.gru_rel_pos_linear.weight",
+      "aliases": [
+        "wavlm.encoder.layers.3.attention.gru_rel_pos_linear.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.3.attention.gru_rel_pos_linear.bias",
+      "kind": "bias",
+      "shape": [
+        8
+      ],
+      "numel": 8,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6656181216239929,
+      "reference_bits": 10,
+      "reference_lsb": 0.0013013062006334173,
+      "uniform_half_width": 0.0001301306200633417,
+      "reference": "wavlm.encoder.layers.3.attention.gru_rel_pos_linear.weight",
+      "aliases": [
+        "wavlm.encoder.layers.3.attention.gru_rel_pos_linear.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.3.layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.639875590801239,
+      "reference_bits": 10,
+      "reference_lsb": 0.0012509786721431847,
+      "uniform_half_width": 0.0001250978672143185,
+      "reference": "wavlm.encoder.layers.3.layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.encoder.layers.3.layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.3.feed_forward.intermediate_dense.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.8352856636047363,
+      "reference_bits": 10,
+      "reference_lsb": 0.0016330120500581355,
+      "uniform_half_width": 0.00016330120500581354,
+      "reference": "wavlm.encoder.layers.3.feed_forward.intermediate_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.3.feed_forward.intermediate_dense.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.3.feed_forward.intermediate_dense.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.8352856636047363,
+      "reference_bits": 10,
+      "reference_lsb": 0.0016330120500581355,
+      "uniform_half_width": 0.00016330120500581354,
+      "reference": "wavlm.encoder.layers.3.feed_forward.intermediate_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.3.feed_forward.intermediate_dense.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.3.feed_forward.output_dense.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 3.2633516788482666,
+      "reference_bits": 10,
+      "reference_lsb": 0.0063799641815215375,
+      "uniform_half_width": 0.0006379964181521538,
+      "reference": "wavlm.encoder.layers.3.feed_forward.output_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.3.feed_forward.output_dense.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.3.feed_forward.output_dense.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 3.2633516788482666,
+      "reference_bits": 10,
+      "reference_lsb": 0.0063799641815215375,
+      "uniform_half_width": 0.0006379964181521538,
+      "reference": "wavlm.encoder.layers.3.feed_forward.output_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.3.feed_forward.output_dense.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.3.final_layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6003103256225586,
+      "reference_bits": 10,
+      "reference_lsb": 0.0011736272250685408,
+      "uniform_half_width": 0.00011736272250685407,
+      "reference": "wavlm.encoder.layers.3.final_layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.encoder.layers.3.final_layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.4.attention.k_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.8091912269592285,
+      "reference_bits": 10,
+      "reference_lsb": 0.0015819965336446304,
+      "uniform_half_width": 0.00015819965336446304,
+      "reference": "wavlm.encoder.layers.4.attention.k_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.4.attention.k_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.4.attention.k_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.8091912269592285,
+      "reference_bits": 10,
+      "reference_lsb": 0.0015819965336446304,
+      "uniform_half_width": 0.00015819965336446304,
+      "reference": "wavlm.encoder.layers.4.attention.k_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.4.attention.k_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.4.attention.v_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.58945232629776,
+      "reference_bits": 10,
+      "reference_lsb": 0.0011523994649027566,
+      "uniform_half_width": 0.00011523994649027567,
+      "reference": "wavlm.encoder.layers.4.attention.v_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.4.attention.v_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.4.attention.v_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.58945232629776,
+      "reference_bits": 10,
+      "reference_lsb": 0.0011523994649027566,
+      "uniform_half_width": 0.00011523994649027567,
+      "reference": "wavlm.encoder.layers.4.attention.v_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.4.attention.v_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.4.attention.q_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.7564683556556702,
+      "reference_bits": 10,
+      "reference_lsb": 0.0014789215164333729,
+      "uniform_half_width": 0.00014789215164333726,
+      "reference": "wavlm.encoder.layers.4.attention.q_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.4.attention.q_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.4.attention.q_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.7564683556556702,
+      "reference_bits": 10,
+      "reference_lsb": 0.0014789215164333729,
+      "uniform_half_width": 0.00014789215164333726,
+      "reference": "wavlm.encoder.layers.4.attention.q_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.4.attention.q_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.4.attention.out_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5562101006507874,
+      "reference_bits": 10,
+      "reference_lsb": 0.001087409776443377,
+      "uniform_half_width": 0.0001087409776443377,
+      "reference": "wavlm.encoder.layers.4.attention.out_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.4.attention.out_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.4.attention.out_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5562101006507874,
+      "reference_bits": 10,
+      "reference_lsb": 0.001087409776443377,
+      "uniform_half_width": 0.0001087409776443377,
+      "reference": "wavlm.encoder.layers.4.attention.out_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.4.attention.out_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.4.attention.gru_rel_pos_linear.weight",
+      "kind": "weight",
+      "shape": [
+        8,
+        64
+      ],
+      "numel": 512,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4482380151748657,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008763206552783298,
+      "uniform_half_width": 8.763206552783299e-05,
+      "reference": "wavlm.encoder.layers.4.attention.gru_rel_pos_linear.weight",
+      "aliases": [
+        "wavlm.encoder.layers.4.attention.gru_rel_pos_linear.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.4.attention.gru_rel_pos_linear.bias",
+      "kind": "bias",
+      "shape": [
+        8
+      ],
+      "numel": 8,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4482380151748657,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008763206552783298,
+      "uniform_half_width": 8.763206552783299e-05,
+      "reference": "wavlm.encoder.layers.4.attention.gru_rel_pos_linear.weight",
+      "aliases": [
+        "wavlm.encoder.layers.4.attention.gru_rel_pos_linear.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.4.layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6361148953437805,
+      "reference_bits": 10,
+      "reference_lsb": 0.0012436263838588085,
+      "uniform_half_width": 0.00012436263838588085,
+      "reference": "wavlm.encoder.layers.4.layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.encoder.layers.4.layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.4.feed_forward.intermediate_dense.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.7663457989692688,
+      "reference_bits": 10,
+      "reference_lsb": 0.0014982322560494015,
+      "uniform_half_width": 0.00014982322560494013,
+      "reference": "wavlm.encoder.layers.4.feed_forward.intermediate_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.4.feed_forward.intermediate_dense.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.4.feed_forward.intermediate_dense.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.7663457989692688,
+      "reference_bits": 10,
+      "reference_lsb": 0.0014982322560494015,
+      "uniform_half_width": 0.00014982322560494013,
+      "reference": "wavlm.encoder.layers.4.feed_forward.intermediate_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.4.feed_forward.intermediate_dense.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.4.feed_forward.output_dense.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.7280375957489014,
+      "reference_bits": 10,
+      "reference_lsb": 0.005333406834308703,
+      "uniform_half_width": 0.0005333406834308703,
+      "reference": "wavlm.encoder.layers.4.feed_forward.output_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.4.feed_forward.output_dense.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.4.feed_forward.output_dense.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.7280375957489014,
+      "reference_bits": 10,
+      "reference_lsb": 0.005333406834308703,
+      "uniform_half_width": 0.0005333406834308703,
+      "reference": "wavlm.encoder.layers.4.feed_forward.output_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.4.feed_forward.output_dense.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.4.final_layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6395171880722046,
+      "reference_bits": 10,
+      "reference_lsb": 0.0012502779825458545,
+      "uniform_half_width": 0.00012502779825458545,
+      "reference": "wavlm.encoder.layers.4.final_layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.encoder.layers.4.final_layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.5.attention.k_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.8988804817199707,
+      "reference_bits": 10,
+      "reference_lsb": 0.0017573420952492096,
+      "uniform_half_width": 0.00017573420952492097,
+      "reference": "wavlm.encoder.layers.5.attention.k_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.5.attention.k_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.5.attention.k_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.8988804817199707,
+      "reference_bits": 10,
+      "reference_lsb": 0.0017573420952492096,
+      "uniform_half_width": 0.00017573420952492097,
+      "reference": "wavlm.encoder.layers.5.attention.k_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.5.attention.k_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.5.attention.v_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.44144338369369507,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008630369182672436,
+      "uniform_half_width": 8.630369182672436e-05,
+      "reference": "wavlm.encoder.layers.5.attention.v_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.5.attention.v_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.5.attention.v_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.44144338369369507,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008630369182672436,
+      "uniform_half_width": 8.630369182672436e-05,
+      "reference": "wavlm.encoder.layers.5.attention.v_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.5.attention.v_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.5.attention.q_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6618881225585938,
+      "reference_bits": 10,
+      "reference_lsb": 0.0012940139248457355,
+      "uniform_half_width": 0.00012940139248457356,
+      "reference": "wavlm.encoder.layers.5.attention.q_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.5.attention.q_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.5.attention.q_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6618881225585938,
+      "reference_bits": 10,
+      "reference_lsb": 0.0012940139248457355,
+      "uniform_half_width": 0.00012940139248457356,
+      "reference": "wavlm.encoder.layers.5.attention.q_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.5.attention.q_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.5.attention.out_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.7393324971199036,
+      "reference_bits": 10,
+      "reference_lsb": 0.0014454203267251292,
+      "uniform_half_width": 0.00014454203267251292,
+      "reference": "wavlm.encoder.layers.5.attention.out_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.5.attention.out_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.5.attention.out_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.7393324971199036,
+      "reference_bits": 10,
+      "reference_lsb": 0.0014454203267251292,
+      "uniform_half_width": 0.00014454203267251292,
+      "reference": "wavlm.encoder.layers.5.attention.out_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.5.attention.out_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.5.attention.gru_rel_pos_linear.weight",
+      "kind": "weight",
+      "shape": [
+        8,
+        64
+      ],
+      "numel": 512,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.7306649088859558,
+      "reference_bits": 10,
+      "reference_lsb": 0.0014284748951827093,
+      "uniform_half_width": 0.00014284748951827093,
+      "reference": "wavlm.encoder.layers.5.attention.gru_rel_pos_linear.weight",
+      "aliases": [
+        "wavlm.encoder.layers.5.attention.gru_rel_pos_linear.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.5.attention.gru_rel_pos_linear.bias",
+      "kind": "bias",
+      "shape": [
+        8
+      ],
+      "numel": 8,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.7306649088859558,
+      "reference_bits": 10,
+      "reference_lsb": 0.0014284748951827093,
+      "uniform_half_width": 0.00014284748951827093,
+      "reference": "wavlm.encoder.layers.5.attention.gru_rel_pos_linear.weight",
+      "aliases": [
+        "wavlm.encoder.layers.5.attention.gru_rel_pos_linear.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.5.layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.678038477897644,
+      "reference_bits": 10,
+      "reference_lsb": 0.0013255884220872806,
+      "uniform_half_width": 0.00013255884220872806,
+      "reference": "wavlm.encoder.layers.5.layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.encoder.layers.5.layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.5.feed_forward.intermediate_dense.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.8685235381126404,
+      "reference_bits": 10,
+      "reference_lsb": 0.00169799323189177,
+      "uniform_half_width": 0.00016979932318917702,
+      "reference": "wavlm.encoder.layers.5.feed_forward.intermediate_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.5.feed_forward.intermediate_dense.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.5.feed_forward.intermediate_dense.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.8685235381126404,
+      "reference_bits": 10,
+      "reference_lsb": 0.00169799323189177,
+      "uniform_half_width": 0.00016979932318917702,
+      "reference": "wavlm.encoder.layers.5.feed_forward.intermediate_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.5.feed_forward.intermediate_dense.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.5.feed_forward.output_dense.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.6395974159240723,
+      "reference_bits": 10,
+      "reference_lsb": 0.0051605032569385575,
+      "uniform_half_width": 0.0005160503256938558,
+      "reference": "wavlm.encoder.layers.5.feed_forward.output_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.5.feed_forward.output_dense.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.5.feed_forward.output_dense.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.6395974159240723,
+      "reference_bits": 10,
+      "reference_lsb": 0.0051605032569385575,
+      "uniform_half_width": 0.0005160503256938558,
+      "reference": "wavlm.encoder.layers.5.feed_forward.output_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.5.feed_forward.output_dense.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.5.final_layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6987570524215698,
+      "reference_bits": 10,
+      "reference_lsb": 0.0013660939441281913,
+      "uniform_half_width": 0.00013660939441281913,
+      "reference": "wavlm.encoder.layers.5.final_layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.encoder.layers.5.final_layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.6.attention.k_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.9532569646835327,
+      "reference_bits": 10,
+      "reference_lsb": 0.0018636499798309536,
+      "uniform_half_width": 0.00018636499798309534,
+      "reference": "wavlm.encoder.layers.6.attention.k_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.6.attention.k_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.6.attention.k_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.9532569646835327,
+      "reference_bits": 10,
+      "reference_lsb": 0.0018636499798309536,
+      "uniform_half_width": 0.00018636499798309534,
+      "reference": "wavlm.encoder.layers.6.attention.k_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.6.attention.k_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.6.attention.v_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.36648067831993103,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007164822645550949,
+      "uniform_half_width": 7.164822645550948e-05,
+      "reference": "wavlm.encoder.layers.6.attention.v_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.6.attention.v_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.6.attention.v_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.36648067831993103,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007164822645550949,
+      "uniform_half_width": 7.164822645550948e-05,
+      "reference": "wavlm.encoder.layers.6.attention.v_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.6.attention.v_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.6.attention.q_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6697769165039062,
+      "reference_bits": 10,
+      "reference_lsb": 0.0013094367869089076,
+      "uniform_half_width": 0.00013094367869089077,
+      "reference": "wavlm.encoder.layers.6.attention.q_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.6.attention.q_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.6.attention.q_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6697769165039062,
+      "reference_bits": 10,
+      "reference_lsb": 0.0013094367869089076,
+      "uniform_half_width": 0.00013094367869089077,
+      "reference": "wavlm.encoder.layers.6.attention.q_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.6.attention.q_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.6.attention.out_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6686217784881592,
+      "reference_bits": 10,
+      "reference_lsb": 0.0013071784525672712,
+      "uniform_half_width": 0.0001307178452567271,
+      "reference": "wavlm.encoder.layers.6.attention.out_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.6.attention.out_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.6.attention.out_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6686217784881592,
+      "reference_bits": 10,
+      "reference_lsb": 0.0013071784525672712,
+      "uniform_half_width": 0.0001307178452567271,
+      "reference": "wavlm.encoder.layers.6.attention.out_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.6.attention.out_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.6.attention.gru_rel_pos_linear.weight",
+      "kind": "weight",
+      "shape": [
+        8,
+        64
+      ],
+      "numel": 512,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5489049553871155,
+      "reference_bits": 10,
+      "reference_lsb": 0.0010731279675212425,
+      "uniform_half_width": 0.00010731279675212424,
+      "reference": "wavlm.encoder.layers.6.attention.gru_rel_pos_linear.weight",
+      "aliases": [
+        "wavlm.encoder.layers.6.attention.gru_rel_pos_linear.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.6.attention.gru_rel_pos_linear.bias",
+      "kind": "bias",
+      "shape": [
+        8
+      ],
+      "numel": 8,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5489049553871155,
+      "reference_bits": 10,
+      "reference_lsb": 0.0010731279675212425,
+      "uniform_half_width": 0.00010731279675212424,
+      "reference": "wavlm.encoder.layers.6.attention.gru_rel_pos_linear.weight",
+      "aliases": [
+        "wavlm.encoder.layers.6.attention.gru_rel_pos_linear.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.6.layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6961237788200378,
+      "reference_bits": 10,
+      "reference_lsb": 0.0013609458041447466,
+      "uniform_half_width": 0.00013609458041447466,
+      "reference": "wavlm.encoder.layers.6.layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.encoder.layers.6.layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.6.feed_forward.intermediate_dense.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.0702285766601562,
+      "reference_bits": 10,
+      "reference_lsb": 0.0020923334832065616,
+      "uniform_half_width": 0.00020923334832065617,
+      "reference": "wavlm.encoder.layers.6.feed_forward.intermediate_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.6.feed_forward.intermediate_dense.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.6.feed_forward.intermediate_dense.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.0702285766601562,
+      "reference_bits": 10,
+      "reference_lsb": 0.0020923334832065616,
+      "uniform_half_width": 0.00020923334832065617,
+      "reference": "wavlm.encoder.layers.6.feed_forward.intermediate_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.6.feed_forward.intermediate_dense.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.6.feed_forward.output_dense.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.638462543487549,
+      "reference_bits": 10,
+      "reference_lsb": 0.005158284542497652,
+      "uniform_half_width": 0.0005158284542497652,
+      "reference": "wavlm.encoder.layers.6.feed_forward.output_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.6.feed_forward.output_dense.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.6.feed_forward.output_dense.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 2.638462543487549,
+      "reference_bits": 10,
+      "reference_lsb": 0.005158284542497652,
+      "uniform_half_width": 0.0005158284542497652,
+      "reference": "wavlm.encoder.layers.6.feed_forward.output_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.6.feed_forward.output_dense.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.6.final_layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6713531017303467,
+      "reference_bits": 10,
+      "reference_lsb": 0.0013125182829527794,
+      "uniform_half_width": 0.00013125182829527794,
+      "reference": "wavlm.encoder.layers.6.final_layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.encoder.layers.6.final_layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.7.attention.k_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.9511439204216003,
+      "reference_bits": 10,
+      "reference_lsb": 0.0018595189060050838,
+      "uniform_half_width": 0.0001859518906005084,
+      "reference": "wavlm.encoder.layers.7.attention.k_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.7.attention.k_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.7.attention.k_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.9511439204216003,
+      "reference_bits": 10,
+      "reference_lsb": 0.0018595189060050838,
+      "uniform_half_width": 0.0001859518906005084,
+      "reference": "wavlm.encoder.layers.7.attention.k_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.7.attention.k_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.7.attention.v_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3438259959220886,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006721915853804274,
+      "uniform_half_width": 6.721915853804274e-05,
+      "reference": "wavlm.encoder.layers.7.attention.v_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.7.attention.v_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.7.attention.v_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.3438259959220886,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006721915853804274,
+      "uniform_half_width": 6.721915853804274e-05,
+      "reference": "wavlm.encoder.layers.7.attention.v_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.7.attention.v_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.7.attention.q_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.8160825967788696,
+      "reference_bits": 10,
+      "reference_lsb": 0.001595469397417145,
+      "uniform_half_width": 0.0001595469397417145,
+      "reference": "wavlm.encoder.layers.7.attention.q_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.7.attention.q_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.7.attention.q_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.8160825967788696,
+      "reference_bits": 10,
+      "reference_lsb": 0.001595469397417145,
+      "uniform_half_width": 0.0001595469397417145,
+      "reference": "wavlm.encoder.layers.7.attention.q_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.7.attention.q_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.7.attention.out_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.9170239567756653,
+      "reference_bits": 10,
+      "reference_lsb": 0.0017928132097275958,
+      "uniform_half_width": 0.0001792813209727596,
+      "reference": "wavlm.encoder.layers.7.attention.out_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.7.attention.out_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.7.attention.out_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.9170239567756653,
+      "reference_bits": 10,
+      "reference_lsb": 0.0017928132097275958,
+      "uniform_half_width": 0.0001792813209727596,
+      "reference": "wavlm.encoder.layers.7.attention.out_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.7.attention.out_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.7.attention.gru_rel_pos_linear.weight",
+      "kind": "weight",
+      "shape": [
+        8,
+        64
+      ],
+      "numel": 512,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.1797840595245361,
+      "reference_bits": 10,
+      "reference_lsb": 0.0023065182004389758,
+      "uniform_half_width": 0.00023065182004389757,
+      "reference": "wavlm.encoder.layers.7.attention.gru_rel_pos_linear.weight",
+      "aliases": [
+        "wavlm.encoder.layers.7.attention.gru_rel_pos_linear.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.7.attention.gru_rel_pos_linear.bias",
+      "kind": "bias",
+      "shape": [
+        8
+      ],
+      "numel": 8,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.1797840595245361,
+      "reference_bits": 10,
+      "reference_lsb": 0.0023065182004389758,
+      "uniform_half_width": 0.00023065182004389757,
+      "reference": "wavlm.encoder.layers.7.attention.gru_rel_pos_linear.weight",
+      "aliases": [
+        "wavlm.encoder.layers.7.attention.gru_rel_pos_linear.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.7.layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6792927980422974,
+      "reference_bits": 10,
+      "reference_lsb": 0.0013280406608842568,
+      "uniform_half_width": 0.00013280406608842568,
+      "reference": "wavlm.encoder.layers.7.layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.encoder.layers.7.layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.7.feed_forward.intermediate_dense.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.9325118660926819,
+      "reference_bits": 10,
+      "reference_lsb": 0.0018230926023317339,
+      "uniform_half_width": 0.00018230926023317338,
+      "reference": "wavlm.encoder.layers.7.feed_forward.intermediate_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.7.feed_forward.intermediate_dense.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.7.feed_forward.intermediate_dense.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.9325118660926819,
+      "reference_bits": 10,
+      "reference_lsb": 0.0018230926023317339,
+      "uniform_half_width": 0.00018230926023317338,
+      "reference": "wavlm.encoder.layers.7.feed_forward.intermediate_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.7.feed_forward.intermediate_dense.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.7.feed_forward.output_dense.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 4.616901874542236,
+      "reference_bits": 10,
+      "reference_lsb": 0.00902620112324973,
+      "uniform_half_width": 0.0009026201123249729,
+      "reference": "wavlm.encoder.layers.7.feed_forward.output_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.7.feed_forward.output_dense.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.7.feed_forward.output_dense.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 4.616901874542236,
+      "reference_bits": 10,
+      "reference_lsb": 0.00902620112324973,
+      "uniform_half_width": 0.0009026201123249729,
+      "reference": "wavlm.encoder.layers.7.feed_forward.output_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.7.feed_forward.output_dense.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.7.final_layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6081928014755249,
+      "reference_bits": 10,
+      "reference_lsb": 0.0011890377350450144,
+      "uniform_half_width": 0.00011890377350450144,
+      "reference": "wavlm.encoder.layers.7.final_layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.encoder.layers.7.final_layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.8.attention.k_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.977594792842865,
+      "reference_bits": 10,
+      "reference_lsb": 0.0019112312665549658,
+      "uniform_half_width": 0.00019112312665549658,
+      "reference": "wavlm.encoder.layers.8.attention.k_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.8.attention.k_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.8.attention.k_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.977594792842865,
+      "reference_bits": 10,
+      "reference_lsb": 0.0019112312665549658,
+      "uniform_half_width": 0.00019112312665549658,
+      "reference": "wavlm.encoder.layers.8.attention.k_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.8.attention.k_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.8.attention.v_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.35679543018341064,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006975472730858468,
+      "uniform_half_width": 6.975472730858468e-05,
+      "reference": "wavlm.encoder.layers.8.attention.v_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.8.attention.v_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.8.attention.v_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.35679543018341064,
+      "reference_bits": 10,
+      "reference_lsb": 0.0006975472730858468,
+      "uniform_half_width": 6.975472730858468e-05,
+      "reference": "wavlm.encoder.layers.8.attention.v_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.8.attention.v_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.8.attention.q_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5756881833076477,
+      "reference_bits": 10,
+      "reference_lsb": 0.001125490094443104,
+      "uniform_half_width": 0.0001125490094443104,
+      "reference": "wavlm.encoder.layers.8.attention.q_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.8.attention.q_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.8.attention.q_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5756881833076477,
+      "reference_bits": 10,
+      "reference_lsb": 0.001125490094443104,
+      "uniform_half_width": 0.0001125490094443104,
+      "reference": "wavlm.encoder.layers.8.attention.q_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.8.attention.q_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.8.attention.out_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.187434434890747,
+      "reference_bits": 10,
+      "reference_lsb": 0.0023214749460229657,
+      "uniform_half_width": 0.0002321474946022966,
+      "reference": "wavlm.encoder.layers.8.attention.out_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.8.attention.out_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.8.attention.out_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.187434434890747,
+      "reference_bits": 10,
+      "reference_lsb": 0.0023214749460229657,
+      "uniform_half_width": 0.0002321474946022966,
+      "reference": "wavlm.encoder.layers.8.attention.out_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.8.attention.out_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.8.attention.gru_rel_pos_linear.weight",
+      "kind": "weight",
+      "shape": [
+        8,
+        64
+      ],
+      "numel": 512,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4298022985458374,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008402781985255863,
+      "uniform_half_width": 8.402781985255863e-05,
+      "reference": "wavlm.encoder.layers.8.attention.gru_rel_pos_linear.weight",
+      "aliases": [
+        "wavlm.encoder.layers.8.attention.gru_rel_pos_linear.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.8.attention.gru_rel_pos_linear.bias",
+      "kind": "bias",
+      "shape": [
+        8
+      ],
+      "numel": 8,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4298022985458374,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008402781985255863,
+      "uniform_half_width": 8.402781985255863e-05,
+      "reference": "wavlm.encoder.layers.8.attention.gru_rel_pos_linear.weight",
+      "aliases": [
+        "wavlm.encoder.layers.8.attention.gru_rel_pos_linear.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.8.layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.8896058201789856,
+      "reference_bits": 10,
+      "reference_lsb": 0.0017392098146216727,
+      "uniform_half_width": 0.00017392098146216728,
+      "reference": "wavlm.encoder.layers.8.layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.encoder.layers.8.layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.8.feed_forward.intermediate_dense.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.7584701776504517,
+      "reference_bits": 10,
+      "reference_lsb": 0.0034378693600204333,
+      "uniform_half_width": 0.00034378693600204335,
+      "reference": "wavlm.encoder.layers.8.feed_forward.intermediate_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.8.feed_forward.intermediate_dense.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.8.feed_forward.intermediate_dense.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.7584701776504517,
+      "reference_bits": 10,
+      "reference_lsb": 0.0034378693600204333,
+      "uniform_half_width": 0.00034378693600204335,
+      "reference": "wavlm.encoder.layers.8.feed_forward.intermediate_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.8.feed_forward.intermediate_dense.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.8.feed_forward.output_dense.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 5.131216526031494,
+      "reference_bits": 10,
+      "reference_lsb": 0.010031703863209177,
+      "uniform_half_width": 0.0010031703863209178,
+      "reference": "wavlm.encoder.layers.8.feed_forward.output_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.8.feed_forward.output_dense.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.8.feed_forward.output_dense.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 5.131216526031494,
+      "reference_bits": 10,
+      "reference_lsb": 0.010031703863209177,
+      "uniform_half_width": 0.0010031703863209178,
+      "reference": "wavlm.encoder.layers.8.feed_forward.output_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.8.feed_forward.output_dense.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.8.final_layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.541174590587616,
+      "reference_bits": 10,
+      "reference_lsb": 0.0010580148398584867,
+      "uniform_half_width": 0.00010580148398584867,
+      "reference": "wavlm.encoder.layers.8.final_layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.encoder.layers.8.final_layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.9.attention.k_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.9519873261451721,
+      "reference_bits": 10,
+      "reference_lsb": 0.00186116779305019,
+      "uniform_half_width": 0.00018611677930501899,
+      "reference": "wavlm.encoder.layers.9.attention.k_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.9.attention.k_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.9.attention.k_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.9519873261451721,
+      "reference_bits": 10,
+      "reference_lsb": 0.00186116779305019,
+      "uniform_half_width": 0.00018611677930501899,
+      "reference": "wavlm.encoder.layers.9.attention.k_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.9.attention.k_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.9.attention.v_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4053753614425659,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007925227007674798,
+      "uniform_half_width": 7.925227007674799e-05,
+      "reference": "wavlm.encoder.layers.9.attention.v_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.9.attention.v_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.9.attention.v_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4053753614425659,
+      "reference_bits": 10,
+      "reference_lsb": 0.0007925227007674798,
+      "uniform_half_width": 7.925227007674799e-05,
+      "reference": "wavlm.encoder.layers.9.attention.v_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.9.attention.v_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.9.attention.q_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6256120204925537,
+      "reference_bits": 10,
+      "reference_lsb": 0.0012230929041887658,
+      "uniform_half_width": 0.00012230929041887658,
+      "reference": "wavlm.encoder.layers.9.attention.q_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.9.attention.q_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.9.attention.q_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6256120204925537,
+      "reference_bits": 10,
+      "reference_lsb": 0.0012230929041887658,
+      "uniform_half_width": 0.00012230929041887658,
+      "reference": "wavlm.encoder.layers.9.attention.q_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.9.attention.q_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.9.attention.out_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.9378543496131897,
+      "reference_bits": 10,
+      "reference_lsb": 0.0018335373403972428,
+      "uniform_half_width": 0.00018335373403972427,
+      "reference": "wavlm.encoder.layers.9.attention.out_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.9.attention.out_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.9.attention.out_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.9378543496131897,
+      "reference_bits": 10,
+      "reference_lsb": 0.0018335373403972428,
+      "uniform_half_width": 0.00018335373403972427,
+      "reference": "wavlm.encoder.layers.9.attention.out_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.9.attention.out_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.9.attention.gru_rel_pos_linear.weight",
+      "kind": "weight",
+      "shape": [
+        8,
+        64
+      ],
+      "numel": 512,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5376160144805908,
+      "reference_bits": 10,
+      "reference_lsb": 0.0010510577018193368,
+      "uniform_half_width": 0.0001051057701819337,
+      "reference": "wavlm.encoder.layers.9.attention.gru_rel_pos_linear.weight",
+      "aliases": [
+        "wavlm.encoder.layers.9.attention.gru_rel_pos_linear.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.9.attention.gru_rel_pos_linear.bias",
+      "kind": "bias",
+      "shape": [
+        8
+      ],
+      "numel": 8,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5376160144805908,
+      "reference_bits": 10,
+      "reference_lsb": 0.0010510577018193368,
+      "uniform_half_width": 0.0001051057701819337,
+      "reference": "wavlm.encoder.layers.9.attention.gru_rel_pos_linear.weight",
+      "aliases": [
+        "wavlm.encoder.layers.9.attention.gru_rel_pos_linear.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.9.layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.9097869396209717,
+      "reference_bits": 10,
+      "reference_lsb": 0.0017786645935893874,
+      "uniform_half_width": 0.00017786645935893874,
+      "reference": "wavlm.encoder.layers.9.layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.encoder.layers.9.layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.9.feed_forward.intermediate_dense.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.9907857179641724,
+      "reference_bits": 10,
+      "reference_lsb": 0.0038920541895682745,
+      "uniform_half_width": 0.00038920541895682745,
+      "reference": "wavlm.encoder.layers.9.feed_forward.intermediate_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.9.feed_forward.intermediate_dense.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.9.feed_forward.intermediate_dense.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.9907857179641724,
+      "reference_bits": 10,
+      "reference_lsb": 0.0038920541895682745,
+      "uniform_half_width": 0.00038920541895682745,
+      "reference": "wavlm.encoder.layers.9.feed_forward.intermediate_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.9.feed_forward.intermediate_dense.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.9.feed_forward.output_dense.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 4.1776933670043945,
+      "reference_bits": 10,
+      "reference_lsb": 0.008167533464329217,
+      "uniform_half_width": 0.0008167533464329217,
+      "reference": "wavlm.encoder.layers.9.feed_forward.output_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.9.feed_forward.output_dense.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.9.feed_forward.output_dense.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 4.1776933670043945,
+      "reference_bits": 10,
+      "reference_lsb": 0.008167533464329217,
+      "uniform_half_width": 0.0008167533464329217,
+      "reference": "wavlm.encoder.layers.9.feed_forward.output_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.9.feed_forward.output_dense.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.9.final_layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5456217527389526,
+      "reference_bits": 10,
+      "reference_lsb": 0.0010667091940155477,
+      "uniform_half_width": 0.00010667091940155477,
+      "reference": "wavlm.encoder.layers.9.final_layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.encoder.layers.9.final_layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.10.attention.k_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.9492350220680237,
+      "reference_bits": 10,
+      "reference_lsb": 0.0018557869444145135,
+      "uniform_half_width": 0.00018557869444145136,
+      "reference": "wavlm.encoder.layers.10.attention.k_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.10.attention.k_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.10.attention.k_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.9492350220680237,
+      "reference_bits": 10,
+      "reference_lsb": 0.0018557869444145135,
+      "uniform_half_width": 0.00018557869444145136,
+      "reference": "wavlm.encoder.layers.10.attention.k_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.10.attention.k_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.10.attention.v_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4405253231525421,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008612420784995936,
+      "uniform_half_width": 8.612420784995936e-05,
+      "reference": "wavlm.encoder.layers.10.attention.v_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.10.attention.v_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.10.attention.v_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4405253231525421,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008612420784995936,
+      "uniform_half_width": 8.612420784995936e-05,
+      "reference": "wavlm.encoder.layers.10.attention.v_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.10.attention.v_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.10.attention.q_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.7685849666595459,
+      "reference_bits": 10,
+      "reference_lsb": 0.0015026099054927583,
+      "uniform_half_width": 0.00015026099054927584,
+      "reference": "wavlm.encoder.layers.10.attention.q_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.10.attention.q_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.10.attention.q_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.7685849666595459,
+      "reference_bits": 10,
+      "reference_lsb": 0.0015026099054927583,
+      "uniform_half_width": 0.00015026099054927584,
+      "reference": "wavlm.encoder.layers.10.attention.q_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.10.attention.q_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.10.attention.out_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.3717740774154663,
+      "reference_bits": 10,
+      "reference_lsb": 0.0026818652539891815,
+      "uniform_half_width": 0.0002681865253989181,
+      "reference": "wavlm.encoder.layers.10.attention.out_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.10.attention.out_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.10.attention.out_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.3717740774154663,
+      "reference_bits": 10,
+      "reference_lsb": 0.0026818652539891815,
+      "uniform_half_width": 0.0002681865253989181,
+      "reference": "wavlm.encoder.layers.10.attention.out_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.10.attention.out_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.10.attention.gru_rel_pos_linear.weight",
+      "kind": "weight",
+      "shape": [
+        8,
+        64
+      ],
+      "numel": 512,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4538760781288147,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008873432612489046,
+      "uniform_half_width": 8.873432612489046e-05,
+      "reference": "wavlm.encoder.layers.10.attention.gru_rel_pos_linear.weight",
+      "aliases": [
+        "wavlm.encoder.layers.10.attention.gru_rel_pos_linear.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.10.attention.gru_rel_pos_linear.bias",
+      "kind": "bias",
+      "shape": [
+        8
+      ],
+      "numel": 8,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.4538760781288147,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008873432612489046,
+      "uniform_half_width": 8.873432612489046e-05,
+      "reference": "wavlm.encoder.layers.10.attention.gru_rel_pos_linear.weight",
+      "aliases": [
+        "wavlm.encoder.layers.10.attention.gru_rel_pos_linear.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.10.layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.8688544631004333,
+      "reference_bits": 10,
+      "reference_lsb": 0.0016986402015648746,
+      "uniform_half_width": 0.00016986402015648747,
+      "reference": "wavlm.encoder.layers.10.layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.encoder.layers.10.layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.10.feed_forward.intermediate_dense.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.242619276046753,
+      "reference_bits": 10,
+      "reference_lsb": 0.0024293631985273763,
+      "uniform_half_width": 0.00024293631985273763,
+      "reference": "wavlm.encoder.layers.10.feed_forward.intermediate_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.10.feed_forward.intermediate_dense.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.10.feed_forward.intermediate_dense.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.242619276046753,
+      "reference_bits": 10,
+      "reference_lsb": 0.0024293631985273763,
+      "uniform_half_width": 0.00024293631985273763,
+      "reference": "wavlm.encoder.layers.10.feed_forward.intermediate_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.10.feed_forward.intermediate_dense.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.10.feed_forward.output_dense.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 3.9279866218566895,
+      "reference_bits": 10,
+      "reference_lsb": 0.007679348234323928,
+      "uniform_half_width": 0.0007679348234323929,
+      "reference": "wavlm.encoder.layers.10.feed_forward.output_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.10.feed_forward.output_dense.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.10.feed_forward.output_dense.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 3.9279866218566895,
+      "reference_bits": 10,
+      "reference_lsb": 0.007679348234323928,
+      "uniform_half_width": 0.0007679348234323929,
+      "reference": "wavlm.encoder.layers.10.feed_forward.output_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.10.feed_forward.output_dense.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.10.final_layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.2004387378692627,
+      "reference_bits": 10,
+      "reference_lsb": 0.0023468988032634658,
+      "uniform_half_width": 0.00023468988032634657,
+      "reference": "wavlm.encoder.layers.10.final_layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.encoder.layers.10.final_layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.11.attention.k_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.4743385314941406,
+      "reference_bits": 10,
+      "reference_lsb": 0.0028823822707607833,
+      "uniform_half_width": 0.00028823822707607833,
+      "reference": "wavlm.encoder.layers.11.attention.k_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.11.attention.k_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.11.attention.k_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 1.4743385314941406,
+      "reference_bits": 10,
+      "reference_lsb": 0.0028823822707607833,
+      "uniform_half_width": 0.00028823822707607833,
+      "reference": "wavlm.encoder.layers.11.attention.k_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.11.attention.k_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.11.attention.v_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.48128652572631836,
+      "reference_bits": 10,
+      "reference_lsb": 0.0009409316240983741,
+      "uniform_half_width": 9.40931624098374e-05,
+      "reference": "wavlm.encoder.layers.11.attention.v_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.11.attention.v_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.11.attention.v_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.48128652572631836,
+      "reference_bits": 10,
+      "reference_lsb": 0.0009409316240983741,
+      "uniform_half_width": 9.40931624098374e-05,
+      "reference": "wavlm.encoder.layers.11.attention.v_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.11.attention.v_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.11.attention.q_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 6.203786373138428,
+      "reference_bits": 10,
+      "reference_lsb": 0.012128614610241305,
+      "uniform_half_width": 0.0012128614610241305,
+      "reference": "wavlm.encoder.layers.11.attention.q_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.11.attention.q_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.11.attention.q_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 6.203786373138428,
+      "reference_bits": 10,
+      "reference_lsb": 0.012128614610241305,
+      "uniform_half_width": 0.0012128614610241305,
+      "reference": "wavlm.encoder.layers.11.attention.q_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.11.attention.q_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.11.attention.out_proj.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        768
+      ],
+      "numel": 589824,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6893110871315002,
+      "reference_bits": 10,
+      "reference_lsb": 0.0013476267588103622,
+      "uniform_half_width": 0.00013476267588103622,
+      "reference": "wavlm.encoder.layers.11.attention.out_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.11.attention.out_proj.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.11.attention.out_proj.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.6893110871315002,
+      "reference_bits": 10,
+      "reference_lsb": 0.0013476267588103622,
+      "uniform_half_width": 0.00013476267588103622,
+      "reference": "wavlm.encoder.layers.11.attention.out_proj.weight",
+      "aliases": [
+        "wavlm.encoder.layers.11.attention.out_proj.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.11.attention.gru_rel_pos_linear.weight",
+      "kind": "weight",
+      "shape": [
+        8,
+        64
+      ],
+      "numel": 512,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.41031691431999207,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008021836057086844,
+      "uniform_half_width": 8.021836057086843e-05,
+      "reference": "wavlm.encoder.layers.11.attention.gru_rel_pos_linear.weight",
+      "aliases": [
+        "wavlm.encoder.layers.11.attention.gru_rel_pos_linear.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.11.attention.gru_rel_pos_linear.bias",
+      "kind": "bias",
+      "shape": [
+        8
+      ],
+      "numel": 8,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.41031691431999207,
+      "reference_bits": 10,
+      "reference_lsb": 0.0008021836057086844,
+      "uniform_half_width": 8.021836057086843e-05,
+      "reference": "wavlm.encoder.layers.11.attention.gru_rel_pos_linear.weight",
+      "aliases": [
+        "wavlm.encoder.layers.11.attention.gru_rel_pos_linear.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.11.layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.7125488519668579,
+      "reference_bits": 10,
+      "reference_lsb": 0.001393057384099429,
+      "uniform_half_width": 0.0001393057384099429,
+      "reference": "wavlm.encoder.layers.11.layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.encoder.layers.11.layer_norm.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.11.feed_forward.intermediate_dense.weight",
+      "kind": "weight",
+      "shape": [
+        3072,
+        768
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5167195796966553,
+      "reference_bits": 10,
+      "reference_lsb": 0.0010102044568849565,
+      "uniform_half_width": 0.00010102044568849565,
+      "reference": "wavlm.encoder.layers.11.feed_forward.intermediate_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.11.feed_forward.intermediate_dense.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.11.feed_forward.intermediate_dense.bias",
+      "kind": "bias",
+      "shape": [
+        3072
+      ],
+      "numel": 3072,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5167195796966553,
+      "reference_bits": 10,
+      "reference_lsb": 0.0010102044568849565,
+      "uniform_half_width": 0.00010102044568849565,
+      "reference": "wavlm.encoder.layers.11.feed_forward.intermediate_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.11.feed_forward.intermediate_dense.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.11.feed_forward.output_dense.weight",
+      "kind": "weight",
+      "shape": [
+        768,
+        3072
+      ],
+      "numel": 2359296,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5097249746322632,
+      "reference_bits": 10,
+      "reference_lsb": 0.0009965297646769564,
+      "uniform_half_width": 9.965297646769564e-05,
+      "reference": "wavlm.encoder.layers.11.feed_forward.output_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.11.feed_forward.output_dense.weight"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.11.feed_forward.output_dense.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5097249746322632,
+      "reference_bits": 10,
+      "reference_lsb": 0.0009965297646769564,
+      "uniform_half_width": 9.965297646769564e-05,
+      "reference": "wavlm.encoder.layers.11.feed_forward.output_dense.weight",
+      "aliases": [
+        "wavlm.encoder.layers.11.feed_forward.output_dense.bias"
+      ]
+    },
+    {
+      "name": "wavlm.encoder.layers.11.final_layer_norm.bias",
+      "kind": "bias",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.5092395544052124,
+      "reference_bits": 10,
+      "reference_lsb": 0.000995580751525342,
+      "uniform_half_width": 9.955807515253419e-05,
+      "reference": "wavlm.encoder.layers.11.final_layer_norm.weight (norm gamma)",
+      "aliases": [
+        "wavlm.encoder.layers.11.final_layer_norm.bias"
+      ]
+    },
+    {
+      "name": "lm_head.weight",
+      "kind": "weight",
+      "shape": [
+        31,
+        768
+      ],
+      "numel": 23808,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.22289681434631348,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004357708980377585,
+      "uniform_half_width": 4.357708980377585e-05,
+      "reference": "lm_head.weight",
+      "aliases": [
+        "lm_head.weight"
+      ]
+    },
+    {
+      "name": "lm_head.bias",
+      "kind": "bias",
+      "shape": [
+        31
+      ],
+      "numel": 31,
+      "source_dtype": "torch.float32",
+      "max_abs_reference": 0.22289681434631348,
+      "reference_bits": 10,
+      "reference_lsb": 0.0004357708980377585,
+      "uniform_half_width": 4.357708980377585e-05,
+      "reference": "lm_head.weight",
+      "aliases": [
+        "lm_head.bias"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "name": "wavlm.masked_spec_embed",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "other_vector_or_scalar_excluded"
+    },
+    {
+      "name": "wavlm.feature_extractor.conv_layers.0.layer_norm.weight",
+      "shape": [
+        512
+      ],
+      "numel": 512,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.feature_projection.layer_norm.weight",
+      "shape": [
+        512
+      ],
+      "numel": 512,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layer_norm.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.0.attention.gru_rel_pos_const",
+      "shape": [
+        1,
+        12,
+        1,
+        1
+      ],
+      "numel": 12,
+      "reason": "excluded_positional_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.0.attention.rel_attn_embed.weight",
+      "shape": [
+        320,
+        12
+      ],
+      "numel": 3840,
+      "reason": "independent_embedding"
+    },
+    {
+      "name": "wavlm.encoder.layers.0.layer_norm.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.0.final_layer_norm.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.1.attention.gru_rel_pos_const",
+      "shape": [
+        1,
+        12,
+        1,
+        1
+      ],
+      "numel": 12,
+      "reason": "excluded_positional_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.1.layer_norm.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.1.final_layer_norm.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.2.attention.gru_rel_pos_const",
+      "shape": [
+        1,
+        12,
+        1,
+        1
+      ],
+      "numel": 12,
+      "reason": "excluded_positional_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.2.layer_norm.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.2.final_layer_norm.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.3.attention.gru_rel_pos_const",
+      "shape": [
+        1,
+        12,
+        1,
+        1
+      ],
+      "numel": 12,
+      "reason": "excluded_positional_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.3.layer_norm.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.3.final_layer_norm.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.4.attention.gru_rel_pos_const",
+      "shape": [
+        1,
+        12,
+        1,
+        1
+      ],
+      "numel": 12,
+      "reason": "excluded_positional_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.4.layer_norm.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.4.final_layer_norm.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.5.attention.gru_rel_pos_const",
+      "shape": [
+        1,
+        12,
+        1,
+        1
+      ],
+      "numel": 12,
+      "reason": "excluded_positional_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.5.layer_norm.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.5.final_layer_norm.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.6.attention.gru_rel_pos_const",
+      "shape": [
+        1,
+        12,
+        1,
+        1
+      ],
+      "numel": 12,
+      "reason": "excluded_positional_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.6.layer_norm.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.6.final_layer_norm.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.7.attention.gru_rel_pos_const",
+      "shape": [
+        1,
+        12,
+        1,
+        1
+      ],
+      "numel": 12,
+      "reason": "excluded_positional_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.7.layer_norm.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.7.final_layer_norm.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.8.attention.gru_rel_pos_const",
+      "shape": [
+        1,
+        12,
+        1,
+        1
+      ],
+      "numel": 12,
+      "reason": "excluded_positional_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.8.layer_norm.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.8.final_layer_norm.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.9.attention.gru_rel_pos_const",
+      "shape": [
+        1,
+        12,
+        1,
+        1
+      ],
+      "numel": 12,
+      "reason": "excluded_positional_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.9.layer_norm.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.9.final_layer_norm.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.10.attention.gru_rel_pos_const",
+      "shape": [
+        1,
+        12,
+        1,
+        1
+      ],
+      "numel": 12,
+      "reason": "excluded_positional_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.10.layer_norm.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.10.final_layer_norm.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.11.attention.gru_rel_pos_const",
+      "shape": [
+        1,
+        12,
+        1,
+        1
+      ],
+      "numel": 12,
+      "reason": "excluded_positional_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.11.layer_norm.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    },
+    {
+      "name": "wavlm.encoder.layers.11.final_layer_norm.weight",
+      "shape": [
+        768
+      ],
+      "numel": 768,
+      "reason": "normalization_scale_or_auxiliary"
+    }
+  ]
+}
