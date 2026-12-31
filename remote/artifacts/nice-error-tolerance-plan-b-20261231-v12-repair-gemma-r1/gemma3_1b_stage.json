@@ -1,0 +1,132 @@
+{
+  "state": "diagnostic_only",
+  "protocol": "clean_residual_ablation",
+  "model": "gemma3_1b",
+  "revision": "fcf18a2a879aab110ca39f8bffbccd5d49d8eb29",
+  "identity": {
+    "model_state_sha256": "b018f6eb1c9f2862621e062e1aa8c4abe9337df10fab70785a6bbc57eb3e0bb7",
+    "mask_sha256": "caf09ecddda2a347f0be565e83d3a7c6bd5aa4121c58335d8cebe645e38d8b33",
+    "manifest_sha256": "bbeb59a89e50f478d94e7895b3dff9a066df057ea721da82ea3ccfbf077bf89c",
+    "tokens": 8020
+  },
+  "tests": 5,
+  "eligible": false,
+  "formal_rows_added": 0,
+  "new_candidate_rows": 0,
+  "torch": "2.14.0+cu130",
+  "transformers": "4.57.3",
+  "cases": {
+    "ffn15": {
+      "finite_windows": 13,
+      "failed_offsets": [
+        2048,
+        3072,
+        7168
+      ],
+      "baseline": {
+        "status": "numeric_failure",
+        "error": "NumericFailure",
+        "offset": 2048,
+        "windows": 5
+      },
+      "calls": {
+        "wide": 21,
+        "readout": 21
+      },
+      "start": [
+        15,
+        "post_feedforward_layernorm"
+      ]
+    },
+    "attention15": {
+      "finite_windows": 16,
+      "failed_offsets": [],
+      "perplexity": 42.16494984848082,
+      "relative_ppl_delta": 3.6442365946465216e-05,
+      "max_abs_window_mean_nll_delta": 0.0020235662590967467,
+      "baseline": {
+        "status": "ok",
+        "windows": 16,
+        "metrics": {
+          "score": 0.023716380633523496,
+          "nll_sum": 29947.680786132812,
+          "mean_nll": 3.741589303614794,
+          "scored_tokens": 8004,
+          "perplexity": 42.16494984848082,
+          "bits_per_source_byte": 1.200649452724177
+        }
+      },
+      "calls": {
+        "wide": 32,
+        "readout": 32
+      },
+      "start": [
+        15,
+        "post_attention_layernorm"
+      ]
+    },
+    "attention0": {
+      "finite_windows": 16,
+      "failed_offsets": [],
+      "perplexity": 42.1602673928743,
+      "relative_ppl_delta": -7.461258047480879e-05,
+      "max_abs_window_mean_nll_delta": 0.0013611377335341242,
+      "baseline": {
+        "status": "ok",
+        "windows": 16,
+        "metrics": {
+          "score": 0.02371901465143493,
+          "nll_sum": 29946.791885375977,
+          "mean_nll": 3.7414782465487226,
+          "scored_tokens": 8004,
+          "perplexity": 42.1602673928743,
+          "bits_per_source_byte": 1.2006138152998687
+        }
+      },
+      "calls": {
+        "wide": 32,
+        "readout": 32
+      },
+      "start": [
+        0,
+        "post_attention_layernorm"
+      ]
+    }
+  },
+  "fp32_ppl": 42.16341331394328,
+  "native": {
+    "finite_windows": 0,
+    "failed_offsets": [
+      0,
+      512,
+      1024,
+      1536,
+      2048,
+      2560,
+      3072,
+      3584,
+      4096,
+      4608,
+      5120,
+      5632,
+      6144,
+      6656,
+      7168,
+      7680
+    ],
+    "baseline": {
+      "status": "numeric_failure",
+      "error": "NumericFailure",
+      "offset": 0,
+      "windows": 1
+    }
+  },
+  "restored": true,
+  "runtime_model_sha256": "d7e98a70b7690ee5c5f7b653930ade20f2318dd999e6a44b18ef8aa24a42ed06",
+  "peak_bytes": 6072584704,
+  "seconds": 34.728812577202916,
+  "complete": [
+    "attention15",
+    "attention0"
+  ]
+}
