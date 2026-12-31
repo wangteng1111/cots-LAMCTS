@@ -1,0 +1,278 @@
+{
+  "job_id": "nice-error-tolerance-plan-b-20261231-v12-repair-residual-r1",
+  "code_commit": "8717e65534076ed21e08f23bafd5c94cb13d842c",
+  "request_sha256": "9e78cb4c85bf39c7f1ce10ba3c77a678cf242c274971f440055359a576c81238",
+  "formal_rows_added": 0,
+  "new_candidate_rows": 0,
+  "passed": true,
+  "stages": {
+    "gemma3_1b": {
+      "model": "gemma3_1b",
+      "protocol": "paired_residual_diagnostic",
+      "identity": {
+        "model_state_sha256": "b018f6eb1c9f2862621e062e1aa8c4abe9337df10fab70785a6bbc57eb3e0bb7",
+        "mask_sha256": "caf09ecddda2a347f0be565e83d3a7c6bd5aa4121c58335d8cebe645e38d8b33",
+        "manifest_sha256": "bbeb59a89e50f478d94e7895b3dff9a066df057ea721da82ea3ccfbf077bf89c",
+        "tokens": 8020
+      },
+      "revision": "fcf18a2a879aab110ca39f8bffbccd5d49d8eb29",
+      "spec_hash": "4b29d2da109a009533a7d338f801c411ce9face0df02d5e5e2d71bbc0a17edbf",
+      "tests": 7,
+      "runtime_model_sha256": "d7e98a70b7690ee5c5f7b653930ade20f2318dd999e6a44b18ef8aa24a42ed06",
+      "state": "diagnostic_only",
+      "formal_rows_added": 0,
+      "new_candidate_rows": 0,
+      "eligible": false,
+      "clean": {
+        "native": {
+          "status": "numeric_failure",
+          "windows": 1,
+          "offset": 0,
+          "error": "NumericFailure",
+          "score": 0.0,
+          "perplexity": null,
+          "mean_nll": null
+        },
+        "attention15": {
+          "status": "ok",
+          "windows": 16,
+          "offset": null,
+          "score": 0.023716380633523496,
+          "perplexity": 42.16494984848082,
+          "mean_nll": 3.741589303614794
+        },
+        "attention0": {
+          "status": "ok",
+          "windows": 16,
+          "offset": null,
+          "score": 0.02371901465143493,
+          "perplexity": 42.1602673928743,
+          "mean_nll": 3.7414782465487226
+        }
+      },
+      "floors": [
+        {
+          "sigma_pct": 0,
+          "trial_id": 0,
+          "seed_weight": 606774327660053973,
+          "seed_bias": 832706001667610579,
+          "floor_only": true,
+          "results": {
+            "native": {
+              "status": "numeric_failure",
+              "windows": 1,
+              "offset": 0,
+              "error": "NumericFailure",
+              "score": 0.0,
+              "perplexity": null,
+              "mean_nll": null
+            },
+            "attention15": {
+              "status": "ok",
+              "windows": 16,
+              "offset": null,
+              "score": 0.023711529762356194,
+              "perplexity": 42.17357589418688,
+              "mean_nll": 3.7417938612747763,
+              "retention": 0.9997954632605093
+            },
+            "attention0": {
+              "status": "ok",
+              "windows": 16,
+              "offset": null,
+              "score": 0.02372641388173428,
+              "perplexity": 42.14711945027004,
+              "mean_nll": 3.7411663416681855,
+              "retention": 1.0003119535279221
+            }
+          }
+        },
+        {
+          "sigma_pct": 0,
+          "trial_id": 1,
+          "seed_weight": 118268927349093634,
+          "seed_bias": 194468865746125812,
+          "floor_only": true,
+          "results": {
+            "native": {
+              "status": "numeric_failure",
+              "windows": 1,
+              "offset": 0,
+              "error": "NumericFailure",
+              "score": 0.0,
+              "perplexity": null,
+              "mean_nll": null
+            },
+            "attention15": {
+              "status": "ok",
+              "windows": 16,
+              "offset": null,
+              "score": 0.02378178472392093,
+              "perplexity": 42.048988821017666,
+              "mean_nll": 3.7388353390672218,
+              "retention": 1.0027577601914932
+            },
+            "attention0": {
+              "status": "ok",
+              "windows": 16,
+              "offset": null,
+              "score": 0.023762223221680985,
+              "perplexity": 42.08360432737565,
+              "mean_nll": 3.739658218929018,
+              "retention": 1.0018216848752375
+            }
+          }
+        },
+        {
+          "sigma_pct": 0,
+          "trial_id": 2,
+          "seed_weight": 896275116243120166,
+          "seed_bias": 295931891209826111,
+          "floor_only": true,
+          "results": {
+            "native": {
+              "status": "numeric_failure",
+              "windows": 1,
+              "offset": 0,
+              "error": "NumericFailure",
+              "score": 0.0,
+              "perplexity": null,
+              "mean_nll": null
+            },
+            "attention15": {
+              "status": "ok",
+              "windows": 16,
+              "offset": null,
+              "score": 0.023626504263609637,
+              "perplexity": 42.32534736593406,
+              "mean_nll": 3.745386135095599,
+              "retention": 0.9962103673700187
+            },
+            "attention0": {
+              "status": "ok",
+              "windows": 16,
+              "offset": null,
+              "score": 0.02362519806360036,
+              "perplexity": 42.327687467759795,
+              "mean_nll": 3.7454414219930134,
+              "retention": 0.9960446675710075
+            }
+          }
+        }
+      ],
+      "restore_checks": [
+        "repeat_clean",
+        "after_floor",
+        "after_trial_0",
+        "after_trial_1",
+        "after_trial_2",
+        "after_replay"
+      ],
+      "replayed": [
+        [
+          10,
+          0
+        ],
+        [
+          50,
+          0
+        ]
+      ],
+      "cases": {
+        "attention15": [
+          15,
+          "post_attention_layernorm"
+        ],
+        "attention0": [
+          0,
+          "post_attention_layernorm"
+        ]
+      },
+      "levels": {
+        "10": {
+          "pairs": 3,
+          "native_failures": 3,
+          "attention15": {
+            "numeric_failures": 1,
+            "mean_retention": 0.5746585663570317,
+            "finite_mean_retention": 0.8619878495355475
+          },
+          "attention0": {
+            "numeric_failures": 0,
+            "mean_retention": 0.8432100290944144,
+            "finite_mean_retention": 0.8432100290944144
+          },
+          "jointly_finite": 2
+        },
+        "20": {
+          "pairs": 3,
+          "native_failures": 3,
+          "attention15": {
+            "numeric_failures": 1,
+            "mean_retention": 0.23823970625388916,
+            "finite_mean_retention": 0.35735955938083375
+          },
+          "attention0": {
+            "numeric_failures": 0,
+            "mean_retention": 0.38214550334516656,
+            "finite_mean_retention": 0.38214550334516656
+          },
+          "jointly_finite": 2
+        },
+        "30": {
+          "pairs": 3,
+          "native_failures": 3,
+          "attention15": {
+            "numeric_failures": 0,
+            "mean_retention": 0.08421070163070342,
+            "finite_mean_retention": 0.08421070163070342
+          },
+          "attention0": {
+            "numeric_failures": 0,
+            "mean_retention": 0.08419082465209334,
+            "finite_mean_retention": 0.08419082465209334
+          },
+          "jointly_finite": 3
+        },
+        "40": {
+          "pairs": 3,
+          "native_failures": 3,
+          "attention15": {
+            "numeric_failures": 0,
+            "mean_retention": 0.010411457949197326,
+            "finite_mean_retention": 0.010411457949197326
+          },
+          "attention0": {
+            "numeric_failures": 0,
+            "mean_retention": 0.010408889854263165,
+            "finite_mean_retention": 0.010408889854263165
+          },
+          "jointly_finite": 3
+        },
+        "50": {
+          "pairs": 3,
+          "native_failures": 1,
+          "attention15": {
+            "numeric_failures": 0,
+            "mean_retention": 2.548234681346708e-05,
+            "finite_mean_retention": 2.548234681346708e-05
+          },
+          "attention0": {
+            "numeric_failures": 0,
+            "mean_retention": 2.5475052090484672e-05,
+            "finite_mean_retention": 2.5475052090484672e-05
+          },
+          "jointly_finite": 3
+        }
+      },
+      "pairs": 15,
+      "rows_digest": "82990546fc959c17b28669382fd243a2155846dd3ee644c65ef77a11444773a2",
+      "seconds": 91.64653657376766,
+      "peak_bytes": 3092814336,
+      "restored": true
+    }
+  },
+  "prior_job": "nice-error-tolerance-plan-b-20261231-v12-repair-gemma-r1",
+  "prior_report_sha256": "cb836093bc1b28620ebf5bfecc8f0fd734303696f6208373b7fb10c0b38f913b",
+  "timestamp": 1798701743.4697342
+}
