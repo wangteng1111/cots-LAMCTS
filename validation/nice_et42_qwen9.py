@@ -144,19 +144,32 @@ def transfer():
     folder.mkdir(parents=True)
     require(shutil.disk_usage(folder).free>TOTAL+10*q.GIB,"insufficient storage")
     catalog=store/"metadata.json"
-    fetch(b,ORIGIN+"/api/models/"+REPO+"/revision/"+REV+"?blobs=true",catalog,4<<20,0,"metadata",True)
+    cached=None
+    if b.JOB.name==PREFIX+"r2":
+        import nice_et42_qwen_stream as stream
+        cached,raw=stream.prior(w.ROOT,PREFIX+"r1",REV,REPO)
+        catalog.write_bytes(raw)
+    else:
+        fetch(b,ORIGIN+"/api/models/"+REPO+"/revision/"+REV+"?blobs=true",catalog,4<<20,0,"metadata",True)
     rows=inventory(json.loads(catalog.read_bytes(),object_pairs_hook=snap._unique),idx,index)
+    b.emit("qwen","inventory",dict(revision=REV,files={k:dict(size=rows[k][0],sha256=rows[k][1]) for k in idx["filenames"]}))
     completed=0
     reused=[]
     for k,(size,oid) in sorted(rows.items(),key=lambda kv:(kv[1][0],kv[0])):
         b.old.check()
         dest=folder/k
         src=source/"blobs"/oid
-        if valid(src,size,oid):
+        if cached and valid(cached/"snapshot"/k,size,oid):
+            shutil.copyfile(cached/"snapshot"/k,dest)
+            reused.append(k)
+        elif valid(src,size,oid):
             shutil.copyfile(src,dest)
             reused.append(k)
         elif k==snap.INDEX:
             dest.write_bytes(index)
+        elif cached:
+            require(k in idx["filenames"],"missing prior verified metadata file")
+            stream.download(b,ORIGIN+"/"+REPO+"/resolve/"+REV+"/"+k,dest,size,oid,completed,TOTAL)
         else:
             fetch(b,ORIGIN+"/"+REPO+"/resolve/"+REV+"/"+k,dest,size,completed,k)
         require(valid(dest,size,oid),"integrity check failed for "+k)
