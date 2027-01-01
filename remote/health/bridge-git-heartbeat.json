@@ -1,20 +1,10 @@
 {
-  "active_job_count": 1,
-  "active_jobs": [
-    {
-      "exit_time": null,
-      "job_id": "nice-error-tolerance-plan-b-20270102-v12-repair-gemmabos-r1",
-      "kind": "other",
-      "live": true,
-      "returncode": null,
-      "state": "running",
-      "timestamp": 1798821083.5000272
-    }
-  ],
+  "active_job_count": 0,
+  "active_jobs": [],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798821073.9735498
+    "last_success_unix": 1798821198.5243177
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1043,20 +1033,20 @@
   "gpu": [
     {
       "index": 0,
-      "memory_free_mb": 25214,
+      "memory_free_mb": 32110,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "52",
-      "utilization_pct": "65"
+      "temperature_c": "36",
+      "utilization_pct": "0"
     },
     {
       "index": 1,
-      "memory_free_mb": 32107,
+      "memory_free_mb": 32110,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "33",
+      "temperature_c": "34",
       "utilization_pct": "0"
     }
   ],
@@ -1951,25 +1941,25 @@
     }
   },
   "loadavg": [
-    2.1533203125,
-    1.65966796875,
-    1.1962890625
+    2.0263671875,
+    1.84716796875,
+    1.33056640625
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1798821022.9868555,
-  "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1798821083.5000272,
+  "local_supervisor_state": "finished",
+  "local_supervisor_updated_at": 1798821174.2111998,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 11,
+  "outbox_count": 13,
   "recent_jobs": [
     {
-      "exit_time": null,
+      "exit_time": 1798821200.061253,
       "job_id": "nice-error-tolerance-plan-b-20270102-v12-repair-gemmabos-r1",
       "kind": "other",
-      "live": true,
-      "returncode": null,
-      "state": "running",
-      "timestamp": 1798821083.5000272
+      "live": false,
+      "returncode": 0,
+      "state": "exited",
+      "timestamp": 1798821200.061253
     },
     {
       "exit_time": 1798820934.2073576,
@@ -2248,7 +2238,7 @@
   "rest_publisher_health": {
     "acknowledged": 0,
     "archive_error": null,
-    "audit_checked_at": 1798821075.9473903,
+    "audit_checked_at": 1798821166.7430546,
     "audit_error": null,
     "audit_pending": {
       "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36": 3,
@@ -2259,17 +2249,17 @@
       "nice-error-tolerance-plan-b-20270102-v12-repair-gemmadiag-r1": 1
     },
     "error_type": "rest_unconfirmed",
-    "git_ack_total": 396,
-    "git_recovery_error": null,
+    "git_ack_total": 409,
+    "git_recovery_error": "exit_1",
     "initial_paths_remaining": 4,
     "live_pending": 3,
-    "non_live_pending": 8,
-    "observed_at": 1798821086.116312,
-    "oldest_non_live_sec": 290754.2,
-    "outbox_count": 11,
+    "non_live_pending": 7,
+    "observed_at": 1798821211.6126802,
+    "oldest_non_live_sec": 290879.6,
+    "outbox_count": 10,
     "rest_ack_total": 3,
     "rest_detail": {
-      "observed_at": 1798821076.1349788,
+      "observed_at": 1798821170.2012184,
       "operation": "read_compare_write",
       "retry_after_sec": 90,
       "state": "unconfirmed"
@@ -2280,13 +2270,18 @@
     "version": "0.6.4-git-primary"
   },
   "resume_audit": null,
-  "running_job": "nice-error-tolerance-plan-b-20270102-v12-repair-gemmabos-r1",
+  "running_job": null,
   "scheduler": null,
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798821091.032042,
+  "timestamp": 1798821214.0497622,
   "transport": "git",
-  "worker_exit": null,
-  "wrapper_identity_verified": true
+  "worker_exit": {
+    "finished_at": 1798821200.061253,
+    "returncode": 0,
+    "stopped": false,
+    "timed_out": false
+  },
+  "wrapper_identity_verified": false
 }
