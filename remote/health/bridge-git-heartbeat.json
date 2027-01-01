@@ -4,7 +4,7 @@
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798776251.8494117
+    "last_success_unix": 1798776502.1621008
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1922,16 +1922,16 @@
     }
   },
   "loadavg": [
-    0.4775390625,
-    0.6328125,
-    0.4951171875
+    0.35888671875,
+    0.49951171875,
+    0.466796875
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1798702147.0011432,
   "local_supervisor_state": "failed",
   "local_supervisor_updated_at": 1798704023.485997,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 6,
+  "outbox_count": 7,
   "recent_jobs": [
     {
       "exit_time": 1798704047.3620002,
@@ -2217,9 +2217,9 @@
     }
   },
   "rest_publisher_health": {
-    "acknowledged": 1,
+    "acknowledged": 0,
     "archive_error": null,
-    "audit_checked_at": 1798776243.9433818,
+    "audit_checked_at": 1798776470.89246,
     "audit_error": null,
     "audit_pending": {
       "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36": 3,
@@ -2227,21 +2227,27 @@
       "nice-error-tolerance-plan-b-20261230-v12-repair-pilot-r3": 1,
       "nice-error-tolerance-plan-b-20261230-v12-repair-prepare-r1": 1
     },
-    "error_type": "rest_unconfirmed",
-    "git_ack_total": 25794,
+    "error_type": "rest_timeout",
+    "git_ack_total": 25800,
     "git_recovery_error": null,
     "initial_paths_remaining": 0,
-    "live_pending": 2,
+    "live_pending": 3,
     "non_live_pending": 4,
-    "observed_at": 1798776257.5633357,
-    "oldest_non_live_sec": 245925.3,
-    "outbox_count": 6,
+    "observed_at": 1798776507.2779539,
+    "oldest_non_live_sec": 246175.4,
+    "outbox_count": 7,
     "rest_ack_total": 13,
     "rest_detail": {
-      "observed_at": 1798776196.6754787,
+      "consecutive_failures": 85,
+      "detail": {
+        "errno": null,
+        "exception": "TimeoutError",
+        "kind": "timeout"
+      },
+      "observed_at": 1798776348.8930643,
       "operation": "read_compare_write",
-      "retry_after_sec": 90,
-      "state": "unconfirmed"
+      "retry_after_sec": 1800,
+      "state": "error"
     },
     "startup_pending": false,
     "transport": "git_ack",
@@ -2254,7 +2260,7 @@
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798776265.914597,
+  "timestamp": 1798776511.6059856,
   "transport": "git",
   "worker_exit": {
     "finished_at": 1798704047.3620002,
