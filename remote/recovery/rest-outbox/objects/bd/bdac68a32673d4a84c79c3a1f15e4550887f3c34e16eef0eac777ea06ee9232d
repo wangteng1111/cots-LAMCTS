@@ -1,0 +1,121 @@
+{
+  "job_id": "nice-error-tolerance-plan-b-20270102-v12-repair-vmforward-r1",
+  "request_sha256": "af0a57dfc5c023ecfd1b7a3c3618fd6dd1cd829147aa9357ac125797683c5a2b",
+  "code_commit": "5d6dd963c70f6bc8a8b29f1e176d5dcd10d22927",
+  "formal_rows_added": 0,
+  "new_candidate_rows": 0,
+  "architecture_rows_added": 0,
+  "static_job": "nice-error-tolerance-plan-b-20270102-v12-repair-vmamba-r1",
+  "scope": "independent_reference_subset",
+  "passed": true,
+  "stage": {
+    "passed": true,
+    "state": "reference_subset_verified",
+    "precision": "FP32",
+    "scope": "independent_reference_subset",
+    "operator_policy": "pending_review",
+    "official_kernel_equivalence": false,
+    "static_sha256": "964198b2816a5b4c80000c09fcbdf91f867da3f7b0bf660f6117de419f1cb1af",
+    "asset_sha256": "d855b57224a652bc692804932f88dc3a39b9028e64be99f745a7fd6792ca672a",
+    "source_blobs": {
+      "model": "033761f9d6c6120a2b5293282d09ac5bef35864d",
+      "defaults": "3743bb784b7db8ffd01abb6684bb671e949860f1",
+      "scan": "2c28bafadc9da5626891ab67be763348bb28b3ce",
+      "merge": "5b7cbd8a081a25b3e4438249907ed92e248e5dc7"
+    },
+    "transform": {
+      "dataset": "ImageNet-1K",
+      "interpolation": "bicubic",
+      "resize_short": 256,
+      "center_crop": 224,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "class_order": "ImageFolder sorted WNIDs"
+    },
+    "variant": "VMamba-T[s1l8]",
+    "manifest": "5e19981caaf488ecf608da068116b60ca1b8deeef10ea68606b4ac539c0c1898",
+    "label_order": "5e738e464c43c92037bbb4252eeb6ba2c306091861443ae7e182e28c9662324e",
+    "labeled_manifest": "eb22a7871877e0ab08cbfee5496d528ff8ac618fd61a01aa6429f20aad42440c",
+    "cross_merge_verified": true,
+    "probe": {
+      "indices": [
+        0,
+        625,
+        1250,
+        1875,
+        2500,
+        3125,
+        3750,
+        4375
+      ],
+      "labels": [
+        0,
+        125,
+        250,
+        375,
+        500,
+        625,
+        750,
+        875
+      ],
+      "serial": [
+        0,
+        125,
+        250,
+        375,
+        500,
+        625,
+        750,
+        875
+      ],
+      "tree": [
+        0,
+        125,
+        250,
+        375,
+        500,
+        625,
+        750,
+        875
+      ],
+      "max_abs": 4.291534423828125e-06,
+      "mean_abs": 2.430093104521802e-07,
+      "atol": 0.001,
+      "rtol": 0.0001,
+      "correct": 8
+    },
+    "fp16_probe": {
+      "samples": 8,
+      "finite": 8,
+      "scan_arithmetic": "FP32",
+      "agreement": 8,
+      "max_abs_vs_fp32": 0.02022242546081543
+    },
+    "correct": 4187,
+    "samples": 5000,
+    "top1": 0.8374,
+    "probe_repeated_predictions": [
+      0,
+      125,
+      250,
+      375,
+      500,
+      625,
+      750,
+      875
+    ],
+    "predictions_sha256": "87032d649343bec45c9dccdc7d219fd3c59e1f0c3ff13147c27e8e7c1b0aaaf1",
+    "elapsed": 18.504863042384386,
+    "peak_bytes": 1603165696
+  },
+  "timestamp": 1798820933.9613261,
+  "phase": "finished"
+}
