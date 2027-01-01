@@ -1,10 +1,20 @@
 {
-  "active_job_count": 0,
-  "active_jobs": [],
+  "active_job_count": 1,
+  "active_jobs": [
+    {
+      "exit_time": null,
+      "job_id": "nice-error-tolerance-plan-b-20270102-v12-repair-gemmabos-r1",
+      "kind": "other",
+      "live": true,
+      "returncode": null,
+      "state": "running",
+      "timestamp": 1798821083.5000272
+    }
+  ],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798820949.1940098
+    "last_success_unix": 1798821073.9735498
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1033,26 +1043,26 @@
   "gpu": [
     {
       "index": 0,
-      "memory_free_mb": 32110,
+      "memory_free_mb": 25214,
+      "memory_total_mb": 32607,
+      "name": "NVIDIA GeForce RTX 5090",
+      "source": "nvidia-smi",
+      "temperature_c": "52",
+      "utilization_pct": "65"
+    },
+    {
+      "index": 1,
+      "memory_free_mb": 32107,
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
       "temperature_c": "33",
       "utilization_pct": "0"
-    },
-    {
-      "index": 1,
-      "memory_free_mb": 32110,
-      "memory_total_mb": 32607,
-      "name": "NVIDIA GeForce RTX 5090",
-      "source": "nvidia-smi",
-      "temperature_c": "34",
-      "utilization_pct": "0"
     }
   ],
   "gpu_error": null,
   "hostname": "aipss-Rack-Server",
-  "job_id": "nice-error-tolerance-plan-b-20270102-v12-repair-vmforward-r1",
+  "job_id": "nice-error-tolerance-plan-b-20270102-v12-repair-gemmabos-r1",
   "job_kind": "other",
   "latest_formal": {
     "completion": {
@@ -1941,17 +1951,26 @@
     }
   },
   "loadavg": [
-    1.77685546875,
-    1.46240234375,
-    1.078125
+    2.1533203125,
+    1.65966796875,
+    1.1962890625
   ],
   "local_receipt_present": true,
-  "local_supervisor_started_at": 1798820910.1658792,
-  "local_supervisor_state": "finished",
-  "local_supervisor_updated_at": 1798820910.1707077,
+  "local_supervisor_started_at": 1798821022.9868555,
+  "local_supervisor_state": "running",
+  "local_supervisor_updated_at": 1798821083.5000272,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 7,
+  "outbox_count": 11,
   "recent_jobs": [
+    {
+      "exit_time": null,
+      "job_id": "nice-error-tolerance-plan-b-20270102-v12-repair-gemmabos-r1",
+      "kind": "other",
+      "live": true,
+      "returncode": null,
+      "state": "running",
+      "timestamp": 1798821083.5000272
+    },
     {
       "exit_time": 1798820934.2073576,
       "job_id": "nice-error-tolerance-plan-b-20270102-v12-repair-vmforward-r1",
@@ -2014,15 +2033,6 @@
       "returncode": 1,
       "state": "exited",
       "timestamp": 1798704047.3620002
-    },
-    {
-      "exit_time": 1798702144.8893635,
-      "job_id": "nice-error-tolerance-plan-b-20261231-v12-repair-asset-r1",
-      "kind": "other",
-      "live": false,
-      "returncode": 1,
-      "state": "exited",
-      "timestamp": 1798702144.8893635
     }
   ],
   "repair": {
@@ -2238,7 +2248,7 @@
   "rest_publisher_health": {
     "acknowledged": 0,
     "archive_error": null,
-    "audit_checked_at": 1798820938.997262,
+    "audit_checked_at": 1798821075.9473903,
     "audit_error": null,
     "audit_pending": {
       "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36": 3,
@@ -2246,43 +2256,37 @@
       "nice-error-tolerance-plan-b-20261230-v12-repair-pilot-r3": 1,
       "nice-error-tolerance-plan-b-20261230-v12-repair-prepare-r1": 1,
       "nice-error-tolerance-plan-b-20270102-v12-repair-gemma2b-r1": 1,
-      "nice-error-tolerance-plan-b-20270102-v12-repair-gemmadiag-r1": 1,
-      "nice-error-tolerance-plan-b-20270102-v12-repair-vmforward-r1": 5
+      "nice-error-tolerance-plan-b-20270102-v12-repair-gemmadiag-r1": 1
     },
     "error_type": "rest_unconfirmed",
-    "git_ack_total": 389,
+    "git_ack_total": 396,
     "git_recovery_error": null,
     "initial_paths_remaining": 4,
     "live_pending": 3,
-    "non_live_pending": 4,
-    "observed_at": 1798820961.569026,
-    "oldest_non_live_sec": 290629.6,
-    "outbox_count": 7,
+    "non_live_pending": 8,
+    "observed_at": 1798821086.116312,
+    "oldest_non_live_sec": 290754.2,
+    "outbox_count": 11,
     "rest_ack_total": 3,
     "rest_detail": {
-      "observed_at": 1798820888.9260194,
+      "observed_at": 1798821076.1349788,
       "operation": "read_compare_write",
       "retry_after_sec": 90,
       "state": "unconfirmed"
     },
     "startup_pending": false,
     "transport": "git_ack",
-    "verified_jobs": 43,
+    "verified_jobs": 44,
     "version": "0.6.4-git-primary"
   },
   "resume_audit": null,
-  "running_job": null,
+  "running_job": "nice-error-tolerance-plan-b-20270102-v12-repair-gemmabos-r1",
   "scheduler": null,
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798820967.7792346,
+  "timestamp": 1798821091.032042,
   "transport": "git",
-  "worker_exit": {
-    "finished_at": 1798820934.2073576,
-    "returncode": 0,
-    "stopped": false,
-    "timed_out": false
-  },
-  "wrapper_identity_verified": false
+  "worker_exit": null,
+  "wrapper_identity_verified": true
 }
