@@ -1,0 +1,29 @@
+import hashlib,io,tempfile,time,unittest
+from unittest.mock import patch,Mock
+from types import SimpleNamespace as O
+from pathlib import Path
+import nice_et42_qwen_stream as r
+
+class Transfer(unittest.TestCase):
+    def test_reject_redirect(self):
+        self.assertEqual(r.domain("https://cas-bridge.xethub.hf.co/blob"),"cas-bridge.xethub.hf.co")
+        for url in ("http://huggingface.co","https://hf.co.invalid","https://user@huggingface.co",
+                    "https://wronghf.co","https://hf.co:3000"):
+            with self.assertRaises(ValueError):r.domain(url)
+    def test_boundaries(self):
+        r.validate_http(O(status=206,headers={"Content-Range":"bytes 10-11/12","Content-Length":"2"}),10,12)
+        for c,h in ((200,{}),(206,{}),(206,{"Content-Range":"bytes 0-11/12"})):
+            with self.assertRaises(ValueError):r.validate_http(O(status=c,headers=h),10,12)
+    def test_resumed(self):
+        p=io.BytesIO(b"012")
+        p.status=200;p.headers={}
+        q=io.BytesIO(b"345")
+        q.status=206;q.headers={"Content-Range":"bytes 3-5/6"}
+        op=Mock()
+        op.open.side_effect=[p,q]
+        b=O(emit=Mock(),JOB=Path("test"),old=O(check=Mock()))
+        with patch.object(r,"build_opener",return_value=op),patch.object(time,"sleep"),tempfile.TemporaryDirectory() as tmp:
+            dst=Path(tmp)/"fixture"
+            r.download(b,"https://huggingface.co/file",dst,6,hashlib.sha256(b"012345").hexdigest(),0,6)
+            self.assertEqual(dst.read_bytes(),b"012345")
+            self.assertEqual(op.open.call_args.args[0].headers["Range"],"bytes=3-")
