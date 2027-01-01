@@ -4,7 +4,7 @@
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798788402.297383
+    "last_success_unix": 1798788526.6646464
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1922,9 +1922,9 @@
     }
   },
   "loadavg": [
-    0.30029296875,
-    0.396484375,
-    0.37353515625
+    0.46923828125,
+    0.42626953125,
+    0.3818359375
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1798702147.0011432,
@@ -2219,7 +2219,7 @@
   "rest_publisher_health": {
     "acknowledged": 0,
     "archive_error": null,
-    "audit_checked_at": 1798788404.4665945,
+    "audit_checked_at": 1798788496.1846697,
     "audit_error": null,
     "audit_pending": {
       "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36": 3,
@@ -2227,24 +2227,30 @@
       "nice-error-tolerance-plan-b-20261230-v12-repair-pilot-r3": 1,
       "nice-error-tolerance-plan-b-20261230-v12-repair-prepare-r1": 1
     },
-    "error_type": "rest_unconfirmed",
-    "git_ack_total": 26178,
+    "error_type": "rest_timeout",
+    "git_ack_total": 26180,
     "git_recovery_error": null,
     "initial_paths_remaining": 0,
     "live_pending": 3,
     "non_live_pending": 4,
-    "observed_at": 1798788410.9802077,
-    "oldest_non_live_sec": 258079.0,
+    "observed_at": 1798788526.412779,
+    "oldest_non_live_sec": 258194.4,
     "outbox_count": 7,
     "rest_ack_total": 13,
     "rest_detail": {
-      "observed_at": 1798788317.953748,
+      "consecutive_failures": 91,
+      "detail": {
+        "errno": null,
+        "exception": "TimeoutError",
+        "kind": "timeout"
+      },
+      "observed_at": 1798788471.045428,
       "operation": "read_compare_write",
-      "retry_after_sec": 90,
-      "state": "unconfirmed"
+      "retry_after_sec": 1800,
+      "state": "error"
     },
     "startup_pending": false,
-    "transport": "git_with_rest_fallback",
+    "transport": "git_ack",
     "verified_jobs": 40,
     "version": "0.6.4-git-primary"
   },
@@ -2254,7 +2260,7 @@
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798788411.6199014,
+  "timestamp": 1798788534.9420166,
   "transport": "git",
   "worker_exit": {
     "finished_at": 1798704047.3620002,
