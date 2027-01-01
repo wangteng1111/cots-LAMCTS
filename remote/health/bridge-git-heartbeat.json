@@ -1,20 +1,10 @@
 {
-  "active_job_count": 1,
-  "active_jobs": [
-    {
-      "exit_time": null,
-      "job_id": "nice-error-tolerance-plan-b-20261231-v12-repair-qwen9-r1",
-      "kind": "other",
-      "live": true,
-      "returncode": null,
-      "state": "running",
-      "timestamp": 1798824778.5500333
-    }
-  ],
+  "active_job_count": 0,
+  "active_jobs": [],
   "bridge_heartbeat_version": "0.6.3-dynamic-git-heartbeat",
   "control_sync": {
     "error_type": null,
-    "last_success_unix": 1798824776.7033963
+    "last_success_unix": 1798824901.1510582
   },
   "cpu_count": 128,
   "detection_pilot": {
@@ -1047,7 +1037,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "34",
+      "temperature_c": "31",
       "utilization_pct": "0"
     },
     {
@@ -1056,7 +1046,7 @@
       "memory_total_mb": 32607,
       "name": "NVIDIA GeForce RTX 5090",
       "source": "nvidia-smi",
-      "temperature_c": "36",
+      "temperature_c": "35",
       "utilization_pct": "0"
     }
   ],
@@ -1951,25 +1941,25 @@
     }
   },
   "loadavg": [
-    1.2392578125,
-    2.06201171875,
-    2.271484375
+    1.28076171875,
+    1.8134765625,
+    2.15283203125
   ],
   "local_receipt_present": true,
   "local_supervisor_started_at": 1798824687.848356,
-  "local_supervisor_state": "running",
-  "local_supervisor_updated_at": 1798824778.5500333,
+  "local_supervisor_state": "failed",
+  "local_supervisor_updated_at": 1798824899.5089266,
   "note": "Read-only local snapshot; does not acknowledge REST delivery. Recent exited jobs are historical.",
-  "outbox_count": 9,
+  "outbox_count": 12,
   "recent_jobs": [
     {
-      "exit_time": null,
+      "exit_time": 1798824912.9269302,
       "job_id": "nice-error-tolerance-plan-b-20261231-v12-repair-qwen9-r1",
       "kind": "other",
-      "live": true,
-      "returncode": null,
-      "state": "running",
-      "timestamp": 1798824778.5500333
+      "live": false,
+      "returncode": 1,
+      "state": "exited",
+      "timestamp": 1798824912.9269302
     },
     {
       "exit_time": 1798824685.2530253,
@@ -2246,9 +2236,9 @@
     }
   },
   "rest_publisher_health": {
-    "acknowledged": 0,
+    "acknowledged": 2,
     "archive_error": null,
-    "audit_checked_at": 1798824756.6545928,
+    "audit_checked_at": 1798824893.2107253,
     "audit_error": null,
     "audit_pending": {
       "nice-error-tolerance-plan-b-20261229-v12-adaptive-shard36": 3,
@@ -2256,38 +2246,42 @@
       "nice-error-tolerance-plan-b-20261230-v12-repair-pilot-r3": 1,
       "nice-error-tolerance-plan-b-20261230-v12-repair-prepare-r1": 1,
       "nice-error-tolerance-plan-b-20270102-v12-repair-gemma2b-r1": 1,
-      "nice-error-tolerance-plan-b-20270102-v12-repair-gemmadiag-r1": 1,
-      "nice-error-tolerance-plan-b-20270102-v12-repair-wavlm-fill-r1": 1
+      "nice-error-tolerance-plan-b-20270102-v12-repair-gemmadiag-r1": 1
     },
     "error_type": "rest_unconfirmed",
-    "git_ack_total": 763,
+    "git_ack_total": 772,
     "git_recovery_error": null,
     "initial_paths_remaining": 4,
     "live_pending": 1,
-    "non_live_pending": 6,
-    "observed_at": 1798824783.9825277,
-    "oldest_non_live_sec": 294452.0,
-    "outbox_count": 7,
+    "non_live_pending": 7,
+    "observed_at": 1798824909.4816313,
+    "oldest_non_live_sec": 294577.3,
+    "outbox_count": 8,
     "rest_ack_total": 18,
     "rest_detail": {
-      "observed_at": 1798824742.941753,
+      "observed_at": 1798824836.6391282,
       "operation": "read_compare_write",
       "retry_after_sec": 90,
       "state": "unconfirmed"
     },
     "startup_pending": false,
     "transport": "git_ack",
-    "verified_jobs": 46,
+    "verified_jobs": 47,
     "version": "0.6.4-git-primary"
   },
   "resume_audit": null,
-  "running_job": "nice-error-tolerance-plan-b-20261231-v12-repair-qwen9-r1",
+  "running_job": null,
   "scheduler": null,
   "schema": 1,
   "selection_ambiguous": false,
   "selection_mode": "auto",
-  "timestamp": 1798824792.7203064,
+  "timestamp": 1798824916.1023288,
   "transport": "git",
-  "worker_exit": null,
-  "wrapper_identity_verified": true
+  "worker_exit": {
+    "finished_at": 1798824912.9269302,
+    "returncode": 1,
+    "stopped": false,
+    "timed_out": false
+  },
+  "wrapper_identity_verified": false
 }
