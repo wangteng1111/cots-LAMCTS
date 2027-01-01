@@ -145,21 +145,32 @@ def transfer():
     require(shutil.disk_usage(folder).free>TOTAL+10*q.GIB,"insufficient storage")
     catalog=store/"metadata.json"
     cached=None
-    if b.JOB.name==PREFIX+"r2":
+    revision=int(b.JOB.name.split("-r")[-1])
+    prior=None
+    if revision>=2:
         import nice_et42_qwen_stream as stream
         cached,raw=stream.prior(w.ROOT,PREFIX+"r1",REV,REPO)
+        if revision>2:
+            code=stream.FIRST_CODE if revision==3 else os.environ["COTS_GIT_COMMIT"]
+            prior=stream.closed_transfer(w.ROOT,PREFIX+"r"+str(revision-1),code,REV,REPO)
         catalog.write_bytes(raw)
     else:
         fetch(b,ORIGIN+"/api/models/"+REPO+"/revision/"+REV+"?blobs=true",catalog,4<<20,0,"metadata",True)
     rows=inventory(json.loads(catalog.read_bytes(),object_pairs_hook=snap._unique),idx,index)
     b.emit("qwen","inventory",dict(revision=REV,files={k:dict(size=rows[k][0],sha256=rows[k][1]) for k in idx["filenames"]}))
+    if prior:
+        require(b.sha(b.ART/"qwen_inventory.json")==stream.EXPECTED_INVENTORY,"shard manifest drift")
     completed=0
     reused=[]
     for k,(size,oid) in sorted(rows.items(),key=lambda kv:(kv[1][0],kv[0])):
         b.old.check()
         dest=folder/k
         src=source/"blobs"/oid
-        if cached and valid(cached/"snapshot"/k,size,oid):
+        if prior and (prior/k).exists():
+            require(valid(prior/k,size,oid),"closed transfer digest mismatch")
+            shutil.copyfile(prior/k,dest)
+            reused.append(k)
+        elif cached and valid(cached/"snapshot"/k,size,oid):
             shutil.copyfile(cached/"snapshot"/k,dest)
             reused.append(k)
         elif valid(src,size,oid):
@@ -169,7 +180,8 @@ def transfer():
             dest.write_bytes(index)
         elif cached:
             require(k in idx["filenames"],"missing prior verified metadata file")
-            stream.download(b,ORIGIN+"/"+REPO+"/resolve/"+REV+"/"+k,dest,size,oid,completed,TOTAL)
+            partial=prior/(k+".incomplete") if prior else None
+            stream.download(b,ORIGIN+"/"+REPO+"/resolve/"+REV+"/"+k,dest,size,oid,completed,TOTAL,partial)
         else:
             fetch(b,ORIGIN+"/"+REPO+"/resolve/"+REV+"/"+k,dest,size,completed,k)
         require(valid(dest,size,oid),"integrity check failed for "+k)
@@ -246,7 +258,7 @@ def main():
             def status(phase):
                 b.emit("qwen","status",dict(job_id=job.name,phase=phase,timestamp=time.time()))
             status("transfer")
-            doc["stages"]["transfer"]=child("transfer",4100)
+            doc["stages"]["transfer"]=child("transfer",min(req["timeout_sec"]-1200,19200))
             require(doc["stages"]["transfer"]["state"]=="prepared","transfer incomplete")
             status("dependencies")
             q.layout.prepare_dependencies(job,art)

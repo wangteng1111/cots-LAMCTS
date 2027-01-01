@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import ssl
 import time
+from http.client import IncompleteRead
 from urllib.error import HTTPError,URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler,Request,build_opener
@@ -60,15 +61,69 @@ def validate_http(res,offset,length):
         require(int(res.headers["Content-Length"])==length-offset,"content length changed")
 
 
-def download(b,url,dest,n,h,done,total):
+
+EXPECTED_INVENTORY = "cd9a9edadadacd9dca574528143bc7d9bd1912a6e064b4e1f27b5205a7ad34a1"
+FIRST_CODE = "8586ef46e0ba0994099046cc4e59bfb4c1f05434"
+
+
+def closed_transfer(root,job,commit,rev,repo):
+    f=root/job
+    req,key=a.request(f)
+    ex=a.read(f/"worker-exit.json")
+    report=a.read(f/"artifacts/qwen_report.json")
+    inv=(f/"artifacts/qwen_inventory.json").read_bytes()
+    require(a.digest(inv)==EXPECTED_INVENTORY and f.resolve(strict=True)==f
+            and ex["job_id"]==report["job_id"]==job and ex["returncode"]==1
+            and not ex["stopped"] and not ex["timed_out"] and report["passed"] is False
+            and req["entrypoint"]=="scripts/cuda_venv_exec.py"
+            and req["args"]==["validation/nice_et42_qwen9.py"]
+            and report["request_sha256"]==key and req["code_commit"]==ex["code_commit"]==report["code_commit"]==commit
+            and report["revision"]==rev and report["checkpoint"]==repo
+            and report["formal_rows_added"]==report["new_candidate_rows"]==0,
+            "continuation requires an eligible prior exit")
+    if commit==FIRST_CODE:
+        require(a.digest((f/"artifacts/qwen_report.json").read_bytes())==
+                "496f0bc70c71a13356f8ad89d0d5c489ec08cb8349355013843d241fafa96edb","receipt changed")
+    st=report["stages"].get("transfer",{})
+    require(st.get("state") in {"network_pending","prepared"} or
+            (not st and report.get("error",{}).get("error")=="TimeoutExpired")
+            or st.get("error") in ("IncompleteRead","RemoteDisconnected","URLError"),
+            "not a recoverable interruption")
+    src=f/"pinned-access"/"snapshot"
+    require(src.resolve(strict=True)==src and src.is_dir(),"missing prior snapshot")
+    return src
+
+
+def import_prefix(old,dest,total,sha):
+    # The prefix is tentative. It cannot be used for scoring until the entire
+    # file, including every previously written byte, matches the LFS SHA-256.
+    partial=Path(str(dest)+".incomplete")
+    digest=hashlib.sha256()
+    if old is None or not old.exists():
+        return 0,digest
+    size=old.stat().st_size
+    require(old.is_file() and old.resolve(strict=True)==old and 0<=size<=total,"unsafe old prefix")
+    if not size:return 0,digest
+    with old.open("rb") as i, partial.open("xb") as o:
+        for buf in iter(lambda:i.read(4<<20),b""):
+            o.write(buf)
+            digest.update(buf)
+    require(partial.stat().st_size==old.stat().st_size==size,"prefix changed")
+    if size==total:
+        require(digest.hexdigest()==sha,"bad full prefix")
+        partial.rename(dest)
+    return size,digest
+
+
+def download(b,url,dest,n,h,done,total,old=None):
     require(domain(url)=="huggingface.co" and not dest.exists() and not dest.is_symlink(),"download path")
     partial=Path(str(dest)+".incomplete")
     require(not partial.exists() and not partial.is_symlink(),"partial already exists")
-    digest=hashlib.sha256()
+    pos,digest=import_prefix(old,dest,n,h)
+    if pos==n:return
     redirect=Redirect()
     opener=build_opener(redirect)
-    pos=0
-    for attempt in (1,2):
+    for attempt in range(1,7):
         b.old.check()
         mark=time.monotonic()
         headers={"Accept-Encoding":"identity","User-Agent":"ET-public-validation/1.0"}
@@ -79,7 +134,7 @@ def download(b,url,dest,n,h,done,total):
                planned_bytes=total,timestamp=time.time(),attempt=attempt,http=status,origin=redirect.host,error=reason))
         emit(None)
         try:
-            with opener.open(Request(url,headers=headers),timeout=80) as res:
+            with opener.open(Request(url,headers=headers),timeout=120) as res:
                 validate_http(res,pos,n)
                 emit(res.status)
                 with partial.open("ab" if pos else "xb") as f:
@@ -98,12 +153,12 @@ def download(b,url,dest,n,h,done,total):
                 require(pos==n and digest.hexdigest()==h,"incorrect file digest")
                 partial.rename(dest)
                 return
-        except (URLError,ConnectionError,TimeoutError,ssl.SSLError) as exc:
+        except (URLError,ConnectionError,TimeoutError,ssl.SSLError,IncompleteRead) as exc:
             code=getattr(exc,"code",None)
             reason=getattr(exc,"reason",exc)
             emit(code,type(reason).__name__)
             if (isinstance(reason,ssl.SSLCertVerificationError) or
                     isinstance(exc,HTTPError) and code not in (408,500,502,503,504)):
                 raise ValueError("remote publication unavailable; retain evidence") from None
-            if attempt==2:raise TimeoutError("public download interrupted") from None
-            time.sleep(8)
+            if attempt==6:raise TimeoutError("public download interrupted") from None
+            time.sleep(10*attempt)

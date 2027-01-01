@@ -27,3 +27,29 @@ class Transfer(unittest.TestCase):
             r.download(b,"https://huggingface.co/file",dst,6,hashlib.sha256(b"012345").hexdigest(),0,6)
             self.assertEqual(dst.read_bytes(),b"012345")
             self.assertEqual(op.open.call_args.args[0].headers["Range"],"bytes=3-")
+    def test_cross_job_prefix(self):
+        raw=b"abc001"
+        expected=hashlib.sha256(raw).hexdigest()
+        x=io.BytesIO(raw[3:])
+        x.status=206
+        x.headers={"Content-Range":"bytes 3-5/6"}
+        op=Mock()
+        op.open.return_value=x
+        b=O(emit=Mock(),JOB=Path("test"),old=O(check=Mock()))
+        with patch.object(r,"build_opener",return_value=op),tempfile.TemporaryDirectory() as tmp:
+            dst=Path(tmp)/"fixture"
+            prior=Path(tmp)/"old"
+            prior.write_bytes(raw[:3])
+            r.download(b,"https://huggingface.co/file",dst,len(raw),expected,0,6,prior)
+            self.assertEqual(dst.read_bytes(),raw)
+            self.assertEqual(op.open.call_args.args[0].headers["Range"],"bytes=3-")
+            self.assertEqual(prior.read_bytes(),raw[:3])
+    def test_prefix_integrity(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            data=root/"part"
+            data.write_bytes(b"xyz")
+            (root/"link").symlink_to(data)
+            for old,size in [(data,2),(root/"link",3),(data,3)]:
+                with self.assertRaises(ValueError):r.import_prefix(old,root/"new",size,"0"*64)
+            self.assertFalse((root/"new").exists())
