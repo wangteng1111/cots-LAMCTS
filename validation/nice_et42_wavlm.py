@@ -21,6 +21,8 @@ import nice_et41_wavlm as old
 from nice_et40_audit import canonical, read, require
 
 PREFIX = 'nice-error-tolerance-plan-b-20270102-v12-repair-wavlm-'
+# Published pilot used the same scorer, before timestamps were added to the mutable journal.
+PILOT_COMMIT = '9e461fa98109fd3b24a3049dcadf0e35d268de72'
 SOURCE = old.JOB_PREFIX + 'r1'
 PIN = '271345594c36e7fcc2332cbf68e07079c87fe1b05ac5495236099023a9a85b02'
 SCRIPT = 'validation/nice_et42_wavlm.py'
@@ -122,7 +124,10 @@ def previous(job, phase, run, commit, base):
         require((mode == phase and number < run) or (mode == "pilot" and phase == "fill"),
                 "later run already exists")
         req, token, ok = ended(d)
-        require(req["args"] == [SCRIPT, mode] and req["code_commit"] == commit, "prior code changed")
+        allowed_codes = {commit}
+        if mode == "pilot" and phase == "fill" and number == 1:
+            allowed_codes.add(PILOT_COMMIT)
+        require(req["args"] == [SCRIPT, mode] and req["code_commit"] in allowed_codes, "prior code changed")
         allowed_jobs.add(d.name)
         journal = d/"artifacts/wavlm_blocks.json"
         blocks = read(journal)["blocks"] if journal.exists() else {}
@@ -132,7 +137,7 @@ def previous(job, phase, run, commit, base):
         if ok:
             doc = read(d/"artifacts/wavlm_report.json")
             require(doc["passed"] is True and doc["job_id"] == d.name and doc["phase"] == mode
-                    and doc["request_sha256"] == token and doc["code_commit"] == commit
+                    and doc["request_sha256"] == token and doc["code_commit"] == req["code_commit"]
                     and doc["source_sha256"] == PIN and doc["formal_rows_added"] == 0
                     and doc["stage"]["state"] == "verified" and doc["stage"]["blocks"] == blocks
                     and doc["stage"]["restored"] is True and doc["stage"]["rows"] == 100*len(blocks)
@@ -155,7 +160,11 @@ def previous(job, phase, run, commit, base):
 
 def validate_journal(job, base, blocks, token):
     art = job/"artifacts"
-    require(read(art/"wavlm_blocks.json") == dict(job_id=job.name,request_sha256=token,
+    ledger = read(art/"wavlm_blocks.json")
+    stamp = ledger.pop("timestamp", None)
+    if stamp is not None:
+        require(type(stamp) in (int, float) and math.isfinite(stamp) and stamp > 0, "bad journal time")
+    require(ledger == dict(job_id=job.name,request_sha256=token,
             source_sha256=PIN,blocks=blocks), "journal drift")
     for name, entry in blocks.items():
         require(name in ALL and name not in ZERO, "not a continuation")
@@ -242,9 +251,9 @@ def worker(names, token):
         blocks[name] = validate(p, name, base, job.name)
         p.rename(path/name)
         b.syncfile(path/name,b.ART/("wavlm_candidate_"+name))
-        b.emit("wavlm","blocks",dict(job_id=job.name,request_sha256=token,source_sha256=PIN,blocks=blocks))
+        b.emit("wavlm","blocks",dict(job_id=job.name,timestamp=time.time(),request_sha256=token,source_sha256=PIN,blocks=blocks))
     if not names:
-        b.emit("wavlm","blocks",dict(job_id=job.name,request_sha256=token,source_sha256=PIN,blocks={}))
+        b.emit("wavlm","blocks",dict(job_id=job.name,timestamp=time.time(),request_sha256=token,source_sha256=PIN,blocks={}))
     return dict(state="verified",blocks=blocks,restored=True,baseline=clean,rows=count,
                 seconds=time.monotonic()-start,peak_bytes=torch.cuda.max_memory_allocated(dev))
 
