@@ -1,0 +1,58 @@
+{
+  "job_id": "nice-error-tolerance-plan-b-20270102-v12-repair-qwen9fetch-r1",
+  "request_sha256": "920acb7519da740944ef4c537b89edb63b7eb6373726bf34169d558241dd82a8",
+  "code_commit": "f63a178e77230207fd11d67ebf800facf46755cc",
+  "passed": false,
+  "model": "qwen35_9b",
+  "checkpoint": "Qwen/Qwen3.5-9B-Base",
+  "revision": "68c46c4b3498877f3ef123c856ecfde50c39f404",
+  "planned_bytes": 19329294358,
+  "protocol": "ET38-fixed-recurrence",
+  "scope": "isolated_diagnostics",
+  "formal_rows_added": 0,
+  "new_candidate_rows": 0,
+  "architecture_rows_added": 0,
+  "stages": {
+    "transfer": {
+      "state": "network_pending",
+      "formal_rows_added": 0,
+      "error": "TimeoutError",
+      "frames": [
+        [
+          "nice_et42_qwen9.py",
+          "main",
+          205
+        ],
+        [
+          "nice_et42_qwen9.py",
+          "transfer",
+          161
+        ],
+        [
+          "nice_et42_qwen9.py",
+          "fetch",
+          127
+        ]
+      ]
+    }
+  },
+  "error": {
+    "state": "blocked",
+    "error": "ValueError",
+    "frames": [
+      [
+        "nice_et42_qwen9.py",
+        "main",
+        237
+      ],
+      [
+        "nice_et40_audit.py",
+        "require",
+        15
+      ]
+    ],
+    "reason": "transfer incomplete"
+  },
+  "timestamp": 1798825232.5661023,
+  "phase": "finished"
+}
