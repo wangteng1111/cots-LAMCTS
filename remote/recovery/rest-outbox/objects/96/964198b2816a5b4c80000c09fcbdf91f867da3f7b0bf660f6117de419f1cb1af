@@ -1,0 +1,160 @@
+{
+  "job_id": "nice-error-tolerance-plan-b-20270102-v12-repair-vmamba-r1",
+  "request_sha256": "cec662174a9a92de7b38f8333e321ef45fa5904a123fb64b44b49c0bc119839a",
+  "code_commit": "b16632bf0a2af6065872bcc483ed2cfa0fa7ad8c",
+  "scope": "static_only",
+  "passed": true,
+  "formal_rows_added": 0,
+  "new_candidate_rows": 0,
+  "architecture_rows_added": 0,
+  "source_job": "nice-error-tolerance-plan-b-20261231-v12-repair-vmamba-r1",
+  "stage": {
+    "state": "static_layout_verified",
+    "passed": true,
+    "source": {
+      "checkpoint": "https://github.com/MzeroMiko/VMamba/releases/download/%23v2cls/vssm1_tiny_0230s_ckpt_epoch_264.pth",
+      "asset_api": "https://api.github.com/repos/MzeroMiko/VMamba/releases/assets/170189363",
+      "release_id": 146881449,
+      "asset_id": 170189363,
+      "bytes": 121094026,
+      "tag": "#v2cls",
+      "release_commit": "0e090290618e74c47433d7d35f2f864a19308d56",
+      "config": "classification/configs/vssm/vmambav2v_tiny_224.yaml",
+      "config_sha256": "6a7a22e91e4d74039d07a7b4cdf39da1b3510245d834ccebf74a003ffcb6d81b",
+      "defaults_blob": "3743bb784b7db8ffd01abb6684bb671e949860f1",
+      "transforms_blob": "60f5bd5b5c7f275b05348011959e3a2c99d0a256",
+      "architecture_blob": "033761f9d6c6120a2b5293282d09ac5bef35864d"
+    },
+    "config": {
+      "name": "vssm1_tiny_0230s",
+      "variant": "VMamba-T[s1l8]",
+      "depths": [
+        2,
+        2,
+        8,
+        2
+      ],
+      "embed_dim": 96,
+      "d_state": 1,
+      "ssm_ratio": 1,
+      "groups": 4,
+      "dt_rank": "auto",
+      "ssm_conv": 3,
+      "conv_bias": false,
+      "forward_type": "v05_noz",
+      "mlp_ratio": 4,
+      "downsample": "v3",
+      "patchembed": "v2",
+      "norm": "ln2d",
+      "drop_path_rate": 0.2,
+      "num_classes": 1000
+    },
+    "preprocessing": {
+      "dataset": "ImageNet-1K",
+      "interpolation": "bicubic",
+      "resize_short": 256,
+      "center_crop": 224,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "class_order": "ImageFolder sorted WNIDs"
+    },
+    "sha256_basis": "operator_R2_dual_GitHub_route",
+    "independent_upstream_hash": false,
+    "remote_code": false,
+    "pickle_deserialized": false,
+    "accuracy_tested": false,
+    "standard_eligible": false,
+    "operator_policy": "pending_review",
+    "implementation_verified": false,
+    "handoff_verified": true,
+    "layout_verified": true,
+    "packages": {
+      "torch": "2.14.0",
+      "torchvision": "0.29.2",
+      "timm": "1.0.22",
+      "numpy": "2.2.6",
+      "einops": null,
+      "triton": "3.8.0",
+      "fvcore": null,
+      "mamba-ssm": null
+    },
+    "modules_discoverable": {
+      "vmamba": false,
+      "csm_triton": false,
+      "csms6s": false,
+      "selective_scan_cuda_oflex": false,
+      "selective_scan_cuda_core": false,
+      "selective_scan_cuda": false,
+      "mamba_ssm": false
+    },
+    "copies": {
+      "release.raw": {
+        "bytes": 121094026,
+        "sha256": "d855b57224a652bc692804932f88dc3a39b9028e64be99f745a7fd6792ca672a"
+      },
+      "api.raw": {
+        "bytes": 121094026,
+        "sha256": "d855b57224a652bc692804932f88dc3a39b9028e64be99f745a7fd6792ca672a"
+      }
+    },
+    "layout": {
+      "tensors": 276,
+      "parameters": 30249064,
+      "missing": [],
+      "unexpected": [],
+      "mismatch": {},
+      "recurrence": {
+        "A_logs": 14,
+        "Ds": 14,
+        "x_proj_weight": 14,
+        "dt_projs_weight": 14,
+        "dt_projs_bias": 14
+      },
+      "head_weight": [
+        1000,
+        768
+      ],
+      "head_bias": [
+        1000
+      ],
+      "all_finite": true,
+      "tensor_directory_sha256": "c5a27a4186492805fe7de22b34eaf39f3fbcf19abc43a69a7a6655f89e989074"
+    },
+    "classifier.head.weight": {
+      "shape": [
+        1000,
+        768
+      ],
+      "stdev": 0.05244925420358046,
+      "sha256": "200500a79548b85a65f55b718de5903a36a1708d0fd15e91ed403ed7a38baf24"
+    },
+    "classifier.head.bias": {
+      "shape": [
+        1000
+      ],
+      "stdev": 0.1634529359964459,
+      "sha256": "3ae4076c431d0d45826424df2b0b59bc665596203a5c3a6fe914fd0d47272c34"
+    },
+    "local_data": {
+      "frozen_images": 5000,
+      "manifest_sha256": "5e19981caaf488ecf608da068116b60ca1b8deeef10ea68606b4ac539c0c1898",
+      "classes_sha256": "2312848f9b87eb0d5afd5c3cd09fc3191dadfb5948dc7912639683c2bc5e5f1f",
+      "sample_shape": [
+        3,
+        224,
+        224
+      ],
+      "label_order": "verified_local_sorted_WNIDs"
+    },
+    "data_verified": true
+  },
+  "timestamp": 1798820596.2832038
+}
