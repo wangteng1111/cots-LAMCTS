@@ -151,7 +151,7 @@ def transfer():
         import nice_et42_qwen_stream as stream
         cached,raw=stream.prior(w.ROOT,PREFIX+"r1",REV,REPO)
         if revision>2:
-            code=stream.FIRST_CODE if revision==3 else os.environ["COTS_GIT_COMMIT"]
+            code={3:stream.FIRST_CODE,4:stream.SECOND_CODE}.get(revision,os.environ["COTS_GIT_COMMIT"])
             prior=stream.closed_transfer(w.ROOT,PREFIX+"r"+str(revision-1),code,REV,REPO)
         catalog.write_bytes(raw)
     else:
@@ -186,6 +186,9 @@ def transfer():
             fetch(b,ORIGIN+"/"+REPO+"/resolve/"+REV+"/"+k,dest,size,completed,k)
         require(valid(dest,size,oid),"integrity check failed for "+k)
         completed+=size
+        if k in idx["filenames"]:
+            b.emit("qwen","shard_"+str(idx["filenames"].index(k)+1),dict(
+                job_id=b.JOB.name,file=k,bytes=size,sha256=oid,revision=REV,reused=k in reused))
         b.emit("qwen","progress",dict(job_id=b.JOB.name,timestamp=time.time(),phase="verified_file",
                item=k,cache_bytes=completed,planned_bytes=TOTAL))
     hashes={k:b.sha(folder/k) for k in rows}

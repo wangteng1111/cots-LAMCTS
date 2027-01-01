@@ -62,6 +62,7 @@ def validate_http(res,offset,length):
 
 
 
+SECOND_CODE = "96d34368d63046608009b0b89762d79d288b7f72"
 EXPECTED_INVENTORY = "cd9a9edadadacd9dca574528143bc7d9bd1912a6e064b4e1f27b5205a7ad34a1"
 FIRST_CODE = "8586ef46e0ba0994099046cc4e59bfb4c1f05434"
 
@@ -84,6 +85,9 @@ def closed_transfer(root,job,commit,rev,repo):
     if commit==FIRST_CODE:
         require(a.digest((f/"artifacts/qwen_report.json").read_bytes())==
                 "496f0bc70c71a13356f8ad89d0d5c489ec08cb8349355013843d241fafa96edb","receipt changed")
+    if commit==SECOND_CODE:
+        require(a.digest((f/"artifacts/qwen_report.json").read_bytes())==
+                "94b871490b7227fffb76c650f7f53170aa84320eb4634a0c8ab9188b11d99b27","receipt changed")
     st=report["stages"].get("transfer",{})
     require(st.get("state") in {"network_pending","prepared"} or
             (not st and report.get("error",{}).get("error")=="TimeoutExpired")
@@ -123,7 +127,9 @@ def download(b,url,dest,n,h,done,total,old=None):
     if pos==n:return
     redirect=Redirect()
     opener=build_opener(redirect)
-    for attempt in range(1,7):
+    stalled=0
+    for attempt in range(1,33):
+        begin=pos
         b.old.check()
         mark=time.monotonic()
         headers={"Accept-Encoding":"identity","User-Agent":"ET-public-validation/1.0"}
@@ -160,5 +166,7 @@ def download(b,url,dest,n,h,done,total,old=None):
             if (isinstance(reason,ssl.SSLCertVerificationError) or
                     isinstance(exc,HTTPError) and code not in (408,500,502,503,504)):
                 raise ValueError("remote publication unavailable; retain evidence") from None
-            if attempt==6:raise TimeoutError("public download interrupted") from None
-            time.sleep(10*attempt)
+            stalled=0 if pos-begin>=8*(1<<20) else stalled+1
+            if stalled>=6 or attempt==32:
+                raise TimeoutError("no sustained transfer") from None
+            time.sleep(min(90,10*2**max(stalled-1,0)))

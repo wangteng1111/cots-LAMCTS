@@ -53,3 +53,25 @@ class Transfer(unittest.TestCase):
             for old,size in [(data,2),(root/"link",3),(data,3)]:
                 with self.assertRaises(ValueError):r.import_prefix(old,root/"new",size,"0"*64)
             self.assertFalse((root/"new").exists())
+    def test_stall_limit(self):
+        b=O(emit=Mock(),JOB=Path("test"),old=O(check=Mock()))
+        op=Mock()
+        op.open.side_effect=ConnectionResetError()
+        with patch.object(r,"build_opener",return_value=op),patch.object(time,"sleep"),tempfile.TemporaryDirectory() as tmp:
+            dst=Path(tmp)/"new"
+            with self.assertRaises(TimeoutError):
+                r.download(b,"https://huggingface.co/file",dst,6,"h",0,6)
+            self.assertEqual(op.open.call_count,6)
+            self.assertFalse(dst.exists())
+    def test_resume_after_progress(self):
+        b=O(emit=Mock(),JOB=Path("test"),old=O(check=Mock()))
+        buf=b"1"*(8<<20)
+        x=io.BytesIO(buf);x.status=200;x.headers={}
+        y=io.BytesIO(b"0");y.status=206;y.headers={"Content-Range":"bytes 8388608-8388608/8388609"}
+        op=Mock()
+        op.open.side_effect=[ConnectionResetError()]*4+[x]+[ConnectionResetError()]*4+[y]
+        with patch.object(r,"build_opener",return_value=op),patch.object(time,"sleep"),tempfile.TemporaryDirectory() as tmp:
+            dst=Path(tmp)/"new"
+            r.download(b,"https://huggingface.co/file",dst,len(buf)+1,hashlib.sha256(buf+b"0").hexdigest(),0,8388609)
+            self.assertEqual(op.open.call_count,10)
+            self.assertEqual(dst.read_bytes(),buf+b"0")
